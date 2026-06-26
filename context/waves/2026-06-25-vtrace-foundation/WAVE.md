@@ -23,7 +23,7 @@ parent `NEED-*` / `REQ-*` / `SPEC-*` ID.
 | CONOPS | `docs/vtrace/CONOPS.md` | settled | full panel (simulated) | 1 minor (source-label custody) — applied | fixed point reached | REQUIREMENTS |
 | REQUIREMENTS | `docs/vtrace/REQUIREMENTS.md` | settled | full panel (simulated) | 1 minor (contingency basis) — applied as REQ-007 | fixed point reached | SPECIFICATION_BASELINE |
 | SPECIFICATION_BASELINE | `docs/vtrace/SPECIFICATION_BASELINE.md` | settled | full panel (real `.roles`) | 2 minor (DIM-10, DIM-13 labels) — applied | pass_with_risk; fixed point | TRACE |
-| TRACE | `docs/vtrace/TRACE.md` | pending | — | — | — | min-slice |
+| TRACE | `docs/vtrace/TRACE.md` | settled | full panel (real `.roles`) | none (gaps exposed as deferred) | fixed point reached | VERIFICATION |
 | VERIFICATION | `docs/vtrace/VERIFICATION.md` | pending | — | — | — | min-slice |
 | REVIEW | `docs/vtrace/REVIEW.md` | pending | — | — | — | min-slice gate |
 
@@ -35,6 +35,7 @@ parent `NEED-*` / `REQ-*` / `SPEC-*` ID.
 | 02 | CONOPS | settled | Actors, 5 operating scenarios (`OPS-001..005`), assumptions, open questions; role-review fixed point. |
 | 03 | REQUIREMENTS | settled | 13 requirements (`REQ-001..013`) traced to needs/CONOPS; role-review fixed point. |
 | 04 | SPEC + roles + tiers | settled | Real `.roles` panel built; T1–T4 SLA tier model added (NEED-007, OPS-006, REQ-014/015); `SPECIFICATION_BASELINE.md` settled with DIM-01..13, tier specs, role-review fixed point. |
+| 05 | TRACE | settled | Requirement trace `REQ-001..015` with honest greenfield gaps; role-review fixed point. |
 
 ## Success criteria
 
