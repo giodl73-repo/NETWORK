@@ -1,0 +1,37 @@
+{
+  "aiDraftPerformed": true,
+  "doesNotVerifyDogfood": true,
+  "draftHash": "sha256:344cda1a3b83cfef51e057c6c8be2e512d1a5ee4add3e15e3f3f085b91fef603",
+  "intent": "Correct WP-006 CLI generated source after smoke validation",
+  "networkCallPerformed": false,
+  "operationCount": 6,
+  "provider": "external-powershell-correction",
+  "providerArgCount": 5,
+  "providerCallPerformed": true,
+  "providerCommand": "powershell",
+  "providerExitStatus": 0,
+  "providerMode": "external-command",
+  "pulseHash": "sha256:fcbf5fd9a5f9ab4563bf75e29f3b4859a36603f5a0f36dd6c441d69fcd1a9acc",
+  "pulseTarget": ".craft\\dogfood\\wp006\\draft-pulse.json",
+  "receiptTier": "dogfood-chat-changeset-draft-receipt-d1",
+  "sourceEditPerformed": false,
+  "sourceTargets": [
+    "crates\\pylon-cli\\src\\main.rs",
+    "crates\\pylon-cli\\src\\main.rs",
+    "crates\\pylon-cli\\src\\main.rs",
+    "crates\\pylon-cli\\src\\main.rs",
+    "crates\\pylon-cli\\src\\main.rs",
+    "crates\\pylon-cli\\src\\main.rs"
+  ],
+  "specHash": "sha256:83858fa72453d9de1ecc5a4770e2c612b74738e91ccc8e83a81d24e956f539ff",
+  "specTarget": ".craft\\dogfood\\wp006\\correction3-changeset.json",
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon"
+}

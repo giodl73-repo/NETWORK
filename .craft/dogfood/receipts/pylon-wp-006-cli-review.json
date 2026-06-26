@@ -1,0 +1,184 @@
+{
+  "receiptTier": "dogfood-chat-changeset-review-receipt-d2",
+  "changesetId": "dogfood-changeset-d1-f98fdc95efc2",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "proposalTarget": ".craft\\dogfood\\patches\\pylon-wp-006-cli-proposal.json",
+  "proposalArtifactHash": "sha256:738dbef173345d57687cc2f3c20fe8cb14de1b07036683a0deb31ee04d0877b2",
+  "operationCount": 16,
+  "sourceTargets": [
+    "Cargo.toml",
+    "crates\\pylon-cli\\Cargo.toml",
+    "crates\\pylon-cli\\src\\main.rs",
+    "corpus\\seed.md",
+    "context\\waves\\2026-06-25-pylon-implementation\\WAVE.md",
+    "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-06.md",
+    "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-06.md",
+    "docs\\vtrace\\WORK_PACKAGES.md",
+    "docs\\vtrace\\WORK_PACKAGES.md",
+    "docs\\vtrace\\TRACE.md",
+    "docs\\vtrace\\VERIFICATION.md",
+    "docs\\vtrace\\VERIFICATION.md",
+    "docs\\vtrace\\VERIFICATION.md",
+    "docs\\vtrace\\VERIFICATION.md",
+    "docs\\vtrace\\VERIFICATION.md",
+    "docs\\vtrace\\CODE_RIGOR.md"
+  ],
+  "operations": [
+    {
+      "opId": "changeset-op-001",
+      "operation": "replace",
+      "sourceTarget": "Cargo.toml",
+      "baseHash": "sha256:2a4c06532134f68e128071f4dc60d255002ac70aee5b70d02419029d66d54863",
+      "matchHash": "sha256:9c03211dcbaaa47931b83706d7f5f910c88857edc43a1d426b03ac4eca711bdd",
+      "replacementHash": "sha256:0a5ac4427f6c89d44aa010576a89c2bb9ac5d188d70003cfc67be50bc80ebe7a",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-002",
+      "operation": "create",
+      "sourceTarget": "crates\\pylon-cli\\Cargo.toml",
+      "baseHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacementHash": "sha256:e4134db3f4d1e4c230b886ba166cd422cc6dc757437d2ab666b0d639d2b008de",
+      "matchOccurrences": 0
+    },
+    {
+      "opId": "changeset-op-003",
+      "operation": "create",
+      "sourceTarget": "crates\\pylon-cli\\src\\main.rs",
+      "baseHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacementHash": "sha256:5dbe5dde3da465af8446eeeedb1ba99ffd48ba7ff75960c6df23a61360686b9b",
+      "matchOccurrences": 0
+    },
+    {
+      "opId": "changeset-op-004",
+      "operation": "create",
+      "sourceTarget": "corpus\\seed.md",
+      "baseHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacementHash": "sha256:1b8eb4e22aa918b8412974a93482a6a9384c5a60ae7f759e13540b9d06750cac",
+      "matchOccurrences": 0
+    },
+    {
+      "opId": "changeset-op-005",
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\WAVE.md",
+      "baseHash": "sha256:45ad34fa45d602418818ad877552d450333e12679375519aea2228112c6ee57b",
+      "matchHash": "sha256:524a5e138427285e44809fc44bf5b1a3b7f4b90855da65ca2cafbd8b196f5fda",
+      "replacementHash": "sha256:f9c34fa6f59e3b34861b4625c2f0b625c8962a20d9636d9b696e9cdb338bac11",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-006",
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-06.md",
+      "baseHash": "sha256:ec1d96ee7c7c5678e5fa49756a2f51c9407a6fe599b6100b1e40f158c6f60add",
+      "matchHash": "sha256:5cb50a28ac3e2127b9f157ba6ec8018462967830c3f0644b8372e395bc50828d",
+      "replacementHash": "sha256:c37f2d5bf33f0ec1fe1267422b47137c2c98995be13829d175a006347fc27b0e",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-007",
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-06.md",
+      "baseHash": "sha256:ec1d96ee7c7c5678e5fa49756a2f51c9407a6fe599b6100b1e40f158c6f60add",
+      "matchHash": "sha256:8b64506b3de7e90b01133f5dac102164f99fe0edb3a4dd002261e2cfbde5d412",
+      "replacementHash": "sha256:3e20e959963860deb875bc290d982cea1af0d3a9f93c5c7d777011ff516576a8",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-008",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "baseHash": "sha256:36439e66165c4c5b59fd724913f79c1eaf2a248819f4a26d4b3067ef46637d2c",
+      "matchHash": "sha256:95901cb011a039a9b285e2914d60074fc5897aed10b518ff9f96021b87ef553b",
+      "replacementHash": "sha256:61f4ad91edc7201149272753295bfe969f54b96d4dabd470ceef12801f5d74e9",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-009",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "baseHash": "sha256:36439e66165c4c5b59fd724913f79c1eaf2a248819f4a26d4b3067ef46637d2c",
+      "matchHash": "sha256:8759cb4447610248610afc7ab76e7db4356b85688d13500c0b68ecb74534d4a6",
+      "replacementHash": "sha256:5f25a0a3a4196a6f34736df90f124301818d1805bd03086fa2d0a86a894cb1f8",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-010",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\TRACE.md",
+      "baseHash": "sha256:4db78819c86618e7ca6880c5110f77c0de604c1e10af7160e01c33157ed64667",
+      "matchHash": "sha256:9c982321e3403af55dbfcb568a5b86bb18b657bc2e89ca3eb5b3d1a6b4c91dd5",
+      "replacementHash": "sha256:d03f2260aa0fe79cef4115e4cb6dca5e89bedc730b482021a5888ab1d48d7391",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-011",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:8a1080447106e1d31f5fcdd7c17c13e394772fcab0a0706519c411d7e3802263",
+      "matchHash": "sha256:30a134ea79735aa8f3d0a543d4a1cbcf532232d94d95a532861f11c348697a62",
+      "replacementHash": "sha256:5e3b65fe0240be0a0548f98168dd8c6da1ec59ab1d8865fb9784967a50efc8da",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-012",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:8a1080447106e1d31f5fcdd7c17c13e394772fcab0a0706519c411d7e3802263",
+      "matchHash": "sha256:bfc7f153918e1adb13b860f2878b4cf0c5f53b097977cc3117fcc8890c79c4b9",
+      "replacementHash": "sha256:1ed60d92a64d4928bb7d6f1f00d033df74fd31c04e9ea988734bad29addc0aa8",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-013",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:8a1080447106e1d31f5fcdd7c17c13e394772fcab0a0706519c411d7e3802263",
+      "matchHash": "sha256:76c35580378e4fdb2188b5208a966846a41873f718363f45629dfa15172318df",
+      "replacementHash": "sha256:475765948f9245caf1b9d16ebf0162fc8a6095184e88abdbc181617755042dea",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-014",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:8a1080447106e1d31f5fcdd7c17c13e394772fcab0a0706519c411d7e3802263",
+      "matchHash": "sha256:d1017605b25cec2c614917fb7aaa3819e6f69d6685b4c3db17048b6a67d6e0d6",
+      "replacementHash": "sha256:383611df9f42f7cb4537db3355da211252fac8812387070d2c0b4af686ad93c5",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-015",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:8a1080447106e1d31f5fcdd7c17c13e394772fcab0a0706519c411d7e3802263",
+      "matchHash": "sha256:01f19d6dd4f4368295564f5c80226aa7fe7a95bcfe02a70ef04402ff2c791dd4",
+      "replacementHash": "sha256:ffee1d9034acd6f49dc41de4e99d3baa06bda008625e22447883ff859500d424",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-016",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\CODE_RIGOR.md",
+      "baseHash": "sha256:6ca7da33e702db6872d28b1898ba27678da0249d73b764ad204dcdd16ea9df42",
+      "matchHash": "sha256:a7bb6126f82bb1b0dfadc40410a2285a03c8002390cb14bd20c936b91b93176c",
+      "replacementHash": "sha256:5837132dc54b0487cecba32571282d69b0bce7f77cb69f54c2459a9a5b78f7eb",
+      "matchOccurrences": 1
+    }
+  ],
+  "applyCommand": "craft chat changeset apply --workspace-root C:\\src\\TRACKER\\repos\\applied-systems\\pylon --changeset .craft\\dogfood\\patches\\pylon-wp-006-cli-proposal.json --review-receipt .craft\\dogfood\\receipts\\pylon-wp-006-cli-review.json --operator-approved",
+  "requiresOperatorApproval": true,
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

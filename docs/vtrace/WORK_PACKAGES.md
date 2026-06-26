@@ -20,7 +20,7 @@ Product boundary rule: VTRACE/work-package/proof/readiness/evidence concepts are
 | WP-003 | Dimension scoring DIM-01..13 (0–10) + rubric version record | REQ-006, SPEC-004, IF-003, PKG-003 | `crates/pylon-score/**` | L0: `cargo test -p pylon-score` / L1: workspace / L2: n/a | done |
 | WP-004 | Tier T1–T4 classification + SLA conformance (DIM-13) + tier-SLA gap | REQ-014/015, SPEC-011/012, IF-004, PKG-004 | `crates/pylon-tier/**` | L0: `cargo test -p pylon-tier` / L1: workspace / L2: n/a | done |
 | WP-005 | Gap analysis: empty-region finder + null result | REQ-008, SPEC-006, PKG-005 | `crates/pylon-gap/**` | L0: `cargo test -p pylon-gap` / L1: workspace / L2: n/a | done |
-| WP-006 | `pylon` CLI: corpus/score/tier-sla/gap commands + reproducible artifacts | REQ-001, IF-006, PKG-006 | `crates/pylon-cli/**` | L0: `cargo run -p pylon-cli -- --help` / L1: workspace / L2: end-to-end demo | ready |
+| WP-006 | `pylon` CLI: corpus/score/tier-sla/gap commands + reproducible artifacts | REQ-001, IF-006, PKG-006 | `crates/pylon-cli/**` | L0: `cargo run -p pylon-cli -- --help` / L1: workspace / L2: end-to-end demo | done |
 
 ## Work Package Details
 
@@ -188,7 +188,7 @@ VTRACE subcommands).
 Exit criteria: `cargo run -p pylon-cli -- --help` lists product subcommands;
 end-to-end run on a seed corpus regenerates artifacts deterministically (CR-008);
 `cargo test --workspace` green. Boundary PKG-006 (depends on all). Git:
-`wp-006-cli`. Status: ready.
+`wp-006-cli`. Status: done.
 
 ## Orphan Check
 

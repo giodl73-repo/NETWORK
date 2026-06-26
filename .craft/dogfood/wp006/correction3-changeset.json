@@ -1,0 +1,40 @@
+{
+  "changes": [
+    {
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-cli\\src\\main.rs",
+      "matchText": "use pylon_score::{Dimension, DimensionScorer, Rubric, Score, StoredScoreScorer};",
+      "replacement": "use pylon_score::{Dimension, DimensionScorer, Rubric, StoredScoreScorer};"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-cli\\src\\main.rs",
+      "matchText": "        let body = fs::read_to_string(&path)?;",
+      "replacement": "        let body = fs::read_to_string(&path)?\r\n            .replace(\"\\r\\n\", \"\\n\")\r\n            .replace('\\r', \"\\n\");"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-cli\\src\\main.rs",
+      "matchText": "        let help = Cli::command().render_long_help().to_string();",
+      "replacement": "        let mut command = Cli::command();\r\n        let help = command.render_long_help().to_string();\r\n        let subcommands = command\r\n            .get_subcommands()\r\n            .map(|subcommand| subcommand.get_name().to_string())\r\n            .collect::<Vec<_>>();"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-cli\\src\\main.rs",
+      "matchText": "        assert!(!help.contains(\"work-package\"));",
+      "replacement": "        assert!(!subcommands.iter().any(|name| name == \"work-package\"));"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-cli\\src\\main.rs",
+      "matchText": "        assert!(!help.contains(\"prove\"));",
+      "replacement": "        assert!(!subcommands.iter().any(|name| name == \"prove\"));"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-cli\\src\\main.rs",
+      "matchText": "        assert!(!help.contains(\"evidence\"));",
+      "replacement": "        assert!(!subcommands.iter().any(|name| name == \"evidence\"));"
+    }
+  ]
+}

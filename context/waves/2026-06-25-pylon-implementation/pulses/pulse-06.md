@@ -1,6 +1,6 @@
 # Pulse 06: WP-006 `pylon-cli` orchestration
 
-Status: pending (blocked by WP-005). Executes WP-006.
+Status: complete. Executes WP-006.
 
 ## Scope
 
@@ -39,4 +39,4 @@ end-to-end. L2 readiness review on the seed corpus.
 
 ## Status
 
-Pending.
+Complete -- pylon CLI product subcommands corpus/score/tier-sla/gap, deterministic artifact writing, and seed-corpus end-to-end path implemented through Craft external-draft changeset apply.
