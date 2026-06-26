@@ -1,0 +1,73 @@
+{
+  "receiptTier": "dogfood-changeset-transaction-receipt-d1",
+  "transactionTier": "dogfood-changeset-transaction-d1",
+  "changesetId": "dogfood-changeset-d1-83858fa72453",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "proposalTarget": ".craft\\dogfood\\patches\\pylon-wp-006-cli-correction3-proposal.json",
+  "proposalArtifactHash": "sha256:314a6eb7a948383c106a65b0333d823936ce4e9a5a9a75678e0023f61786d691",
+  "operationCount": 6,
+  "changedFiles": [
+    "crates\\pylon-cli\\src\\main.rs"
+  ],
+  "operationHashes": [
+    {
+      "opId": "changeset-op-001",
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-cli\\src\\main.rs",
+      "beforeHash": "sha256:21a3fdecf98da42f054fe52bd12191aa97c9c1f57cd88139b11f4f05d0c0abce",
+      "afterHash": "sha256:60c2d14dd20094f0014cfdd072c9f489cdae7a82d4e5d8e4c40daf2fa49bf168"
+    },
+    {
+      "opId": "changeset-op-002",
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-cli\\src\\main.rs",
+      "beforeHash": "sha256:60c2d14dd20094f0014cfdd072c9f489cdae7a82d4e5d8e4c40daf2fa49bf168",
+      "afterHash": "sha256:598c10a6e902025f13c178e0ea736157c3ae05ea17e78f4df52a73ffed82a213"
+    },
+    {
+      "opId": "changeset-op-003",
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-cli\\src\\main.rs",
+      "beforeHash": "sha256:598c10a6e902025f13c178e0ea736157c3ae05ea17e78f4df52a73ffed82a213",
+      "afterHash": "sha256:a60a855dc9d0a1af7ea201752d1542b371af63264b60952ca4388d29aafdc065"
+    },
+    {
+      "opId": "changeset-op-004",
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-cli\\src\\main.rs",
+      "beforeHash": "sha256:a60a855dc9d0a1af7ea201752d1542b371af63264b60952ca4388d29aafdc065",
+      "afterHash": "sha256:78c99ce915f39d533da2963b68a74eeaecc9ef1a5fad3b13639eb630c3b51b43"
+    },
+    {
+      "opId": "changeset-op-005",
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-cli\\src\\main.rs",
+      "beforeHash": "sha256:78c99ce915f39d533da2963b68a74eeaecc9ef1a5fad3b13639eb630c3b51b43",
+      "afterHash": "sha256:b87f9464a7ff2d05ca68e750a8966233a3ad9a03a6112fb3fa89ec6448af8f81"
+    },
+    {
+      "opId": "changeset-op-006",
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-cli\\src\\main.rs",
+      "beforeHash": "sha256:b87f9464a7ff2d05ca68e750a8966233a3ad9a03a6112fb3fa89ec6448af8f81",
+      "afterHash": "sha256:121f34c1f57b5f8c8a8cd9d7bdccbbad4e790ac23947c26198c4d93453c790e8"
+    }
+  ],
+  "gate": "changeset-apply-readback-sha256",
+  "reviewReceipt": {
+    "reviewReceiptTarget": ".craft\\dogfood\\receipts\\pylon-wp-006-cli-correction3-review.json",
+    "reviewReceiptHash": "sha256:b862c500497086800ad61cf0e503b6c2e17f7cde986f5e38abd8f382d42555b8",
+    "proposalArtifactHash": "sha256:314a6eb7a948383c106a65b0333d823936ce4e9a5a9a75678e0023f61786d691",
+    "validated": true
+  },
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": true,
+  "doesNotVerifyDogfood": true
+}

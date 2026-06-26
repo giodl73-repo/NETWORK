@@ -15,7 +15,7 @@ records only actual results.
 
 | Req ID | Method | Command / Inspection | Expected Evidence | Result | Evidence Pointer |
 |---|---|---|---|---|---|
-| REQ-001 | inspection / demonstration | `cargo test -p pylon-corpus`; inspect `CorpusEntry::from_markdown` | markdown/frontmatter load path preserves labels | passed | EVID-001 |
+| REQ-001 | inspection / demonstration | `cargo test -p pylon-corpus`; `cargo run -p pylon-cli -- corpus --input corpus/seed.md`; inspect `CorpusEntry::from_markdown` | markdown/frontmatter load path preserves labels through CLI artifact | passed | EVID-001 |
 | REQ-002 | inspection / review | `cargo test -p pylon-corpus`; label-preservation test | material quantities preserve evidence labels | passed | EVID-002 |
 | REQ-003 | citation audit | inspect `data/sources.md` registry + corpus validation rule | source registry format exists; uncited/unlabelled quantities hold | passed | EVID-003 |
 | REQ-004 | schema check / inspection | inspect `pylon-network` typed bus/line ids | stable bus/line ids are required and duplicate ids reject | passed | EVID-004 |
@@ -51,8 +51,8 @@ cargo test --workspace
 | Level | Purpose | Commands / Evidence | Result |
 |---|---|---|---|
 | L0 | Fast doc/sanity for the active VTRACE stage. | `proof check .`, `git diff --check` | passed |
-| L1 | Full repo confidence before push. | L0 + `cargo fmt --check`, `cargo clippy --workspace -- -D warnings`, `cargo test --workspace` | partial (WP-001/WP-002/WP-003/WP-004/WP-005 Rust gates pass; local `proof.exe` unavailable) |
-| L2 | Readiness proof before a public claim. | corpus regeneration + `tier-sla --gate` + role review | pending (greenfield) |
+| L1 | Full repo confidence before push. | L0 + `cargo fmt --check`, `cargo clippy --workspace -- -D warnings`, `cargo test --workspace` | partial (WP-001/WP-002/WP-003/WP-004/WP-005/WP-006 Rust gates pass; local `proof.exe` unavailable) |
+| L2 | Readiness proof before a public claim. | seed corpus CLI artifact regeneration + role review | partial (seed CLI artifacts regenerate; role review remains risk-accepted) |
 
 ## Evidence Ledger
 
@@ -77,9 +77,9 @@ cargo test --workspace
 
 | Gap | Impact | Disposition |
 |---|---|---|
-| CLI implementation does not exist yet. | Non-WP-001/WP-002/WP-003/WP-004/WP-005 `VER-*` checks cannot run; results are `pending`. | defer to WP-006 |
+| CLI implementation exists for product subcommands. | Process review gates remain risk-accepted until first promoted corpus claim. | closed by WP-006 |
 | Review gate not yet exercised on a real corpus claim. | REQ-009/010/011 are process-verified, not outcome-verified. | accept risk until first corpus entry |
-| No CLI pipeline exists yet. | End-to-end command execution remains pending. | close in WP-006 |
+| No public-claim review exercise yet. | End-to-end CLI command execution exists; claim promotion remains unexercised. | accept risk until first corpus claim |
 
 ## Role Review Notes
 

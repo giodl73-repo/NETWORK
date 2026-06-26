@@ -14,7 +14,7 @@ exposes those gaps honestly rather than implying built surfaces exist.
 
 | Req ID | Parent Need / Constraint / Scenario | Specification Item | Design Element (planned) | Work Package | Verification (planned) | Validation | Evidence | Status |
 |---|---|---|---|---|---|---|---|---|
-| REQ-001 | NEED-001 / CON-003 / OPS-001 | SPEC-002 / SPEC-NF-001 | corpus + data layer | WP-002 implemented | VER-001 / command review | OPS-001 | EVID-001 | implemented |
+| REQ-001 | NEED-001 / CON-003 / OPS-001 | SPEC-002 / SPEC-NF-001 | corpus + CLI data layer | WP-002 corpus + WP-006 CLI implemented | VER-001 / command review | OPS-001 | EVID-001 | implemented |
 | REQ-002 | NEED-002 / NEED-003 / CON-001 / CON-004 / OPS-001 / OPS-004 | SPEC-003 | corpus + data layer | WP-002 implemented | VER-002 / artifact inspection | OPS-001 / OPS-004 | EVID-002 | implemented |
 | REQ-003 | NEED-001 / CON-003 / CON-004 / OPS-001 | SPEC-009 | `data/sources.md` registry | WP-002 implemented | VER-003 / citation audit | OPS-001 | EVID-003 | implemented |
 | REQ-004 | NEED-004 / CON-002 / OPS-001 | SPEC-001 | grid kernel (`pylon-network`) | WP-001 implemented | VER-004 / schema check | OPS-001 | EVID-004 | implemented |
