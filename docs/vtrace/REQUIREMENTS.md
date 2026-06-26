@@ -27,6 +27,8 @@ packages. Requirements stay at contract level and assert no scores or designs.
 | REQ-011 | PYLON shall keep its outputs framed as research, tooling, review, and conceptual design — not construction readiness, power-flow/stability validity of record, NERC/statutory compliance, or agency endorsement. | NEED-003 / CON-006 / OPS-004 | Scope control protects PYLON from overclaiming public authority. | must | PYLON maintainer | editorial review | accepted |
 | REQ-012 | PYLON shall keep implementation and VTRACE changes scoped to the PYLON child repo until an intentional TRACKER submodule pointer update is requested after intake. | CON-005 / OPS-005 | TRACKER is the snapshot repo; PYLON owns implementation history. | must | PYLON / portfolio maintainer | git status / submodule diff | accepted |
 | REQ-013 | PYLON shall advance VTRACE deliverables one at a time to a `.roles` review fixed point, recording dispositions and deferrals. | NEED-005 / OPS-005 | The one-at-a-time discipline keeps each artifact reviewable and traceable. | must | PYLON maintainer | wave ledger / review notes | accepted |
+| REQ-014 | PYLON shall classify every analyzed element into exactly one tier (T1 National Backbone, T2 Regional Trunk, T3 Subregional Connector, T4 Local Delivery) and attach the tier's declared SLA (capacity firmness, contingency basis, deliverability, restoration). | NEED-007 / CON-002 / OPS-006 | A tiered SLA system requires every element to carry a tier and a promise it is judged against. | must | PYLON maintainer | schema check / inspection | accepted |
+| REQ-015 | PYLON shall assess each element against its tier SLA and report any tier-SLA shortfall as a gap before a region is described as adequate. | NEED-007 / NEED-002 / NEED-006 / OPS-003 / OPS-006 | Adequacy must be measured against an explicit tier promise, not an unstated baseline; SLA gaps are first-class findings. | must | PYLON maintainer | gate / gap-artifact inspection | accepted |
 
 ## Requirement Quality Checklist
 
@@ -49,6 +51,7 @@ packages. Requirements stay at contract level and assert no scores or designs.
 | Renewable Developer | Deliverability kept first-class via REQ-010. | pass |
 | Climate / EJ reviewers | Resilience and siting/EJ required before promotion (REQ-010). | pass |
 | Energy Economist | Benefit-cost representation required before promotion (REQ-010). | pass |
+| Grid Planner / Reliability Engineer (tier pass) | REQ-014/REQ-015 add tier classification and tier-SLA gap gating; reviewed against real `.roles` parliament files and accepted. | pass |
 
 Fixed-point note: one actionable finding (contingency basis implicit) was raised
 and applied as REQ-007. No unresolved critical or major finding remains.
@@ -62,6 +65,7 @@ and applied as REQ-007. No unresolved critical or major finding remains.
 | OPS-003 | REQ-007, REQ-008 |
 | OPS-004 | REQ-002, REQ-009, REQ-010, REQ-011 |
 | OPS-005 | REQ-012, REQ-013 |
+| OPS-006 | REQ-014, REQ-015 |
 
 ## Deferred Requirements
 

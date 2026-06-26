@@ -1,38 +1,74 @@
-# PYLON Review Panel
+# PYLON — Role Index
 
-Every promotable artifact — corpus entries, gap findings, design proposals, and
-VTRACE stage deliverables — is reviewed against this panel. No voice is skipped.
-Productive tensions are designed, not accidental. A good corridor survives all
-seven parliament voices; a weak one collapses under one or two, and the collapse
-is the finding.
+Four tiers of review roles. Read this before opening any role file. Reviews of
+corpus entries, gap findings, design proposals, tier/SLA definitions, and VTRACE
+deliverables run against these files and record dispositions
+(`pass` / `finding` / `defer`).
 
-## Parliament — 7 adversarial voices
+---
 
-| Voice | Slug | Key question |
+## Parliament roles (7 voices)
+
+Adversarial expert voices. They plant incompatible stakes; the argument record is
+the output, not consensus. No voice is skipped. A good corridor survives all
+seven; a weak one collapses under one or two, and the collapse is the finding.
+
+| File | Voice | Primary tension |
 |---|---|---|
-| Grid Planner (FERC/national) | `grid-planner` | "Does this serve bulk-system reliability, interregional transfer, and the public interest at scale?" |
-| Transmission Engineer | `transmission-engineer` | "Can this actually be built and sited — and does the power flow hold under real loading?" |
-| Reliability Engineer (NERC) | `reliability-engineer` | "Does it survive N-1/N-2 contingencies without cascading, and meet planning reserve and stability margins?" |
-| Energy Economist | `energy-economist` | "What is the benefit-cost ratio, congestion-cost relief, and ratepayer impact of public/utility capital?" |
-| Climate Resilience Engineer | `climate-engineer` | "What happens to this corridor in 2050 — wildfire, flood, heat derating, ice, sea level?" |
-| Environmental Justice Advocate | `ej-advocate` | "Who is sited near, displaced, or left out — and is that acceptable?" |
-| Renewable Developer / Queue Advocate | `renewable-developer` | "Does this unlock stranded interconnection-queue capacity and deliver clean energy to load?" |
+| `parliament/grid-planner.md` | Grid Planner (FERC/national) | System-scale transfer + public interest vs. local framing |
+| `parliament/transmission-engineer.md` | Transmission Engineer | Buildability + power-flow realism vs. paper redundancy |
+| `parliament/reliability-engineer.md` | Reliability Engineer (NERC lens) | Contingency survival vs. transfer/deliverability optimism |
+| `parliament/energy-economist.md` | Energy Economist | Benefit-cost + ratepayer impact vs. benefit inflation |
+| `parliament/climate-engineer.md` | Climate Resilience Engineer | 2050 hazard hardening vs. near-term cost |
+| `parliament/ej-advocate.md` | Environmental Justice Advocate | Siting/access equity vs. aggregate-metric optimization |
+| `parliament/renewable-developer.md` | Renewable Developer / Queue Advocate | Stranded-queue deliverability vs. reliability/cost limits |
 
-## Editorial gate — 3 roles (gate `validated` status)
+---
 
-Run after parliament, before promotion.
+## Editorial roles (3 voices)
 
-| Role | Slug | Checks |
+Form gate before `validated` status. Run after parliament, not instead of it.
+
+| File | Role | Checks |
 |---|---|---|
-| Citation Auditor | `citation-auditor` | Every number has a traceable source (`data/sources.md`); no uncited quantities. |
-| Scope Keeper | `scope-keeper` | Entry stays within its declared type; no scope drift; mission-level files avoid scoring/design content. |
-| Numeracy Checker | `numeracy-checker` | Unit consistency (MW/MWh/kV/$), order-of-magnitude sanity, no arithmetic errors. |
+| `editorial/citation-auditor.md` | Citation Auditor | Every quantity sourced in `data/sources.md` or labelled |
+| `editorial/scope-keeper.md` | Scope Keeper | Artifact stays within its declared type, schema, pool, and tier model |
+| `editorial/numeracy-checker.md` | Numeracy Checker | Units consistent (MW/MWh/kV/$); magnitudes sane; arithmetic and 0–10 scale clean |
 
-## VTRACE review usage
+---
 
-When a `docs/vtrace/` deliverable is being settled, simulate the relevant subset
-of this panel against the deliverable's scope and record dispositions
-(`pass` / `finding` / `defer`) in the deliverable's "Role Review Notes" section
-and in the active wave pulse ledger. A stage reaches its fixed point when no
-unresolved critical or major actionable finding remains and every deferred item
-names a later stage or work package.
+## Stakeholder roles (cross-cutting lenses)
+
+Not reviewers — lenses for who the system serves, used during corpus scoring,
+gap analysis, and tier/SLA assignment.
+
+| File | Stakeholder | Primary concern |
+|---|---|---|
+| `stakeholders/residential-ratepayer.md` | Residential Ratepayer | Bill impact, delivery reliability, who pays |
+| `stakeholders/rural-coop.md` | Rural Electric Cooperative | Long radial feeds, weak import paths, restoration, affordability |
+| `stakeholders/large-load.md` | Large Industrial / Data-Center Load | Firm high-capacity delivery, speed, reliability SLA |
+| `stakeholders/grid-operator.md` | Grid Operator (ISO/RTO) | Real-time security, contingency margins, redispatch cost |
+| `stakeholders/frontline-community.md` | Frontline / Host Community | Siting burden, land use, local benefit, outage exposure |
+
+---
+
+## Panel reviewer roles (illustrative peer panel)
+
+Archetype academic/practitioner peer reviewers for PYLON research outputs. See
+`panel-reviewer/panel.md`. Used for paper-grade methodology review, distinct from
+parliament and editorial.
+
+---
+
+## How reviews are recorded
+
+When a `docs/vtrace/` deliverable, corpus entry, gap finding, design proposal, or
+tier/SLA definition is being settled, the relevant subset of this panel is applied
+and dispositions are recorded in:
+
+- the deliverable's **Role Review Notes** section, and
+- the active wave pulse ledger.
+
+A stage reaches its **fixed point** when no unresolved critical or major
+actionable finding remains and every deferred item names a later stage or work
+package.

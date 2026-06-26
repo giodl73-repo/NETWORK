@@ -21,6 +21,7 @@ the needs and constraints below.
 | NEED-004 | PYLON shall keep grid-element identity stable as analysis moves from raw buses/lines to scored interfaces, gap regions, and design proposals. | Element-bearing artifacts join through a stable bus/line/interface identifier rather than a transient label, ISO zone, or map id. | accepted |
 | NEED-005 | PYLON shall expose transmission tradeoffs through adversarial review roles instead of hiding them behind a single score. | Parliament and editorial reviews can change claims, labels, next evidence steps, or promotion status. | accepted |
 | NEED-006 | PYLON shall report a rigorous null result as a valid finding. | When the scored corpus shows a region's grid is near-optimal, the artifacts say so rather than expanding scope to manufacture a gap. | accepted |
+| NEED-007 | PYLON shall classify the transmission system into a four-tier service hierarchy (T1 National Backbone, T2 Regional Trunk, T3 Subregional Connector, T4 Local Delivery) and define capacity and reliability SLAs per tier across the whole system — not only the three interconnections — so that "is the grid adequate here?" is answered against an explicit tier promise. | Every analyzed element carries a tier and a declared SLA, and adequacy claims are made against the tier SLA rather than against an unstated baseline. | accepted |
 
 ## Users
 
@@ -44,6 +45,13 @@ yet a TRACKER submodule; intake completes before integration.
 
 This mission file does not yet assert any scored result. It creates the VTRACE
 anchor that later requirements, specifications, and work packages trace back to.
+
+The tiering frame (NEED-007) is deliberately ROUTE-shaped: just as Interstate 2.0
+treats the highway network as a tiered service system with SLA promises rather
+than an undifferentiated map, PYLON treats the grid as T1–T4 service tiers with
+capacity/reliability SLAs spanning the entire interconnected system, so that
+backbone interties and local delivery interfaces are each judged against the
+promise appropriate to their tier.
 
 ## Constraints
 
@@ -88,6 +96,7 @@ anchor that later requirements, specifications, and work packages trace back to.
 | Renewable Developer | Mission makes stranded interconnection-queue deliverability a first-class need and user. | pass |
 | Climate / EJ reviewers | Mission names resilience and environmental-justice siting exposure as first-class user needs. | pass |
 | Energy Economist | Initial draft lacked an economic-discipline need; resolved by adding benefit-cost/ratepayer framing under NEED-003 and the Energy Economist user lens. | resolved |
+| Grid Planner (tier scope pass) | NEED-007 adds whole-system T1–T4 SLA/capacity framing beyond the three interconnections; reviewed against `.roles/parliament/grid-planner.md` and accepted at intent level (no thresholds asserted). | pass |
 
 Fixed-point note: one actionable finding (missing explicit economic-discipline
 framing) was raised and applied in this file. No unresolved critical or major

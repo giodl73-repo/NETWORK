@@ -118,8 +118,34 @@ Handoffs: review steward to maintainer or design owner.
 
 Validation evidence: review record, editorial-gate result, future `EVID-*`.
 
-### OPS-005: Apply VTRACE One Deliverable At A Time (serves all NEEDs)
+### OPS-006: Classify Tier And Check SLA Conformance (serves NEED-007, NEED-002)
 
+Trigger: an element is added or re-evaluated, or a region's adequacy is being
+assessed.
+
+Inputs: element attributes (voltage, ratings, role), the T1–T4 tier model, and
+the per-tier SLA contract.
+
+Normal path:
+
+1. Classify the element into T1 (National Backbone), T2 (Regional Trunk),
+   T3 (Subregional Connector), or T4 (Local Delivery).
+2. Look up the tier's SLA (capacity firmness, contingency basis, deliverability,
+   restoration).
+3. Assess conformance: does the element meet its tier SLA, with the contingency
+   basis named (REQ-007)?
+4. Record a tier-SLA gap where the element under-serves its tier promise.
+
+Failure or degraded path: if tier or SLA inputs are missing, the element is held
+with a source-needed label rather than assigned a tier on assumption.
+
+Outputs: a tier label, an SLA-conformance assessment, and any tier-SLA gap.
+
+Handoffs: maintainer to gap author and review steward.
+
+Validation evidence: tier/SLA record, conformance check, future `EVID-*`.
+
+### OPS-005: Apply VTRACE One Deliverable At A Time (serves all NEEDs)
 Trigger: a maintainer asks to advance PYLON's VTRACE baseline.
 
 Inputs: existing `docs/vtrace/` artifacts, `.roles`, VTRACE templates, and the
@@ -166,6 +192,7 @@ Validation evidence: `git diff --check`, PROOF check, role review notes.
 | Renewable Developer | Corpus and gap scenarios keep interconnection-queue deliverability inspectable. | pass |
 | Climate / EJ reviewers | Promotion scenario keeps resilience and siting/EJ exposure in scope. | pass |
 | Data steward (added lens) | Initial draft underspecified source-label custody; resolved by adding the Data steward actor and the source-needed hold path in OPS-001. | resolved |
+| Grid Planner (tier pass) | Added OPS-006 (classify tier + check SLA conformance) to serve NEED-007; reviewed against `.roles/parliament/grid-planner.md`. | pass |
 
 Fixed-point note: one actionable finding (source-label custody under-specified)
 was raised and applied. No unresolved critical or major finding remains.
