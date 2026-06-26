@@ -46,7 +46,7 @@ CRAFT (or any implementer) treats them as exit criteria, not aspirations.
 |---|---|---|---|---|
 | EVID-CR-001 | CR-005 | `cargo fmt --check` | passed | WP-001 |
 | EVID-CR-002 | CR-005, CR-006 | `cargo clippy --workspace -- -D warnings` | passed | WP-001 |
-| EVID-CR-003 | CR-004 | `cargo test --workspace` | passed | WP-001/WP-002/WP-003/WP-004 |
+| EVID-CR-003 | CR-004 | `cargo test --workspace` | passed | WP-001/WP-002/WP-003/WP-004/WP-005 |
 
 ## Role Review Notes
 

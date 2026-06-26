@@ -21,7 +21,7 @@ exposes those gaps honestly rather than implying built surfaces exist.
 | REQ-005 | NEED-004 / CON-002 / CON-004 / OPS-001 | SPEC-001 / SPEC-NF-003 | grid kernel + corpus data layer | WP-001 graph identity + WP-002 corpus hold/reject implemented | VER-005 / gate / data inspection | OPS-001 | EVID-005 | implemented |
 | REQ-006 | NEED-002 / NEED-005 / OPS-002 | SPEC-004 / IF-003 | scoring layer | WP-003 implemented | VER-006 / calibration record | OPS-002 | EVID-006 | implemented |
 | REQ-007 | NEED-002 / CON-001 / OPS-003 | SPEC-005 / SPEC-CB-01 | grid kernel (N-1) | WP-001 implemented | VER-007 / analysis / inspection | OPS-003 | EVID-007 | implemented |
-| REQ-008 | NEED-006 / CON-001 / OPS-003 | SPEC-006 | gap layer | deferred → IMPL_PLAN | VER-008 / gap inspection / review | OPS-003 | future EVID-008 | accepted |
+| REQ-008 | NEED-006 / CON-001 / OPS-003 | SPEC-006 | gap layer | WP-005 implemented | VER-008 / gap inspection / review | OPS-003 | EVID-008 | implemented |
 | REQ-009 | NEED-005 / CON-001 / OPS-004 | SPEC-007 | review layer (`.roles`) | deferred → IMPL_PLAN | VER-009 / review inspection | OPS-004 | future EVID-009 | accepted |
 | REQ-010 | NEED-003 / NEED-005 / OPS-004 | SPEC-007 | review layer (`.roles`) | deferred → IMPL_PLAN | VER-010 / role review | OPS-004 | future EVID-010 | accepted |
 | REQ-011 | NEED-003 / CON-006 / OPS-004 | SPEC-008 | public docs + editorial | deferred → IMPL_PLAN | VER-011 / editorial review | OPS-004 | future EVID-011 | accepted |

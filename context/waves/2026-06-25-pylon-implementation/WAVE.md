@@ -20,7 +20,7 @@ VTRACE trace.
 | 02 | WP-002 `pylon-corpus` | done | Corpus model + schema + sources + evidence labels. |
 | 03 | WP-003 `pylon-score` | done | Dimension scoring DIM-01..13 + rubric record. |
 | 04 | WP-004 `pylon-tier` | done | Tier T1–T4 + SLA conformance + tier-SLA gap. |
-| 05 | WP-005 `pylon-gap` | pending | Gap analysis + null result. |
+| 05 | WP-005 `pylon-gap` | done | Gap analysis + null result. |
 | 06 | WP-006 `pylon-cli` | pending | CLI orchestration + reproducible artifacts. |
 
 ## Success criteria

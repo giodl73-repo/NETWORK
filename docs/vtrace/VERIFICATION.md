@@ -22,7 +22,7 @@ records only actual results.
 | REQ-005 | gate / data inspection | `cargo test -p pylon-corpus`; inspect graph identity gates and corpus hold/reject tests | unidentified graph endpoints reject; missing ids reject; uncited/unlabelled quantities hold | passed | EVID-005 |
 | REQ-006 | calibration record | `cargo test -p pylon-score`; inspect default v0 rubric | rubric version is present; provisional no-calibration rationale recorded | passed | EVID-006 |
 | REQ-007 | analysis / inspection | `cargo test -p pylon-network` N-1 headroom + topology tests | N-1 headroom subtracts largest incident line; SPOF topology signal tested | passed | EVID-007 |
-| REQ-008 | gap inspection / review | inspect a near-optimal region's gap artifact | null result recorded, scope not expanded | pending | future EVID-008 |
+| REQ-008 | gap inspection / review | `cargo test -p pylon-gap`; inspect null-result path | null result recorded without manufacturing a gap | passed | EVID-008 |
 | REQ-009 | review inspection | confirm parliament + editorial gate ran on a promoted claim | review records exist with dispositions | pass_with_risk | EVID-009 (panel exists, not yet exercised on a corpus claim) |
 | REQ-010 | role review | confirm reliability/deliverability/benefit-cost/resilience/EJ lenses represented | stakeholder lenses present in `.roles/` and applied | pass_with_risk | EVID-010 (`.roles/` panel built) |
 | REQ-011 | editorial review | inspect public claims for scope boundary | outputs framed as research/tooling/conceptual design | pass_with_risk | EVID-011 (`README`/`PRODUCT_PLAN`/`MISSION` non-goals) |
@@ -51,7 +51,7 @@ cargo test --workspace
 | Level | Purpose | Commands / Evidence | Result |
 |---|---|---|---|
 | L0 | Fast doc/sanity for the active VTRACE stage. | `proof check .`, `git diff --check` | passed |
-| L1 | Full repo confidence before push. | L0 + `cargo fmt --check`, `cargo clippy --workspace -- -D warnings`, `cargo test --workspace` | partial (WP-001/WP-002/WP-003/WP-004 Rust gates pass; local `proof.exe` unavailable) |
+| L1 | Full repo confidence before push. | L0 + `cargo fmt --check`, `cargo clippy --workspace -- -D warnings`, `cargo test --workspace` | partial (WP-001/WP-002/WP-003/WP-004/WP-005 Rust gates pass; local `proof.exe` unavailable) |
 | L2 | Readiness proof before a public claim. | corpus regeneration + `tier-sla --gate` + role review | pending (greenfield) |
 
 ## Evidence Ledger
@@ -71,15 +71,15 @@ cargo test --workspace
 | EVID-006 | command + inspection | `cargo test -p pylon-score`; score-bounds and default rubric tests | REQ-006 | passed |
 | EVID-014 | command + inspection | `cargo test -p pylon-tier`; tier classification and provisional SLA tests | REQ-014 | passed |
 | EVID-015 | command + inspection | `cargo test -p pylon-tier`; DIM-13 conformance and tier-SLA gap tests | REQ-015 | passed |
-| EVID-008 | (pending) | implementation-dependent | REQ-008 | pending |
+| EVID-008 | command + inspection | `cargo test -p pylon-gap`; found-gap and null-result tests | REQ-008 | passed |
 
 ## Gaps
 
 | Gap | Impact | Disposition |
 |---|---|---|
-| Gap/CLI implementation does not exist yet. | Non-WP-001/WP-002/WP-003/WP-004 `VER-*` checks cannot run; results are `pending`. | defer to remaining implementation work packages |
+| CLI implementation does not exist yet. | Non-WP-001/WP-002/WP-003/WP-004/WP-005 `VER-*` checks cannot run; results are `pending`. | defer to WP-006 |
 | Review gate not yet exercised on a real corpus claim. | REQ-009/010/011 are process-verified, not outcome-verified. | accept risk until first corpus entry |
-| No gap pipeline exists yet. | REQ-008 remains pending. | close in WP-005..006 |
+| No CLI pipeline exists yet. | End-to-end command execution remains pending. | close in WP-006 |
 
 ## Role Review Notes
 

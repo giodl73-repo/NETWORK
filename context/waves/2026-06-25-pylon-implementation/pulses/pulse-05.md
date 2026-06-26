@@ -1,6 +1,6 @@
 # Pulse 05: WP-005 `pylon-gap` gap analysis
 
-Status: pending (blocked by WP-004). Executes WP-005.
+Status: complete. Executes WP-005.
 
 ## Scope
 
@@ -34,4 +34,4 @@ VER-008 → passed; TRACE REQ-008 → implemented; WP-005 → done; unblock WP-0
 
 ## Status
 
-Pending.
+Complete -- pylon-gap empty/under-served region detection, tier-SLA gap integration, and labelled null-result path implemented through Craft external-draft changeset apply.
