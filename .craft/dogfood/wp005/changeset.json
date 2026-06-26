@@ -1,0 +1,106 @@
+{
+  "changes": [
+    {
+      "operation": "replace",
+      "sourceTarget": "Cargo.toml",
+      "matchText": "members = [\"crates/pylon-network\", \"crates/pylon-corpus\", \"crates/pylon-score\", \"crates/pylon-tier\"]",
+      "replacement": "members = [\"crates/pylon-network\", \"crates/pylon-corpus\", \"crates/pylon-score\", \"crates/pylon-tier\", \"crates/pylon-gap\"]"
+    },
+    {
+      "operation": "create",
+      "sourceTarget": "crates\\pylon-gap\\Cargo.toml",
+      "matchText": "",
+      "replacement": "[package]\r\nname = \"pylon-gap\"\r\nversion.workspace = true\r\nedition.workspace = true\r\nlicense.workspace = true\r\n\r\n[dependencies]\r\npylon-corpus = { path = \"../pylon-corpus\" }\r\npylon-score = { path = \"../pylon-score\" }\r\npylon-tier = { path = \"../pylon-tier\" }\r\nserde = { version = \"1\", features = [\"derive\"] }\r\nthiserror = \"1\""
+    },
+    {
+      "operation": "create",
+      "sourceTarget": "crates\\pylon-gap\\src\\lib.rs",
+      "matchText": "",
+      "replacement": "use std::collections::BTreeSet;\r\n\r\nuse pylon_corpus::{CorpusEntry, EvidenceLabel};\r\nuse pylon_score::{Dimension, Rubric, Score, ScoreError};\r\nuse pylon_tier::{tier_sla_gap, TierError};\r\nuse serde::{Deserialize, Serialize};\r\nuse thiserror::Error;\r\n\r\nconst UNDER_SERVED_THRESHOLD: f64 = 7.0;\r\n\r\n#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]\r\npub struct GapRegion {\r\n    pub id: String,\r\n    pub dimension: Dimension,\r\n    pub threshold: Score,\r\n    pub observed: Option<Score>,\r\n    pub entry_ids: Vec<String>,\r\n    pub reason: String,\r\n    pub source: GapSource,\r\n}\r\n\r\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\r\npub enum GapSource {\r\n    EmptyRegion,\r\n    UnderServedRegion,\r\n    TierSla,\r\n}\r\n\r\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\r\npub struct NullResult {\r\n    pub region_id: String,\r\n    pub rubric_version: String,\r\n    pub evidence_label: EvidenceLabel,\r\n    pub rationale: String,\r\n    pub inspected_entries: usize,\r\n}\r\n\r\npub fn find_gaps(corpus: &[CorpusEntry], rubric: &Rubric) -> Result<Vec<GapRegion>, GapError> {\r\n    let mut gaps = Vec::new();\r\n\r\n    for dimension in Dimension::ALL {\r\n        let threshold = threshold_for(rubric, dimension)?;\r\n        let scored = scored_entries(corpus, dimension)?;\r\n        if scored.is_empty() {\r\n            gaps.push(GapRegion {\r\n                id: format!(\"empty-{}\", dimension.key()),\r\n                dimension,\r\n                threshold,\r\n                observed: None,\r\n                entry_ids: Vec::new(),\r\n                reason: format!(\"no corpus entries scored for {}\", dimension.key()),\r\n                source: GapSource::EmptyRegion,\r\n            });\r\n            continue;\r\n        }\r\n\r\n        let lowest = scored\r\n            .iter()\r\n            .min_by(|left, right| left.1.value().total_cmp(&right.1.value()))\r\n            .expect(\"scored entries are not empty\");\r\n        if lowest.1.value() < threshold.value() {\r\n            gaps.push(GapRegion {\r\n                id: format!(\"under-served-{}\", dimension.key()),\r\n                dimension,\r\n                threshold,\r\n                observed: Some(lowest.1),\r\n                entry_ids: scored.iter().map(|(id, _)| id.clone()).collect(),\r\n                reason: format!(\"lowest {} score is below threshold\", dimension.key()),\r\n                source: GapSource::UnderServedRegion,\r\n            });\r\n        }\r\n    }\r\n\r\n    gaps.extend(tier_sla_gap_regions(corpus)?);\r\n    gaps.sort_by(|left, right| left.id.cmp(&right.id));\r\n    gaps.dedup_by(|left, right| left.id == right.id);\r\n    Ok(gaps)\r\n}\r\n\r\npub fn null_result(\r\n    region_id: impl Into<String>,\r\n    corpus: &[CorpusEntry],\r\n    rubric: &Rubric,\r\n) -> Result<Option<NullResult>, GapError> {\r\n    if !find_gaps(corpus, rubric)?.is_empty() {\r\n        return Ok(None);\r\n    }\r\n\r\n    Ok(Some(NullResult {\r\n        region_id: region_id.into(),\r\n        rubric_version: rubric.version.clone(),\r\n        evidence_label: EvidenceLabel::Implemented,\r\n        rationale: \"No gap manufactured: all rubric dimensions are scored at or above threshold and no tier-SLA shortfall is present.\".to_string(),\r\n        inspected_entries: corpus.len(),\r\n    }))\r\n}\r\n\r\nfn threshold_for(rubric: &Rubric, dimension: Dimension) -> Result<Score, GapError> {\r\n    let weight = rubric.weight(dimension).unwrap_or(1.0);\r\n    let threshold = (UNDER_SERVED_THRESHOLD * weight.max(0.0)).clamp(0.0, 10.0);\r\n    Ok(Score::new(threshold)?)\r\n}\r\n\r\nfn scored_entries(\r\n    corpus: &[CorpusEntry],\r\n    dimension: Dimension,\r\n) -> Result<Vec<(String, Score)>, GapError> {\r\n    let mut scored = Vec::new();\r\n    for entry in corpus {\r\n        let Some(raw_score) = entry.scores.get(dimension.key()).copied() else {\r\n            continue;\r\n        };\r\n        let id = entry.id.clone().ok_or(GapError::MissingEntryId)?;\r\n        scored.push((id, Score::new(raw_score)?));\r\n    }\r\n    Ok(scored)\r\n}\r\n\r\nfn tier_sla_gap_regions(corpus: &[CorpusEntry]) -> Result<Vec<GapRegion>, GapError> {\r\n    let mut regions = Vec::new();\r\n    let mut seen = BTreeSet::new();\r\n    for entry in corpus {\r\n        let Some(gap) = tier_sla_gap(entry)? else {\r\n            continue;\r\n        };\r\n        if !seen.insert(gap.entry_id.clone()) {\r\n            continue;\r\n        }\r\n        regions.push(GapRegion {\r\n            id: format!(\"tier-sla-{}\", gap.entry_id),\r\n            dimension: gap.dimension,\r\n            threshold: Score::new(10.0)?,\r\n            observed: Some(gap.score),\r\n            entry_ids: vec![gap.entry_id],\r\n            reason: gap.reason,\r\n            source: GapSource::TierSla,\r\n        });\r\n    }\r\n    Ok(regions)\r\n}\r\n\r\n#[derive(Debug, Error, PartialEq)]\r\npub enum GapError {\r\n    #[error(\"gap analysis requires scored entries to have stable ids\")]\r\n    MissingEntryId,\r\n    #[error(transparent)]\r\n    Score(#[from] ScoreError),\r\n    #[error(transparent)]\r\n    Tier(#[from] TierError),\r\n}\r\n\r\n#[cfg(test)]\r\nmod tests {\r\n    use super::*;\r\n\r\n    fn fully_scored_entry(id: &str, score: f64) -> CorpusEntry {\r\n        let mut entry = CorpusEntry {\r\n            id: Some(id.to_string()),\r\n            tier: Some(\"T1\".to_string()),\r\n            ..CorpusEntry::default()\r\n        };\r\n        for dimension in Dimension::ALL {\r\n            entry.scores.insert(dimension.key().to_string(), score);\r\n        }\r\n        entry\r\n    }\r\n\r\n    #[test]\r\n    fn find_gaps_reports_under_served_dimension() {\r\n        let mut entry = fully_scored_entry(\"entry-1\", 9.0);\r\n        entry.scores.insert(\"DIM-05\".to_string(), 4.5);\r\n\r\n        let gaps = find_gaps(&[entry], &Rubric::default_v0()).expect(\"gap analysis succeeds\");\r\n\r\n        assert!(gaps.iter().any(|gap| {\r\n            gap.id == \"under-served-DIM-05\"\r\n                && gap.dimension == Dimension::Dim05\r\n                && gap.observed.expect(\"observed score\").value() == 4.5\r\n                && gap.source == GapSource::UnderServedRegion\r\n        }));\r\n    }\r\n\r\n    #[test]\r\n    fn find_gaps_reports_empty_dimension_without_manufacturing_score() {\r\n        let mut entry = fully_scored_entry(\"entry-1\", 9.0);\r\n        entry.scores.remove(\"DIM-08\");\r\n\r\n        let gaps = find_gaps(&[entry], &Rubric::default_v0()).expect(\"gap analysis succeeds\");\r\n        let gap = gaps\r\n            .iter()\r\n            .find(|gap| gap.id == \"empty-DIM-08\")\r\n            .expect(\"empty dimension gap\");\r\n\r\n        assert_eq!(gap.observed, None);\r\n        assert_eq!(gap.source, GapSource::EmptyRegion);\r\n    }\r\n\r\n    #[test]\r\n    fn null_result_records_near_optimal_region_without_manufactured_gap() {\r\n        let entry = fully_scored_entry(\"entry-1\", 10.0);\r\n\r\n        let result = null_result(\"near-optimal-region\", &[entry], &Rubric::default_v0())\r\n            .expect(\"null-result evaluation succeeds\")\r\n            .expect(\"no gaps yields null result\");\r\n\r\n        assert_eq!(result.region_id, \"near-optimal-region\");\r\n        assert_eq!(result.evidence_label, EvidenceLabel::Implemented);\r\n        assert!(result.rationale.contains(\"No gap manufactured\"));\r\n    }\r\n\r\n    #[test]\r\n    fn null_result_is_absent_when_gap_exists() {\r\n        let mut entry = fully_scored_entry(\"entry-1\", 10.0);\r\n        entry.scores.insert(\"DIM-01\".to_string(), 3.0);\r\n\r\n        assert_eq!(\r\n            null_result(\"not-null\", &[entry], &Rubric::default_v0()),\r\n            Ok(None)\r\n        );\r\n    }\r\n\r\n    #[test]\r\n    fn tier_sla_gap_is_integrated_as_gap_region() {\r\n        let mut entry = fully_scored_entry(\"entry-1\", 10.0);\r\n        entry.scores.insert(\"DIM-13\".to_string(), 6.0);\r\n\r\n        let gaps = find_gaps(&[entry], &Rubric::default_v0()).expect(\"gap analysis succeeds\");\r\n\r\n        assert!(gaps.iter().any(|gap| {\r\n            gap.id == \"tier-sla-entry-1\"\r\n                && gap.dimension == Dimension::Dim13\r\n                && gap.source == GapSource::TierSla\r\n        }));\r\n    }\r\n}"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\WAVE.md",
+      "matchText": "| 05 | WP-005 `pylon-gap` | pending | Gap analysis + null result. |",
+      "replacement": "| 05 | WP-005 `pylon-gap` | done | Gap analysis + null result. |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-05.md",
+      "matchText": "Status: pending (blocked by WP-004). Executes WP-005.",
+      "replacement": "Status: complete. Executes WP-005."
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-05.md",
+      "matchText": "Pending.",
+      "replacement": "Complete -- pylon-gap empty/under-served region detection, tier-SLA gap integration, and labelled null-result path implemented through Craft external-draft changeset apply."
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "matchText": "| WP-005 | Gap analysis: empty-region finder + null result | REQ-008, SPEC-006, PKG-005 | `crates/pylon-gap/**` | L0: `cargo test -p pylon-gap` / L1: workspace / L2: n/a | ready |",
+      "replacement": "| WP-005 | Gap analysis: empty-region finder + null result | REQ-008, SPEC-006, PKG-005 | `crates/pylon-gap/**` | L0: `cargo test -p pylon-gap` / L1: workspace / L2: n/a | done |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "matchText": "| WP-006 | `pylon` CLI: corpus/score/tier-sla/gap commands + reproducible artifacts | REQ-001, IF-006, PKG-006 | `crates/pylon-cli/**` | L0: `cargo run -p pylon-cli -- --help` / L1: workspace / L2: end-to-end demo | blocked by WP-005 |",
+      "replacement": "| WP-006 | `pylon` CLI: corpus/score/tier-sla/gap commands + reproducible artifacts | REQ-001, IF-006, PKG-006 | `crates/pylon-cli/**` | L0: `cargo run -p pylon-cli -- --help` / L1: workspace / L2: end-to-end demo | ready |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "matchText": "Git: `wp-005-gap`. Status: ready.",
+      "replacement": "Git: `wp-005-gap`. Status: done."
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "matchText": "`wp-006-cli`. Status: blocked by WP-005.",
+      "replacement": "`wp-006-cli`. Status: ready."
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\TRACE.md",
+      "matchText": "| REQ-008 | NEED-006 / CON-001 / OPS-003 | SPEC-006 | gap layer | deferred → IMPL_PLAN | VER-008 / gap inspection / review | OPS-003 | future EVID-008 | accepted |",
+      "replacement": "| REQ-008 | NEED-006 / CON-001 / OPS-003 | SPEC-006 | gap layer | WP-005 implemented | VER-008 / gap inspection / review | OPS-003 | EVID-008 | implemented |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| REQ-008 | gap inspection / review | inspect a near-optimal region's gap artifact | null result recorded, scope not expanded | pending | future EVID-008 |",
+      "replacement": "| REQ-008 | gap inspection / review | `cargo test -p pylon-gap`; inspect null-result path | null result recorded without manufacturing a gap | passed | EVID-008 |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| L1 | Full repo confidence before push. | L0 + `cargo fmt --check`, `cargo clippy --workspace -- -D warnings`, `cargo test --workspace` | partial (WP-001/WP-002/WP-003/WP-004 Rust gates pass; local `proof.exe` unavailable) |",
+      "replacement": "| L1 | Full repo confidence before push. | L0 + `cargo fmt --check`, `cargo clippy --workspace -- -D warnings`, `cargo test --workspace` | partial (WP-001/WP-002/WP-003/WP-004/WP-005 Rust gates pass; local `proof.exe` unavailable) |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| EVID-008 | (pending) | implementation-dependent | REQ-008 | pending |",
+      "replacement": "| EVID-008 | command + inspection | `cargo test -p pylon-gap`; found-gap and null-result tests | REQ-008 | passed |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| Gap/CLI implementation does not exist yet. | Non-WP-001/WP-002/WP-003/WP-004 `VER-*` checks cannot run; results are `pending`. | defer to remaining implementation work packages |",
+      "replacement": "| CLI implementation does not exist yet. | Non-WP-001/WP-002/WP-003/WP-004/WP-005 `VER-*` checks cannot run; results are `pending`. | defer to WP-006 |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| No gap pipeline exists yet. | REQ-008 remains pending. | close in WP-005..006 |",
+      "replacement": "| No CLI pipeline exists yet. | End-to-end command execution remains pending. | close in WP-006 |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\CODE_RIGOR.md",
+      "matchText": "| EVID-CR-003 | CR-004 | `cargo test --workspace` | passed | WP-001/WP-002/WP-003/WP-004 |",
+      "replacement": "| EVID-CR-003 | CR-004 | `cargo test --workspace` | passed | WP-001/WP-002/WP-003/WP-004/WP-005 |"
+    }
+  ]
+}
