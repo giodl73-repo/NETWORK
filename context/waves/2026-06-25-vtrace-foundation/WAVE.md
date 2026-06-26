@@ -28,6 +28,9 @@ parent `NEED-*` / `REQ-*` / `SPEC-*` ID.
 | REVIEW | `docs/vtrace/REVIEW.md` | settled | 8-lane gate | FIND-001/002 closed; FIND-003 accepted | pass_with_risk | minimum slice complete |
 | ARCHITECTURE | `docs/vtrace/ARCHITECTURE.md` | settled | full panel (real `.roles`) | 1 minor (dep cycle) — applied | fixed point reached | INTERFACES |
 | INTERFACES | `docs/vtrace/INTERFACES.md` | settled | full panel (real `.roles`) | none | fixed point reached | IMPLEMENTATION_PLAN |
+| CODE_RIGOR | `docs/vtrace/CODE_RIGOR.md` | settled | full panel (real `.roles`) | none | fixed point reached | IMPLEMENTATION_PLAN |
+| IMPLEMENTATION_PLAN | `docs/vtrace/IMPLEMENTATION_PLAN.md` | settled | full panel (real `.roles`) | none | pass | WORK_PACKAGES |
+| WORK_PACKAGES | `docs/vtrace/WORK_PACKAGES.md` | settled | full panel (real `.roles`) | none | WP-001 ready | implementation wave |
 
 ## Pulse table
 
@@ -42,6 +45,9 @@ parent `NEED-*` / `REQ-*` / `SPEC-*` ID.
 | 07 | REVIEW | settled | 8-lane readiness gate; **pass_with_risk**; minimum VTRACE slice complete. |
 | 08 | ARCHITECTURE | settled | 7 components (PKG-001..006 + review layer), downward-only deps; role-review fixed point. |
 | 09 | INTERFACES | settled | IF-001..006 inventory with compatibility/change-control rules; role-review fixed point. |
+| 10 | CODE_RIGOR | settled | CR-001..008 pre-code constraints (Rust); role-review fixed point. |
+| 11 | IMPLEMENTATION_PLAN | settled | Bottom-up sequence WP-001..006; readiness decision `pass`. |
+| 12 | WORK_PACKAGES | settled | Six runnable work packages for CRAFT; WP-001 `ready`; left side of the V complete. |
 
 ## Success criteria
 
