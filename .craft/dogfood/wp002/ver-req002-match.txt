@@ -1,0 +1,1 @@
+| REQ-002 | inspection / review | inspect evidence labels on corpus quantities | every material quantity carries an evidence label | pending | future EVID-002 |

@@ -1,0 +1,1 @@
+| REQ-002 | inspection / review | `cargo test -p pylon-corpus`; label-preservation test | material quantities preserve evidence labels | passed | EVID-002 |

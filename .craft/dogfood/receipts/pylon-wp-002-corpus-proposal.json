@@ -1,0 +1,35 @@
+{
+  "receiptTier": "dogfood-changeset-proposal-receipt-d1",
+  "changesetId": "dogfood-changeset-d1-52215e03a3c9",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "proposalTarget": ".craft\\dogfood\\patches\\pylon-wp-002-corpus.json",
+  "proposalArtifactHash": "sha256:1c399ab5adbde98a61a16d8c332f5070d15813d9ee190f2f389d7ab4eaf8717b",
+  "operationCount": 12,
+  "sourceTargets": [
+    "Cargo.toml",
+    "crates\\pylon-corpus\\Cargo.toml",
+    "crates\\pylon-corpus\\src\\lib.rs",
+    "corpus\\SCHEMA.md",
+    "data\\sources.md",
+    "context\\waves\\2026-06-25-pylon-implementation\\WAVE.md",
+    "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-02.md",
+    "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-02.md",
+    "docs\\vtrace\\WORK_PACKAGES.md",
+    "docs\\vtrace\\WORK_PACKAGES.md",
+    "docs\\vtrace\\TRACE.md",
+    "docs\\vtrace\\VERIFICATION.md"
+  ],
+  "changedFiles": [
+    ".craft\\dogfood\\patches\\pylon-wp-002-corpus.json"
+  ],
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

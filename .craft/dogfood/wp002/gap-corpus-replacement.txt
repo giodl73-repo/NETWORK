@@ -1,0 +1,1 @@
+| Scoring/tier/gap/CLI implementation does not exist yet. | Non-WP-001/WP-002 `VER-*` checks cannot run; results are `pending`. | defer to remaining implementation work packages |

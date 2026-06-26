@@ -1,0 +1,1 @@
+| REQ-001 | inspection / demonstration | inspect corpus regeneration commands once built | a documented regeneration path with labels preserved | pending | future EVID-001 |

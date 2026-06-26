@@ -1,0 +1,1 @@
+| REQ-005 | NEED-004 / CON-002 / CON-004 / OPS-001 | SPEC-001 / SPEC-NF-003 | grid kernel + corpus data layer | WP-001 graph identity + WP-002 corpus hold/reject implemented | VER-005 / gate / data inspection | OPS-001 | EVID-005 | implemented |

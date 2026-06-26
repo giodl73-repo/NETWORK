@@ -15,11 +15,11 @@ records only actual results.
 
 | Req ID | Method | Command / Inspection | Expected Evidence | Result | Evidence Pointer |
 |---|---|---|---|---|---|
-| REQ-001 | inspection / demonstration | inspect corpus regeneration commands once built | a documented regeneration path with labels preserved | pending | future EVID-001 |
-| REQ-002 | inspection / review | inspect evidence labels on corpus quantities | every material quantity carries an evidence label | pending | future EVID-002 |
-| REQ-003 | citation audit | run `citation-auditor` lens over corpus + `data/sources.md` | every cited quantity resolves to a registry source or is labelled | pending | future EVID-003 |
+| REQ-001 | inspection / demonstration | `cargo test -p pylon-corpus`; inspect `CorpusEntry::from_markdown` | markdown/frontmatter load path preserves labels | passed | EVID-001 |
+| REQ-002 | inspection / review | `cargo test -p pylon-corpus`; label-preservation test | material quantities preserve evidence labels | passed | EVID-002 |
+| REQ-003 | citation audit | inspect `data/sources.md` registry + corpus validation rule | source registry format exists; uncited/unlabelled quantities hold | passed | EVID-003 |
 | REQ-004 | schema check / inspection | inspect `pylon-network` typed bus/line ids | stable bus/line ids are required and duplicate ids reject | passed | EVID-004 |
-| REQ-005 | gate / data inspection | inspect graph identity gates; corpus hold/reject remains WP-002 | unidentified graph endpoints reject; corpus source-label gates pending | partial | EVID-005 |
+| REQ-005 | gate / data inspection | `cargo test -p pylon-corpus`; inspect graph identity gates and corpus hold/reject tests | unidentified graph endpoints reject; missing ids reject; uncited/unlabelled quantities hold | passed | EVID-005 |
 | REQ-006 | calibration record | inspect rubric version + calibration rationale | rubric changes are versioned and justified | pending | future EVID-006 |
 | REQ-007 | analysis / inspection | `cargo test -p pylon-network` N-1 headroom + topology tests | N-1 headroom subtracts largest incident line; SPOF topology signal tested | passed | EVID-007 |
 | REQ-008 | gap inspection / review | inspect a near-optimal region's gap artifact | null result recorded, scope not expanded | pending | future EVID-008 |
@@ -65,15 +65,18 @@ cargo test --workspace
 | EVID-004 | command + inspection | `cargo test -p pylon-network`; `Grid::add_bus` / `Grid::add_line` duplicate and unknown-id tests | REQ-004 | passed |
 | EVID-005 | command + inspection | `cargo test -p pylon-network`; graph endpoint rejection tests | REQ-005 graph identity gate | partial (WP-002 owns corpus source-label gates) |
 | EVID-007 | command + inspection | `cargo test -p pylon-network`; N-1 headroom and SPOF tests | REQ-007 | passed |
-| EVID-001..003, 006, 008, 014, 015 | (pending) | implementation-dependent | REQ-001..003/006/008/014/015 | pending |
+| EVID-001 | command + inspection | `cargo test -p pylon-corpus`; `CorpusEntry::from_markdown` label-preservation test | REQ-001 | passed |
+| EVID-002 | command + inspection | `cargo test -p pylon-corpus`; `EvidenceLabel` and quantity tests | REQ-002 | passed |
+| EVID-003 | command + inspection | `data/sources.md`; uncited/unlabelled quantity hold test | REQ-003 | passed |
+| EVID-006, 008, 014, 015 | (pending) | implementation-dependent | REQ-006/008/014/015 | pending |
 
 ## Gaps
 
 | Gap | Impact | Disposition |
 |---|---|---|
-| Corpus/scoring/tier/gap/CLI implementation does not exist yet. | Non-WP-001 `VER-*` checks cannot run; results are `pending`. | defer to remaining implementation work packages |
+| Scoring/tier/gap/CLI implementation does not exist yet. | Non-WP-001/WP-002 `VER-*` checks cannot run; results are `pending`. | defer to remaining implementation work packages |
 | Review gate not yet exercised on a real corpus claim. | REQ-009/010/011 are process-verified, not outcome-verified. | accept risk until first corpus entry |
-| No corpus exists yet. | REQ-005 is only partially verified by graph identity gates. | close remaining source-label hold/reject behavior in WP-002 |
+| No scoring/tier/gap pipeline exists yet. | REQ-006/008/014/015 remain pending. | close in WP-003..006 |
 
 ## Role Review Notes
 

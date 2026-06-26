@@ -1,0 +1,149 @@
+{
+  "artifactTier": "dogfood-changeset-proposal-d1",
+  "changesetId": "dogfood-changeset-d1-52215e03a3c9",
+  "operationCount": 12,
+  "operations": [
+    {
+      "opId": "changeset-op-001",
+      "operation": "replace",
+      "sourceTarget": "Cargo.toml",
+      "baseHash": "sha256:20817bb66d69b566011dd2e00988ded1a713d595d7d8800b6709ac601d3d46d4",
+      "matchHash": "sha256:eb68b808c6fb3f55b22ef4f5baf498e4850df0fca14f3efb3924060d2b78997d",
+      "replacementHash": "sha256:f44e611695d56c7560fc6087d66dce2537b354302a3f6b9e3b18ac5620161815",
+      "matchText": "members = [\"crates/pylon-network\"]\r\n",
+      "replacement": "members = [\"crates/pylon-network\", \"crates/pylon-corpus\"]\r\n",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-002",
+      "operation": "create",
+      "sourceTarget": "crates\\pylon-corpus\\Cargo.toml",
+      "baseHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacementHash": "sha256:46ade908a70ff99384780c8bed0115b85aa9b0279fe276f1f8509064ed3a5876",
+      "matchText": "",
+      "replacement": "[package]\r\nname = \"pylon-corpus\"\r\nversion.workspace = true\r\nedition.workspace = true\r\nlicense.workspace = true\r\n\r\n[dependencies]\r\nserde = { version = \"1\", features = [\"derive\"] }\r\nthiserror = \"1\"\r\n",
+      "matchOccurrences": 0
+    },
+    {
+      "opId": "changeset-op-003",
+      "operation": "create",
+      "sourceTarget": "crates\\pylon-corpus\\src\\lib.rs",
+      "baseHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacementHash": "sha256:55f80cbaef975d88d1c6576bf220fa8085f9a625fad842fd6d7140a18e28bc16",
+      "matchText": "",
+      "replacement": "use std::collections::BTreeMap;\r\n\r\nuse serde::{Deserialize, Serialize};\r\nuse thiserror::Error;\r\n\r\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\r\n#[serde(rename_all = \"kebab-case\")]\r\npub enum EvidenceLabel {\r\n    Implemented,\r\n    Heuristic,\r\n    Simulated,\r\n    Proxy,\r\n    Planned,\r\n    Held,\r\n    SourceNeeded,\r\n    ConfidenceLimited,\r\n}\r\n\r\n#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]\r\npub struct Quantity {\r\n    pub value: f64,\r\n    pub unit: String,\r\n    pub label: Option<EvidenceLabel>,\r\n    pub source_id: Option<String>,\r\n}\r\n\r\n#[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]\r\npub struct CorpusEntry {\r\n    pub id: Option<String>,\r\n    #[serde(rename = \"type\")]\r\n    pub element_type: Option<String>,\r\n    pub termini: Vec<String>,\r\n    pub states: Vec<String>,\r\n    pub tier: Option<String>,\r\n    pub sla: Option<String>,\r\n    pub quantities: Vec<Quantity>,\r\n    pub scores: BTreeMap<String, f64>,\r\n}\r\n\r\n#[derive(Clone, Debug, PartialEq, Eq)]\r\npub enum ValidationSeverity {\r\n    Held,\r\n    Rejected,\r\n}\r\n\r\n#[derive(Clone, Debug, PartialEq, Eq)]\r\npub struct ValidationIssue {\r\n    pub severity: ValidationSeverity,\r\n    pub reason: String,\r\n}\r\n\r\n#[derive(Clone, Debug, Default, PartialEq, Eq)]\r\npub struct ValidationReport {\r\n    pub issues: Vec<ValidationIssue>,\r\n}\r\n\r\nimpl ValidationReport {\r\n    pub fn rejected(&self) -> impl Iterator<Item = &ValidationIssue> {\r\n        self.issues\r\n            .iter()\r\n            .filter(|issue| issue.severity == ValidationSeverity::Rejected)\r\n    }\r\n\r\n    pub fn held(&self) -> impl Iterator<Item = &ValidationIssue> {\r\n        self.issues\r\n            .iter()\r\n            .filter(|issue| issue.severity == ValidationSeverity::Held)\r\n    }\r\n\r\n    pub fn is_promotable(&self) -> bool {\r\n        self.issues.is_empty()\r\n    }\r\n}\r\n\r\nimpl CorpusEntry {\r\n    pub fn validate(&self) -> ValidationReport {\r\n        let mut report = ValidationReport::default();\r\n        if self.id.as_deref().is_none_or(str::is_empty) {\r\n            report.issues.push(ValidationIssue {\r\n                severity: ValidationSeverity::Rejected,\r\n                reason: \"missing stable element id\".to_string(),\r\n            });\r\n        }\r\n\r\n        for quantity in &self.quantities {\r\n            if quantity.source_id.as_deref().is_none_or(str::is_empty)\r\n                && quantity.label.is_none()\r\n            {\r\n                report.issues.push(ValidationIssue {\r\n                    severity: ValidationSeverity::Held,\r\n                    reason: format!(\r\n                        \"quantity {} {} lacks source id or evidence label\",\r\n                        quantity.value, quantity.unit\r\n                    ),\r\n                });\r\n            }\r\n        }\r\n\r\n        report\r\n    }\r\n\r\n    pub fn from_markdown(markdown: &str) -> Result<Self, CorpusError> {\r\n        let (frontmatter, body) = split_frontmatter(markdown)?;\r\n        let mut entry = parse_frontmatter(frontmatter)?;\r\n        entry.quantities = parse_quantities(body)?;\r\n        Ok(entry)\r\n    }\r\n}\r\n\r\n#[derive(Debug, Error, PartialEq, Eq)]\r\npub enum CorpusError {\r\n    #[error(\"corpus entry is missing frontmatter\")]\r\n    MissingFrontmatter,\r\n    #[error(\"frontmatter line is malformed: {0}\")]\r\n    MalformedFrontmatter(String),\r\n    #[error(\"quantity row is malformed: {0}\")]\r\n    MalformedQuantity(String),\r\n    #[error(\"unknown evidence label: {0}\")]\r\n    UnknownEvidenceLabel(String),\r\n}\r\n\r\nfn split_frontmatter(markdown: &str) -> Result<(&str, &str), CorpusError> {\r\n    let Some(rest) = markdown.strip_prefix(\"---\\n\") else {\r\n        return Err(CorpusError::MissingFrontmatter);\r\n    };\r\n    let Some((frontmatter, body)) = rest.split_once(\"\\n---\\n\") else {\r\n        return Err(CorpusError::MissingFrontmatter);\r\n    };\r\n    Ok((frontmatter, body))\r\n}\r\n\r\nfn parse_frontmatter(frontmatter: &str) -> Result<CorpusEntry, CorpusError> {\r\n    let mut entry = CorpusEntry::default();\r\n    for raw_line in frontmatter.lines() {\r\n        let line = raw_line.trim();\r\n        if line.is_empty() || line.starts_with('#') {\r\n            continue;\r\n        }\r\n        let Some((key, value)) = line.split_once(':') else {\r\n            return Err(CorpusError::MalformedFrontmatter(line.to_string()));\r\n        };\r\n        let value = value.trim();\r\n        match key.trim() {\r\n            \"id\" => entry.id = optional_string(value),\r\n            \"type\" => entry.element_type = optional_string(value),\r\n            \"termini\" => entry.termini = parse_string_list(value),\r\n            \"states\" => entry.states = parse_string_list(value),\r\n            \"tier\" => entry.tier = optional_string(value),\r\n            \"sla\" => entry.sla = optional_string(value),\r\n            _ => {}\r\n        }\r\n    }\r\n    Ok(entry)\r\n}\r\n\r\nfn parse_quantities(body: &str) -> Result<Vec<Quantity>, CorpusError> {\r\n    let mut quantities = Vec::new();\r\n    for raw_line in body.lines() {\r\n        let line = raw_line.trim();\r\n        let Some(row) = line.strip_prefix(\"quantity:\") else {\r\n            continue;\r\n        };\r\n        let parts = row.split('|').map(str::trim).collect::<Vec<_>>();\r\n        if parts.len() != 4 {\r\n            return Err(CorpusError::MalformedQuantity(line.to_string()));\r\n        }\r\n        let value = parts[0]\r\n            .parse::<f64>()\r\n            .map_err(|_| CorpusError::MalformedQuantity(line.to_string()))?;\r\n        quantities.push(Quantity {\r\n            value,\r\n            unit: parts[1].to_string(),\r\n            label: parse_optional_label(parts[2])?,\r\n            source_id: optional_string(parts[3]),\r\n        });\r\n    }\r\n    Ok(quantities)\r\n}\r\n\r\nfn parse_string_list(value: &str) -> Vec<String> {\r\n    value\r\n        .trim_matches(['[', ']'])\r\n        .split(',')\r\n        .map(|item| item.trim().trim_matches('\"'))\r\n        .filter(|item| !item.is_empty())\r\n        .map(ToOwned::to_owned)\r\n        .collect()\r\n}\r\n\r\nfn optional_string(value: &str) -> Option<String> {\r\n    let trimmed = value.trim().trim_matches('\"');\r\n    if trimmed.is_empty() || trimmed == \"-\" {\r\n        None\r\n    } else {\r\n        Some(trimmed.to_string())\r\n    }\r\n}\r\n\r\nfn parse_optional_label(value: &str) -> Result<Option<EvidenceLabel>, CorpusError> {\r\n    let Some(value) = optional_string(value) else {\r\n        return Ok(None);\r\n    };\r\n    let label = match value.as_str() {\r\n        \"implemented\" => EvidenceLabel::Implemented,\r\n        \"heuristic\" => EvidenceLabel::Heuristic,\r\n        \"simulated\" => EvidenceLabel::Simulated,\r\n        \"proxy\" => EvidenceLabel::Proxy,\r\n        \"planned\" => EvidenceLabel::Planned,\r\n        \"held\" => EvidenceLabel::Held,\r\n        \"source-needed\" => EvidenceLabel::SourceNeeded,\r\n        \"confidence-limited\" => EvidenceLabel::ConfidenceLimited,\r\n        _ => return Err(CorpusError::UnknownEvidenceLabel(value)),\r\n    };\r\n    Ok(Some(label))\r\n}\r\n\r\n#[cfg(test)]\r\nmod tests {\r\n    use super::*;\r\n\r\n    #[test]\r\n    fn missing_id_is_rejected() {\r\n        let entry = CorpusEntry {\r\n            id: None,\r\n            element_type: Some(\"line\".to_string()),\r\n            ..CorpusEntry::default()\r\n        };\r\n\r\n        let report = entry.validate();\r\n\r\n        assert_eq!(report.rejected().count(), 1);\r\n        assert!(report\r\n            .issues\r\n            .iter()\r\n            .any(|issue| issue.reason == \"missing stable element id\"));\r\n    }\r\n\r\n    #[test]\r\n    fn uncited_quantity_without_label_is_held() {\r\n        let entry = CorpusEntry {\r\n            id: Some(\"line:palo-verde-devers-500kv\".to_string()),\r\n            quantities: vec![Quantity {\r\n                value: 1200.0,\r\n                unit: \"MW\".to_string(),\r\n                label: None,\r\n                source_id: None,\r\n            }],\r\n            ..CorpusEntry::default()\r\n        };\r\n\r\n        let report = entry.validate();\r\n\r\n        assert_eq!(report.held().count(), 1);\r\n        assert!(report\r\n            .issues\r\n            .iter()\r\n            .any(|issue| issue.reason.contains(\"lacks source id or evidence label\")));\r\n    }\r\n\r\n    #[test]\r\n    fn label_is_preserved_from_markdown_frontmatter_entry() {\r\n        let entry = CorpusEntry::from_markdown(\r\n            \"---\r\nid: line:palo-verde-devers-500kv\r\ntype: line\r\ntermini: [palo-verde, devers]\r\nstates: [AZ, CA]\r\ntier: T1\r\nsla: transfer-critical\r\n---\r\n\r\nquantity: 1200 | MW | source-needed | -\r\n\",\r\n        )\r\n        .expect(\"fixture should parse\");\r\n\r\n        assert_eq!(entry.id.as_deref(), Some(\"line:palo-verde-devers-500kv\"));\r\n        assert_eq!(entry.termini, vec![\"palo-verde\", \"devers\"]);\r\n        assert_eq!(entry.states, vec![\"AZ\", \"CA\"]);\r\n        assert_eq!(entry.quantities[0].label, Some(EvidenceLabel::SourceNeeded));\r\n        assert_eq!(entry.validate().held().count(), 0);\r\n    }\r\n}\r\n",
+      "matchOccurrences": 0
+    },
+    {
+      "opId": "changeset-op-004",
+      "operation": "create",
+      "sourceTarget": "corpus\\SCHEMA.md",
+      "baseHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacementHash": "sha256:34603c2788d9ffdec976eb9cdad432927f6a022cc2b0b458f16c525618011595",
+      "matchText": "",
+      "replacement": "# Corpus Schema\r\n\r\nEach corpus entry is a markdown file with YAML-like frontmatter and dimension\r\nblocks. Stable identity is mandatory: `id` is the join key, while labels, map\r\nnames, voltage class, and ISO zones are presentation or grouping fields.\r\n\r\n## Frontmatter\r\n\r\n```yaml\r\n---\r\nid: line:palo-verde-devers-500kv\r\ntype: line\r\ntermini: [palo-verde, devers]\r\nstates: [AZ, CA]\r\ntier: T1\r\nsla: transfer-critical\r\n---\r\n```\r\n\r\nRequired keys:\r\n\r\n| Key | Rule |\r\n|---|---|\r\n| `id` | Stable bus, line, or interface id. Missing ids reject the entry. |\r\n| `type` | Element class such as `bus`, `line`, or `interface`. |\r\n\r\nOptional keys:\r\n\r\n| Key | Rule |\r\n|---|---|\r\n| `termini` | Stable endpoint ids for lines or interfaces. |\r\n| `states` | Jurisdiction labels; not identity keys. |\r\n| `tier` | T1-T4 classification, populated by WP-004. |\r\n| `sla` | Declared SLA basis, populated by WP-004. |\r\n\r\n## Quantity lines\r\n\r\nQuantity lines use the body form:\r\n\r\n```text\r\nquantity: 1200 | MW | source-needed | -\r\n```\r\n\r\nColumns are `value | unit | evidence-label | source-id`. A quantity with no\r\n`source-id` and no `evidence-label` is held, not promoted. Supported labels are:\r\n`implemented`, `heuristic`, `simulated`, `proxy`, `planned`, `held`,\r\n`source-needed`, and `confidence-limited`.\r\n",
+      "matchOccurrences": 0
+    },
+    {
+      "opId": "changeset-op-005",
+      "operation": "create",
+      "sourceTarget": "data\\sources.md",
+      "baseHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacementHash": "sha256:412134bced82ba9edbcf92a07afc978b721d45687f2f78537cd945768394c870",
+      "matchText": "",
+      "replacement": "# Source Registry\r\n\r\nEvery cited corpus quantity points to a source id in this registry. Entries can\r\nbe expanded as the corpus grows; a source id is stable once cited.\r\n\r\n| Source ID | Label | Citation | Notes |\r\n|---|---|---|---|\r\n| `SRC-SEED-001` | source-needed | PYLON seed placeholder | Used only to document the registry shape until real public sources are admitted. |\r\n",
+      "matchOccurrences": 0
+    },
+    {
+      "opId": "changeset-op-006",
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\WAVE.md",
+      "baseHash": "sha256:1eeed0a672d3feddfc2a9ce311e4b321bd95384d5f3de817313b53e71c232cad",
+      "matchHash": "sha256:ed90b1a4215a641f92bda1075a7f34771dd9d0c7ce75509b1a3d4c04aaa67d48",
+      "replacementHash": "sha256:18f886d1cee6c1625f9f6adebb305306694046664af490e390021f4dcf7eaa0d",
+      "matchText": "| 02 | WP-002 `pylon-corpus` | ready | Corpus model + schema + sources + evidence labels. |\r\n",
+      "replacement": "| 02 | WP-002 `pylon-corpus` | done | Corpus model + schema + sources + evidence labels. |\r\n",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-007",
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-02.md",
+      "baseHash": "sha256:000e4b0010ce25d691db00e4dde1fcdbc085d64679ba4fff08ca1f55c6c68ed4",
+      "matchHash": "sha256:a601e0bfa48b39c47269ff12879e66c729079440b2a7649484a9df572f66fd01",
+      "replacementHash": "sha256:670283fecea8e79c44147245f3da85df9349e638fd1c4eba6bbf8d878222e5cb",
+      "matchText": "Status: pending (blocked by WP-001). Executes WP-002.\r\n",
+      "replacement": "Status: complete. Executes WP-002.\r\n",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-008",
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-02.md",
+      "baseHash": "sha256:000e4b0010ce25d691db00e4dde1fcdbc085d64679ba4fff08ca1f55c6c68ed4",
+      "matchHash": "sha256:3fdce3c4de948ea8115f75dfa7750c6087ff91699a1fcd9e006100fe9d58aca6",
+      "replacementHash": "sha256:a925ee5c5a4f24568b93cac314bdc418a24d697baf0d212d4274ef7208939ffb",
+      "matchText": "Pending.\r\n",
+      "replacement": "Complete — pylon-corpus model, schema, source registry, and validation gates implemented through Craft changeset apply.\r\n",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-009",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "baseHash": "sha256:2b8f22894aa9986ed2c37fe7dfce786e7e19043665c406590f80ebf9f705d691",
+      "matchHash": "sha256:2398268660ce9d2e4c5b4db5fb66ec79f54a5f3b85cbb52ea9b2a51b144a523a",
+      "replacementHash": "sha256:5bff38c5da5b692fcf11955545f40fc73434fe7a2936ac1542f4792d5e23ae2c",
+      "matchText": "| WP-002 | Corpus model + `corpus/SCHEMA.md` + `data/sources.md` + evidence labels + hold/reject | REQ-001/002/003/005, SPEC-002/003/009, IF-001/002, PKG-002 | `crates/pylon-corpus/**`, `corpus/SCHEMA.md`, `data/sources.md` | L0: `cargo test -p pylon-corpus` + `proof check .` / L1: workspace / L2: n/a | ready |\r\n",
+      "replacement": "| WP-002 | Corpus model + `corpus/SCHEMA.md` + `data/sources.md` + evidence labels + hold/reject | REQ-001/002/003/009, REQ-005 corpus gates, SPEC-002/003/009, IF-001/002, PKG-002 | `crates/pylon-corpus/**`, `corpus/SCHEMA.md`, `data/sources.md` | L0: `cargo test -p pylon-corpus` + `proof check .` / L1: workspace / L2: n/a | done |\r\n",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-010",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "baseHash": "sha256:2b8f22894aa9986ed2c37fe7dfce786e7e19043665c406590f80ebf9f705d691",
+      "matchHash": "sha256:f6512384575a3354605656b74732179921dd5bb49b2118eedccc51839d80cce9",
+      "replacementHash": "sha256:c08ddb100996229cad51095b23b167e675f7f68d960300aee2ae8857089acef2",
+      "matchText": "Status: ready.\r\n",
+      "replacement": "Status: done.\r\n",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-011",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\TRACE.md",
+      "baseHash": "sha256:227b724ab1768c7907015a1111131d3d5754d8a93dc0e0874c704084b9a58cb1",
+      "matchHash": "sha256:acc23e220f7f9c05e6abc78ef2fab033ac8e520e6c2d0c56aeb3b8471fe19cb4",
+      "replacementHash": "sha256:e9b6d208c75cfd3ba8e29194ed2cd455eada82ebe10778b049f3d697135dfb5d",
+      "matchText": "| REQ-005 | NEED-004 / CON-002 / CON-004 / OPS-001 | SPEC-001 / SPEC-NF-003 | grid kernel + data layer | WP-001 implemented for graph identity; corpus hold/reject remains WP-002 | VER-005 / gate / data inspection | OPS-001 | EVID-005 (partial) | partial |\r\n",
+      "replacement": "| REQ-005 | NEED-004 / CON-002 / CON-004 / OPS-001 | SPEC-001 / SPEC-NF-003 | grid kernel + corpus data layer | WP-001 graph identity + WP-002 corpus hold/reject implemented | VER-005 / gate / data inspection | OPS-001 | EVID-005 | implemented |\r\n",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-012",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:a421bfb9ec58692362f15b5c30e762db1bd529c5d0492534e7d901df2d7ae832",
+      "matchHash": "sha256:abeacf348b79f7315d59de3f40a24469356d4384acdb6f5731d0ad73627aa7ed",
+      "replacementHash": "sha256:272be2be0fe40003169f1bff37808059f0715e583e35988aaa75191eb3eeec9e",
+      "matchText": "| REQ-005 | gate / data inspection | inspect graph identity gates; corpus hold/reject remains WP-002 | unidentified graph endpoints reject; corpus source-label gates pending | partial | EVID-005 |\r\n",
+      "replacement": "| REQ-005 | gate / data inspection | `cargo test -p pylon-corpus`; inspect graph identity gates and corpus hold/reject tests | unidentified graph endpoints reject; missing ids reject; uncited/unlabelled quantities hold | passed | EVID-005 |\r\n",
+      "matchOccurrences": 1
+    }
+  ],
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

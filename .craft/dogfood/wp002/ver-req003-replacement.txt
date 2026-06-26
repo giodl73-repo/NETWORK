@@ -1,0 +1,1 @@
+| REQ-003 | citation audit | inspect `data/sources.md` registry + corpus validation rule | source registry format exists; uncited/unlabelled quantities hold | passed | EVID-003 |

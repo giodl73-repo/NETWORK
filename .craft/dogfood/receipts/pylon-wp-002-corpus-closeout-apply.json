@@ -1,0 +1,103 @@
+{
+  "receiptTier": "dogfood-changeset-transaction-receipt-d1",
+  "transactionTier": "dogfood-changeset-transaction-d1",
+  "changesetId": "dogfood-changeset-d1-db791b9bb7e3",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "proposalTarget": ".craft\\dogfood\\patches\\pylon-wp-002-corpus-closeout.json",
+  "proposalArtifactHash": "sha256:329b8ca7d75b20761e6268f2883c8d4be3ec0887c11a7c6aaebc74da9bdca65c",
+  "operationCount": 10,
+  "changedFiles": [
+    "docs\\vtrace\\TRACE.md",
+    "docs\\vtrace\\VERIFICATION.md",
+    "docs\\vtrace\\CODE_RIGOR.md"
+  ],
+  "operationHashes": [
+    {
+      "opId": "changeset-op-001",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\TRACE.md",
+      "beforeHash": "sha256:a6ec55167ef0a7ae882d4b3a39585458e5c354183f827a0d1b90232be0c1aaa9",
+      "afterHash": "sha256:30751c511235a0c655f1a5e6c4bc65a6f23fac34d0fcae262e9f957d7244a27f"
+    },
+    {
+      "opId": "changeset-op-002",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\TRACE.md",
+      "beforeHash": "sha256:30751c511235a0c655f1a5e6c4bc65a6f23fac34d0fcae262e9f957d7244a27f",
+      "afterHash": "sha256:df7a97839db0f4db8589877fa8442bb18b36f163bb83f619bb81cfe2ac993c3e"
+    },
+    {
+      "opId": "changeset-op-003",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\TRACE.md",
+      "beforeHash": "sha256:df7a97839db0f4db8589877fa8442bb18b36f163bb83f619bb81cfe2ac993c3e",
+      "afterHash": "sha256:7b25371090485597e93a8d652b2ee532038782be04eb77ea619e5c1984dae7ec"
+    },
+    {
+      "opId": "changeset-op-004",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "beforeHash": "sha256:6f5d54d3b474a88be1972c8eb00badfa211915603c828d82fe76677c836a0bce",
+      "afterHash": "sha256:c30779ab6a449003cf1d73feaae0b7139d484412edcbfb2e7053c6dbbb734b07"
+    },
+    {
+      "opId": "changeset-op-005",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "beforeHash": "sha256:c30779ab6a449003cf1d73feaae0b7139d484412edcbfb2e7053c6dbbb734b07",
+      "afterHash": "sha256:d305a311fc20a00050503aed03d38a507d9ae05e20f7456a3d3457379419deb1"
+    },
+    {
+      "opId": "changeset-op-006",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "beforeHash": "sha256:d305a311fc20a00050503aed03d38a507d9ae05e20f7456a3d3457379419deb1",
+      "afterHash": "sha256:9e344589af78cb80c8d5bf881b4b0e0fcf3157c5d9217f9e07b73095192d442e"
+    },
+    {
+      "opId": "changeset-op-007",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "beforeHash": "sha256:9e344589af78cb80c8d5bf881b4b0e0fcf3157c5d9217f9e07b73095192d442e",
+      "afterHash": "sha256:7712c81b515b37ff6ae78b037d769b3c31e17356d366a91082e85d1992d0f2f4"
+    },
+    {
+      "opId": "changeset-op-008",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "beforeHash": "sha256:7712c81b515b37ff6ae78b037d769b3c31e17356d366a91082e85d1992d0f2f4",
+      "afterHash": "sha256:889276865735a594af65ec004a4bd7786b5c2bf34c6495188642f20b332e49ed"
+    },
+    {
+      "opId": "changeset-op-009",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "beforeHash": "sha256:889276865735a594af65ec004a4bd7786b5c2bf34c6495188642f20b332e49ed",
+      "afterHash": "sha256:39609e0f062d4e14a737e231886597622dc0ed53725dc81668ac0015fbb8410d"
+    },
+    {
+      "opId": "changeset-op-010",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\CODE_RIGOR.md",
+      "beforeHash": "sha256:6b96693fe78a21814944fea9d4d8bb95aa330e2da7a86afbfc9acf0b518cf4a3",
+      "afterHash": "sha256:bd773b978e6e0cee4c20c008b8e3143b4015a25b136117507c3e0074eaaa7f0e"
+    }
+  ],
+  "gate": "changeset-apply-readback-sha256",
+  "reviewReceipt": {
+    "reviewReceiptTarget": ".craft\\dogfood\\receipts\\pylon-wp-002-corpus-closeout-review.json",
+    "reviewReceiptHash": "sha256:7c2424006661a42828893d7b920a2a03b6a9497e3c36d3f9ba5c4305dcae2f16",
+    "proposalArtifactHash": "sha256:329b8ca7d75b20761e6268f2883c8d4be3ec0887c11a7c6aaebc74da9bdca65c",
+    "validated": true
+  },
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": true,
+  "doesNotVerifyDogfood": true
+}

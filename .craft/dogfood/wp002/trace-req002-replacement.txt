@@ -1,0 +1,1 @@
+| REQ-002 | NEED-002 / NEED-003 / CON-001 / CON-004 / OPS-001 / OPS-004 | SPEC-003 | corpus + data layer | WP-002 implemented | VER-002 / artifact inspection | OPS-001 / OPS-004 | EVID-002 | implemented |

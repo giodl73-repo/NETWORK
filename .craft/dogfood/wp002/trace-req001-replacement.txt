@@ -1,0 +1,1 @@
+| REQ-001 | NEED-001 / CON-003 / OPS-001 | SPEC-002 / SPEC-NF-001 | corpus + data layer | WP-002 implemented | VER-001 / command review | OPS-001 | EVID-001 | implemented |
