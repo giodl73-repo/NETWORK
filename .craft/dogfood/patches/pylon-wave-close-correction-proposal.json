@@ -1,0 +1,28 @@
+{
+  "artifactTier": "dogfood-changeset-proposal-d1",
+  "changesetId": "dogfood-changeset-d1-928803c786ef",
+  "operationCount": 1,
+  "operations": [
+    {
+      "opId": "changeset-op-001",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:ecca01315f395a2c2b9301f656acd3b63db39d59bc186f45eef5749505d40812",
+      "matchHash": "sha256:f74d9567f0e953897d17de0e30e3e2f26efdb17de121cd487d5486e67dec2564",
+      "replacementHash": "sha256:957074859c8b77ba1032b17068a348a5f19d73756c5500c055f96906e72a304f",
+      "matchText": "# pylon corpus regenerate ; pylon tier-sla --gate",
+      "replacement": "# seed corpus artifact regeneration via pylon corpus/score/tier-sla/gap",
+      "matchOccurrences": 1
+    }
+  ],
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}
