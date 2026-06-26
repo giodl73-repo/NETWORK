@@ -1,0 +1,22 @@
+{
+  "receiptTier": "dogfood-chat-step-receipt-d1",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "sessionId": "pylon-wp-001-network",
+  "noteKind": "implementation",
+  "note": "Implemented WP-001 pylon-network graph kernel and VTRACE closeout rows.",
+  "evidence": [
+    "Added Cargo workspace and crates/pylon-network Bus/Line/Grid/GridError API.",
+    "Added 11 unit tests for identity, topology, typed errors, incident capacity, and N-1 headroom."
+  ],
+  "recordedUnixMillis": 1782456437986,
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

@@ -15,8 +15,8 @@ Product boundary rule: VTRACE/work-package/proof/readiness/evidence concepts are
 
 | ID | Objective | Parent IDs | Affected Surfaces | L0 / L1 / L2 | Status |
 |---|---|---|---|---|---|
-| WP-001 | Transmission graph kernel: identity, incident capacity, N-1 headroom, topology metrics | REQ-004/005/007, SPEC-001/005, IF-005, PKG-001, CR-001..008 | `Cargo.toml`, `crates/pylon-network/**` | L0: `cargo test -p pylon-network` / L1: workspace fmt+clippy+test / L2: n/a | ready |
-| WP-002 | Corpus model + `corpus/SCHEMA.md` + `data/sources.md` + evidence labels + hold/reject | REQ-001/002/003/005, SPEC-002/003/009, IF-001/002, PKG-002 | `crates/pylon-corpus/**`, `corpus/SCHEMA.md`, `data/sources.md` | L0: `cargo test -p pylon-corpus` + `proof check .` / L1: workspace / L2: n/a | blocked by WP-001 |
+| WP-001 | Transmission graph kernel: identity, incident capacity, N-1 headroom, topology metrics | REQ-004/005/007, SPEC-001/005, IF-005, PKG-001, CR-001..008 | `Cargo.toml`, `crates/pylon-network/**` | L0: `cargo test -p pylon-network` / L1: workspace fmt+clippy+test / L2: n/a | done |
+| WP-002 | Corpus model + `corpus/SCHEMA.md` + `data/sources.md` + evidence labels + hold/reject | REQ-001/002/003/005, SPEC-002/003/009, IF-001/002, PKG-002 | `crates/pylon-corpus/**`, `corpus/SCHEMA.md`, `data/sources.md` | L0: `cargo test -p pylon-corpus` + `proof check .` / L1: workspace / L2: n/a | ready |
 | WP-003 | Dimension scoring DIM-01..13 (0–10) + rubric version record | REQ-006, SPEC-004, IF-003, PKG-003 | `crates/pylon-score/**` | L0: `cargo test -p pylon-score` / L1: workspace / L2: n/a | blocked by WP-002 |
 | WP-004 | Tier T1–T4 classification + SLA conformance (DIM-13) + tier-SLA gap | REQ-014/015, SPEC-011/012, IF-004, PKG-004 | `crates/pylon-tier/**` | L0: `cargo test -p pylon-tier` / L1: workspace / L2: n/a | blocked by WP-003 |
 | WP-005 | Gap analysis: empty-region finder + null result | REQ-008, SPEC-006, PKG-005 | `crates/pylon-gap/**` | L0: `cargo test -p pylon-gap` / L1: workspace / L2: n/a | blocked by WP-004 |
@@ -48,16 +48,16 @@ Product files to create:
 
 Entry criteria:
 
-- [ ] `cargo` toolchain available.
-- [ ] No existing `crates/` (greenfield).
+- [x] `cargo` toolchain available.
+- [x] No existing `crates/` (greenfield at WP start).
 
 Exit criteria:
 
-- [ ] Workspace compiles; `cargo test -p pylon-network` green.
-- [ ] Tests cover: build graph; incident capacity sums ratings; N-1 headroom
+- [x] Workspace compiles; `cargo test -p pylon-network` green.
+- [x] Tests cover: build graph; incident capacity sums ratings; N-1 headroom
       removes the largest incident line; single-line bus → 0 headroom; duplicate
       bus and non-positive capacity rejected with typed errors (CR-003/CR-004).
-- [ ] No `unwrap`/`panic!` in lib paths except tests (CR-006); `clippy -D warnings`
+- [x] No `unwrap`/`panic!` in lib paths except tests (CR-006); `clippy -D warnings`
       clean (CR-005).
 
 Verification commands:
@@ -88,7 +88,7 @@ push when L1 green; stop when exit criteria met (do not start WP-002).
 VTRACE-only closeout: set EVID-004/005/007 to passed; mark TRACE rows REQ-004/005/007
 `implemented`; record pulse.
 
-Status: ready.
+Status: done.
 
 ### WP-002: Corpus model, schema, sources, labels
 
@@ -122,7 +122,7 @@ C:/src/target/debug/proof check .
 ```
 
 Boundary: PKG-002; may depend on PKG-001 types only. Git: branch `wp-002-corpus`.
-Status: blocked by WP-001.
+Status: ready.
 
 ### WP-003: Dimension scoring
 

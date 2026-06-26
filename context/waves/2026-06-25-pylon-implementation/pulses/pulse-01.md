@@ -1,6 +1,6 @@
 # Pulse 01: WP-001 `pylon-network` graph kernel
 
-Status: pending. Executes WP-001 (see `docs/vtrace/WORK_PACKAGES.md`).
+Status: complete. Executes WP-001 (see `docs/vtrace/WORK_PACKAGES.md`).
 
 ## Scope
 
@@ -39,9 +39,9 @@ cargo test -p pylon-network
 
 ## VTRACE closeout (on completion)
 
-VER-004/005/007 + EVID-CR-001..003 → passed; TRACE REQ-004/005/007 → implemented;
-WORK_PACKAGES WP-001 → done; unblock WP-002.
+VER-004/005/007 + EVID-CR-001..003 passed; TRACE REQ-004/005/007 implemented;
+WORK_PACKAGES WP-001 done; WP-002 unblocked.
 
 ## Status
 
-Pending — ready for CRAFT to execute.
+Complete — WP-001 graph kernel implemented and validated.

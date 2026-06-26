@@ -16,8 +16,8 @@ VTRACE trace.
 
 | Pulse | Work Package | Status | Outcome |
 |------:|--------------|--------|---------|
-| 01 | WP-001 `pylon-network` | pending | Graph kernel: identity, incident capacity, N-1 headroom, degree, SPOF topology. |
-| 02 | WP-002 `pylon-corpus` | pending | Corpus model + schema + sources + evidence labels. |
+| 01 | WP-001 `pylon-network` | done | Graph kernel: identity, incident capacity, N-1 headroom, degree, SPOF topology. |
+| 02 | WP-002 `pylon-corpus` | ready | Corpus model + schema + sources + evidence labels. |
 | 03 | WP-003 `pylon-score` | pending | Dimension scoring DIM-01..13 + rubric record. |
 | 04 | WP-004 `pylon-tier` | pending | Tier T1–T4 + SLA conformance + tier-SLA gap. |
 | 05 | WP-005 `pylon-gap` | pending | Gap analysis + null result. |
