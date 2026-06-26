@@ -1,0 +1,45 @@
+# Wave: VTRACE Foundation
+
+## Goal
+
+Establish PYLON's VTRACE planning baseline before any implementation. Author the
+minimum-slice VTRACE deliverables one at a time, each driven to a `.roles` review
+fixed point, so later corpus, gap, and design work — and the implementation
+itself — trace back to an explicit mission, requirements, and specification
+baseline.
+
+## Thesis
+
+PYLON is the Grid 2.0 dogfood build. Doing the V-model left side first means the
+implementation is governed by accepted work packages, not invented mid-build.
+The invariant this wave establishes: every downstream PYLON claim can name a
+parent `NEED-*` / `REQ-*` / `SPEC-*` ID.
+
+## Stage ledger
+
+| Stage | File | Status | Roles | Findings | Decision | Next |
+|---|---|---|---|---|---|---|
+| MISSION | `docs/vtrace/MISSION.md` | settled | full panel (simulated) | 1 minor (economic framing) — applied | fixed point reached | CONOPS |
+| CONOPS | `docs/vtrace/CONOPS.md` | pending | — | — | — | author next |
+| REQUIREMENTS | `docs/vtrace/REQUIREMENTS.md` | pending | — | — | — | after CONOPS |
+| SPECIFICATION_BASELINE | `docs/vtrace/SPECIFICATION_BASELINE.md` | pending | — | — | — | after REQUIREMENTS |
+| TRACE | `docs/vtrace/TRACE.md` | pending | — | — | — | min-slice |
+| VERIFICATION | `docs/vtrace/VERIFICATION.md` | pending | — | — | — | min-slice |
+| REVIEW | `docs/vtrace/REVIEW.md` | pending | — | — | — | min-slice gate |
+
+## Pulse table
+
+| Pulse | Title | Status | Outcome |
+|------:|-------|--------|---------|
+| 01 | MISSION baseline | settled | `docs/vtrace/MISSION.md` authored and driven to a role-review fixed point. |
+| 02 | CONOPS | pending | Define how PYLON is used: actors, scenarios, inputs, outputs, failure paths. |
+| 03 | REQUIREMENTS | pending | Turn mission + CONOPS into testable `REQ-*` statements. |
+
+## Success criteria
+
+- MISSION names users, operating context, constraints, non-goals, and success
+  criteria explicitly.
+- Each VTRACE stage reaches a `.roles` fixed point before the next begins.
+- Deferred items name a later stage or work package.
+- `docs/vtrace/` minimum slice (MISSION, REQUIREMENTS, SPECIFICATION_BASELINE,
+  TRACE, VERIFICATION, REVIEW) exists before implementation work packages start.

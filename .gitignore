@@ -1,0 +1,13 @@
+# Build artifacts
+/target
+**/*.rs.bk
+Cargo.lock
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local data (no raw datasets committed)
+/data/raw/
+/data/cache/
