@@ -38,8 +38,8 @@ exposes those gaps honestly rather than implying built surfaces exist.
 | Mission constraints | CON-001..006 | REQ-001..015 | covered | Constraints attached where they affect evidence, identity, scope, or repo ops. |
 | CONOPS scenarios | OPS-001..006 | REQ-001..015 | covered | Every scenario drives at least one accepted requirement. |
 | Requirements | REQ-001..015 | SPEC-001..012 / SPEC-NF-001..003 / IF-001..004 | covered | Specification coverage accepted in `SPECIFICATION_BASELINE.md`. |
-| Specifications | SPEC-001..012 | `VER-*` / `EVID-*` | planned | Verification IDs defined in `VERIFICATION.md` (next stage); evidence is greenfield-pending. |
-| Requirements / specs | REQ-* / SPEC-* | `WP-*` | deferred | No work packages yet; implementation planning follows the minimum slice. |
+| Specifications | SPEC-001..012 | `VER-*` / `EVID-*` | partial | Product implementation evidence exists for WP-001..WP-006; promoted-claim review evidence remains future. |
+| Requirements / specs | REQ-* / SPEC-* | `WP-*` | implemented | WP-001..WP-006 completed in the implementation wave. |
 
 ## Unknowns And Deferrals Trace
 
@@ -56,11 +56,10 @@ exposes those gaps honestly rather than implying built surfaces exist.
 
 ## Honest Gaps (no faked evidence)
 
-- No `VER-*` evidence exists yet; verification methods are named but unrun. The
-  next stage (`VERIFICATION.md`) defines `VER-*`; actual `EVID-*` accrue only
-  once implementation work packages run.
-- No `WP-*`, `ARCHITECTURE`, `INTERFACES`, or `CODE_RIGOR` artifacts exist; the
-  trace marks these `deferred`, not satisfied.
+- WP-001..WP-006 product implementation evidence exists; `proof check .` remains
+  blocked locally until `C:\src\target\debug\proof.exe` is available.
+- Promoted-claim review evidence for REQ-009/010/011 remains future because no
+  real corpus claim has been promoted yet.
 - SLA thresholds and dimension weights are provisional; the trace does not claim
   calibrated values.
 

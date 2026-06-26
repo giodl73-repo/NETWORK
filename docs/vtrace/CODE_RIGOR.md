@@ -29,7 +29,7 @@ CRAFT (or any implementer) treats them as exit criteria, not aspirations.
 
 | Area | Rule | Rationale |
 |---|---|---|
-| Errors | Each lib crate defines a `thiserror` error enum; `pylon-cli` uses `anyhow`. | Typed library errors (CR-003), ergonomic CLI. |
+| Errors | Each lib crate defines a `thiserror` error enum; `pylon-cli` uses `thiserror` plus top-level exit reporting. | Typed library errors (CR-003), ergonomic CLI. |
 | Numbers | Power = MW, energy = MWh, voltage = kV; never conflate; scores are `f64` in `[0,10]`. | Numeracy discipline (editorial gate). |
 | Labels | Evidence label is a first-class enum, not a free string. | Enforce CR-007 at the type level. |
 | Tests | Every public function in a lib crate has at least one test; invariants get dedicated tests. | CR-004 coverage. |

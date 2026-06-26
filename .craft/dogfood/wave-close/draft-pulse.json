@@ -1,0 +1,11 @@
+{
+  "id": "pylon-wave-close-implementation",
+  "title": "Close PYLON implementation wave",
+  "intent": "Close the WP-001..WP-006 implementation wave, publish honest validation status, and correct stale VTRACE text after WP-006.",
+  "acceptance": [
+    "Creates an implementation wave CLOSE.md with commit, validation, dogfood, and risk status.",
+    "Updates WAVE.md from active build wording to completed-wave wording.",
+    "Corrects stale verification and implementation-plan text so proof.exe unavailability is not claimed as passed.",
+    "Keeps product surface unchanged."
+  ]
+}

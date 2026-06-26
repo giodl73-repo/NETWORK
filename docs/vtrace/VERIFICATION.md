@@ -30,27 +30,27 @@ records only actual results.
 | REQ-013 | wave ledger / review | inspect wave ledger + pulses for one-at-a-time discipline | each VTRACE stage settled to a fixed point in sequence | passed | EVID-013 |
 | REQ-014 | schema check / inspection | `cargo test -p pylon-tier`; inspect `default_sla` and `tiers.toml` | every element classified T1–T4 with declared provisional SLA | passed | EVID-014 |
 | REQ-015 | gate / gap inspection | `cargo test -p pylon-tier`; DIM-13 conformance and gap tests | tier-SLA shortfalls report a gap before adequacy is claimed | passed | EVID-015 |
-| REQ-DOC-001 | doc QA | `proof check .` | markdown QA clean across repo docs | passed | EVID-DOC-001 |
+| REQ-DOC-001 | doc QA | `proof check .` | markdown QA clean across repo docs | blocked_local | EVID-DOC-001 (`proof.exe` unavailable locally at close) |
 
 ## Commands
 
 ```powershell
-# Doc QA (active now)
-C:/src/target/debug/proof check .
+# Doc QA
+C:/src/target/debug/proof check .  # blocked locally at close: binary unavailable
 git diff --check
 
 # Implementation levels
 cargo fmt --check
 cargo clippy --workspace -- -D warnings
 cargo test --workspace
-# pylon corpus regenerate ; pylon tier-sla --gate
+# seed corpus artifact regeneration via pylon corpus/score/tier-sla/gap
 ```
 
 ## Validation Levels
 
 | Level | Purpose | Commands / Evidence | Result |
 |---|---|---|---|
-| L0 | Fast doc/sanity for the active VTRACE stage. | `proof check .`, `git diff --check` | passed |
+| L0 | Fast doc/sanity for the active VTRACE stage. | `proof check .`, `git diff --check` | partial (`git diff --check` passed; `proof.exe` unavailable locally) |
 | L1 | Full repo confidence before push. | L0 + `cargo fmt --check`, `cargo clippy --workspace -- -D warnings`, `cargo test --workspace` | partial (WP-001/WP-002/WP-003/WP-004/WP-005/WP-006 Rust gates pass; local `proof.exe` unavailable) |
 | L2 | Readiness proof before a public claim. | seed corpus CLI artifact regeneration + role review | partial (seed CLI artifacts regenerate; role review remains risk-accepted) |
 
@@ -58,7 +58,7 @@ cargo test --workspace
 
 | Evidence ID | Type | Path / Command | Covers | Result |
 |---|---|---|---|---|
-| EVID-DOC-001 | report | `proof check .` (33 files, 0 errors) | REQ-DOC-001 | passed |
+| EVID-DOC-001 | report | `proof check .` | REQ-DOC-001 | blocked_local (`C:\src\target\debug\proof.exe` unavailable at close) |
 | EVID-012 | command | `git status --short` (standalone child repo) | REQ-012 | passed |
 | EVID-013 | review | `context/waves/2026-06-25-vtrace-foundation/` ledger + pulses | REQ-013 | passed |
 | EVID-009..011 | review | `.roles/` panel present and applied in stage reviews | REQ-009/010/011 | pass_with_risk |
@@ -78,7 +78,7 @@ cargo test --workspace
 | Gap | Impact | Disposition |
 |---|---|---|
 | CLI implementation exists for product subcommands. | Process review gates remain risk-accepted until first promoted corpus claim. | closed by WP-006 |
-| Review gate not yet exercised on a real corpus claim. | REQ-009/010/011 are process-verified, not outcome-verified. | accept risk until first corpus entry |
+| Review gate not yet exercised on a real corpus claim. | REQ-009/010/011 are process-verified, not outcome-verified. | carry to first corpus-population/calibration wave |
 | No public-claim review exercise yet. | End-to-end CLI command execution exists; claim promotion remains unexercised. | accept risk until first corpus claim |
 
 ## Role Review Notes

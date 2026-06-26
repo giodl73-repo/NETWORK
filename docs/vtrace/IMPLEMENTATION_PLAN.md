@@ -79,7 +79,7 @@ change. Rollback: revert the work-package commit; crates are independent.
 
 Commit scope: one work package per commit (or a tight series within it). Push
 condition: L1 green (`cargo fmt --check`, `cargo clippy -D warnings`, `cargo test`,
-`proof check .`). Merge/readiness: WP exit criteria met and pulse recorded.
+`proof check .` when `proof.exe` is available, or explicit blocked-local disclosure). Merge/readiness: WP exit criteria met and pulse recorded.
 
 ## Wave / Pulse Policy
 
@@ -103,7 +103,7 @@ WP-002 establishes the schema.
 | WP-003 | Dimension scoring | `crates/pylon-score` | `cargo test -p pylon-score` | evidence/trace rows |
 | WP-004 | Tier + SLA conformance | `crates/pylon-tier` | `cargo test -p pylon-tier` | evidence/trace rows |
 | WP-005 | Gap analysis | `crates/pylon-gap` | `cargo test -p pylon-gap` | evidence/trace rows |
-| WP-006 | CLI orchestration | `crates/pylon-cli` | `cargo run -p pylon-cli -- demo`, `cargo test` | evidence/trace rows |
+| WP-006 | CLI orchestration | `crates/pylon-cli` | `cargo run -p pylon-cli -- --help`, seed corpus artifact commands, `cargo test` | evidence/trace rows |
 
 Boundary rule: VTRACE/work-package/proof/readiness concepts are **not** product
 features. PYLON exposes no `work-package`, `prove`, or `evidence` subcommand; the
@@ -123,8 +123,8 @@ git diff --check
 
 | Level | Scope | Required Commands / Evidence | Required Before |
 |---|---|---|---|
-| L0 | Fast local sanity | `cargo test -p <crate>`, `proof check .` | commit |
-| L1 | Full repo confidence | `cargo fmt --check`, `cargo clippy -D warnings`, `cargo test --workspace`, `proof check .` | push |
+| L0 | Fast local sanity | `cargo test -p <crate>`; `proof check .` when available | commit |
+| L1 | Full repo confidence | `cargo fmt --check`, `cargo clippy -D warnings`, `cargo test --workspace`, plus proof rerun or blocked-local disclosure | push |
 | L2 | Pipeline readiness | `pylon` end-to-end run on a seed corpus + role review | first public claim |
 
 ## Risks

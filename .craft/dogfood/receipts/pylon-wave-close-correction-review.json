@@ -1,0 +1,34 @@
+{
+  "receiptTier": "dogfood-chat-changeset-review-receipt-d2",
+  "changesetId": "dogfood-changeset-d1-928803c786ef",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "proposalTarget": ".craft\\dogfood\\patches\\pylon-wave-close-correction-proposal.json",
+  "proposalArtifactHash": "sha256:9a5751fd0b1cabf973de43d12d16c08a60e0f04594ad5bfcc52253e4ee9ff5f9",
+  "operationCount": 1,
+  "sourceTargets": [
+    "docs\\vtrace\\VERIFICATION.md"
+  ],
+  "operations": [
+    {
+      "opId": "changeset-op-001",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:ecca01315f395a2c2b9301f656acd3b63db39d59bc186f45eef5749505d40812",
+      "matchHash": "sha256:f74d9567f0e953897d17de0e30e3e2f26efdb17de121cd487d5486e67dec2564",
+      "replacementHash": "sha256:957074859c8b77ba1032b17068a348a5f19d73756c5500c055f96906e72a304f",
+      "matchOccurrences": 1
+    }
+  ],
+  "applyCommand": "craft chat changeset apply --workspace-root C:\\src\\TRACKER\\repos\\applied-systems\\pylon --changeset .craft\\dogfood\\patches\\pylon-wave-close-correction-proposal.json --review-receipt .craft\\dogfood\\receipts\\pylon-wave-close-correction-review.json --operator-approved",
+  "requiresOperatorApproval": true,
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

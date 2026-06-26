@@ -1,0 +1,38 @@
+{
+  "receiptTier": "dogfood-changeset-transaction-receipt-d1",
+  "transactionTier": "dogfood-changeset-transaction-d1",
+  "changesetId": "dogfood-changeset-d1-928803c786ef",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "proposalTarget": ".craft\\dogfood\\patches\\pylon-wave-close-correction-proposal.json",
+  "proposalArtifactHash": "sha256:9a5751fd0b1cabf973de43d12d16c08a60e0f04594ad5bfcc52253e4ee9ff5f9",
+  "operationCount": 1,
+  "changedFiles": [
+    "docs\\vtrace\\VERIFICATION.md"
+  ],
+  "operationHashes": [
+    {
+      "opId": "changeset-op-001",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "beforeHash": "sha256:ecca01315f395a2c2b9301f656acd3b63db39d59bc186f45eef5749505d40812",
+      "afterHash": "sha256:ef8379f07b056098191c7471d97365cb976af641ae69d249c8ebb04707968daa"
+    }
+  ],
+  "gate": "changeset-apply-readback-sha256",
+  "reviewReceipt": {
+    "reviewReceiptTarget": ".craft\\dogfood\\receipts\\pylon-wave-close-correction-review.json",
+    "reviewReceiptHash": "sha256:0050553f7f06c909f4ef145a30dfcd73e0c2d49a1dee54e00ce74706eed4ffe2",
+    "proposalArtifactHash": "sha256:9a5751fd0b1cabf973de43d12d16c08a60e0f04594ad5bfcc52253e4ee9ff5f9",
+    "validated": true
+  },
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": true,
+  "doesNotVerifyDogfood": true
+}
