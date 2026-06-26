@@ -26,6 +26,8 @@ parent `NEED-*` / `REQ-*` / `SPEC-*` ID.
 | TRACE | `docs/vtrace/TRACE.md` | settled | full panel (real `.roles`) | none (gaps exposed as deferred) | fixed point reached | VERIFICATION |
 | VERIFICATION | `docs/vtrace/VERIFICATION.md` | settled | full panel (real `.roles`) | none | fixed point reached | REVIEW |
 | REVIEW | `docs/vtrace/REVIEW.md` | settled | 8-lane gate | FIND-001/002 closed; FIND-003 accepted | pass_with_risk | minimum slice complete |
+| ARCHITECTURE | `docs/vtrace/ARCHITECTURE.md` | settled | full panel (real `.roles`) | 1 minor (dep cycle) — applied | fixed point reached | INTERFACES |
+| INTERFACES | `docs/vtrace/INTERFACES.md` | settled | full panel (real `.roles`) | none | fixed point reached | IMPLEMENTATION_PLAN |
 
 ## Pulse table
 
@@ -38,6 +40,8 @@ parent `NEED-*` / `REQ-*` / `SPEC-*` ID.
 | 05 | TRACE | settled | Requirement trace `REQ-001..015` with honest greenfield gaps; role-review fixed point. |
 | 06 | VERIFICATION | settled | VER matrix for `REQ-001..015`; process checks pass, implementation checks pending. |
 | 07 | REVIEW | settled | 8-lane readiness gate; **pass_with_risk**; minimum VTRACE slice complete. |
+| 08 | ARCHITECTURE | settled | 7 components (PKG-001..006 + review layer), downward-only deps; role-review fixed point. |
+| 09 | INTERFACES | settled | IF-001..006 inventory with compatibility/change-control rules; role-review fixed point. |
 
 ## Success criteria
 
