@@ -11,3 +11,6 @@ Thumbs.db
 # Local data (no raw datasets committed)
 /data/raw/
 /data/cache/
+
+# PROOF cache
+/.proof/
