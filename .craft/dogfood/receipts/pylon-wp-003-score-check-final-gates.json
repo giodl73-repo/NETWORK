@@ -1,0 +1,28 @@
+{
+  "receiptTier": "dogfood-native-gate-receipt-d1",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "sessionId": "pylon-wp-003-score",
+  "checkLabel": "final-gates",
+  "command": "cargo fmt --check; cargo test -p pylon-score; cargo clippy --workspace -- -D warnings; cargo test --workspace; git diff --check",
+  "status": "passed",
+  "passed": true,
+  "note": "Final WP-003 gates passed after closeout correction.",
+  "evidence": [
+    "pylon-score unit tests: 5 passed",
+    "workspace tests: pylon-corpus 3, pylon-network 11, pylon-score 5 passed"
+  ],
+  "workspaceDirty": true,
+  "changedFiles": [],
+  "dirtyNote": "Expected WP-003 product, Craft patch, input, and receipt files are pending commit.",
+  "recordedUnixMillis": 1782460306275,
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

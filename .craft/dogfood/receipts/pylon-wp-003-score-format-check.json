@@ -1,0 +1,21 @@
+{
+  "receiptTier": "dogfood-changeset-check-receipt-d1",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "specHash": "sha256:4256af31b2f7dac023a6a23cb7aa961f50bd2a16438387210879338adb473ba8",
+  "operationCount": 1,
+  "sourceTargets": [
+    "crates\\pylon-score\\src\\lib.rs"
+  ],
+  "changedFiles": [],
+  "gate": "changeset-check-exact-match-preflight",
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

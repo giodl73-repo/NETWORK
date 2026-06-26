@@ -1,0 +1,20 @@
+{
+  "receiptTier": "dogfood-chat-open-receipt-d1",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "sessionId": "pylon-wp-003-score",
+  "intent": "Implement WP-003 pylon-score dimension scoring through Craft changeset apply",
+  "lane": "rust",
+  "artifactMode": "compact",
+  "verboseArtifactsCommand": "craft chat open --workspace-root \\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon --session pylon-wp-003-score --intent <TEXT> --lane rust --verbose-artifacts",
+  "recordedUnixMillis": 1782460098605,
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

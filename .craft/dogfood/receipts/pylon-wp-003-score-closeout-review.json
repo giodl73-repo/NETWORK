@@ -1,0 +1,54 @@
+{
+  "receiptTier": "dogfood-chat-changeset-review-receipt-d2",
+  "changesetId": "dogfood-changeset-d1-a0456d6b806e",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "proposalTarget": ".craft\\dogfood\\patches\\pylon-wp-003-score-closeout.json",
+  "proposalArtifactHash": "sha256:d337c9ae663b6c897b476b8fe68bca24a51f89a553703f44959201c1e1ea15a8",
+  "operationCount": 3,
+  "sourceTargets": [
+    "docs\\vtrace\\WORK_PACKAGES.md",
+    "docs\\vtrace\\WORK_PACKAGES.md",
+    "docs\\vtrace\\VERIFICATION.md"
+  ],
+  "operations": [
+    {
+      "opId": "changeset-op-001",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "baseHash": "sha256:3f37af86638a1e92a149e01bd3a09b7479a0aaa530ee76c3f0000564e1d9bf0c",
+      "matchHash": "sha256:dce4fb17aca66480c5a6718f6511cdfe5c414cbb1a136c3e5acaf27e82a27794",
+      "replacementHash": "sha256:1353bcb0f87c8c598c3640debe958d512810df8dc5dbb79ddb95ba1b72d7ade0",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-002",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "baseHash": "sha256:3f37af86638a1e92a149e01bd3a09b7479a0aaa530ee76c3f0000564e1d9bf0c",
+      "matchHash": "sha256:bf13bc7463be04405e795cfb1c04f24f87e6633a450f5819c213cff544114d03",
+      "replacementHash": "sha256:f6512384575a3354605656b74732179921dd5bb49b2118eedccc51839d80cce9",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-003",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:4fd1c43c7f01e23bc2f0f58c62ed1498859ffe13c37dd1e11a92fc7f86825651",
+      "matchHash": "sha256:41eaf4149372397a0e534dfb0674db94f98aa5c41c4e97647ae0caee953d559a",
+      "replacementHash": "sha256:d56924aa572f35ddfe9e7ee45ad5ecd2d4aefec6463cd8dd3b904d91cf15df07",
+      "matchOccurrences": 1
+    }
+  ],
+  "applyCommand": "craft chat changeset apply --workspace-root C:\\src\\TRACKER\\repos\\applied-systems\\pylon --changeset .craft\\dogfood\\patches\\pylon-wp-003-score-closeout.json --review-receipt .craft\\dogfood\\receipts\\pylon-wp-003-score-closeout-review.json --operator-approved",
+  "requiresOperatorApproval": true,
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}
