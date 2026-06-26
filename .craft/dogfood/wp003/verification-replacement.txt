@@ -1,0 +1,1 @@
+| REQ-006 | calibration record | `cargo test -p pylon-score`; inspect default v0 rubric | rubric version is present; provisional no-calibration rationale recorded | passed | EVID-006 |

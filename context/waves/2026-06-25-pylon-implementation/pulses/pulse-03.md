@@ -1,6 +1,6 @@
 # Pulse 03: WP-003 `pylon-score` dimension scoring
 
-Status: pending (blocked by WP-002). Executes WP-003.
+Status: complete. Executes WP-003.
 
 ## Scope
 
@@ -35,4 +35,4 @@ VER-006 → passed; TRACE REQ-006 → implemented; WP-003 → done; unblock WP-0
 
 ## Status
 
-Pending.
+Complete — pylon-score dimension enum, bounded score type, default v0 rubric, and scoring trait implemented through Craft changeset apply.

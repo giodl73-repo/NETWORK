@@ -17,8 +17,8 @@ Product boundary rule: VTRACE/work-package/proof/readiness/evidence concepts are
 |---|---|---|---|---|---|
 | WP-001 | Transmission graph kernel: identity, incident capacity, N-1 headroom, topology metrics | REQ-004/005/007, SPEC-001/005, IF-005, PKG-001, CR-001..008 | `Cargo.toml`, `crates/pylon-network/**` | L0: `cargo test -p pylon-network` / L1: workspace fmt+clippy+test / L2: n/a | done |
 | WP-002 | Corpus model + `corpus/SCHEMA.md` + `data/sources.md` + evidence labels + hold/reject | REQ-001/002/003/009, REQ-005 corpus gates, SPEC-002/003/009, IF-001/002, PKG-002 | `crates/pylon-corpus/**`, `corpus/SCHEMA.md`, `data/sources.md` | L0: `cargo test -p pylon-corpus` + `proof check .` / L1: workspace / L2: n/a | done |
-| WP-003 | Dimension scoring DIM-01..13 (0–10) + rubric version record | REQ-006, SPEC-004, IF-003, PKG-003 | `crates/pylon-score/**` | L0: `cargo test -p pylon-score` / L1: workspace / L2: n/a | blocked by WP-002 |
-| WP-004 | Tier T1–T4 classification + SLA conformance (DIM-13) + tier-SLA gap | REQ-014/015, SPEC-011/012, IF-004, PKG-004 | `crates/pylon-tier/**` | L0: `cargo test -p pylon-tier` / L1: workspace / L2: n/a | blocked by WP-003 |
+| WP-003 | Dimension scoring DIM-01..13 (0–10) + rubric version record | REQ-006, SPEC-004, IF-003, PKG-003 | `crates/pylon-score/**` | L0: `cargo test -p pylon-score` / L1: workspace / L2: n/a | done |
+| WP-004 | Tier T1–T4 classification + SLA conformance (DIM-13) + tier-SLA gap | REQ-014/015, SPEC-011/012, IF-004, PKG-004 | `crates/pylon-tier/**` | L0: `cargo test -p pylon-tier` / L1: workspace / L2: n/a | ready |
 | WP-005 | Gap analysis: empty-region finder + null result | REQ-008, SPEC-006, PKG-005 | `crates/pylon-gap/**` | L0: `cargo test -p pylon-gap` / L1: workspace / L2: n/a | blocked by WP-004 |
 | WP-006 | `pylon` CLI: corpus/score/tier-sla/gap commands + reproducible artifacts | REQ-001, IF-006, PKG-006 | `crates/pylon-cli/**` | L0: `cargo run -p pylon-cli -- --help` / L1: workspace / L2: end-to-end demo | blocked by WP-005 |
 
@@ -138,7 +138,7 @@ rationale (IF-003).
 
 Exit criteria: `cargo test -p pylon-score` green; score-bounds invariant tested
 (CR-004); rubric version present. Boundary PKG-003 (depends on PKG-001/002). Git:
-`wp-003-score`. Status: blocked by WP-002.
+`wp-003-score`. Status: done.
 
 ### WP-004: Tier classification + SLA conformance
 
@@ -155,7 +155,7 @@ capacity_firmness, reliability, deliverability, restoration }` per tier,
 Exit criteria: `cargo test -p pylon-tier` green; tests cover classification, a
 conforming element, and a shortfall producing a tier-SLA gap; SLA values labelled
 provisional (CR-007). Boundary PKG-004 (depends on PKG-001/003). Git: `wp-004-tier`.
-Status: blocked by WP-003.
+Status: ready.
 
 ### WP-005: Gap analysis
 

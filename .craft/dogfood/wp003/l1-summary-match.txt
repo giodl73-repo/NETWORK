@@ -1,0 +1,1 @@
+| L1 | Full repo confidence before push. | L0 + `cargo fmt --check`, `cargo clippy --workspace -- -D warnings`, `cargo test --workspace` | partial (WP-001 code gates pass; local `proof.exe` unavailable) |
