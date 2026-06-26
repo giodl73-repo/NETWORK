@@ -20,7 +20,7 @@ parent `NEED-*` / `REQ-*` / `SPEC-*` ID.
 | Stage | File | Status | Roles | Findings | Decision | Next |
 |---|---|---|---|---|---|---|
 | MISSION | `docs/vtrace/MISSION.md` | settled | full panel (simulated) | 1 minor (economic framing) — applied | fixed point reached | CONOPS |
-| CONOPS | `docs/vtrace/CONOPS.md` | pending | — | — | — | author next |
+| CONOPS | `docs/vtrace/CONOPS.md` | settled | full panel (simulated) | 1 minor (source-label custody) — applied | fixed point reached | REQUIREMENTS |
 | REQUIREMENTS | `docs/vtrace/REQUIREMENTS.md` | pending | — | — | — | after CONOPS |
 | SPECIFICATION_BASELINE | `docs/vtrace/SPECIFICATION_BASELINE.md` | pending | — | — | — | after REQUIREMENTS |
 | TRACE | `docs/vtrace/TRACE.md` | pending | — | — | — | min-slice |
@@ -32,7 +32,7 @@ parent `NEED-*` / `REQ-*` / `SPEC-*` ID.
 | Pulse | Title | Status | Outcome |
 |------:|-------|--------|---------|
 | 01 | MISSION baseline | settled | `docs/vtrace/MISSION.md` authored and driven to a role-review fixed point. |
-| 02 | CONOPS | pending | Define how PYLON is used: actors, scenarios, inputs, outputs, failure paths. |
+| 02 | CONOPS | settled | Actors, 5 operating scenarios (`OPS-001..005`), assumptions, open questions; role-review fixed point. |
 | 03 | REQUIREMENTS | pending | Turn mission + CONOPS into testable `REQ-*` statements. |
 
 ## Success criteria
