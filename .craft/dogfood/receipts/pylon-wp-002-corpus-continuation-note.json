@@ -1,0 +1,41 @@
+{
+  "receiptTier": "dogfood-continuation-note-receipt-d1",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "sessionId": "pylon-wp-002-corpus",
+  "noteKind": "manual-source-edit-continuation",
+  "note": "WP-002 complete via Craft changeset apply: corpus model, schema, source registry, and VTRACE evidence rows validated.",
+  "recordedUnixMillis": 1782458345227,
+  "progress": {
+    "stepCount": 1,
+    "latestStepLabel": "changeset-apply",
+    "latestStepNote": "Implemented WP-002 through Craft changeset apply operations.",
+    "latestStepEvidence": ".craft\\dogfood\\receipts\\pylon-wp-002-corpus-step-changeset-apply.json",
+    "latestStepEvidenceItems": [
+      "Primary apply receipt: .craft\\dogfood\\receipts\\pylon-wp-002-corpus-apply.json sourceEditPerformed=true.",
+      "Fmt apply receipt: .craft\\dogfood\\receipts\\pylon-wp-002-corpus-fmt-apply.json sourceEditPerformed=true.",
+      "Closeout apply receipt: .craft\\dogfood\\receipts\\pylon-wp-002-corpus-closeout-apply.json sourceEditPerformed=true."
+    ],
+    "recentSteps": [
+      {
+        "label": "changeset-apply",
+        "note": "Implemented WP-002 through Craft changeset apply operations.",
+        "evidence": ".craft\\dogfood\\receipts\\pylon-wp-002-corpus-step-changeset-apply.json",
+        "evidenceItems": [
+          "Primary apply receipt: .craft\\dogfood\\receipts\\pylon-wp-002-corpus-apply.json sourceEditPerformed=true.",
+          "Fmt apply receipt: .craft\\dogfood\\receipts\\pylon-wp-002-corpus-fmt-apply.json sourceEditPerformed=true.",
+          "Closeout apply receipt: .craft\\dogfood\\receipts\\pylon-wp-002-corpus-closeout-apply.json sourceEditPerformed=true."
+        ]
+      }
+    ]
+  },
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

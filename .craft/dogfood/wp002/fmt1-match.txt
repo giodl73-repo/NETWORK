@@ -1,0 +1,3 @@
+            if quantity.source_id.as_deref().is_none_or(str::is_empty)
+                && quantity.label.is_none()
+            {

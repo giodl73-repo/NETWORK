@@ -1,6 +1,6 @@
 # Pulse 02: WP-002 `pylon-corpus` model, schema, sources, labels
 
-Status: pending (blocked by WP-001). Executes WP-002.
+Status: complete. Executes WP-002.
 
 ## Scope
 
@@ -41,4 +41,4 @@ unblock WP-003.
 
 ## Status
 
-Pending.
+Complete — pylon-corpus model, schema, source registry, and validation gates implemented through Craft changeset apply.

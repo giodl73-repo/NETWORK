@@ -1,0 +1,1 @@
+| No scoring/tier/gap pipeline exists yet. | REQ-006/008/014/015 remain pending. | close in WP-003..006 |

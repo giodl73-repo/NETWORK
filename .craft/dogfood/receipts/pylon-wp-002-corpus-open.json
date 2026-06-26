@@ -1,0 +1,20 @@
+{
+  "receiptTier": "dogfood-chat-open-receipt-d1",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "sessionId": "pylon-wp-002-corpus",
+  "intent": "Implement WP-002 pylon-corpus model schema sources and labels through Craft changeset apply",
+  "lane": "rust",
+  "artifactMode": "compact",
+  "verboseArtifactsCommand": "craft chat open --workspace-root \\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon --session pylon-wp-002-corpus --intent <TEXT> --lane rust --verbose-artifacts",
+  "recordedUnixMillis": 1782458175952,
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

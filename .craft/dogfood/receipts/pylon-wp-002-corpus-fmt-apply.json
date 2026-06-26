@@ -1,0 +1,52 @@
+{
+  "receiptTier": "dogfood-changeset-transaction-receipt-d1",
+  "transactionTier": "dogfood-changeset-transaction-d1",
+  "changesetId": "dogfood-changeset-d1-1231c9a5792b",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "proposalTarget": ".craft\\dogfood\\patches\\pylon-wp-002-corpus-fmt.json",
+  "proposalArtifactHash": "sha256:686fb6b3c4d4de5288153631d866041c48550ab8ca5064f8d31b32916d2436b0",
+  "operationCount": 3,
+  "changedFiles": [
+    "crates\\pylon-corpus\\src\\lib.rs"
+  ],
+  "operationHashes": [
+    {
+      "opId": "changeset-op-001",
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-corpus\\src\\lib.rs",
+      "beforeHash": "sha256:55f80cbaef975d88d1c6576bf220fa8085f9a625fad842fd6d7140a18e28bc16",
+      "afterHash": "sha256:5be9c117facd1a3e1796af6fc7c8dd191c1d6f2d23a134701b5a4fb400989322"
+    },
+    {
+      "opId": "changeset-op-002",
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-corpus\\src\\lib.rs",
+      "beforeHash": "sha256:5be9c117facd1a3e1796af6fc7c8dd191c1d6f2d23a134701b5a4fb400989322",
+      "afterHash": "sha256:a97543bf35b0523c6b5b2584aae4576ce104c18bddbc6bf24c6339abb12918fe"
+    },
+    {
+      "opId": "changeset-op-003",
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-corpus\\src\\lib.rs",
+      "beforeHash": "sha256:a97543bf35b0523c6b5b2584aae4576ce104c18bddbc6bf24c6339abb12918fe",
+      "afterHash": "sha256:a0b4d4a6bb252639f5b4db08e98e79f4ae8cde0d200ff0ef255f053dd52b7b15"
+    }
+  ],
+  "gate": "changeset-apply-readback-sha256",
+  "reviewReceipt": {
+    "reviewReceiptTarget": ".craft\\dogfood\\receipts\\pylon-wp-002-corpus-fmt-review.json",
+    "reviewReceiptHash": "sha256:9ce89198dc60464d785ed6cf05a71f2df9921dde90f147a1145faf290805e76b",
+    "proposalArtifactHash": "sha256:686fb6b3c4d4de5288153631d866041c48550ab8ca5064f8d31b32916d2436b0",
+    "validated": true
+  },
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": true,
+  "doesNotVerifyDogfood": true
+}

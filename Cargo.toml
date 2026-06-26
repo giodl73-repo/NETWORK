@@ -1,5 +1,5 @@
 [workspace]
-members = ["crates/pylon-network"]
+members = ["crates/pylon-network", "crates/pylon-corpus"]
 resolver = "3"
 
 [workspace.package]

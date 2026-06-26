@@ -1,0 +1,23 @@
+{
+  "receiptTier": "dogfood-chat-step-receipt-d1",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "sessionId": "pylon-wp-002-corpus",
+  "noteKind": "changeset-apply",
+  "note": "Implemented WP-002 through Craft changeset apply operations.",
+  "evidence": [
+    "Primary apply receipt: .craft\\dogfood\\receipts\\pylon-wp-002-corpus-apply.json sourceEditPerformed=true.",
+    "Fmt apply receipt: .craft\\dogfood\\receipts\\pylon-wp-002-corpus-fmt-apply.json sourceEditPerformed=true.",
+    "Closeout apply receipt: .craft\\dogfood\\receipts\\pylon-wp-002-corpus-closeout-apply.json sourceEditPerformed=true."
+  ],
+  "recordedUnixMillis": 1782458345171,
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

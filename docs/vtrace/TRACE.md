@@ -14,11 +14,11 @@ exposes those gaps honestly rather than implying built surfaces exist.
 
 | Req ID | Parent Need / Constraint / Scenario | Specification Item | Design Element (planned) | Work Package | Verification (planned) | Validation | Evidence | Status |
 |---|---|---|---|---|---|---|---|---|
-| REQ-001 | NEED-001 / CON-003 / OPS-001 | SPEC-002 / SPEC-NF-001 | corpus + data layer | deferred → IMPL_PLAN | VER-001 / command review | OPS-001 | future EVID-001 | accepted |
-| REQ-002 | NEED-002 / NEED-003 / CON-001 / CON-004 / OPS-001 / OPS-004 | SPEC-003 | corpus + data layer | deferred → IMPL_PLAN | VER-002 / artifact inspection | OPS-001 / OPS-004 | future EVID-002 | accepted |
-| REQ-003 | NEED-001 / CON-003 / CON-004 / OPS-001 | SPEC-009 | `data/sources.md` registry | deferred → IMPL_PLAN | VER-003 / citation audit | OPS-001 | future EVID-003 | accepted |
+| REQ-001 | NEED-001 / CON-003 / OPS-001 | SPEC-002 / SPEC-NF-001 | corpus + data layer | WP-002 implemented | VER-001 / command review | OPS-001 | EVID-001 | implemented |
+| REQ-002 | NEED-002 / NEED-003 / CON-001 / CON-004 / OPS-001 / OPS-004 | SPEC-003 | corpus + data layer | WP-002 implemented | VER-002 / artifact inspection | OPS-001 / OPS-004 | EVID-002 | implemented |
+| REQ-003 | NEED-001 / CON-003 / CON-004 / OPS-001 | SPEC-009 | `data/sources.md` registry | WP-002 implemented | VER-003 / citation audit | OPS-001 | EVID-003 | implemented |
 | REQ-004 | NEED-004 / CON-002 / OPS-001 | SPEC-001 | grid kernel (`pylon-network`) | WP-001 implemented | VER-004 / schema check | OPS-001 | EVID-004 | implemented |
-| REQ-005 | NEED-004 / CON-002 / CON-004 / OPS-001 | SPEC-001 / SPEC-NF-003 | grid kernel + data layer | WP-001 implemented for graph identity; corpus hold/reject remains WP-002 | VER-005 / gate / data inspection | OPS-001 | EVID-005 (partial) | partial |
+| REQ-005 | NEED-004 / CON-002 / CON-004 / OPS-001 | SPEC-001 / SPEC-NF-003 | grid kernel + corpus data layer | WP-001 graph identity + WP-002 corpus hold/reject implemented | VER-005 / gate / data inspection | OPS-001 | EVID-005 | implemented |
 | REQ-006 | NEED-002 / NEED-005 / OPS-002 | SPEC-004 / IF-003 | scoring layer | deferred → IMPL_PLAN | VER-006 / calibration record | OPS-002 | future EVID-006 | accepted |
 | REQ-007 | NEED-002 / CON-001 / OPS-003 | SPEC-005 / SPEC-CB-01 | grid kernel (N-1) | WP-001 implemented | VER-007 / analysis / inspection | OPS-003 | EVID-007 | implemented |
 | REQ-008 | NEED-006 / CON-001 / OPS-003 | SPEC-006 | gap layer | deferred → IMPL_PLAN | VER-008 / gap inspection / review | OPS-003 | future EVID-008 | accepted |
