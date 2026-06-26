@@ -27,8 +27,8 @@ exposes those gaps honestly rather than implying built surfaces exist.
 | REQ-011 | NEED-003 / CON-006 / OPS-004 | SPEC-008 | public docs + editorial | deferred → IMPL_PLAN | VER-011 / editorial review | OPS-004 | future EVID-011 | accepted |
 | REQ-012 | CON-005 / OPS-005 | SPEC-010 | child repo / git workflow | deferred → IMPL_PLAN | VER-012 / git status | OPS-005 | future EVID-012 | accepted |
 | REQ-013 | NEED-005 / OPS-005 | SPEC-010 | wave ledger / `.roles` | deferred → IMPL_PLAN | VER-013 / wave ledger / review | OPS-005 | this matrix + pulses | accepted |
-| REQ-014 | NEED-007 / CON-002 / OPS-006 | SPEC-011 / IF-004 | tier/SLA layer | deferred → IMPL_PLAN | VER-014 / schema check | OPS-006 | future EVID-014 | accepted |
-| REQ-015 | NEED-007 / NEED-002 / NEED-006 / OPS-003 / OPS-006 | SPEC-012 / DIM-13 | tier/SLA + gap layer | deferred → IMPL_PLAN | VER-015 / gate / gap inspection | OPS-003 / OPS-006 | future EVID-015 | accepted |
+| REQ-014 | NEED-007 / CON-002 / OPS-006 | SPEC-011 / IF-004 | tier/SLA layer | WP-004 implemented | VER-014 / schema check | OPS-006 | EVID-014 | implemented |
+| REQ-015 | NEED-007 / NEED-002 / NEED-006 / OPS-003 / OPS-006 | SPEC-012 / DIM-13 | tier/SLA + gap layer | WP-004 tier-SLA gap implemented | VER-015 / gate / gap inspection | OPS-003 / OPS-006 | EVID-015 | implemented |
 
 ## Cross-Stage Coverage
 

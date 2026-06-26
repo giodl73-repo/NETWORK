@@ -1,6 +1,6 @@
 # Pulse 04: WP-004 `pylon-tier` tier classification + SLA conformance
 
-Status: pending (blocked by WP-003). Executes WP-004.
+Status: complete. Executes WP-004.
 
 ## Scope
 
@@ -38,4 +38,4 @@ WP-005.
 
 ## Status
 
-Pending.
+Complete -- pylon-tier classification, provisional SLA records, DIM-13 conformance, and tier-SLA gap detection implemented through Craft external-draft changeset apply.

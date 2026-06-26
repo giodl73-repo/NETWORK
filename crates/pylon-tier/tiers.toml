@@ -1,0 +1,27 @@
+version = "v0"
+rationale = "Provisional tier-SLA record pending calibrated operational evidence."
+evidence_label = "planned"
+
+[tiers.T1]
+capacity_firmness = "firm"
+reliability = "highest"
+deliverability = "network-backed"
+restoration = "priority restoration"
+
+[tiers.T2]
+capacity_firmness = "firm"
+reliability = "high"
+deliverability = "network-backed"
+restoration = "standard restoration"
+
+[tiers.T3]
+capacity_firmness = "conditional"
+reliability = "moderate"
+deliverability = "area-backed"
+restoration = "planned restoration"
+
+[tiers.T4]
+capacity_firmness = "interruptible"
+reliability = "baseline"
+deliverability = "local-backed"
+restoration = "best-effort restoration"

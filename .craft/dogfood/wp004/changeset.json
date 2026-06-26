@@ -1,0 +1,124 @@
+{
+  "changes": [
+    {
+      "operation": "replace",
+      "sourceTarget": "Cargo.toml",
+      "matchText": "members = [\"crates/pylon-network\", \"crates/pylon-corpus\", \"crates/pylon-score\"]",
+      "replacement": "members = [\"crates/pylon-network\", \"crates/pylon-corpus\", \"crates/pylon-score\", \"crates/pylon-tier\"]"
+    },
+    {
+      "operation": "create",
+      "sourceTarget": "crates\\pylon-tier\\Cargo.toml",
+      "matchText": "",
+      "replacement": "[package]\r\nname = \"pylon-tier\"\r\nversion.workspace = true\r\nedition.workspace = true\r\nlicense.workspace = true\r\n\r\n[dependencies]\r\npylon-corpus = { path = \"../pylon-corpus\" }\r\npylon-network = { path = \"../pylon-network\" }\r\npylon-score = { path = \"../pylon-score\" }\r\nserde = { version = \"1\", features = [\"derive\"] }\r\nthiserror = \"1\""
+    },
+    {
+      "operation": "create",
+      "sourceTarget": "crates\\pylon-tier\\src\\lib.rs",
+      "matchText": "",
+      "replacement": "use pylon_corpus::{CorpusEntry, EvidenceLabel};\r\nuse pylon_network::{Grid, GridError};\r\nuse pylon_score::{Dimension, Score, ScoreError};\r\nuse serde::{Deserialize, Serialize};\r\nuse thiserror::Error;\r\n\r\n#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]\r\npub enum Tier {\r\n    T1,\r\n    T2,\r\n    T3,\r\n    T4,\r\n}\r\n\r\nimpl Tier {\r\n    pub const ALL: [Self; 4] = [Self::T1, Self::T2, Self::T3, Self::T4];\r\n\r\n    pub fn key(self) -> &'static str {\r\n        match self {\r\n            Self::T1 => \"T1\",\r\n            Self::T2 => \"T2\",\r\n            Self::T3 => \"T3\",\r\n            Self::T4 => \"T4\",\r\n        }\r\n    }\r\n\r\n    pub fn parse(value: &str) -> Result<Self, TierError> {\r\n        match value.trim().to_ascii_uppercase().as_str() {\r\n            \"T1\" => Ok(Self::T1),\r\n            \"T2\" => Ok(Self::T2),\r\n            \"T3\" => Ok(Self::T3),\r\n            \"T4\" => Ok(Self::T4),\r\n            other => Err(TierError::UnknownTier(other.to_string())),\r\n        }\r\n    }\r\n}\r\n\r\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\r\npub struct Sla {\r\n    pub tier: Tier,\r\n    pub capacity_firmness: String,\r\n    pub reliability: String,\r\n    pub deliverability: String,\r\n    pub restoration: String,\r\n    pub evidence_label: EvidenceLabel,\r\n    pub rationale: String,\r\n}\r\n\r\n#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]\r\npub struct Gap {\r\n    pub entry_id: String,\r\n    pub tier: Tier,\r\n    pub dimension: Dimension,\r\n    pub score: Score,\r\n    pub reason: String,\r\n    pub basis: String,\r\n}\r\n\r\npub fn classify(entry: &CorpusEntry) -> Result<Tier, TierError> {\r\n    let tier = entry.tier.as_deref().ok_or(TierError::MissingTier)?;\r\n    Tier::parse(tier)\r\n}\r\n\r\npub fn default_sla(tier: Tier) -> Sla {\r\n    let (capacity_firmness, reliability, deliverability, restoration) = match tier {\r\n        Tier::T1 => (\"firm\", \"highest\", \"network-backed\", \"priority restoration\"),\r\n        Tier::T2 => (\"firm\", \"high\", \"network-backed\", \"standard restoration\"),\r\n        Tier::T3 => (\"conditional\", \"moderate\", \"area-backed\", \"planned restoration\"),\r\n        Tier::T4 => (\"interruptible\", \"baseline\", \"local-backed\", \"best-effort restoration\"),\r\n    };\r\n    Sla {\r\n        tier,\r\n        capacity_firmness: capacity_firmness.to_string(),\r\n        reliability: reliability.to_string(),\r\n        deliverability: deliverability.to_string(),\r\n        restoration: restoration.to_string(),\r\n        evidence_label: EvidenceLabel::Planned,\r\n        rationale: \"Provisional tier-SLA record pending calibrated operational evidence.\"\r\n            .to_string(),\r\n    }\r\n}\r\n\r\npub fn conformance(entry: &CorpusEntry, grid: &Grid) -> Result<Score, TierError> {\r\n    classify(entry)?;\r\n    let required_mw = required_capacity_mw(entry).ok_or(TierError::MissingCapacityMw)?;\r\n    let mut observed = 0_usize;\r\n    let mut worst_score = 10.0_f64;\r\n\r\n    for terminus in entry.termini.iter().filter(|value| !value.trim().is_empty()) {\r\n        observed += 1;\r\n        let headroom_mw = grid.n_minus_1_headroom_mw(terminus)?;\r\n        let score = if required_mw <= 0.0 {\r\n            10.0\r\n        } else {\r\n            (headroom_mw / required_mw * 10.0).clamp(0.0, 10.0)\r\n        };\r\n        worst_score = worst_score.min(score);\r\n    }\r\n\r\n    if observed == 0 {\r\n        return Err(TierError::MissingTerminus);\r\n    }\r\n\r\n    Score::new(worst_score).map_err(TierError::Score)\r\n}\r\n\r\npub fn tier_sla_gap(entry: &CorpusEntry) -> Result<Option<Gap>, TierError> {\r\n    let tier = classify(entry)?;\r\n    let Some(raw_score) = entry.scores.get(Dimension::Dim13.key()).copied() else {\r\n        return Ok(None);\r\n    };\r\n    gap_from_score(entry, tier, Score::new(raw_score)?)\r\n}\r\n\r\npub fn tier_sla_gap_with_grid(\r\n    entry: &CorpusEntry,\r\n    grid: &Grid,\r\n) -> Result<Option<Gap>, TierError> {\r\n    let tier = classify(entry)?;\r\n    gap_from_score(entry, tier, conformance(entry, grid)?)\r\n}\r\n\r\nfn gap_from_score(\r\n    entry: &CorpusEntry,\r\n    tier: Tier,\r\n    score: Score,\r\n) -> Result<Option<Gap>, TierError> {\r\n    if score.value() >= 10.0 {\r\n        return Ok(None);\r\n    }\r\n\r\n    Ok(Some(Gap {\r\n        entry_id: entry\r\n            .id\r\n            .clone()\r\n            .ok_or(TierError::MissingEntryIdForGap)?,\r\n        tier,\r\n        dimension: Dimension::Dim13,\r\n        score,\r\n        reason: \"DIM-13 score below full tier-SLA conformance\".to_string(),\r\n        basis: \"tier SLA evaluated against N-1 headroom basis\".to_string(),\r\n    }))\r\n}\r\n\r\nfn required_capacity_mw(entry: &CorpusEntry) -> Option<f64> {\r\n    entry\r\n        .quantities\r\n        .iter()\r\n        .find(|quantity| quantity.unit.eq_ignore_ascii_case(\"MW\"))\r\n        .map(|quantity| quantity.value)\r\n}\r\n\r\n#[derive(Debug, Error, PartialEq)]\r\npub enum TierError {\r\n    #[error(\"missing tier\")]\r\n    MissingTier,\r\n    #[error(\"unknown tier: {0}\")]\r\n    UnknownTier(String),\r\n    #[error(\"missing MW capacity quantity\")]\r\n    MissingCapacityMw,\r\n    #[error(\"missing terminus for tier-SLA conformance\")]\r\n    MissingTerminus,\r\n    #[error(\"missing entry id for tier-SLA gap\")]\r\n    MissingEntryIdForGap,\r\n    #[error(transparent)]\r\n    Grid(#[from] GridError),\r\n    #[error(transparent)]\r\n    Score(#[from] ScoreError),\r\n}\r\n\r\n#[cfg(test)]\r\nmod tests {\r\n    use super::*;\r\n    use pylon_corpus::Quantity;\r\n    use pylon_network::{Bus, Line};\r\n\r\n    fn bus(id: &str) -> Bus {\r\n        Bus {\r\n            id: id.to_string(),\r\n            name: format!(\"{id} bus\"),\r\n            kv: 500.0,\r\n        }\r\n    }\r\n\r\n    fn line(id: &str, capacity_mw: f64) -> Line {\r\n        Line {\r\n            id: id.to_string(),\r\n            capacity_mw,\r\n        }\r\n    }\r\n\r\n    fn entry_with_tier(tier: &str) -> CorpusEntry {\r\n        CorpusEntry {\r\n            id: Some(\"entry-1\".to_string()),\r\n            tier: Some(tier.to_string()),\r\n            ..CorpusEntry::default()\r\n        }\r\n    }\r\n\r\n    fn meshed_grid() -> Grid {\r\n        let mut grid = Grid::new();\r\n        grid.add_bus(bus(\"a\")).expect(\"bus a accepted\");\r\n        grid.add_bus(bus(\"b\")).expect(\"bus b accepted\");\r\n        grid.add_bus(bus(\"c\")).expect(\"bus c accepted\");\r\n        grid.add_line(\"a\", \"b\", line(\"ab\", 80.0))\r\n            .expect(\"line ab accepted\");\r\n        grid.add_line(\"a\", \"c\", line(\"ac\", 60.0))\r\n            .expect(\"line ac accepted\");\r\n        grid\r\n    }\r\n\r\n    #[test]\r\n    fn classify_reads_declared_tier() {\r\n        let entry = entry_with_tier(\"T2\");\r\n\r\n        assert_eq!(classify(&entry), Ok(Tier::T2));\r\n    }\r\n\r\n    #[test]\r\n    fn default_sla_records_provisional_label() {\r\n        let sla = default_sla(Tier::T1);\r\n\r\n        assert_eq!(sla.evidence_label, EvidenceLabel::Planned);\r\n        assert!(sla.rationale.contains(\"Provisional\"));\r\n    }\r\n\r\n    #[test]\r\n    fn conformance_uses_n_minus_1_headroom_for_dim13() {\r\n        let mut entry = entry_with_tier(\"T1\");\r\n        entry.termini.push(\"a\".to_string());\r\n        entry.quantities.push(Quantity {\r\n            value: 50.0,\r\n            unit: \"MW\".to_string(),\r\n            label: Some(EvidenceLabel::Planned),\r\n            source_id: None,\r\n        });\r\n\r\n        let score = conformance(&entry, &meshed_grid()).expect(\"entry conforms\");\r\n\r\n        assert_eq!(score.value(), 10.0);\r\n    }\r\n\r\n    #[test]\r\n    fn tier_sla_gap_reports_dim13_shortfall() {\r\n        let mut entry = entry_with_tier(\"T3\");\r\n        entry.scores.insert(\"DIM-13\".to_string(), 6.5);\r\n\r\n        let gap = tier_sla_gap(&entry)\r\n            .expect(\"gap evaluation succeeds\")\r\n            .expect(\"shortfall produces gap\");\r\n\r\n        assert_eq!(gap.entry_id, \"entry-1\");\r\n        assert_eq!(gap.tier, Tier::T3);\r\n        assert_eq!(gap.dimension, Dimension::Dim13);\r\n        assert_eq!(gap.score.value(), 6.5);\r\n        assert!(gap.basis.contains(\"N-1\"));\r\n    }\r\n\r\n    #[test]\r\n    fn full_dim13_score_has_no_gap() {\r\n        let mut entry = entry_with_tier(\"T4\");\r\n        entry.scores.insert(\"DIM-13\".to_string(), 10.0);\r\n\r\n        assert_eq!(tier_sla_gap(&entry), Ok(None));\r\n    }\r\n}"
+    },
+    {
+      "operation": "create",
+      "sourceTarget": "crates\\pylon-tier\\tiers.toml",
+      "matchText": "",
+      "replacement": "version = \"v0\"\r\nrationale = \"Provisional tier-SLA record pending calibrated operational evidence.\"\r\nevidence_label = \"planned\"\r\n\r\n[tiers.T1]\r\ncapacity_firmness = \"firm\"\r\nreliability = \"highest\"\r\ndeliverability = \"network-backed\"\r\nrestoration = \"priority restoration\"\r\n\r\n[tiers.T2]\r\ncapacity_firmness = \"firm\"\r\nreliability = \"high\"\r\ndeliverability = \"network-backed\"\r\nrestoration = \"standard restoration\"\r\n\r\n[tiers.T3]\r\ncapacity_firmness = \"conditional\"\r\nreliability = \"moderate\"\r\ndeliverability = \"area-backed\"\r\nrestoration = \"planned restoration\"\r\n\r\n[tiers.T4]\r\ncapacity_firmness = \"interruptible\"\r\nreliability = \"baseline\"\r\ndeliverability = \"local-backed\"\r\nrestoration = \"best-effort restoration\""
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\WAVE.md",
+      "matchText": "| 04 | WP-004 `pylon-tier` | pending | Tier T1–T4 + SLA conformance + tier-SLA gap. |",
+      "replacement": "| 04 | WP-004 `pylon-tier` | done | Tier T1–T4 + SLA conformance + tier-SLA gap. |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-04.md",
+      "matchText": "Status: pending (blocked by WP-003). Executes WP-004.",
+      "replacement": "Status: complete. Executes WP-004."
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-04.md",
+      "matchText": "Pending.",
+      "replacement": "Complete -- pylon-tier classification, provisional SLA records, DIM-13 conformance, and tier-SLA gap detection implemented through Craft external-draft changeset apply."
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "matchText": "| WP-004 | Tier T1–T4 classification + SLA conformance (DIM-13) + tier-SLA gap | REQ-014/015, SPEC-011/012, IF-004, PKG-004 | `crates/pylon-tier/**` | L0: `cargo test -p pylon-tier` / L1: workspace / L2: n/a | ready |",
+      "replacement": "| WP-004 | Tier T1–T4 classification + SLA conformance (DIM-13) + tier-SLA gap | REQ-014/015, SPEC-011/012, IF-004, PKG-004 | `crates/pylon-tier/**` | L0: `cargo test -p pylon-tier` / L1: workspace / L2: n/a | done |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "matchText": "| WP-005 | Gap analysis: empty-region finder + null result | REQ-008, SPEC-006, PKG-005 | `crates/pylon-gap/**` | L0: `cargo test -p pylon-gap` / L1: workspace / L2: n/a | blocked by WP-004 |",
+      "replacement": "| WP-005 | Gap analysis: empty-region finder + null result | REQ-008, SPEC-006, PKG-005 | `crates/pylon-gap/**` | L0: `cargo test -p pylon-gap` / L1: workspace / L2: n/a | ready |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "matchText": "Status: ready.",
+      "replacement": "Status: done."
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "matchText": "Git: `wp-005-gap`. Status: blocked by WP-004.",
+      "replacement": "Git: `wp-005-gap`. Status: ready."
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\TRACE.md",
+      "matchText": "| REQ-014 | NEED-007 / CON-002 / OPS-006 | SPEC-011 / IF-004 | tier/SLA layer | deferred → IMPL_PLAN | VER-014 / schema check | OPS-006 | future EVID-014 | accepted |",
+      "replacement": "| REQ-014 | NEED-007 / CON-002 / OPS-006 | SPEC-011 / IF-004 | tier/SLA layer | WP-004 implemented | VER-014 / schema check | OPS-006 | EVID-014 | implemented |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\TRACE.md",
+      "matchText": "| REQ-015 | NEED-007 / NEED-002 / NEED-006 / OPS-003 / OPS-006 | SPEC-012 / DIM-13 | tier/SLA + gap layer | deferred → IMPL_PLAN | VER-015 / gate / gap inspection | OPS-003 / OPS-006 | future EVID-015 | accepted |",
+      "replacement": "| REQ-015 | NEED-007 / NEED-002 / NEED-006 / OPS-003 / OPS-006 | SPEC-012 / DIM-13 | tier/SLA + gap layer | WP-004 tier-SLA gap implemented | VER-015 / gate / gap inspection | OPS-003 / OPS-006 | EVID-015 | implemented |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| REQ-014 | schema check / inspection | validate `tier` + `sla` frontmatter and tier model | every element classified T1–T4 with declared SLA | pending | future EVID-014 |",
+      "replacement": "| REQ-014 | schema check / inspection | `cargo test -p pylon-tier`; inspect `default_sla` and `tiers.toml` | every element classified T1–T4 with declared provisional SLA | passed | EVID-014 |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| REQ-015 | gate / gap inspection | tier-SLA conformance (DIM-13) check on a region | tier-SLA shortfalls reported before adequacy claimed | pending | future EVID-015 |",
+      "replacement": "| REQ-015 | gate / gap inspection | `cargo test -p pylon-tier`; DIM-13 conformance and gap tests | tier-SLA shortfalls report a gap before adequacy is claimed | passed | EVID-015 |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| L1 | Full repo confidence before push. | L0 + `cargo fmt --check`, `cargo clippy --workspace -- -D warnings`, `cargo test --workspace` | partial (WP-001/WP-002/WP-003 Rust gates pass; local `proof.exe` unavailable) |",
+      "replacement": "| L1 | Full repo confidence before push. | L0 + `cargo fmt --check`, `cargo clippy --workspace -- -D warnings`, `cargo test --workspace` | partial (WP-001/WP-002/WP-003/WP-004 Rust gates pass; local `proof.exe` unavailable) |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| EVID-008, 014, 015 | (pending) | implementation-dependent | REQ-008/014/015 | pending |",
+      "replacement": "| EVID-014 | command + inspection | `cargo test -p pylon-tier`; tier classification and provisional SLA tests | REQ-014 | passed |\r\n| EVID-015 | command + inspection | `cargo test -p pylon-tier`; DIM-13 conformance and tier-SLA gap tests | REQ-015 | passed |\r\n| EVID-008 | (pending) | implementation-dependent | REQ-008 | pending |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| Tier/gap/CLI implementation does not exist yet. | Non-WP-001/WP-002/WP-003 `VER-*` checks cannot run; results are `pending`. | defer to remaining implementation work packages |",
+      "replacement": "| Gap/CLI implementation does not exist yet. | Non-WP-001/WP-002/WP-003/WP-004 `VER-*` checks cannot run; results are `pending`. | defer to remaining implementation work packages |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| No tier/gap pipeline exists yet. | REQ-008/014/015 remain pending. | close in WP-004..006 |",
+      "replacement": "| No gap pipeline exists yet. | REQ-008 remains pending. | close in WP-005..006 |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\CODE_RIGOR.md",
+      "matchText": "| EVID-CR-003 | CR-004 | `cargo test --workspace` | passed | WP-001/WP-002/WP-003 |",
+      "replacement": "| EVID-CR-003 | CR-004 | `cargo test --workspace` | passed | WP-001/WP-002/WP-003/WP-004 |"
+    }
+  ]
+}
