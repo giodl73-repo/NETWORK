@@ -104,3 +104,9 @@ CORPUS -> SCORE -> TIER-SLA -> GAP -> CONCEPT -> REVIEW -> DESIGN
 ## License
 
 MIT. See [`LICENSE`](LICENSE).
+
+## Show someone
+
+Hand a planner or implementer the dual-audience path without a maintainer tour:
+
+- [SHOWCASE.md](SHOWCASE.md) — short Grid 2.0 path (research lab framing only)
