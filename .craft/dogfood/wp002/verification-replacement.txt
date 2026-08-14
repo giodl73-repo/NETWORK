@@ -1,0 +1,1 @@
+| REQ-005 | gate / data inspection | `cargo test -p pylon-corpus`; inspect graph identity gates and corpus hold/reject tests | unidentified graph endpoints reject; missing ids reject; uncited/unlabelled quantities hold | passed | EVID-005 |

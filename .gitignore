@@ -1,6 +1,13 @@
 # Build artifacts
+<<<<<<< HEAD
 **/target/
 **/*.rs.bk
+=======
+/target
+**/*.rs.bk
+Cargo.lock
+
+>>>>>>> origin/preserve/windows-reinstall-20260814
 # OS / editor
 .DS_Store
 Thumbs.db
@@ -12,5 +19,8 @@ Thumbs.db
 
 # PROOF cache
 /.proof/
+<<<<<<< HEAD
 
 /.craft/
+=======
+>>>>>>> origin/preserve/windows-reinstall-20260814

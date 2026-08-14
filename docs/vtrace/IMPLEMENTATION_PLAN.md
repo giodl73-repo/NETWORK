@@ -7,7 +7,11 @@ Repo: PYLON
 Implementation baseline: the accepted left-side VTRACE artifacts. PYLON is
 greenfield; this plan sequences the first buildable slices bottom-up so each work
 package compiles, tests, and is reviewable on its own. Every work package is sized
+<<<<<<< HEAD
 to be run end-to-end by an implementing agent (implementation automation) in one sitting.
+=======
+to be run end-to-end by an implementing agent (CRAFT) in one sitting.
+>>>>>>> origin/preserve/windows-reinstall-20260814
 
 ## Baseline Inputs
 
@@ -115,7 +119,11 @@ CLI's product surface is corpus/score/tier/gap analysis only.
 cargo fmt --check
 cargo clippy --workspace -- -D warnings
 cargo test --workspace
+<<<<<<< HEAD
 proof check .
+=======
+C:/src/target/debug/proof check .
+>>>>>>> origin/preserve/windows-reinstall-20260814
 git diff --check
 ```
 

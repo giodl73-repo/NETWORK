@@ -1,9 +1,17 @@
+<<<<<<< HEAD
 # Pulse 12: WORK_PACKAGES — runnable handoff for implementation automation
+=======
+# Pulse 12: WORK_PACKAGES — runnable handoff for CRAFT
+>>>>>>> origin/preserve/windows-reinstall-20260814
 
 ## Goal
 
 Author `docs/vtrace/WORK_PACKAGES.md`: six runnable, ordered work packages that an
+<<<<<<< HEAD
 implementing agent (implementation automation) can execute end-to-end, and drive to a `.roles` fixed
+=======
+implementing agent (CRAFT) can execute end-to-end, and drive to a `.roles` fixed
+>>>>>>> origin/preserve/windows-reinstall-20260814
 point.
 
 ## Changes
@@ -26,5 +34,9 @@ basis on DIM-13. Fixed point; no change required.
 
 ## Status
 
+<<<<<<< HEAD
 Settled. Left side of the V complete. **WP-001 is ready for implementation automation to build.**
+=======
+Settled. Left side of the V complete. **WP-001 is ready for CRAFT to build.**
+>>>>>>> origin/preserve/windows-reinstall-20260814
 Next: a `pylon-implementation` wave begins with WP-001.

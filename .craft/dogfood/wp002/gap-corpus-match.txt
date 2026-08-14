@@ -1,0 +1,1 @@
+| Corpus/scoring/tier/gap/CLI implementation does not exist yet. | Non-WP-001 `VER-*` checks cannot run; results are `pending`. | defer to remaining implementation work packages |

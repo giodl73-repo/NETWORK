@@ -1,0 +1,12 @@
+{
+  "id": "pylon-wp-006-cli-draft",
+  "title": "WP-006 product CLI draft",
+  "governingWorkPackage": "WP-006",
+  "intent": "Draft the pylon product CLI changeset with corpus, score, tier-sla, and gap artifact commands.",
+  "acceptance": [
+    "Adds crates/pylon-cli as a workspace binary named pylon.",
+    "CLI exposes product subcommands only: corpus, score, tier-sla, gap.",
+    "Commands emit deterministic JSON artifacts from corpus inputs.",
+    "VTRACE and wave artifacts mark WP-006 complete with proof.exe unavailable left honest."
+  ]
+}

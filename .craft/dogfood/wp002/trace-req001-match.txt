@@ -1,0 +1,1 @@
+| REQ-001 | NEED-001 / CON-003 / OPS-001 | SPEC-002 / SPEC-NF-001 | corpus + data layer | deferred → IMPL_PLAN | VER-001 / command review | OPS-001 | future EVID-001 | accepted |

@@ -10,7 +10,11 @@ no safety-of-life, but wrong reliability/SLA claims are harmful if overstated).
 Language/toolchain: Rust 2021, `cargo fmt`, `cargo clippy`, `cargo test`.
 
 These constraints are the pre-code agreement every work package must satisfy.
+<<<<<<< HEAD
 implementation automation (or any implementer) treats them as exit criteria, not aspirations.
+=======
+CRAFT (or any implementer) treats them as exit criteria, not aspirations.
+>>>>>>> origin/preserve/windows-reinstall-20260814
 
 ## Coding Constraints
 

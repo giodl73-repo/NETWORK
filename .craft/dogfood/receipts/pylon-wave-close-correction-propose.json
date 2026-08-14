@@ -1,0 +1,24 @@
+{
+  "receiptTier": "dogfood-changeset-proposal-receipt-d1",
+  "changesetId": "dogfood-changeset-d1-928803c786ef",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "proposalTarget": ".craft\\dogfood\\patches\\pylon-wave-close-correction-proposal.json",
+  "proposalArtifactHash": "sha256:9a5751fd0b1cabf973de43d12d16c08a60e0f04594ad5bfcc52253e4ee9ff5f9",
+  "operationCount": 1,
+  "sourceTargets": [
+    "docs\\vtrace\\VERIFICATION.md"
+  ],
+  "changedFiles": [
+    ".craft\\dogfood\\patches\\pylon-wave-close-correction-proposal.json"
+  ],
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

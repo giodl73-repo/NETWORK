@@ -1,0 +1,171 @@
+{
+  "artifactTier": "dogfood-changeset-proposal-d1",
+  "changesetId": "dogfood-changeset-d1-541fd2fa5b82",
+  "operationCount": 14,
+  "operations": [
+    {
+      "opId": "changeset-op-001",
+      "operation": "replace",
+      "sourceTarget": "Cargo.toml",
+      "baseHash": "sha256:f1463e3cf4729ee8ba86e6fbf396837420380bc80b6c64c2c011943e3e1e9809",
+      "matchHash": "sha256:f44e611695d56c7560fc6087d66dce2537b354302a3f6b9e3b18ac5620161815",
+      "replacementHash": "sha256:e65ee609a12e76ca6605168bbf6baed864883c9072b4e459955343b149cd5d28",
+      "matchText": "members = [\"crates/pylon-network\", \"crates/pylon-corpus\"]\r\n",
+      "replacement": "members = [\"crates/pylon-network\", \"crates/pylon-corpus\", \"crates/pylon-score\"]\r\n",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-002",
+      "operation": "create",
+      "sourceTarget": "crates\\pylon-score\\Cargo.toml",
+      "baseHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacementHash": "sha256:e55204e485e363002cefd5b6380586dce7e78d98125a31350002ea1084ef0b98",
+      "matchText": "",
+      "replacement": "[package]\r\nname = \"pylon-score\"\r\nversion.workspace = true\r\nedition.workspace = true\r\nlicense.workspace = true\r\n\r\n[dependencies]\r\npylon-corpus = { path = \"../pylon-corpus\" }\r\nserde = { version = \"1\", features = [\"derive\"] }\r\nthiserror = \"1\"\r\n",
+      "matchOccurrences": 0
+    },
+    {
+      "opId": "changeset-op-003",
+      "operation": "create",
+      "sourceTarget": "crates\\pylon-score\\src\\lib.rs",
+      "baseHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacementHash": "sha256:b99e321ab3a50b9d2c78baae88d20a9549068c552cdab7719de1680521cfc2e9",
+      "matchText": "",
+      "replacement": "use std::collections::BTreeMap;\r\n\r\nuse pylon_corpus::CorpusEntry;\r\nuse serde::{Deserialize, Serialize};\r\nuse thiserror::Error;\r\n\r\n#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]\r\n#[serde(rename_all = \"kebab-case\")]\r\npub enum Dimension {\r\n    Dim01,\r\n    Dim02,\r\n    Dim03,\r\n    Dim04,\r\n    Dim05,\r\n    Dim06,\r\n    Dim07,\r\n    Dim08,\r\n    Dim09,\r\n    Dim10,\r\n    Dim11,\r\n    Dim12,\r\n    Dim13,\r\n}\r\n\r\nimpl Dimension {\r\n    pub const ALL: [Self; 13] = [\r\n        Self::Dim01,\r\n        Self::Dim02,\r\n        Self::Dim03,\r\n        Self::Dim04,\r\n        Self::Dim05,\r\n        Self::Dim06,\r\n        Self::Dim07,\r\n        Self::Dim08,\r\n        Self::Dim09,\r\n        Self::Dim10,\r\n        Self::Dim11,\r\n        Self::Dim12,\r\n        Self::Dim13,\r\n    ];\r\n\r\n    pub fn key(self) -> &'static str {\r\n        match self {\r\n            Self::Dim01 => \"DIM-01\",\r\n            Self::Dim02 => \"DIM-02\",\r\n            Self::Dim03 => \"DIM-03\",\r\n            Self::Dim04 => \"DIM-04\",\r\n            Self::Dim05 => \"DIM-05\",\r\n            Self::Dim06 => \"DIM-06\",\r\n            Self::Dim07 => \"DIM-07\",\r\n            Self::Dim08 => \"DIM-08\",\r\n            Self::Dim09 => \"DIM-09\",\r\n            Self::Dim10 => \"DIM-10\",\r\n            Self::Dim11 => \"DIM-11\",\r\n            Self::Dim12 => \"DIM-12\",\r\n            Self::Dim13 => \"DIM-13\",\r\n        }\r\n    }\r\n}\r\n\r\n#[derive(Clone, Copy, Debug, PartialEq, PartialOrd, Serialize, Deserialize)]\r\npub struct Score(f64);\r\n\r\nimpl Score {\r\n    pub fn new(value: f64) -> Result<Self, ScoreError> {\r\n        if !(0.0..=10.0).contains(&value) || value.is_nan() {\r\n            return Err(ScoreError::OutOfRange(value));\r\n        }\r\n        Ok(Self(value))\r\n    }\r\n\r\n    pub fn value(self) -> f64 {\r\n        self.0\r\n    }\r\n}\r\n\r\n#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]\r\npub struct Rubric {\r\n    pub version: String,\r\n    pub rationale: String,\r\n    pub weights: BTreeMap<Dimension, f64>,\r\n}\r\n\r\nimpl Rubric {\r\n    pub fn default_v0() -> Self {\r\n        let weights = Dimension::ALL\r\n            .into_iter()\r\n            .map(|dimension| (dimension, 1.0))\r\n            .collect();\r\n        Self {\r\n            version: \"v0\".to_string(),\r\n            rationale: \"Provisional equal-weight rubric; no calibration claim.\".to_string(),\r\n            weights,\r\n        }\r\n    }\r\n\r\n    pub fn weight(&self, dimension: Dimension) -> Option<f64> {\r\n        self.weights.get(&dimension).copied()\r\n    }\r\n}\r\n\r\npub trait DimensionScorer {\r\n    fn score(&self, entry: &CorpusEntry, dimension: Dimension) -> Result<Score, ScoreError>;\r\n}\r\n\r\n#[derive(Clone, Debug, PartialEq)]\r\npub struct StoredScoreScorer {\r\n    fallback: Score,\r\n}\r\n\r\nimpl StoredScoreScorer {\r\n    pub fn new(fallback: Score) -> Self {\r\n        Self { fallback }\r\n    }\r\n}\r\n\r\nimpl Default for StoredScoreScorer {\r\n    fn default() -> Self {\r\n        Self {\r\n            fallback: Score::new(0.0).expect(\"zero is a valid score\"),\r\n        }\r\n    }\r\n}\r\n\r\nimpl DimensionScorer for StoredScoreScorer {\r\n    fn score(&self, entry: &CorpusEntry, dimension: Dimension) -> Result<Score, ScoreError> {\r\n        entry\r\n            .scores\r\n            .get(dimension.key())\r\n            .copied()\r\n            .map_or(Ok(self.fallback), Score::new)\r\n    }\r\n}\r\n\r\n#[derive(Debug, Error, PartialEq)]\r\npub enum ScoreError {\r\n    #[error(\"score must be between 0 and 10 inclusive, got {0}\")]\r\n    OutOfRange(f64),\r\n}\r\n\r\n#[cfg(test)]\r\nmod tests {\r\n    use super::*;\r\n\r\n    #[test]\r\n    fn score_bounds_accept_zero_and_ten() {\r\n        assert_eq!(Score::new(0.0).expect(\"zero valid\").value(), 0.0);\r\n        assert_eq!(Score::new(10.0).expect(\"ten valid\").value(), 10.0);\r\n    }\r\n\r\n    #[test]\r\n    fn score_bounds_reject_out_of_range_and_nan() {\r\n        assert_eq!(Score::new(-0.1), Err(ScoreError::OutOfRange(-0.1)));\r\n        assert_eq!(Score::new(10.1), Err(ScoreError::OutOfRange(10.1)));\r\n        assert!(matches!(Score::new(f64::NAN), Err(ScoreError::OutOfRange(value)) if value.is_nan()));\r\n    }\r\n\r\n    #[test]\r\n    fn default_rubric_v0_has_all_dimensions_and_rationale() {\r\n        let rubric = Rubric::default_v0();\r\n\r\n        assert_eq!(rubric.version, \"v0\");\r\n        assert!(rubric.rationale.contains(\"no calibration claim\"));\r\n        assert_eq!(rubric.weights.len(), 13);\r\n        assert_eq!(rubric.weight(Dimension::Dim13), Some(1.0));\r\n    }\r\n\r\n    #[test]\r\n    fn stored_score_scorer_reads_dimension_key_from_corpus_entry() {\r\n        let mut entry = CorpusEntry::default();\r\n        entry.scores.insert(\"DIM-03\".to_string(), 7.5);\r\n\r\n        let scorer = StoredScoreScorer::default();\r\n\r\n        assert_eq!(\r\n            scorer\r\n                .score(&entry, Dimension::Dim03)\r\n                .expect(\"stored score valid\")\r\n                .value(),\r\n            7.5\r\n        );\r\n        assert_eq!(\r\n            scorer\r\n                .score(&entry, Dimension::Dim04)\r\n                .expect(\"fallback score valid\")\r\n                .value(),\r\n            0.0\r\n        );\r\n    }\r\n\r\n    #[test]\r\n    fn stored_score_scorer_rejects_invalid_entry_score() {\r\n        let mut entry = CorpusEntry::default();\r\n        entry.scores.insert(\"DIM-01\".to_string(), 12.0);\r\n\r\n        let scorer = StoredScoreScorer::default();\r\n\r\n        assert_eq!(\r\n            scorer.score(&entry, Dimension::Dim01),\r\n            Err(ScoreError::OutOfRange(12.0))\r\n        );\r\n    }\r\n}\r\n",
+      "matchOccurrences": 0
+    },
+    {
+      "opId": "changeset-op-004",
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\WAVE.md",
+      "baseHash": "sha256:098a923125323915a0af6e2dfa9bf30f9ad2120c383481819d3b98a8e88600c6",
+      "matchHash": "sha256:442dec420462084f35aa71691d0e3cb019f3cbc82a50a5e18a5caa47df38e624",
+      "replacementHash": "sha256:5ebb46cdb56b92bba13f3efd0f27b8137464e0ef014c7d80e5115877816fa56f",
+      "matchText": "| 03 | WP-003 `pylon-score` | pending | Dimension scoring DIM-01..13 + rubric record. |\r\n",
+      "replacement": "| 03 | WP-003 `pylon-score` | done | Dimension scoring DIM-01..13 + rubric record. |\r\n",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-005",
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-03.md",
+      "baseHash": "sha256:eedb7d2621e9911e6643f822edad628d3d4aa1b1f0de90365b8d24959f4965c1",
+      "matchHash": "sha256:24936ffb57bc9155df656f4ee4de4622499b7781a99f1bc98d8190fca0d32315",
+      "replacementHash": "sha256:cc7e0ae77d29bb19fbe9e048914bc39df9c5a3169ad12b3cda0f6e41e8f3d18e",
+      "matchText": "Status: pending (blocked by WP-002). Executes WP-003.\r\n",
+      "replacement": "Status: complete. Executes WP-003.\r\n",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-006",
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-03.md",
+      "baseHash": "sha256:eedb7d2621e9911e6643f822edad628d3d4aa1b1f0de90365b8d24959f4965c1",
+      "matchHash": "sha256:3fdce3c4de948ea8115f75dfa7750c6087ff91699a1fcd9e006100fe9d58aca6",
+      "replacementHash": "sha256:4ac5e8d32c87c9a09ddd4cbe574b7f0f8537232b992e8edd8169e12f375d436c",
+      "matchText": "Pending.\r\n",
+      "replacement": "Complete — pylon-score dimension enum, bounded score type, default v0 rubric, and scoring trait implemented through Craft changeset apply.\r\n",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-007",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "baseHash": "sha256:2717ab0c3772db404675c38d04226569b6b28c099c4e1372f0b93337598d3875",
+      "matchHash": "sha256:289ae26276b2fe6c898b3715316e36fd5f2b03352f7c713de65c2d84488f6a80",
+      "replacementHash": "sha256:e6686007188cdf3573603435dfbc8be6183c825d5b45ed2d989c3702fa3c82f3",
+      "matchText": "| WP-003 | Dimension scoring DIM-01..13 (0–10) + rubric version record | REQ-006, SPEC-004, IF-003, PKG-003 | `crates/pylon-score/**` | L0: `cargo test -p pylon-score` / L1: workspace / L2: n/a | blocked by WP-002 |\r\n",
+      "replacement": "| WP-003 | Dimension scoring DIM-01..13 (0–10) + rubric version record | REQ-006, SPEC-004, IF-003, PKG-003 | `crates/pylon-score/**` | L0: `cargo test -p pylon-score` / L1: workspace / L2: n/a | done |\r\n",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-008",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "baseHash": "sha256:2717ab0c3772db404675c38d04226569b6b28c099c4e1372f0b93337598d3875",
+      "matchHash": "sha256:fc15ba5345d5e79b39bdcbfbe1cc25f0f515bb55542534e08aace008930ad867",
+      "replacementHash": "sha256:4f689572e6fe733e08cce6bcb02fe0ade0ce89230abf4d20579f5a1ab44937af",
+      "matchText": "`wp-003-score`. Status: blocked by WP-002.\r\n",
+      "replacement": "`wp-003-score`. Status: done.\r\n",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-009",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\TRACE.md",
+      "baseHash": "sha256:7b25371090485597e93a8d652b2ee532038782be04eb77ea619e5c1984dae7ec",
+      "matchHash": "sha256:3812529b790b3c893cf5a1cb6a792bf867a362fac96e447a48f3ccf917dfdf45",
+      "replacementHash": "sha256:f6804fa568f0100610cf0129b68b6994aab81cc02f852279a9113d203aa2a490",
+      "matchText": "| REQ-006 | NEED-002 / NEED-005 / OPS-002 | SPEC-004 / IF-003 | scoring layer | deferred → IMPL_PLAN | VER-006 / calibration record | OPS-002 | future EVID-006 | accepted |\r\n",
+      "replacement": "| REQ-006 | NEED-002 / NEED-005 / OPS-002 | SPEC-004 / IF-003 | scoring layer | WP-003 implemented | VER-006 / calibration record | OPS-002 | EVID-006 | implemented |\r\n",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-010",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:39609e0f062d4e14a737e231886597622dc0ed53725dc81668ac0015fbb8410d",
+      "matchHash": "sha256:25d8a8202b92c11ea9ba0d4ea7f7cddffaa605808f98e729591927ab1054e689",
+      "replacementHash": "sha256:8081266b097644ba3d81a896962d6d604c0dd539cbe11c0cba53659f7aaf32b0",
+      "matchText": "| REQ-006 | calibration record | inspect rubric version + calibration rationale | rubric changes are versioned and justified | pending | future EVID-006 |\r\n",
+      "replacement": "| REQ-006 | calibration record | `cargo test -p pylon-score`; inspect default v0 rubric | rubric version is present; provisional no-calibration rationale recorded | passed | EVID-006 |\r\n",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-011",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:39609e0f062d4e14a737e231886597622dc0ed53725dc81668ac0015fbb8410d",
+      "matchHash": "sha256:7cd692ddcf66f16fe211f31be7e13fdecb6aa3a9d9fc0becf0a0aa393a057e42",
+      "replacementHash": "sha256:d8a772f61462ec0a998a05ce2516a450978d43f0adf543a764b00a496334e545",
+      "matchText": "| EVID-006, 008, 014, 015 | (pending) | implementation-dependent | REQ-006/008/014/015 | pending |\r\n",
+      "replacement": "| EVID-006 | command + inspection | `cargo test -p pylon-score`; score-bounds and default rubric tests | REQ-006 | passed |\r\n| EVID-008, 014, 015 | (pending) | implementation-dependent | REQ-008/014/015 | pending |\r\n",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-012",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:39609e0f062d4e14a737e231886597622dc0ed53725dc81668ac0015fbb8410d",
+      "matchHash": "sha256:e2b776e7aed71480ce5d73634b9d173fec1c1b984f9b7f049c1a603192a6e96f",
+      "replacementHash": "sha256:331eea2d45bd145a4693e9f26c023266bd1c80879865c44d0e987fb8132950a4",
+      "matchText": "| Scoring/tier/gap/CLI implementation does not exist yet. | Non-WP-001/WP-002 `VER-*` checks cannot run; results are `pending`. | defer to remaining implementation work packages |\r\n",
+      "replacement": "| Tier/gap/CLI implementation does not exist yet. | Non-WP-001/WP-002/WP-003 `VER-*` checks cannot run; results are `pending`. | defer to remaining implementation work packages |\r\n",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-013",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:39609e0f062d4e14a737e231886597622dc0ed53725dc81668ac0015fbb8410d",
+      "matchHash": "sha256:dd34e95e50fafbd969700c3eb790195fade570b80f02cb5e51508404fcd73f0b",
+      "replacementHash": "sha256:22cfc9f4aa3c09c8929da57de08bf9dcec5a947d6f6d6bfcf39141997a636855",
+      "matchText": "| No scoring/tier/gap pipeline exists yet. | REQ-006/008/014/015 remain pending. | close in WP-003..006 |\r\n",
+      "replacement": "| No tier/gap pipeline exists yet. | REQ-008/014/015 remain pending. | close in WP-004..006 |\r\n",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-014",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\CODE_RIGOR.md",
+      "baseHash": "sha256:bd773b978e6e0cee4c20c008b8e3143b4015a25b136117507c3e0074eaaa7f0e",
+      "matchHash": "sha256:8c866303405b5277a2d82013bec2205642694016384798a92526e9423d379c88",
+      "replacementHash": "sha256:7fa9e9bf40776d4c40feae0b771d50a1b6e1e0495e4fc9697554544734c27004",
+      "matchText": "| EVID-CR-003 | CR-004 | `cargo test --workspace` | passed | WP-001/WP-002 |\r\n",
+      "replacement": "| EVID-CR-003 | CR-004 | `cargo test --workspace` | passed | WP-001/WP-002/WP-003 |\r\n",
+      "matchOccurrences": 1
+    }
+  ],
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

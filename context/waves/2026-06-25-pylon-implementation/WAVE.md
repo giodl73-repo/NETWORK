@@ -9,7 +9,11 @@ Status: closed with risk accepted on 2026-06-26. See `CLOSE.md`.
 
 ## Thesis
 
+<<<<<<< HEAD
 The left side of the V is settled (`docs/vtrace/`). This wave is the implementation
+=======
+The left side of the V is settled (`docs/vtrace/`). This wave is the dogfood
+>>>>>>> origin/preserve/windows-reinstall-20260814
 build: turn accepted work packages into tested Rust crates, bottom-up, with every
 pulse running the WP verification commands and recording evidence back into the
 VTRACE trace.
@@ -30,5 +34,9 @@ VTRACE trace.
 - Each work package meets its exit criteria and verification commands.
 - Workspace stays green (`cargo fmt --check`, `cargo clippy -D warnings`,
   `cargo test --workspace`) after every pulse.
+<<<<<<< HEAD
 - `proof check .` is rerun when `proof` is available; closeout does not claim a local proof pass.
+=======
+- `proof check .` is rerun when `C:\src\target\debug\proof.exe` is available; closeout does not claim a local proof pass.
+>>>>>>> origin/preserve/windows-reinstall-20260814
 - VTRACE trace/verification rows updated as each WP closes.

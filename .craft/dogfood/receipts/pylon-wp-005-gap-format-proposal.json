@@ -1,0 +1,24 @@
+{
+  "receiptTier": "dogfood-changeset-proposal-receipt-d1",
+  "changesetId": "dogfood-changeset-d1-147caed0e319",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "proposalTarget": ".craft\\dogfood\\patches\\pylon-wp-005-gap-format.json",
+  "proposalArtifactHash": "sha256:357926afd6d0efca5930d0593296434b828f41a09890eed58ab1f7b7c9d54269",
+  "operationCount": 1,
+  "sourceTargets": [
+    "crates\\pylon-gap\\src\\lib.rs"
+  ],
+  "changedFiles": [
+    ".craft\\dogfood\\patches\\pylon-wp-005-gap-format.json"
+  ],
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

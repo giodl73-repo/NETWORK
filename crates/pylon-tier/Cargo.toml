@@ -9,4 +9,8 @@ pylon-corpus = { path = "../pylon-corpus" }
 pylon-network = { path = "../pylon-network" }
 pylon-score = { path = "../pylon-score" }
 serde = { version = "1", features = ["derive"] }
+<<<<<<< HEAD
 thiserror = "1"
+=======
+thiserror = "1"
+>>>>>>> origin/preserve/windows-reinstall-20260814

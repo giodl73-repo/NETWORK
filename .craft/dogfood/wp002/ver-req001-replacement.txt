@@ -1,0 +1,1 @@
+| REQ-001 | inspection / demonstration | `cargo test -p pylon-corpus`; inspect `CorpusEntry::from_markdown` | markdown/frontmatter load path preserves labels | passed | EVID-001 |

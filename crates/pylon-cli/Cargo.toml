@@ -16,4 +16,8 @@ pylon-score = { path = "../pylon-score" }
 pylon-tier = { path = "../pylon-tier" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
+<<<<<<< HEAD
 thiserror = "1"
+=======
+thiserror = "1"
+>>>>>>> origin/preserve/windows-reinstall-20260814

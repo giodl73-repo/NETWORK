@@ -1,0 +1,39 @@
+{
+  "receiptTier": "dogfood-continuation-note-receipt-d1",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "sessionId": "pylon-wp-003-score",
+  "noteKind": "manual-source-edit-continuation",
+  "note": "WP-003 completed through Craft-applied changesets; Rust gates passed; proof.exe unavailable locally.",
+  "recordedUnixMillis": 1782460247483,
+  "progress": {
+    "stepCount": 1,
+    "latestStepLabel": "changeset-apply",
+    "latestStepNote": "Applied WP-003 product changes through Craft chat changeset create/replace operations.",
+    "latestStepEvidence": ".craft\\dogfood\\receipts\\pylon-wp-003-score-step-changeset-apply.json",
+    "latestStepEvidenceItems": [
+      "primary apply receipt: .craft\\dogfood\\receipts\\pylon-wp-003-score-apply.json sourceEditPerformed=true",
+      "format apply receipt: .craft\\dogfood\\receipts\\pylon-wp-003-score-format-apply.json sourceEditPerformed=true"
+    ],
+    "recentSteps": [
+      {
+        "label": "changeset-apply",
+        "note": "Applied WP-003 product changes through Craft chat changeset create/replace operations.",
+        "evidence": ".craft\\dogfood\\receipts\\pylon-wp-003-score-step-changeset-apply.json",
+        "evidenceItems": [
+          "primary apply receipt: .craft\\dogfood\\receipts\\pylon-wp-003-score-apply.json sourceEditPerformed=true",
+          "format apply receipt: .craft\\dogfood\\receipts\\pylon-wp-003-score-format-apply.json sourceEditPerformed=true"
+        ]
+      }
+    ]
+  },
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

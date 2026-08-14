@@ -35,4 +35,8 @@ VER-006 → passed; TRACE REQ-006 → implemented; WP-003 → done; unblock WP-0
 
 ## Status
 
+<<<<<<< HEAD
 Complete — pylon-score dimension enum, bounded score type, default v0 rubric, and scoring trait implemented through implementation automation changeset apply.
+=======
+Complete — pylon-score dimension enum, bounded score type, default v0 rubric, and scoring trait implemented through Craft changeset apply.
+>>>>>>> origin/preserve/windows-reinstall-20260814

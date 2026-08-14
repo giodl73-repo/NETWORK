@@ -1,0 +1,22 @@
+{
+  "changes": [
+    {
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-corpus\\src\\lib.rs",
+      "matchText": "            if quantity.source_id.as_deref().is_none_or(str::is_empty)\r\n                && quantity.label.is_none()\r\n            {\r\n",
+      "replacement": "            if quantity.source_id.as_deref().is_none_or(str::is_empty) && quantity.label.is_none() {\r\n"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-corpus\\src\\lib.rs",
+      "matchText": "        assert!(report\r\n            .issues\r\n            .iter()\r\n            .any(|issue| issue.reason == \"missing stable element id\"));\r\n",
+      "replacement": "        assert!(\r\n            report\r\n                .issues\r\n                .iter()\r\n                .any(|issue| issue.reason == \"missing stable element id\")\r\n        );\r\n"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-corpus\\src\\lib.rs",
+      "matchText": "        assert!(report\r\n            .issues\r\n            .iter()\r\n            .any(|issue| issue.reason.contains(\"lacks source id or evidence label\")));\r\n",
+      "replacement": "        assert!(\r\n            report\r\n                .issues\r\n                .iter()\r\n                .any(|issue| issue.reason.contains(\"lacks source id or evidence label\"))\r\n        );\r\n"
+    }
+  ]
+}

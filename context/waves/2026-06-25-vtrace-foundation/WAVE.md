@@ -10,7 +10,11 @@ baseline.
 
 ## Thesis
 
+<<<<<<< HEAD
 PYLON is the Grid 2.0 implementation build. Doing the V-model left side first means the
+=======
+PYLON is the Grid 2.0 dogfood build. Doing the V-model left side first means the
+>>>>>>> origin/preserve/windows-reinstall-20260814
 implementation is governed by accepted work packages, not invented mid-build.
 The invariant this wave establishes: every downstream PYLON claim can name a
 parent `NEED-*` / `REQ-*` / `SPEC-*` ID.
@@ -47,7 +51,11 @@ parent `NEED-*` / `REQ-*` / `SPEC-*` ID.
 | 09 | INTERFACES | settled | IF-001..006 inventory with compatibility/change-control rules; role-review fixed point. |
 | 10 | CODE_RIGOR | settled | CR-001..008 pre-code constraints (Rust); role-review fixed point. |
 | 11 | IMPLEMENTATION_PLAN | settled | Bottom-up sequence WP-001..006; readiness decision `pass`. |
+<<<<<<< HEAD
 | 12 | WORK_PACKAGES | settled | Six runnable work packages for implementation automation; WP-001 `ready`; left side of the V complete. |
+=======
+| 12 | WORK_PACKAGES | settled | Six runnable work packages for CRAFT; WP-001 `ready`; left side of the V complete. |
+>>>>>>> origin/preserve/windows-reinstall-20260814
 
 ## Success criteria
 

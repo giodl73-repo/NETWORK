@@ -1,0 +1,1 @@
+| REQ-003 | citation audit | run `citation-auditor` lens over corpus + `data/sources.md` | every cited quantity resolves to a registry source or is labelled | pending | future EVID-003 |

@@ -31,7 +31,11 @@ REQ-001/002/003/005 · SPEC-002/003/009 · IF-001/002 · PKG-002 · CR-003/004/0
 
 ```powershell
 cargo test -p pylon-corpus
+<<<<<<< HEAD
 proof check .
+=======
+C:/src/target/debug/proof check .
+>>>>>>> origin/preserve/windows-reinstall-20260814
 ```
 
 ## VTRACE closeout (on completion)
@@ -41,4 +45,8 @@ unblock WP-003.
 
 ## Status
 
+<<<<<<< HEAD
 Complete — pylon-corpus model, schema, source registry, and validation gates implemented through implementation automation changeset apply.
+=======
+Complete — pylon-corpus model, schema, source registry, and validation gates implemented through Craft changeset apply.
+>>>>>>> origin/preserve/windows-reinstall-20260814

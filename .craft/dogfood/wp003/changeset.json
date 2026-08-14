@@ -1,0 +1,88 @@
+{
+  "changes": [
+    {
+      "operation": "replace",
+      "sourceTarget": "Cargo.toml",
+      "matchText": "members = [\"crates/pylon-network\", \"crates/pylon-corpus\"]\r\n",
+      "replacement": "members = [\"crates/pylon-network\", \"crates/pylon-corpus\", \"crates/pylon-score\"]\r\n"
+    },
+    {
+      "operation": "create",
+      "sourceTarget": "crates\\pylon-score\\Cargo.toml",
+      "matchText": "",
+      "replacement": "[package]\r\nname = \"pylon-score\"\r\nversion.workspace = true\r\nedition.workspace = true\r\nlicense.workspace = true\r\n\r\n[dependencies]\r\npylon-corpus = { path = \"../pylon-corpus\" }\r\nserde = { version = \"1\", features = [\"derive\"] }\r\nthiserror = \"1\"\r\n"
+    },
+    {
+      "operation": "create",
+      "sourceTarget": "crates\\pylon-score\\src\\lib.rs",
+      "matchText": "",
+      "replacement": "use std::collections::BTreeMap;\r\n\r\nuse pylon_corpus::CorpusEntry;\r\nuse serde::{Deserialize, Serialize};\r\nuse thiserror::Error;\r\n\r\n#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]\r\n#[serde(rename_all = \"kebab-case\")]\r\npub enum Dimension {\r\n    Dim01,\r\n    Dim02,\r\n    Dim03,\r\n    Dim04,\r\n    Dim05,\r\n    Dim06,\r\n    Dim07,\r\n    Dim08,\r\n    Dim09,\r\n    Dim10,\r\n    Dim11,\r\n    Dim12,\r\n    Dim13,\r\n}\r\n\r\nimpl Dimension {\r\n    pub const ALL: [Self; 13] = [\r\n        Self::Dim01,\r\n        Self::Dim02,\r\n        Self::Dim03,\r\n        Self::Dim04,\r\n        Self::Dim05,\r\n        Self::Dim06,\r\n        Self::Dim07,\r\n        Self::Dim08,\r\n        Self::Dim09,\r\n        Self::Dim10,\r\n        Self::Dim11,\r\n        Self::Dim12,\r\n        Self::Dim13,\r\n    ];\r\n\r\n    pub fn key(self) -> &'static str {\r\n        match self {\r\n            Self::Dim01 => \"DIM-01\",\r\n            Self::Dim02 => \"DIM-02\",\r\n            Self::Dim03 => \"DIM-03\",\r\n            Self::Dim04 => \"DIM-04\",\r\n            Self::Dim05 => \"DIM-05\",\r\n            Self::Dim06 => \"DIM-06\",\r\n            Self::Dim07 => \"DIM-07\",\r\n            Self::Dim08 => \"DIM-08\",\r\n            Self::Dim09 => \"DIM-09\",\r\n            Self::Dim10 => \"DIM-10\",\r\n            Self::Dim11 => \"DIM-11\",\r\n            Self::Dim12 => \"DIM-12\",\r\n            Self::Dim13 => \"DIM-13\",\r\n        }\r\n    }\r\n}\r\n\r\n#[derive(Clone, Copy, Debug, PartialEq, PartialOrd, Serialize, Deserialize)]\r\npub struct Score(f64);\r\n\r\nimpl Score {\r\n    pub fn new(value: f64) -> Result<Self, ScoreError> {\r\n        if !(0.0..=10.0).contains(&value) || value.is_nan() {\r\n            return Err(ScoreError::OutOfRange(value));\r\n        }\r\n        Ok(Self(value))\r\n    }\r\n\r\n    pub fn value(self) -> f64 {\r\n        self.0\r\n    }\r\n}\r\n\r\n#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]\r\npub struct Rubric {\r\n    pub version: String,\r\n    pub rationale: String,\r\n    pub weights: BTreeMap<Dimension, f64>,\r\n}\r\n\r\nimpl Rubric {\r\n    pub fn default_v0() -> Self {\r\n        let weights = Dimension::ALL\r\n            .into_iter()\r\n            .map(|dimension| (dimension, 1.0))\r\n            .collect();\r\n        Self {\r\n            version: \"v0\".to_string(),\r\n            rationale: \"Provisional equal-weight rubric; no calibration claim.\".to_string(),\r\n            weights,\r\n        }\r\n    }\r\n\r\n    pub fn weight(&self, dimension: Dimension) -> Option<f64> {\r\n        self.weights.get(&dimension).copied()\r\n    }\r\n}\r\n\r\npub trait DimensionScorer {\r\n    fn score(&self, entry: &CorpusEntry, dimension: Dimension) -> Result<Score, ScoreError>;\r\n}\r\n\r\n#[derive(Clone, Debug, PartialEq)]\r\npub struct StoredScoreScorer {\r\n    fallback: Score,\r\n}\r\n\r\nimpl StoredScoreScorer {\r\n    pub fn new(fallback: Score) -> Self {\r\n        Self { fallback }\r\n    }\r\n}\r\n\r\nimpl Default for StoredScoreScorer {\r\n    fn default() -> Self {\r\n        Self {\r\n            fallback: Score::new(0.0).expect(\"zero is a valid score\"),\r\n        }\r\n    }\r\n}\r\n\r\nimpl DimensionScorer for StoredScoreScorer {\r\n    fn score(&self, entry: &CorpusEntry, dimension: Dimension) -> Result<Score, ScoreError> {\r\n        entry\r\n            .scores\r\n            .get(dimension.key())\r\n            .copied()\r\n            .map_or(Ok(self.fallback), Score::new)\r\n    }\r\n}\r\n\r\n#[derive(Debug, Error, PartialEq)]\r\npub enum ScoreError {\r\n    #[error(\"score must be between 0 and 10 inclusive, got {0}\")]\r\n    OutOfRange(f64),\r\n}\r\n\r\n#[cfg(test)]\r\nmod tests {\r\n    use super::*;\r\n\r\n    #[test]\r\n    fn score_bounds_accept_zero_and_ten() {\r\n        assert_eq!(Score::new(0.0).expect(\"zero valid\").value(), 0.0);\r\n        assert_eq!(Score::new(10.0).expect(\"ten valid\").value(), 10.0);\r\n    }\r\n\r\n    #[test]\r\n    fn score_bounds_reject_out_of_range_and_nan() {\r\n        assert_eq!(Score::new(-0.1), Err(ScoreError::OutOfRange(-0.1)));\r\n        assert_eq!(Score::new(10.1), Err(ScoreError::OutOfRange(10.1)));\r\n        assert!(matches!(Score::new(f64::NAN), Err(ScoreError::OutOfRange(value)) if value.is_nan()));\r\n    }\r\n\r\n    #[test]\r\n    fn default_rubric_v0_has_all_dimensions_and_rationale() {\r\n        let rubric = Rubric::default_v0();\r\n\r\n        assert_eq!(rubric.version, \"v0\");\r\n        assert!(rubric.rationale.contains(\"no calibration claim\"));\r\n        assert_eq!(rubric.weights.len(), 13);\r\n        assert_eq!(rubric.weight(Dimension::Dim13), Some(1.0));\r\n    }\r\n\r\n    #[test]\r\n    fn stored_score_scorer_reads_dimension_key_from_corpus_entry() {\r\n        let mut entry = CorpusEntry::default();\r\n        entry.scores.insert(\"DIM-03\".to_string(), 7.5);\r\n\r\n        let scorer = StoredScoreScorer::default();\r\n\r\n        assert_eq!(\r\n            scorer\r\n                .score(&entry, Dimension::Dim03)\r\n                .expect(\"stored score valid\")\r\n                .value(),\r\n            7.5\r\n        );\r\n        assert_eq!(\r\n            scorer\r\n                .score(&entry, Dimension::Dim04)\r\n                .expect(\"fallback score valid\")\r\n                .value(),\r\n            0.0\r\n        );\r\n    }\r\n\r\n    #[test]\r\n    fn stored_score_scorer_rejects_invalid_entry_score() {\r\n        let mut entry = CorpusEntry::default();\r\n        entry.scores.insert(\"DIM-01\".to_string(), 12.0);\r\n\r\n        let scorer = StoredScoreScorer::default();\r\n\r\n        assert_eq!(\r\n            scorer.score(&entry, Dimension::Dim01),\r\n            Err(ScoreError::OutOfRange(12.0))\r\n        );\r\n    }\r\n}\r\n"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\WAVE.md",
+      "matchText": "| 03 | WP-003 `pylon-score` | pending | Dimension scoring DIM-01..13 + rubric record. |\r\n",
+      "replacement": "| 03 | WP-003 `pylon-score` | done | Dimension scoring DIM-01..13 + rubric record. |\r\n"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-03.md",
+      "matchText": "Status: pending (blocked by WP-002). Executes WP-003.\r\n",
+      "replacement": "Status: complete. Executes WP-003.\r\n"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-03.md",
+      "matchText": "Pending.\r\n",
+      "replacement": "Complete — pylon-score dimension enum, bounded score type, default v0 rubric, and scoring trait implemented through Craft changeset apply.\r\n"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "matchText": "| WP-003 | Dimension scoring DIM-01..13 (0–10) + rubric version record | REQ-006, SPEC-004, IF-003, PKG-003 | `crates/pylon-score/**` | L0: `cargo test -p pylon-score` / L1: workspace / L2: n/a | blocked by WP-002 |\r\n",
+      "replacement": "| WP-003 | Dimension scoring DIM-01..13 (0–10) + rubric version record | REQ-006, SPEC-004, IF-003, PKG-003 | `crates/pylon-score/**` | L0: `cargo test -p pylon-score` / L1: workspace / L2: n/a | done |\r\n"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "matchText": "`wp-003-score`. Status: blocked by WP-002.\r\n",
+      "replacement": "`wp-003-score`. Status: done.\r\n"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\TRACE.md",
+      "matchText": "| REQ-006 | NEED-002 / NEED-005 / OPS-002 | SPEC-004 / IF-003 | scoring layer | deferred → IMPL_PLAN | VER-006 / calibration record | OPS-002 | future EVID-006 | accepted |\r\n",
+      "replacement": "| REQ-006 | NEED-002 / NEED-005 / OPS-002 | SPEC-004 / IF-003 | scoring layer | WP-003 implemented | VER-006 / calibration record | OPS-002 | EVID-006 | implemented |\r\n"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| REQ-006 | calibration record | inspect rubric version + calibration rationale | rubric changes are versioned and justified | pending | future EVID-006 |\r\n",
+      "replacement": "| REQ-006 | calibration record | `cargo test -p pylon-score`; inspect default v0 rubric | rubric version is present; provisional no-calibration rationale recorded | passed | EVID-006 |\r\n"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| EVID-006, 008, 014, 015 | (pending) | implementation-dependent | REQ-006/008/014/015 | pending |\r\n",
+      "replacement": "| EVID-006 | command + inspection | `cargo test -p pylon-score`; score-bounds and default rubric tests | REQ-006 | passed |\r\n| EVID-008, 014, 015 | (pending) | implementation-dependent | REQ-008/014/015 | pending |\r\n"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| Scoring/tier/gap/CLI implementation does not exist yet. | Non-WP-001/WP-002 `VER-*` checks cannot run; results are `pending`. | defer to remaining implementation work packages |\r\n",
+      "replacement": "| Tier/gap/CLI implementation does not exist yet. | Non-WP-001/WP-002/WP-003 `VER-*` checks cannot run; results are `pending`. | defer to remaining implementation work packages |\r\n"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| No scoring/tier/gap pipeline exists yet. | REQ-006/008/014/015 remain pending. | close in WP-003..006 |\r\n",
+      "replacement": "| No tier/gap pipeline exists yet. | REQ-008/014/015 remain pending. | close in WP-004..006 |\r\n"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\CODE_RIGOR.md",
+      "matchText": "| EVID-CR-003 | CR-004 | `cargo test --workspace` | passed | WP-001/WP-002 |\r\n",
+      "replacement": "| EVID-CR-003 | CR-004 | `cargo test --workspace` | passed | WP-001/WP-002/WP-003 |\r\n"
+    }
+  ]
+}
