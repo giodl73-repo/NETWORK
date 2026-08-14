@@ -1,0 +1,193 @@
+{
+  "artifactTier": "dogfood-changeset-proposal-d1",
+  "changesetId": "dogfood-changeset-d1-10f703ac9cbf",
+  "operationCount": 16,
+  "operations": [
+    {
+      "opId": "changeset-op-001",
+      "operation": "create",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\CLOSE.md",
+      "baseHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacementHash": "sha256:ae0e57dd28bbf3c4430fa11bcb724f7fba2f2b22ce6b168f31641498d4c29e1a",
+      "matchText": "",
+      "replacement": "# PYLON Implementation Wave Close\r\n\r\nDate: 2026-06-26\r\n\r\n## Decision\r\n\r\nClosed with risk accepted.\r\n\r\nThe implementation wave completed WP-001 through WP-006 and produced the first buildable PYLON product slice: graph kernel, corpus model, scoring, tier/SLA conformance, gap analysis, and a product-only CLI.\r\n\r\n## Landed scope\r\n\r\n| WP | Product surface | Merge commit | Status |\r\n|---|---|---|---|\r\n| WP-001 | `pylon-network` graph kernel | pre-close history | done |\r\n| WP-002 | `pylon-corpus` model/schema/sources | pre-close history | done |\r\n| WP-003 | `pylon-score` DIM-01..13 scoring | pre-close history | done |\r\n| WP-004 | `pylon-tier` tier/SLA conformance | `1dfb2ad` | done |\r\n| WP-005 | `pylon-gap` gap/null-result analysis | `11215fe` | done |\r\n| WP-006 | `pylon-cli` corpus/score/tier-sla/gap commands | `e07d21a` | done |\r\n\r\nTRACKER pointer advanced through WP-006 at `ac7002b`.\r\n\r\n## Craft dogfood record\r\n\r\nWP-006 and this closeout used Craft `chat changeset` external-provider draft/check/propose/review/apply receipts. The WP-006 draft receipts record `aiDraftPerformed=true` with `sourceEditPerformed=false`; apply receipts record `sourceEditPerformed=true`. The smoke-test correction was also routed through a second Craft changeset rather than left as unreceipted manual source mutation.\r\n\r\n## Validation at close\r\n\r\n| Gate | Result |\r\n|---|---|\r\n| `cargo fmt --check` | passed |\r\n| `cargo run -p pylon-cli -- --help` | passed |\r\n| `cargo run -p pylon-cli -- corpus --input corpus\\seed.md --output target\\pylon-dogfood\\wp006\\corpus.json` | passed |\r\n| `cargo run -p pylon-cli -- score --input corpus\\seed.md --output target\\pylon-dogfood\\wp006\\score.json` | passed |\r\n| `cargo run -p pylon-cli -- tier-sla --input corpus\\seed.md --output target\\pylon-dogfood\\wp006\\tier-sla.json` | passed |\r\n| `cargo run -p pylon-cli -- gap --input corpus\\seed.md --output target\\pylon-dogfood\\wp006\\gap.json` | passed |\r\n| `cargo clippy --workspace -- -D warnings` | passed |\r\n| `cargo test --workspace` | passed |\r\n| `git diff --check` | passed |\r\n| `C:\\src\\target\\debug\\proof.exe` | blocked: binary unavailable locally |\r\n\r\n## Accepted risks and carry-forward\r\n\r\n| Risk | Carry-forward |\r\n|---|---|\r\n| `proof.exe` unavailable locally at close. | Do not claim doc QA pass until the binary is restored and rerun. |\r\n| Review gate not yet exercised on a real promoted corpus claim. | First corpus-population/calibration wave must run the `.roles` claim review on a concrete claim. |\r\n| Dimension weights and per-tier SLA thresholds remain provisional. | Corpus-calibration wave owns calibration and label tightening. |\r\n| CLI emits deterministic seed artifacts but does not prove real-world adequacy. | Public adequacy claims remain forbidden until corpus evidence + review gate exist. |\r\n\r\n## Result\r\n\r\nThe wave delivered an executable, tested product skeleton and preserved the product/process boundary: PYLON exposes `corpus`, `score`, `tier-sla`, and `gap`; it does not expose VTRACE/process subcommands.",
+      "matchOccurrences": 0
+    },
+    {
+      "opId": "changeset-op-002",
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\WAVE.md",
+      "baseHash": "sha256:ecbe383657685bd3a3675883c6dd64998a9f1e245775392388e52077dda7811c",
+      "matchHash": "sha256:75385b90292561fc50015726d097c5964470e0bee90d6f4a8262ef35636d6fef",
+      "replacementHash": "sha256:6b8ced247735a8fc9067901da90a0b75f42754a4f773f4f194b812713e90a752",
+      "matchText": "Build the PYLON pipeline from the accepted work packages (WP-001..006), one work\r\npackage per pulse, each compiling and testing green before the next starts.",
+      "replacement": "Build the PYLON pipeline from the accepted work packages (WP-001..006), one work\r\npackage per pulse, each compiling and testing green before the next starts.\r\n\r\nStatus: closed with risk accepted on 2026-06-26. See `CLOSE.md`.",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-003",
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\WAVE.md",
+      "baseHash": "sha256:ecbe383657685bd3a3675883c6dd64998a9f1e245775392388e52077dda7811c",
+      "matchHash": "sha256:feefc211a9095008d8450c1e18947b88e1cc64df7af82d5ef2704e314791e99c",
+      "replacementHash": "sha256:7d1da0fd7f88b736c702788c5204358d6f7d3f1e9f0471528d17ec370e551623",
+      "matchText": "- `proof check .` stays clean.",
+      "replacement": "- `proof check .` is rerun when `C:\\src\\target\\debug\\proof.exe` is available; closeout does not claim a local proof pass.",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-004",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\CODE_RIGOR.md",
+      "baseHash": "sha256:b8cdd36e48b9b316d9712ed27621c00e3f331dcb5a264d0809b43aa917632cd8",
+      "matchHash": "sha256:3915b9490ce275bb1155b9241692a10c204e0a5834a6e33e0726a00234c7b83a",
+      "replacementHash": "sha256:c102090a2b32a405b1e1719e730a236f5b518f9f3c4c272340222d13ea03c6f6",
+      "matchText": "| Errors | Each lib crate defines a `thiserror` error enum; `pylon-cli` uses `anyhow`. | Typed library errors (CR-003), ergonomic CLI. |",
+      "replacement": "| Errors | Each lib crate defines a `thiserror` error enum; `pylon-cli` uses `thiserror` plus top-level exit reporting. | Typed library errors (CR-003), ergonomic CLI. |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-005",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\IMPLEMENTATION_PLAN.md",
+      "baseHash": "sha256:bad9782439e1457df16085236bdcc98a333b38f0447c338e428f051be0a40483",
+      "matchHash": "sha256:3789c73cd168394b286debacebe032abb33776a30f004fa8e003fa525307a179",
+      "replacementHash": "sha256:9d85467b4d5cb6dacf10984843dbb028722059150d6dfede44f80ef5baff5669",
+      "matchText": "`proof check .`). Merge/readiness: WP exit criteria met and pulse recorded.",
+      "replacement": "`proof check .` when `proof.exe` is available, or explicit blocked-local disclosure). Merge/readiness: WP exit criteria met and pulse recorded.",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-006",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\IMPLEMENTATION_PLAN.md",
+      "baseHash": "sha256:bad9782439e1457df16085236bdcc98a333b38f0447c338e428f051be0a40483",
+      "matchHash": "sha256:700153cdfcf82fc9b444c81461ffc398b836f2f8f427c7cd50c26326e2d4586d",
+      "replacementHash": "sha256:be548a452dd80ac6d39576afbccfa138cf75b82f98ca822f8bf017b000ba509f",
+      "matchText": "| WP-006 | CLI orchestration | `crates/pylon-cli` | `cargo run -p pylon-cli -- demo`, `cargo test` | evidence/trace rows |",
+      "replacement": "| WP-006 | CLI orchestration | `crates/pylon-cli` | `cargo run -p pylon-cli -- --help`, seed corpus artifact commands, `cargo test` | evidence/trace rows |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-007",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\IMPLEMENTATION_PLAN.md",
+      "baseHash": "sha256:bad9782439e1457df16085236bdcc98a333b38f0447c338e428f051be0a40483",
+      "matchHash": "sha256:ab380a12053155767d84fc322f804051d807b3661255c335bdcfac4f06c9f4fd",
+      "replacementHash": "sha256:8423a283412f1b2ada77e6e60d9086010f00b99b39ea724a700bd91f6cf2158b",
+      "matchText": "| L0 | Fast local sanity | `cargo test -p <crate>`, `proof check .` | commit |",
+      "replacement": "| L0 | Fast local sanity | `cargo test -p <crate>`; `proof check .` when available | commit |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-008",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\IMPLEMENTATION_PLAN.md",
+      "baseHash": "sha256:bad9782439e1457df16085236bdcc98a333b38f0447c338e428f051be0a40483",
+      "matchHash": "sha256:41df5b59439521cc5a3d82912fdc98399e9f4fdf99038ea4d0599d1acd923e27",
+      "replacementHash": "sha256:4dea8ee18c4e781edf80b1106afa2b47ccc882a74e13d754bca6ff22aabec434",
+      "matchText": "| L1 | Full repo confidence | `cargo fmt --check`, `cargo clippy -D warnings`, `cargo test --workspace`, `proof check .` | push |",
+      "replacement": "| L1 | Full repo confidence | `cargo fmt --check`, `cargo clippy -D warnings`, `cargo test --workspace`, plus proof rerun or blocked-local disclosure | push |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-009",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:b01382f5c86ae7a8ec6f777b693d7afa7af76bda92c44a455d6d0d5d58e28e7c",
+      "matchHash": "sha256:03cbd07ab00654dd4b63fc5e49628dd3da292a6f9efa3ce6d9a1738a1ece8aed",
+      "replacementHash": "sha256:67c8e9662a3991d1a2e75254e12f3414281e6b2858b9abfa051f183e86c06f4d",
+      "matchText": "| REQ-DOC-001 | doc QA | `proof check .` | markdown QA clean across repo docs | passed | EVID-DOC-001 |",
+      "replacement": "| REQ-DOC-001 | doc QA | `proof check .` | markdown QA clean across repo docs | blocked_local | EVID-DOC-001 (`proof.exe` unavailable locally at close) |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-010",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:b01382f5c86ae7a8ec6f777b693d7afa7af76bda92c44a455d6d0d5d58e28e7c",
+      "matchHash": "sha256:68a36ca6500a0c4060057a7cfd85e56cb5c233640360748be43ba30afd83b93b",
+      "replacementHash": "sha256:fbf0d4d17a312dd23ea1b5206b9b5397e5f8e99e0c5395e6db5a7237f6d8f04f",
+      "matchText": "# Doc QA (active now)\r\nC:/src/target/debug/proof check .\r\ngit diff --check",
+      "replacement": "# Doc QA\r\nC:/src/target/debug/proof check .  # blocked locally at close: binary unavailable\r\ngit diff --check",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-011",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:b01382f5c86ae7a8ec6f777b693d7afa7af76bda92c44a455d6d0d5d58e28e7c",
+      "matchHash": "sha256:5ec11cc5b2538ba6b3561211c583d206f7c4345ab1980eb7690c0b0aeca6825d",
+      "replacementHash": "sha256:ca6f865adc66ffbbcf62d5e6120722c120cf9713ed0518834bd9dba3203bba99",
+      "matchText": "| L0 | Fast doc/sanity for the active VTRACE stage. | `proof check .`, `git diff --check` | passed |",
+      "replacement": "| L0 | Fast doc/sanity for the active VTRACE stage. | `proof check .`, `git diff --check` | partial (`git diff --check` passed; `proof.exe` unavailable locally) |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-012",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:b01382f5c86ae7a8ec6f777b693d7afa7af76bda92c44a455d6d0d5d58e28e7c",
+      "matchHash": "sha256:54593ad474240f1e873d524d5bbc9ac0fc1423993d1963e888c0e95b0887c105",
+      "replacementHash": "sha256:c02ce4241281c036f57e96fb440606f8f9bc7d76a1c70183d5beaadaddb349db",
+      "matchText": "| EVID-DOC-001 | report | `proof check .` (33 files, 0 errors) | REQ-DOC-001 | passed |",
+      "replacement": "| EVID-DOC-001 | report | `proof check .` | REQ-DOC-001 | blocked_local (`C:\\src\\target\\debug\\proof.exe` unavailable at close) |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-013",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:b01382f5c86ae7a8ec6f777b693d7afa7af76bda92c44a455d6d0d5d58e28e7c",
+      "matchHash": "sha256:9806988b185e0936db7346e2c64f54ecd1edd8b1f190578f74a7b0617707fca0",
+      "replacementHash": "sha256:731fcd5de4b2ba84a15c676c14f3244edffe3b00e5ba7c2b8387003b1b295d76",
+      "matchText": "| Review gate not yet exercised on a real corpus claim. | REQ-009/010/011 are process-verified, not outcome-verified. | accept risk until first corpus entry |",
+      "replacement": "| Review gate not yet exercised on a real corpus claim. | REQ-009/010/011 are process-verified, not outcome-verified. | carry to first corpus-population/calibration wave |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-014",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\TRACE.md",
+      "baseHash": "sha256:a2534ff13a3d89d6a3813994af59dfb503b3014231fecd2d3237d84dca65df1c",
+      "matchHash": "sha256:69f8ebf18a8b539ff9dc739215cc297a03d93207e3431d558e2624c28d233692",
+      "replacementHash": "sha256:f94661626d9c41e182ad99660dc6fdf5295d823959c78c40c9819d9f858d9c10",
+      "matchText": "| Specifications | SPEC-001..012 | `VER-*` / `EVID-*` | planned | Verification IDs defined in `VERIFICATION.md` (next stage); evidence is greenfield-pending. |",
+      "replacement": "| Specifications | SPEC-001..012 | `VER-*` / `EVID-*` | partial | Product implementation evidence exists for WP-001..WP-006; promoted-claim review evidence remains future. |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-015",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\TRACE.md",
+      "baseHash": "sha256:a2534ff13a3d89d6a3813994af59dfb503b3014231fecd2d3237d84dca65df1c",
+      "matchHash": "sha256:7c6167824ca1496e1d53635b8439457343cda5c7c54d0034c8028b1c870c6126",
+      "replacementHash": "sha256:8bc3e3c37f8b33e84ffb129a4d89852e193616dcf979a954d6d6efac85599a18",
+      "matchText": "| Requirements / specs | REQ-* / SPEC-* | `WP-*` | deferred | No work packages yet; implementation planning follows the minimum slice. |",
+      "replacement": "| Requirements / specs | REQ-* / SPEC-* | `WP-*` | implemented | WP-001..WP-006 completed in the implementation wave. |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-016",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\TRACE.md",
+      "baseHash": "sha256:a2534ff13a3d89d6a3813994af59dfb503b3014231fecd2d3237d84dca65df1c",
+      "matchHash": "sha256:aef2261ade558d1d43009ebe84e53cc32770545b6cdee4ff7037d84b1b2bce79",
+      "replacementHash": "sha256:b6b683ddd193b0d77eaab2801dd1d6a66a9d7e0c89717fe22a5df97f6bea5d54",
+      "matchText": "- No `VER-*` evidence exists yet; verification methods are named but unrun. The\r\n  next stage (`VERIFICATION.md`) defines `VER-*`; actual `EVID-*` accrue only\r\n  once implementation work packages run.\r\n- No `WP-*`, `ARCHITECTURE`, `INTERFACES`, or `CODE_RIGOR` artifacts exist; the\r\n  trace marks these `deferred`, not satisfied.",
+      "replacement": "- WP-001..WP-006 product implementation evidence exists; `proof check .` remains\r\n  blocked locally until `C:\\src\\target\\debug\\proof.exe` is available.\r\n- Promoted-claim review evidence for REQ-009/010/011 remains future because no\r\n  real corpus claim has been promoted yet.",
+      "matchOccurrences": 1
+    }
+  ],
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

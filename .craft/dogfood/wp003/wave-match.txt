@@ -1,0 +1,1 @@
+| 03 | WP-003 `pylon-score` | pending | Dimension scoring DIM-01..13 + rubric record. |

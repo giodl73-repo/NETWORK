@@ -1,0 +1,32 @@
+{
+  "aiDraftPerformed": true,
+  "doesNotVerifyDogfood": true,
+  "draftHash": "sha256:8e980271a2eaeb9e0ea74d7183508fc4905f2214b5e1d8a4be4e1cf0755bd139",
+  "intent": "Correct stale PYLON closeout verification command text",
+  "networkCallPerformed": false,
+  "operationCount": 1,
+  "provider": "external-powershell-closeout-correction",
+  "providerArgCount": 5,
+  "providerCallPerformed": true,
+  "providerCommand": "powershell",
+  "providerExitStatus": 0,
+  "providerMode": "external-command",
+  "pulseHash": "sha256:1343128b3e57be35e819ab2d4f222c46675094e66ce76c1865fe6f7c3a12148e",
+  "pulseTarget": ".craft\\dogfood\\wave-close\\draft-pulse.json",
+  "receiptTier": "dogfood-chat-changeset-draft-receipt-d1",
+  "sourceEditPerformed": false,
+  "sourceTargets": [
+    "docs\\vtrace\\VERIFICATION.md"
+  ],
+  "specHash": "sha256:928803c786ef0475994eafe5aa5167502f01b888a395193b74dcb65394f7b8f8",
+  "specTarget": ".craft\\dogfood\\wave-close\\correction-changeset.json",
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon"
+}

@@ -1,0 +1,1 @@
+| REQ-006 | NEED-002 / NEED-005 / OPS-002 | SPEC-004 / IF-003 | scoring layer | WP-003 implemented | VER-006 / calibration record | OPS-002 | EVID-006 | implemented |

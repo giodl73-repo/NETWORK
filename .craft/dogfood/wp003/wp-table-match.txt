@@ -1,0 +1,1 @@
+| WP-003 | Dimension scoring DIM-01..13 (0–10) + rubric version record | REQ-006, SPEC-004, IF-003, PKG-003 | `crates/pylon-score/**` | L0: `cargo test -p pylon-score` / L1: workspace / L2: n/a | blocked by WP-002 |

@@ -1,0 +1,1 @@
+Complete — pylon-score dimension enum, bounded score type, default v0 rubric, and scoring trait implemented through Craft changeset apply.

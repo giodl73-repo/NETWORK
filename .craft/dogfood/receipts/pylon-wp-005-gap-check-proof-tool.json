@@ -1,0 +1,27 @@
+{
+  "receiptTier": "dogfood-native-gate-receipt-d1",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "sessionId": "pylon-wp-005-gap",
+  "checkLabel": "proof-tool",
+  "command": "C:\\src\\target\\debug\\proof.exe --version",
+  "status": "blocked",
+  "passed": false,
+  "note": "proof.exe unavailable locally; not claimed as passed.",
+  "evidence": [
+    "missing: C:\\src\\target\\debug\\proof.exe"
+  ],
+  "workspaceDirty": true,
+  "changedFiles": [],
+  "dirtyNote": "Expected WP-005 product, Craft patch, input, and receipt files are pending commit.",
+  "recordedUnixMillis": 1782478052986,
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

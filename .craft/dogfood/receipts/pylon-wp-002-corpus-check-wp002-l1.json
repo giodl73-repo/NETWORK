@@ -1,0 +1,41 @@
+{
+  "receiptTier": "dogfood-native-gate-receipt-d1",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "sessionId": "pylon-wp-002-corpus",
+  "checkLabel": "wp002-l1",
+  "command": "cargo fmt --check; cargo clippy --workspace -- -D warnings; cargo test --workspace; git diff --check",
+  "status": "passed",
+  "passed": true,
+  "note": "WP-002 code gates passed; proof.exe remained unavailable locally.",
+  "evidence": [
+    "cargo test --workspace: pylon-corpus 3 passed + pylon-network 11 passed",
+    "cargo clippy --workspace -- -D warnings: passed",
+    "git diff --check: passed"
+  ],
+  "workspaceDirty": true,
+  "changedFiles": [
+    "Cargo.toml",
+    "crates/pylon-corpus/Cargo.toml",
+    "crates/pylon-corpus/src/lib.rs",
+    "corpus/SCHEMA.md",
+    "data/sources.md",
+    "docs/vtrace/WORK_PACKAGES.md",
+    "docs/vtrace/TRACE.md",
+    "docs/vtrace/VERIFICATION.md",
+    "docs/vtrace/CODE_RIGOR.md",
+    "context/waves/2026-06-25-pylon-implementation/WAVE.md",
+    "context/waves/2026-06-25-pylon-implementation/pulses/pulse-02.md"
+  ],
+  "dirtyNote": "Expected WP-002 implementation, VTRACE closeout, and Craft receipts.",
+  "recordedUnixMillis": 1782458345201,
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

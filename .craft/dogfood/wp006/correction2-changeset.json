@@ -1,0 +1,22 @@
+{
+  "changes": [
+    {
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-cli\\src\\main.rs",
+      "matchText": "use pylon_score::{Dimension, DimensionScorer, Rubric, Score, StoredScoreScorer};",
+      "replacement": "use pylon_score::{Dimension, DimensionScorer, Rubric, StoredScoreScorer};"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-cli\\src\\main.rs",
+      "matchText": "        let body = fs::read_to_string(&path)?;",
+      "replacement": "        let body = fs::read_to_string(&path)?\r\n            .replace(\"\\r\\n\", \"\\n\")\r\n            .replace('\\r', \"\\n\");"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-cli\\src\\main.rs",
+      "matchText": "        let help = Cli::command().render_long_help().to_string();\r\n\r\n        assert!(help.contains(\"corpus\"));\r\n        assert!(help.contains(\"score\"));\r\n        assert!(help.contains(\"tier-sla\"));\r\n        assert!(help.contains(\"gap\"));\r\n        assert!(!help.contains(\"work-package\"));\r\n        assert!(!help.contains(\"prove\"));\r\n        assert!(!help.contains(\"evidence\"));",
+      "replacement": "        let mut command = Cli::command();\r\n        let help = command.render_long_help().to_string();\r\n        let subcommands = command\r\n            .get_subcommands()\r\n            .map(|subcommand| subcommand.get_name().to_string())\r\n            .collect::<Vec<_>>();\r\n\r\n        assert!(help.contains(\"corpus\"));\r\n        assert!(help.contains(\"score\"));\r\n        assert!(help.contains(\"tier-sla\"));\r\n        assert!(help.contains(\"gap\"));\r\n        assert!(!subcommands.iter().any(|name| name == \"work-package\"));\r\n        assert!(!subcommands.iter().any(|name| name == \"prove\"));\r\n        assert!(!subcommands.iter().any(|name| name == \"evidence\"));"
+    }
+  ]
+}

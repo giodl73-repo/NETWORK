@@ -1,0 +1,2 @@
+| EVID-006 | command + inspection | `cargo test -p pylon-score`; score-bounds and default rubric tests | REQ-006 | passed |
+| EVID-008, 014, 015 | (pending) | implementation-dependent | REQ-008/014/015 | pending |

@@ -1,0 +1,33 @@
+{
+  "receiptTier": "dogfood-changeset-proposal-receipt-d1",
+  "changesetId": "dogfood-changeset-d1-db791b9bb7e3",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "proposalTarget": ".craft\\dogfood\\patches\\pylon-wp-002-corpus-closeout.json",
+  "proposalArtifactHash": "sha256:329b8ca7d75b20761e6268f2883c8d4be3ec0887c11a7c6aaebc74da9bdca65c",
+  "operationCount": 10,
+  "sourceTargets": [
+    "docs\\vtrace\\TRACE.md",
+    "docs\\vtrace\\TRACE.md",
+    "docs\\vtrace\\TRACE.md",
+    "docs\\vtrace\\VERIFICATION.md",
+    "docs\\vtrace\\VERIFICATION.md",
+    "docs\\vtrace\\VERIFICATION.md",
+    "docs\\vtrace\\VERIFICATION.md",
+    "docs\\vtrace\\VERIFICATION.md",
+    "docs\\vtrace\\VERIFICATION.md",
+    "docs\\vtrace\\CODE_RIGOR.md"
+  ],
+  "changedFiles": [
+    ".craft\\dogfood\\patches\\pylon-wp-002-corpus-closeout.json"
+  ],
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

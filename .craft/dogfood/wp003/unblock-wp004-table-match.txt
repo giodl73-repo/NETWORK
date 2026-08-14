@@ -1,0 +1,1 @@
+| WP-004 | Tier T1–T4 classification + SLA conformance (DIM-13) + tier-SLA gap | REQ-014/015, SPEC-011/012, IF-004, PKG-004 | `crates/pylon-tier/**` | L0: `cargo test -p pylon-tier` / L1: workspace / L2: n/a | blocked by WP-003 |

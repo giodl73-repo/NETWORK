@@ -1,0 +1,1 @@
+| REQ-005 | gate / data inspection | inspect graph identity gates; corpus hold/reject remains WP-002 | unidentified graph endpoints reject; corpus source-label gates pending | partial | EVID-005 |

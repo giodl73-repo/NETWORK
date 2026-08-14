@@ -1,0 +1,39 @@
+{
+  "receiptTier": "dogfood-continuation-note-receipt-d1",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "sessionId": "pylon-wp-005-gap",
+  "noteKind": "manual-source-edit-continuation",
+  "note": "WP-005 completed through Craft external AI draft plus Craft changeset apply; Rust gates passed; proof.exe unavailable locally.",
+  "recordedUnixMillis": 1782478053038,
+  "progress": {
+    "stepCount": 1,
+    "latestStepLabel": "external-ai-draft",
+    "latestStepNote": "Craft invoked an external draft provider to generate the WP-005 changeset spec.",
+    "latestStepEvidence": ".craft\\dogfood\\receipts\\pylon-wp-005-gap-step-external-ai-draft.json",
+    "latestStepEvidenceItems": [
+      "draft receipt: .craft\\dogfood\\receipts\\pylon-wp-005-gap-draft.json aiDraftPerformed=true providerCallPerformed=true",
+      "apply receipt: .craft\\dogfood\\receipts\\pylon-wp-005-gap-apply.json sourceEditPerformed=true"
+    ],
+    "recentSteps": [
+      {
+        "label": "external-ai-draft",
+        "note": "Craft invoked an external draft provider to generate the WP-005 changeset spec.",
+        "evidence": ".craft\\dogfood\\receipts\\pylon-wp-005-gap-step-external-ai-draft.json",
+        "evidenceItems": [
+          "draft receipt: .craft\\dogfood\\receipts\\pylon-wp-005-gap-draft.json aiDraftPerformed=true providerCallPerformed=true",
+          "apply receipt: .craft\\dogfood\\receipts\\pylon-wp-005-gap-apply.json sourceEditPerformed=true"
+        ]
+      }
+    ]
+  },
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

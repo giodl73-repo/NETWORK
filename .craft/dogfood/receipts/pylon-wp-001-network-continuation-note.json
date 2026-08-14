@@ -1,0 +1,39 @@
+{
+  "receiptTier": "dogfood-continuation-note-receipt-d1",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "sessionId": "pylon-wp-001-network",
+  "noteKind": "manual-source-edit-continuation",
+  "note": "WP-001 complete: pylon-network graph kernel validated; WP-002 is ready.",
+  "recordedUnixMillis": 1782456438041,
+  "progress": {
+    "stepCount": 1,
+    "latestStepLabel": "implementation",
+    "latestStepNote": "Implemented WP-001 pylon-network graph kernel and VTRACE closeout rows.",
+    "latestStepEvidence": ".craft\\dogfood\\receipts\\pylon-wp-001-network-step-implementation.json",
+    "latestStepEvidenceItems": [
+      "Added Cargo workspace and crates/pylon-network Bus/Line/Grid/GridError API.",
+      "Added 11 unit tests for identity, topology, typed errors, incident capacity, and N-1 headroom."
+    ],
+    "recentSteps": [
+      {
+        "label": "implementation",
+        "note": "Implemented WP-001 pylon-network graph kernel and VTRACE closeout rows.",
+        "evidence": ".craft\\dogfood\\receipts\\pylon-wp-001-network-step-implementation.json",
+        "evidenceItems": [
+          "Added Cargo workspace and crates/pylon-network Bus/Line/Grid/GridError API.",
+          "Added 11 unit tests for identity, topology, typed errors, incident capacity, and N-1 headroom."
+        ]
+      }
+    ]
+  },
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

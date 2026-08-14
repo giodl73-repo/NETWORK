@@ -1,0 +1,50 @@
+{
+  "artifactTier": "dogfood-changeset-proposal-d1",
+  "changesetId": "dogfood-changeset-d1-1231c9a5792b",
+  "operationCount": 3,
+  "operations": [
+    {
+      "opId": "changeset-op-001",
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-corpus\\src\\lib.rs",
+      "baseHash": "sha256:55f80cbaef975d88d1c6576bf220fa8085f9a625fad842fd6d7140a18e28bc16",
+      "matchHash": "sha256:b0992ef238cc3d8a6ed225bbc6573155d44c464ac09d9c117ad9d88bc66993f1",
+      "replacementHash": "sha256:17aee32835cce33fa6092adac957a6beea10d52b1b2d6785ed029efddfb91a1a",
+      "matchText": "            if quantity.source_id.as_deref().is_none_or(str::is_empty)\r\n                && quantity.label.is_none()\r\n            {\r\n",
+      "replacement": "            if quantity.source_id.as_deref().is_none_or(str::is_empty) && quantity.label.is_none() {\r\n",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-002",
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-corpus\\src\\lib.rs",
+      "baseHash": "sha256:55f80cbaef975d88d1c6576bf220fa8085f9a625fad842fd6d7140a18e28bc16",
+      "matchHash": "sha256:0218c40982fe5469a3983c40856052ba92425df35831ea13eaf0783aac67647b",
+      "replacementHash": "sha256:8466ef6e6c8088acdf5d22b20923c495c720031e69f7e81702391a83caa9f4ec",
+      "matchText": "        assert!(report\r\n            .issues\r\n            .iter()\r\n            .any(|issue| issue.reason == \"missing stable element id\"));\r\n",
+      "replacement": "        assert!(\r\n            report\r\n                .issues\r\n                .iter()\r\n                .any(|issue| issue.reason == \"missing stable element id\")\r\n        );\r\n",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-003",
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-corpus\\src\\lib.rs",
+      "baseHash": "sha256:55f80cbaef975d88d1c6576bf220fa8085f9a625fad842fd6d7140a18e28bc16",
+      "matchHash": "sha256:c02ccec1dc370165f6b1a19744323992c111bcec7239620329d4694983ebd2fa",
+      "replacementHash": "sha256:17924554342963885ee54c62fecbabf1cbdb61bfa6a66f4b34b713b419d2a813",
+      "matchText": "        assert!(report\r\n            .issues\r\n            .iter()\r\n            .any(|issue| issue.reason.contains(\"lacks source id or evidence label\")));\r\n",
+      "replacement": "        assert!(\r\n            report\r\n                .issues\r\n                .iter()\r\n                .any(|issue| issue.reason.contains(\"lacks source id or evidence label\"))\r\n        );\r\n",
+      "matchOccurrences": 1
+    }
+  ],
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

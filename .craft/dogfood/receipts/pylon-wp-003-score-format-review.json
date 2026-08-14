@@ -1,0 +1,34 @@
+{
+  "receiptTier": "dogfood-chat-changeset-review-receipt-d2",
+  "changesetId": "dogfood-changeset-d1-4256af31b2f7",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "proposalTarget": ".craft\\dogfood\\patches\\pylon-wp-003-score-format.json",
+  "proposalArtifactHash": "sha256:d3fda3dd449d725d70184c304c2e38b66dd9b70d5a203146a63e3f634b5d03f9",
+  "operationCount": 1,
+  "sourceTargets": [
+    "crates\\pylon-score\\src\\lib.rs"
+  ],
+  "operations": [
+    {
+      "opId": "changeset-op-001",
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-score\\src\\lib.rs",
+      "baseHash": "sha256:b99e321ab3a50b9d2c78baae88d20a9549068c552cdab7719de1680521cfc2e9",
+      "matchHash": "sha256:d4c3489e5ebc0e2d970a8445d88c78839e37dcbb032fbad1c1719953437855d5",
+      "replacementHash": "sha256:2cc481eeb4f3411c7ffa1246149a7b8063310fe9ae61ff8750b77be741c176a3",
+      "matchOccurrences": 1
+    }
+  ],
+  "applyCommand": "craft chat changeset apply --workspace-root C:\\src\\TRACKER\\repos\\applied-systems\\pylon --changeset .craft\\dogfood\\patches\\pylon-wp-003-score-format.json --review-receipt .craft\\dogfood\\receipts\\pylon-wp-003-score-format-review.json --operator-approved",
+  "requiresOperatorApproval": true,
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

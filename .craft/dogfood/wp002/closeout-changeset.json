@@ -1,0 +1,64 @@
+{
+  "changes": [
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\TRACE.md",
+      "matchText": "| REQ-001 | NEED-001 / CON-003 / OPS-001 | SPEC-002 / SPEC-NF-001 | corpus + data layer | deferred → IMPL_PLAN | VER-001 / command review | OPS-001 | future EVID-001 | accepted |\r\n",
+      "replacement": "| REQ-001 | NEED-001 / CON-003 / OPS-001 | SPEC-002 / SPEC-NF-001 | corpus + data layer | WP-002 implemented | VER-001 / command review | OPS-001 | EVID-001 | implemented |\r\n"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\TRACE.md",
+      "matchText": "| REQ-002 | NEED-002 / NEED-003 / CON-001 / CON-004 / OPS-001 / OPS-004 | SPEC-003 | corpus + data layer | deferred → IMPL_PLAN | VER-002 / artifact inspection | OPS-001 / OPS-004 | future EVID-002 | accepted |\r\n",
+      "replacement": "| REQ-002 | NEED-002 / NEED-003 / CON-001 / CON-004 / OPS-001 / OPS-004 | SPEC-003 | corpus + data layer | WP-002 implemented | VER-002 / artifact inspection | OPS-001 / OPS-004 | EVID-002 | implemented |\r\n"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\TRACE.md",
+      "matchText": "| REQ-003 | NEED-001 / CON-003 / CON-004 / OPS-001 | SPEC-009 | `data/sources.md` registry | deferred → IMPL_PLAN | VER-003 / citation audit | OPS-001 | future EVID-003 | accepted |\r\n",
+      "replacement": "| REQ-003 | NEED-001 / CON-003 / CON-004 / OPS-001 | SPEC-009 | `data/sources.md` registry | WP-002 implemented | VER-003 / citation audit | OPS-001 | EVID-003 | implemented |\r\n"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| REQ-001 | inspection / demonstration | inspect corpus regeneration commands once built | a documented regeneration path with labels preserved | pending | future EVID-001 |\r\n",
+      "replacement": "| REQ-001 | inspection / demonstration | `cargo test -p pylon-corpus`; inspect `CorpusEntry::from_markdown` | markdown/frontmatter load path preserves labels | passed | EVID-001 |\r\n"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| REQ-002 | inspection / review | inspect evidence labels on corpus quantities | every material quantity carries an evidence label | pending | future EVID-002 |\r\n",
+      "replacement": "| REQ-002 | inspection / review | `cargo test -p pylon-corpus`; label-preservation test | material quantities preserve evidence labels | passed | EVID-002 |\r\n"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| REQ-003 | citation audit | run `citation-auditor` lens over corpus + `data/sources.md` | every cited quantity resolves to a registry source or is labelled | pending | future EVID-003 |\r\n",
+      "replacement": "| REQ-003 | citation audit | inspect `data/sources.md` registry + corpus validation rule | source registry format exists; uncited/unlabelled quantities hold | passed | EVID-003 |\r\n"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| EVID-001..003, 006, 008, 014, 015 | (pending) | implementation-dependent | REQ-001..003/006/008/014/015 | pending |\r\n",
+      "replacement": "| EVID-001 | command + inspection | `cargo test -p pylon-corpus`; `CorpusEntry::from_markdown` label-preservation test | REQ-001 | passed |\r\n| EVID-002 | command + inspection | `cargo test -p pylon-corpus`; `EvidenceLabel` and quantity tests | REQ-002 | passed |\r\n| EVID-003 | command + inspection | `data/sources.md`; uncited/unlabelled quantity hold test | REQ-003 | passed |\r\n| EVID-006, 008, 014, 015 | (pending) | implementation-dependent | REQ-006/008/014/015 | pending |\r\n"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| Corpus/scoring/tier/gap/CLI implementation does not exist yet. | Non-WP-001 `VER-*` checks cannot run; results are `pending`. | defer to remaining implementation work packages |\r\n",
+      "replacement": "| Scoring/tier/gap/CLI implementation does not exist yet. | Non-WP-001/WP-002 `VER-*` checks cannot run; results are `pending`. | defer to remaining implementation work packages |\r\n"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| No corpus exists yet. | REQ-005 is only partially verified by graph identity gates. | close remaining source-label hold/reject behavior in WP-002 |\r\n",
+      "replacement": "| No scoring/tier/gap pipeline exists yet. | REQ-006/008/014/015 remain pending. | close in WP-003..006 |\r\n"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\CODE_RIGOR.md",
+      "matchText": "| EVID-CR-003 | CR-004 | `cargo test --workspace` | passed | WP-001 |\r\n",
+      "replacement": "| EVID-CR-003 | CR-004 | `cargo test --workspace` | passed | WP-001/WP-002 |\r\n"
+    }
+  ]
+}
