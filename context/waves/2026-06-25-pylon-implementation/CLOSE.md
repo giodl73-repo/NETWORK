@@ -21,15 +21,9 @@ The implementation wave completed WP-001 through WP-006 and produced the first b
 
 TRACKER pointer advanced through WP-006 at `ac7002b`.
 
-<<<<<<< HEAD
 ## implementation automation implementation record
 
 WP-006 and this closeout used implementation automation `chat changeset` external-provider draft/check/propose/review/apply receipts. The WP-006 draft receipts record `aiDraftPerformed=true` with `sourceEditPerformed=false`; apply receipts record `sourceEditPerformed=true`. The smoke-test correction was also routed through a second implementation automation changeset rather than left as unreceipted manual source mutation.
-=======
-## Craft dogfood record
-
-WP-006 and this closeout used Craft `chat changeset` external-provider draft/check/propose/review/apply receipts. The WP-006 draft receipts record `aiDraftPerformed=true` with `sourceEditPerformed=false`; apply receipts record `sourceEditPerformed=true`. The smoke-test correction was also routed through a second Craft changeset rather than left as unreceipted manual source mutation.
->>>>>>> origin/preserve/windows-reinstall-20260814
 
 ## Validation at close
 
@@ -37,7 +31,6 @@ WP-006 and this closeout used Craft `chat changeset` external-provider draft/che
 |---|---|
 | `cargo fmt --check` | passed |
 | `cargo run -p pylon-cli -- --help` | passed |
-<<<<<<< HEAD
 | `cargo run -p pylon-cli -- corpus --input corpus\seed.md --output target\pylon-implementation\wp006\corpus.json` | passed |
 | `cargo run -p pylon-cli -- score --input corpus\seed.md --output target\pylon-implementation\wp006\score.json` | passed |
 | `cargo run -p pylon-cli -- tier-sla --input corpus\seed.md --output target\pylon-implementation\wp006\tier-sla.json` | passed |
@@ -46,16 +39,6 @@ WP-006 and this closeout used Craft `chat changeset` external-provider draft/che
 | `cargo test --workspace` | passed |
 | `git diff --check` | passed |
 | `proof` | blocked: binary unavailable locally |
-=======
-| `cargo run -p pylon-cli -- corpus --input corpus\seed.md --output target\pylon-dogfood\wp006\corpus.json` | passed |
-| `cargo run -p pylon-cli -- score --input corpus\seed.md --output target\pylon-dogfood\wp006\score.json` | passed |
-| `cargo run -p pylon-cli -- tier-sla --input corpus\seed.md --output target\pylon-dogfood\wp006\tier-sla.json` | passed |
-| `cargo run -p pylon-cli -- gap --input corpus\seed.md --output target\pylon-dogfood\wp006\gap.json` | passed |
-| `cargo clippy --workspace -- -D warnings` | passed |
-| `cargo test --workspace` | passed |
-| `git diff --check` | passed |
-| `C:\src\target\debug\proof.exe` | blocked: binary unavailable locally |
->>>>>>> origin/preserve/windows-reinstall-20260814
 
 ## Accepted risks and carry-forward
 
@@ -68,8 +51,4 @@ WP-006 and this closeout used Craft `chat changeset` external-provider draft/che
 
 ## Result
 
-<<<<<<< HEAD
 The wave delivered an executable, tested product skeleton and preserved the product/process boundary: PYLON exposes `corpus`, `score`, `tier-sla`, and `gap`; it does not expose VTRACE/process subcommands.
-=======
-The wave delivered an executable, tested product skeleton and preserved the product/process boundary: PYLON exposes `corpus`, `score`, `tier-sla`, and `gap`; it does not expose VTRACE/process subcommands.
->>>>>>> origin/preserve/windows-reinstall-20260814

@@ -34,8 +34,4 @@ VER-008 → passed; TRACE REQ-008 → implemented; WP-005 → done; unblock WP-0
 
 ## Status
 
-<<<<<<< HEAD
 Complete -- pylon-gap empty/under-served region detection, tier-SLA gap integration, and labelled null-result path implemented through implementation automation external-draft changeset apply.
-=======
-Complete -- pylon-gap empty/under-served region detection, tier-SLA gap integration, and labelled null-result path implemented through Craft external-draft changeset apply.
->>>>>>> origin/preserve/windows-reinstall-20260814

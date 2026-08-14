@@ -3,11 +3,7 @@
 ## Scope
 
 Repo: PYLON. Six implementation work packages that build the pipeline bottom-up.
-<<<<<<< HEAD
 Each is sized for an implementing agent (implementation automation) to run end-to-end: pick the lowest
-=======
-Each is sized for an implementing agent (CRAFT) to run end-to-end: pick the lowest
->>>>>>> origin/preserve/windows-reinstall-20260814
 unblocked WP, satisfy entry criteria, implement only the named surfaces, run the
 verification commands, meet exit criteria, record the pulse, commit.
 
@@ -122,11 +118,7 @@ Verification:
 
 ```powershell
 cargo test -p pylon-corpus
-<<<<<<< HEAD
 proof check .
-=======
-C:/src/target/debug/proof check .
->>>>>>> origin/preserve/windows-reinstall-20260814
 ```
 
 Boundary: PKG-002; may depend on PKG-001 types only. Git: branch `wp-002-corpus`.

@@ -36,11 +36,7 @@ records only actual results.
 
 ```powershell
 # Doc QA
-<<<<<<< HEAD
 proof check .  # blocked locally at close: binary unavailable
-=======
-C:/src/target/debug/proof check .  # blocked locally at close: binary unavailable
->>>>>>> origin/preserve/windows-reinstall-20260814
 git diff --check
 
 # Implementation levels
@@ -62,11 +58,7 @@ cargo test --workspace
 
 | Evidence ID | Type | Path / Command | Covers | Result |
 |---|---|---|---|---|
-<<<<<<< HEAD
 | EVID-DOC-001 | report | `proof check .` | REQ-DOC-001 | blocked_local (`proof` unavailable at close) |
-=======
-| EVID-DOC-001 | report | `proof check .` | REQ-DOC-001 | blocked_local (`C:\src\target\debug\proof.exe` unavailable at close) |
->>>>>>> origin/preserve/windows-reinstall-20260814
 | EVID-012 | command | `git status --short` (standalone child repo) | REQ-012 | passed |
 | EVID-013 | review | `context/waves/2026-06-25-vtrace-foundation/` ledger + pulses | REQ-013 | passed |
 | EVID-009..011 | review | `.roles/` panel present and applied in stage reviews | REQ-009/010/011 | pass_with_risk |

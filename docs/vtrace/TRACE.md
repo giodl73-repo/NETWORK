@@ -57,11 +57,7 @@ exposes those gaps honestly rather than implying built surfaces exist.
 ## Honest Gaps (no faked evidence)
 
 - WP-001..WP-006 product implementation evidence exists; `proof check .` remains
-<<<<<<< HEAD
   blocked locally until `proof` is available.
-=======
-  blocked locally until `C:\src\target\debug\proof.exe` is available.
->>>>>>> origin/preserve/windows-reinstall-20260814
 - Promoted-claim review evidence for REQ-009/010/011 remains future because no
   real corpus claim has been promoted yet.
 - SLA thresholds and dimension weights are provisional; the trace does not claim

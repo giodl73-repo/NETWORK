@@ -24,8 +24,4 @@ restoration = "planned restoration"
 capacity_firmness = "interruptible"
 reliability = "baseline"
 deliverability = "local-backed"
-<<<<<<< HEAD
 restoration = "best-effort restoration"
-=======
-restoration = "best-effort restoration"
->>>>>>> origin/preserve/windows-reinstall-20260814

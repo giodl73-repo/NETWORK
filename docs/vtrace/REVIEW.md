@@ -69,11 +69,7 @@ No open critical or major findings.
 ## Validation Commands
 
 ```powershell
-<<<<<<< HEAD
 proof check .
-=======
-C:/src/target/debug/proof check .
->>>>>>> origin/preserve/windows-reinstall-20260814
 git diff --check
 ```
 

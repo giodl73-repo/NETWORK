@@ -29,11 +29,7 @@ REQ-001 · IF-006 · PKG-006 · CR-003/006/008.
 ```powershell
 cargo run -p pylon-cli -- --help
 cargo test --workspace
-<<<<<<< HEAD
 proof check .
-=======
-C:/src/target/debug/proof check .
->>>>>>> origin/preserve/windows-reinstall-20260814
 ```
 
 ## VTRACE closeout (on completion)
@@ -43,8 +39,4 @@ end-to-end. L2 readiness review on the seed corpus.
 
 ## Status
 
-<<<<<<< HEAD
 Complete -- pylon CLI product subcommands corpus/score/tier-sla/gap, deterministic artifact writing, and seed-corpus end-to-end path implemented through implementation automation external-draft changeset apply.
-=======
-Complete -- pylon CLI product subcommands corpus/score/tier-sla/gap, deterministic artifact writing, and seed-corpus end-to-end path implemented through Craft external-draft changeset apply.
->>>>>>> origin/preserve/windows-reinstall-20260814

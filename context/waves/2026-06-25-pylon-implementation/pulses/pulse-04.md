@@ -38,8 +38,4 @@ WP-005.
 
 ## Status
 
-<<<<<<< HEAD
 Complete -- pylon-tier classification, provisional SLA records, DIM-13 conformance, and tier-SLA gap detection implemented through implementation automation external-draft changeset apply.
-=======
-Complete -- pylon-tier classification, provisional SLA records, DIM-13 conformance, and tier-SLA gap detection implemented through Craft external-draft changeset apply.
->>>>>>> origin/preserve/windows-reinstall-20260814
