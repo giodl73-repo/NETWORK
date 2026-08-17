@@ -43,6 +43,16 @@ BASIN is public and open to use as a reference model for water-system evidence
 discipline. To scope the first public run or contribute source surfaces, start
 with [`docs/adoption/README.md`](docs/adoption/README.md).
 
+### Reuse boundary
+
+BASIN is intentionally a domain-specific reference implementation, not a
+shared portfolio library. Infrastructure 2.0 repositories share an
+evidence-first method and crate topology, but BASIN's hydrology, rights,
+demand, and conveyance types belong here. Reuse the method by comparison, not
+through cross-repository crate dependencies. Extract a shared contract only
+when a named downstream adopter needs the same stable type or schema in at
+least two domains.
+
 ## Why this matters
 
 A system can have water on paper and still fail during drought, peak demand,
