@@ -42,6 +42,23 @@ PYLON is public and open to use as a reference model for transmission-network
 evidence discipline. To scope the first public run or contribute source
 surfaces, start with [`docs/adoption/README.md`](docs/adoption/README.md).
 
+### Reuse boundary
+
+PYLON is currently a specialist transmission-analysis product, not a supported
+cross-repository library. Its evidence taxonomy, DIM-01..13 scoring, service
+tiers, gap policy, and CLI remain product-local. The `pylon-network` crate is
+also pre-release: no portfolio repository declares a PYLON dependency or owns
+compatibility tests for its graph types.
+
+The Infrastructure 2.0 family shares an evidence-first method, not a supported
+PYLON dependency. GAUGE and BASIN adapted early scoring implementation, but
+neither pins a PYLON crate or owns compatibility proof; copied source is not a
+stable provider contract. Family roadmaps, copied fixtures, and the draft
+first-public-run intake are likewise not adoption records. A direct reuse
+posture requires a named downstream consumer, a bounded versioned contract, and
+consumer-owned compatibility proof. Until then, each domain owns its semantics
+and any adapted implementation.
+
 ## Why this matters
 
 Queue size, renewable potential, and a line on a map do not prove deliverability
