@@ -17,10 +17,12 @@ independent rail and aviation review without absorbing their policy or authority
 | 01 | Mission baseline | settled | Users, needs, constraints, non-goals, validation scenarios, and input-revision repair bond reached role-review fixed point. |
 | 02 | CONOPS | settled | Rail, aviation, disruption, replay, neutrality-control, and negative-result workflows reached role-review fixed point. |
 | 03 | Requirements | settled | Twenty-eight target requirements with parent links, owners, priorities, and verification methods reached role-review fixed point. |
-| 04 | Specification baseline | pending | Control target behavior and explicit unknowns for the greenfield repo. |
-| 05 | Architecture and interfaces | pending | Proceed one artifact per pulse; allocate consumer and solver boundaries. |
-| 06 | Design and code rigor | pending | Set algorithms, invariants, Rust constraints, and rejected alternatives. |
-| 07 | Pre-code proof plan | pending | Define implementation planning, work packages, verification, validation, trace, and review one artifact at a time. |
+| 04 | Specification baseline | reopened | The original twenty target specs remain valid in scope, but service-success research exposed a material upstream gap. |
+| 05 | Service-success research gate | complete | Twenty sources support configurable temporal profiles, accessibility, network-form comparison, resilience, and explicit route-value tradeoffs; Architecture is blocked. |
+| 06 | Upstream service-success amendment | pending | Amend one VTRACE artifact at a time and repeat applicable role fixed points. |
+| 07 | Architecture and interfaces | blocked | Allocate consumer and solver boundaries only after the amendment closes `GAP-SVC-001` through `GAP-SVC-005`. |
+| 08 | Design and code rigor | pending | Set algorithms, invariants, Rust constraints, and rejected alternatives. |
+| 09 | Pre-code proof plan | pending | Define implementation planning, work packages, verification, validation, trace, and review one artifact at a time. |
 
 ## Success criteria
 
@@ -48,4 +50,5 @@ Mission semantics and its `pass_with_risk` fixed point are unchanged.
 |---|---|---|---|---|---|---|---|---|
 | MISSION | `docs/vtrace/MISSION.md` | settled | greenfield | current local `main` HEAD; exact SHA belongs in TRACKER | all eight SWITCHYARD roles | One major disruption-staleness finding resolved with `CON-010`; domain details deferred to named later stages. | `pass_with_risk` for Mission only | CONOPS settled separately; Requirements remains unopened. |
 | CONOPS | `docs/vtrace/CONOPS.md` | settled | `b6b7333c631bd2448fb2b67df9650633b675b1bd` | `e9e33cdf86d284e526a4a1401f817d8e4793b045`; merged to `main` by `4c10a925f0bf8b6d8c37d4a14943ea03f4a81a5c` | all eight SWITCHYARD roles | Standard-depth review: 0 P1, 8 P2 fixed in artifact, 16 P3 resolved or assigned to named later stages. | `pass_with_risk` for CONOPS only | Requirements settled separately; Specification Baseline remains unopened. |
-| REQUIREMENTS | `docs/vtrace/REQUIREMENTS.md` | settled | `4c10a925f0bf8b6d8c37d4a14943ea03f4a81a5c` | settled child commit; exact SHA belongs in TRACKER | all eight SWITCHYARD roles | Standard-depth review: 0 P1, 8 P2 fixed in artifact, 16 P3 resolved or assigned to named later stages. | `pass_with_risk` for Requirements only | Specification Baseline is next but remains unopened. |
+| REQUIREMENTS | `docs/vtrace/REQUIREMENTS.md` | settled | `4c10a925f0bf8b6d8c37d4a14943ea03f4a81a5c` | `cae87ebf7462935a041732dc2f0175db1e5d9692`; merged to `main` by `ac5ca6172a0ae7683af4422c0bf54978e8a3be2a` | all eight SWITCHYARD roles | Standard-depth review: 0 P1, 8 P2 fixed in artifact, 16 P3 resolved or assigned to named later stages. | `pass_with_risk` for Requirements only | Specification Baseline settled separately; Architecture remains unopened. |
+| SPECIFICATION_BASELINE | `docs/vtrace/SPECIFICATION_BASELINE.md` | reopened and blocked | `ac5ca6172a0ae7683af4422c0bf54978e8a3be2a` | draft PR branch; exact SHA after amendment | earlier review covered the original scope; repeat after upstream amendment | Original review: 0 P1, 8 P2 fixed, 16 P3 resolved/deferred. Research later exposed `GAP-SVC-001` through `GAP-SVC-005`. | `blocked` pending upstream service-success amendment | Reopen Mission/CONOPS/Requirements one artifact at a time; Architecture remains unopened. |
