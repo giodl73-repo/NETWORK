@@ -49,10 +49,13 @@ negative paths, authority handoffs, 43 testable requirements, and 31 controlled
 target specifications. All five service-success gaps are closed at the semantic
 baseline. A major-systems survey now covers representative rail, transit,
 airline, airport-resource, and network-flow platforms plus the Patrick
-Winston/Ascent history and converts their lessons into eight Architecture entry
-conditions. `ARCHITECTURE` is next but remains unopened. No code is authorized
-until the left-side design and right-side verification/validation plans reach a
-recorded pre-code review decision.
+Winston/Ascent history and converted their lessons into eight Architecture
+entry conditions. `ARCHITECTURE` now allocates all 31 target specifications
+across neutral, adapter, evaluation-capability, evidence, custody, harness, and
+authority boundaries and has reached an eight-role fixed point. `INTERFACES` is
+next but remains unopened. No code is authorized until the left-side design and
+right-side verification/validation plans reach a recorded pre-code review
+decision.
 
 ## Validation
 
