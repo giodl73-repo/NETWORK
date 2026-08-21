@@ -4,7 +4,8 @@
 
 Repo: SWITCHYARD
 
-Interface status: accepted target semantic contracts; no implementation exists.
+Interface status: accepted target semantic contracts. WP-001 exact admission is
+implemented at L1; no WP-002 checker/result interface implementation exists.
 
 This artifact defines the information obligations, cardinality, state
 distinctions, compatibility rules, and failure behavior at SWITCHYARD's
@@ -122,7 +123,7 @@ owner and revision.
 | Strength | Interface meaning |
 |---|---|
 | declared premise | Supplied input, not independently established by SWITCHYARD. |
-| checked candidate | Candidate checked against the exact declared hard-constraint basis under the recorded checker posture. |
+| checked candidate | Candidate checked against the exact declared hard-constraint basis under the recorded checker posture, with satisfaction or established candidate-local violations recorded without a model-infeasibility implication. |
 | established scoped result | Feasibility, infeasibility, bounded-null, bound, or other claim established only for the named scope. |
 | heuristic explanation | Useful attribution not established as proof or minimal cause. |
 | simulation output | Output of a named model/configuration, not observation. |
@@ -246,9 +247,12 @@ set, qualification records:
 - any weaker claim that is independently justified without reusing rejected
   evidence improperly.
 
-Candidate feasibility requires checking against the exact hard-constraint
-basis. Infeasibility, no-admissible-repair, bound, minimal-conflict, or global-
-optimality language requires the later-defined evidence specific to that claim.
+Candidate feasibility or `candidate violates constraints` requires checking the
+one complete supplied candidate against the exact hard-constraint basis. That
+qualification establishes only candidate-local satisfaction or violations.
+Infeasibility, no-admissible-repair, bound, minimal-conflict, or global-
+optimality language requires separate later-defined evidence specific to that
+stronger claim.
 Not-checkable or malformed evidence cannot be treated as absence of a schedule;
 it contributes to `internal failure` or `incomplete evaluation` under the
 documented mapping posture.
@@ -263,9 +267,9 @@ Purpose: carry one truthful, reviewable product result.
 
 Every result contains:
 
-- exactly one primary outcome: `feasible candidate`, `infeasible`, `invalid
-  input/model`, `incomplete evaluation`, `internal failure`, `no admissible
-  repair`, or `stale result`;
+- exactly one primary outcome: `feasible candidate`, `candidate violates
+  constraints`, `infeasible`, `invalid input/model`, `incomplete evaluation`,
+  `internal failure`, `no admissible repair`, or `stale result`;
 - result identity/revision, operation, accepted or rejected basis, all applicable
   bonds, contract revisions, assumptions, configuration, limits, and backend/
   qualifier posture where invoked;
@@ -275,16 +279,18 @@ Every result contains:
 - provenance, derivation, authorization, and output-projection posture; and
 - an analytical-only authority disclaimer and permitted next-handoff class.
 
-Permitted next-handoff classes are advisory routing only: review, correct input,
-revise the declared question or bounds, reevaluate, compare, escalate to the
-authorized process, or report a defect. They are not executable accept,
-allocate, publish, dispatch, signal, control, certify, or compliance commands.
+Permitted next-handoff classes are advisory routing only: review, revise the
+supplied candidate, correct input, revise the declared question or bounds,
+reevaluate, compare, escalate to the authorized process, or report a defect.
+They are not executable accept, allocate, publish, dispatch, signal, control,
+certify, or compliance commands.
 
 Conditional content rules:
 
 | Primary outcome | Required content | Prohibited implication |
 |---|---|---|
 | feasible candidate | At least one IF-004 checked candidate and exact feasibility scope. | Preferred, complete search, optimal, resilient, safe, approved, or allocated without separate evidence. |
+| candidate violates constraints | One complete rejected-candidate identity/revision, exact basis/checker bonds, and one or more checker-established violation items. | Model infeasibility, no other candidate, no repair, denial, causality, blame, minimality, unsafe, unlawful, unapproved, or operationally unusable. |
 | infeasible | Qualified scoped infeasibility evidence and no candidate. | Search failure, universal impossibility, denial, or minimal conflict unless separately proved. |
 | invalid input/model | Admission rejection diagnostics and no accepted evaluation conclusion. | Infeasibility or backend judgment. |
 | incomplete evaluation | Limit/cancellation posture and no established feasible or infeasible conclusion. | Infeasibility, no repair, or backend fault disguised as a result. |
@@ -293,16 +299,18 @@ Conditional content rules:
 | stale result | Exact mismatched bonds and required reevaluation posture. | Current comparison or operational use. |
 
 Subordinate details cannot change the primary class. Redaction may withhold
-payload but must preserve outcome, evidence class, withheld posture, and enough
-safe basis information to avoid a misleading interpretation.
+payload but must preserve outcome, candidate-versus-model claim scope, evidence
+class, withheld posture, and enough safe basis information to avoid a misleading
+interpretation.
 
 ## IF-006: Conflict and Explanation Evidence
 
 Purpose: make negative and constrained outcomes inspectable and renderable.
 
 Each evidence item contains one identity/revision, exact result and basis bonds,
-evidence strength, implicated request/path-step/operation, resource, rule, and
-time-region references as established, plus assumptions and custody posture.
+candidate-local or model-level claim scope, evidence strength, implicated
+request/path-step/operation, resource, rule, and time-region references as
+established, plus assumptions and custody posture.
 Ordered and repeated references remain ordered and repeated.
 
 An item distinguishes:
@@ -523,8 +531,9 @@ harness API remain Design, Code Rigor, and proof-plan decisions.
 |---|---|
 | Missing/contradictory/unsupported required input, unresolved identity, incompatible contract, question-changing adapter loss, or admission authorization denial | `invalid input/model`; no backend invocation. |
 | Required baseline revision changed before or during a baseline-dependent operation | `stale result`; no current candidate handoff. |
+| One complete supplied candidate passes structural/representability checks but has one or more checker-established hard-basis violations | `candidate violates constraints` with exact rejected-candidate and violation bonds; never model infeasibility. |
 | Backend reports unsupported after it was selected from an advertised compatible capability posture | `internal failure`; never invalid input or infeasible. |
-| Limit or cancellation before a checked feasibility/infeasibility conclusion | `incomplete evaluation`. |
+| Limit or cancellation before a checked candidate or separately qualified model conclusion | `incomplete evaluation`. |
 | Malformed, mismatched, overclaimed, or not-checkable required backend evidence | `internal failure` or weaker separately justified outcome; never the rejected claim. |
 | Qualified feasible candidate under incomplete optimization search | `feasible candidate` with incomplete search/optimality posture. |
 | Qualified complete bounded repair search with zero candidates | `no admissible repair` for those exact bounds. |
@@ -559,6 +568,11 @@ status codes.
 8. Deprecation requires a replacement or explicit unsupported posture,
    migration evidence, adopter notice, and change-control decision before a
    previously accepted semantic contract is removed.
+
+This amendment adds `candidate violates constraints` under the accepted
+CONTRACT-002 parent change. Any consumer that cannot exhaustively preserve that
+class is incompatible with the successor result contract; it may not map the
+class to `infeasible`, `invalid input/model`, or an unqualified diagnostic.
 
 The concrete version notation and Rust/package release relationship remain Code
 Rigor and implementation-planning decisions.
@@ -603,6 +617,8 @@ Decision: `pass_with_risk` for the target semantic Interfaces.
 - [x] Every boundary has owner, consumer, required meaning, and failure posture.
 - [x] Input, backend, qualification, product outcome, rendering, and authority
   states cannot silently substitute for one another.
+- [x] Candidate-local violation and model-level infeasibility are exhaustive,
+  separately qualified result classes with no implicit conversion.
 - [x] Adapter loss and compatibility are explicit records.
 - [x] Profiles, accessibility, network form, service value, and resilience remain
   configurable, attributable, and consumer-owned.
@@ -612,8 +628,10 @@ Decision: `pass_with_risk` for the target semantic Interfaces.
 
 ## Role Review Notes
 
-The standard-depth review is recorded in
+The original standard-depth review is recorded in
 `signals/roles/check/switchyard-interfaces-roles-check-2026-08-21.md`.
+The WP-002 outcome review is recorded separately in
+`signals/roles/check/switchyard-wp002-candidate-outcome-interfaces-roles-check-2026-08-21.md`.
 
 | Role | Highest finding | Disposition |
 |---|---|---|
@@ -626,8 +644,7 @@ The standard-depth review is recorded in
 | Scope Keeper | IF-009 vocabulary could become mandatory outside passenger contexts. | Resolved by explicit applicability gating. |
 | Source Custody Auditor | Aggregates and derived outputs could leak restricted inputs by inference. | Resolved by independent disclosure review for aggregate and linked outputs. |
 
-Fixed-point result: 0 P1, 8 P2 fixed in this artifact, and 16 P3 resolved or
-assigned to named later stages. No critical or major actionable finding remains.
-
-Design was not opened by this decision. Opening it requires its own pulse,
-artifact, and role-review fixed point.
+WP-002 amendment fixed-point result: 0 P1, 8 P2 fixed in this artifact, and 16
+P3 fixed or assigned to Design, Code Rigor, Source Plan, Verification,
+Validation, and the WP-002 entry/L2 gates. No critical or major actionable
+finding remains. Design alignment is next and remains unopened by this decision.
