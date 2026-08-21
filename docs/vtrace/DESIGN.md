@@ -4,7 +4,8 @@
 
 Repo: SWITCHYARD
 
-Design status: accepted target design; no implementation exists.
+Design status: accepted target design. WP-001 exact admission is implemented at
+L1; the WP-002 checker/result design remains unimplemented.
 
 This artifact selects the neutral scheduling semantics, invariants, checking
 pipeline, comparison and repair posture, and capability-evaluation plan that
@@ -39,7 +40,7 @@ semantics, and replay the result.
 | DES-003 | Expand recurrence and calendar rules into a finite, bonded evaluation horizon before neutral admission. | The engine evaluates exact occurrences and exceptions, while calendar/civil-time policy remains adapter-owned. |
 | DES-004 | Use exact scaled integers for hard-capacity quantities and hard thresholds. | Units and scale are declared and checked at admission; floating or approximate analytics cannot silently become hard constraints. |
 | DES-005 | Keep a closed first-baseline neutral constraint vocabulary with explicit unsupported status. | Prevents backends and adapters from inventing semantics; extension requires interface change control. |
-| DES-006 | Make the deterministic candidate checker independent of candidate generation. | Every feasible candidate can be checked under one engine-owned posture regardless of backend. |
+| DES-006 | Make the deterministic candidate checker independent of candidate generation. | Every complete supplied candidate can be classified as satisfying or violating the exact hard basis under one engine-owned posture regardless of backend; neither result establishes model infeasibility. |
 | DES-007 | Treat infeasibility, bounded-null, minimality, bounds, and optimality as claim-specific evidence. | If required evidence cannot be checked, the stronger claim is unavailable rather than inferred from search. |
 | DES-008 | Compare objectives as typed vectors under consumer-declared lexicographic, threshold/epsilon, Pareto, or explicitly normalized within-tier weighting posture. | No universal weighted score or hidden tie-break decides service policy. |
 | DES-009 | Implement repair as immutable baseline-relative neighborhood exploration with complete commitment lineage. | Bounded changes remain reviewable; the baseline is never mutated and every candidate is rechecked. |
@@ -203,11 +204,33 @@ order is semantically relevant. At equal ticks in a half-open interval sweep,
 releases are applied before acquisitions; simultaneous acquisitions are ordered
 only for deterministic diagnostics, not priority.
 
-The checker either establishes that the concrete candidate satisfies the exact
-accepted hard basis or rejects it with one or more established violations. It
-does not prove that another candidate exists, that a rejected candidate is
-repairable, that the model is infeasible, or that an accepted candidate is
-preferred, robust, safe, or optimal.
+After structural, freshness, representability, limit, and internal-integrity
+checks pass, the checker either establishes that the concrete candidate
+satisfies the exact accepted hard basis (`feasible candidate`) or returns one or
+more established violations (`candidate violates constraints`). Both outcomes
+bond the exact candidate, accepted basis, checker revision, checked constraint
+inventory, assumptions, limits, and qualification. The checker does not prove
+that another candidate exists, that a rejected candidate is repairable, that
+the model is infeasible, or that an accepted candidate is preferred, robust,
+safe, or optimal.
+
+Outcome mapping is deterministic and non-compensating:
+
+1. rejected admission or malformed/incomplete candidate yields `invalid
+   input/model` and no candidate-truth conclusion;
+2. a mismatched required basis/revision yields `stale result`;
+3. an internal invariant, derived-arithmetic, or checker-contract failure yields
+   `internal failure`;
+4. a limit or acknowledged cancellation before complete qualification yields
+   `incomplete evaluation`;
+5. only after complete qualification, an empty violation set yields `feasible
+   candidate`; otherwise the sorted nonempty set yields `candidate violates
+   constraints`.
+
+No lower-priority candidate fact overwrites an earlier invalid, stale, failure,
+or incomplete state. Model `infeasible` and `no admissible repair` are
+unavailable in WP-002 because their separate completion/qualifier evidence is
+outside this checker.
 
 Every qualification record repeats the declared-model scope: which admitted
 constraints were checked, which applicable dimensions were not part of hard
@@ -249,18 +272,19 @@ claims use claim-specific qualifier postures:
 | Claim | Minimum accepted design evidence |
 |---|---|
 | concrete candidate feasible | Complete checker pass over exact accepted hard basis. |
-| candidate violates constraints | Checker-produced established violation items. |
+| candidate violates constraints | Complete checker pass over one exact candidate with a nonempty deterministic set of established candidate-local violation items. |
 | model infeasible | Backend evidence whose exact scope can be checked by an accepted independent or replayable qualifier; otherwise the claim is unavailable. |
 | no admissible repair | Checked completion evidence for the exact neighborhood/bounds and zero checked candidates. |
 | lower/upper objective bound | Checked bound/certificate under exact objective and basis. |
 | global optimality | Checked feasible candidate plus checked matching global bound/completeness evidence. |
 | minimal conflict/explanation | Established infeasible subset plus explicit minimality check; otherwise label heuristic/non-minimal. |
 
-The product may return `incomplete evaluation` when no checkable feasibility or
-infeasibility conclusion exists. It may return `internal failure` when selected
-capability or qualification behavior contradicts its contract. It never labels
-search exhaustion, timeout, numerical status, or an uncheckable solver assertion
-as infeasible.
+The product may return `incomplete evaluation` when no complete candidate or
+separately qualified model conclusion exists. It may return `internal failure`
+when checker, selected capability, derived arithmetic, or qualification behavior
+contradicts its contract. It never labels candidate violation, search
+exhaustion, timeout, numerical status, or an uncheckable solver assertion as
+model infeasibility.
 
 Conflict explanations use a neutral evidence graph linking evidence items to
 requests/operations, resources, constraints, time regions, assumptions, and
@@ -364,8 +388,10 @@ the engine supplies no universal robustness formula.
   posture plus backend, worker, configuration, and limit revisions.
 - The checker is deterministic for the same accepted basis, candidate, and
   checker revision.
-- Result identity bonds semantic content, basis, contract, method, configuration,
-  and permitted-nondeterminism posture; exact digest/encoding is deferred.
+- Result identity bonds semantic content, primary outcome, candidate when
+  applicable, basis, checker/contract/method/configuration revisions, checked
+  constraint inventory, limits, and permitted-nondeterminism posture; exact
+  digest/encoding is deferred.
 - Replay first classifies the basis, then reruns only when required artifacts and
   compatible capabilities exist.
 - A semantically equal but byte-different future encoding may be comparable only
@@ -387,9 +413,12 @@ result only if its arrival/order and independent qualification satisfy the
 recorded posture. Partial evidence cannot support a completeness claim.
 
 Expected bad input and unsupported semantics do not panic. Backend crash,
-protocol contradiction, qualifier defect, arithmetic overflow, invariant breach,
-or impossible internal state becomes `internal failure` with custody-safe
-diagnostics. Code Rigor will set concrete error, panic, unsafe, warning, and
+protocol contradiction, qualifier defect, derived arithmetic overflow, invariant
+breach, or impossible internal state becomes `internal failure` with custody-
+safe diagnostics. Input representability/range failures remain `invalid
+input/model`; cancellation/limit before complete qualification remains
+`incomplete evaluation`. None becomes candidate violation or model
+infeasibility. Code Rigor controls concrete error, panic, unsafe, warning, and
 resource-enforcement policy.
 
 ## Custody Design
@@ -424,23 +453,25 @@ control, certify, or compliance command. Advisory handoffs link to an external
 authorized process. An external decision is a new provenance artifact and
 cannot mutate or upgrade the analytical result.
 
-## First Implementation Slice Implied by Design
+## Bounded Implementation Sequence Implied by Design
 
-Subject to the later pre-code gate, the smallest coherent Rust slice is:
+WP-001 has implemented immutable identity/admission and exact time/quantity
+validation. Subject to a separate WP-002 entry gate, the next coherent Rust
+slice is:
 
-1. immutable identity/revision and admitted neutral scenario records;
-2. scenario-local exact time/quantity validation;
-3. operations, alternatives, resources, and the first hard-constraint families;
-4. deterministic checking of a supplied concrete candidate;
-5. exhaustive product outcome and evidence-strength records needed for that
+1. complete checkable payloads for the authorized hard-constraint families;
+2. deterministic checking of one supplied concrete candidate;
+3. exhaustive product outcome and evidence-strength records needed for that
    slice;
-6. replay identity and deterministic scenario-harness capture; and
-7. a synthetic job-shop fixture proving no rail/aviation concept is required.
+4. exact candidate/basis/checker/result/violation bonds and replay
+   classification; and
+5. the independent bounded oracle and retained core-L2 fixtures.
 
-This slice does not require a candidate generator. The capability bakeoff,
-rail/aviation adapters, infeasibility proof, optimization, repair, service
-comparison, and resilience follow only when their prerequisite evidence gates
-pass.
+This slice does not include a candidate generator or scenario harness. The
+synthetic job-shop neutrality control belongs to WP-003 after WP-002 core L2.
+The capability bakeoff, rail/aviation adapters, model-infeasibility proof,
+optimization, repair, service comparison, and resilience follow only when their
+prerequisite evidence gates pass.
 
 ## Rejected Alternatives
 
@@ -498,6 +529,9 @@ Decision: `pass_with_risk` for the target Design.
 - [x] Time, interval, quantity, recurrence, identity, and ordering invariants are
   explicit without selecting Rust representations.
 - [x] Candidate checking is independent from candidate generation.
+- [x] Candidate violation is deterministic, candidate-local, and cannot mask
+  invalid, stale, incomplete, or internal-failure states or imply model
+  infeasibility.
 - [x] Infeasibility, explanation, repair completion, bounds, and optimality have
   distinct evidence postures.
 - [x] Multiobjective, profile, network-form, and resilience behavior preserves
@@ -505,13 +539,16 @@ Decision: `pass_with_risk` for the target Design.
 - [x] Capability families have an evidence-first bakeoff rather than a selected
   solver.
 - [x] Custody and authority boundaries survive the detailed design.
-- [x] No Cargo manifest, source code, solver product, crate graph, API, schema,
-  standards version, or performance claim is opened.
+- [x] Existing WP-001 Cargo/source truth is acknowledged; no WP-002 code, solver
+  product, new crate, API/schema, standards version, or performance claim is
+  opened.
 
 ## Role Review Notes
 
-The standard-depth review is recorded in
+The original standard-depth review is recorded in
 `signals/roles/check/switchyard-design-roles-check-2026-08-21.md`.
+The WP-002 outcome alignment review is recorded separately in
+`signals/roles/check/switchyard-wp002-candidate-outcome-design-roles-check-2026-08-21.md`.
 
 | Role | Highest finding | Disposition |
 |---|---|---|
@@ -524,8 +561,7 @@ The standard-depth review is recorded in
 | Scope Keeper | An opaque custom constraint could absorb domain/backend semantics. | Resolved by a closed vocabulary and explicit unsupported posture. |
 | Source Custody Auditor | “Most restrictive” assumed incompatible policies were totally ordered. | Resolved by revisioned policy combination and deny-on-conflict/incomparability. |
 
-Fixed-point result: 0 P1, 8 P2 fixed in this artifact, and 16 P3 resolved or
-assigned to named later stages. No critical or major actionable finding remains.
-
-Code Rigor was not opened by this decision. Opening it requires its own pulse,
-artifact, and role-review fixed point.
+WP-002 amendment fixed-point result: 0 P1, 8 P2 fixed in this artifact, and 16
+P3 fixed or assigned to Code Rigor, Work Packages, Verification, Validation,
+Trace, and the WP-002 entry/L2 gates. No critical or major actionable finding
+remains. Work Packages alignment is next and remains unopened by this decision.
