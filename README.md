@@ -72,18 +72,20 @@ proof claims explicitly. `SOURCE_PLAN` is now settled with deny-by-default,
 first-slice synthetic/public-
 redistributable-only custody, owner-local adopter fixtures, declared rather than
 authenticated authorization, minimized capability views, and explicit
-derivation/projection/retention/incident gates. Work Packages is next. No code is
-authorized. A cross-repository scheduling-doctrine synthesis now adds eighteen
+derivation/projection/retention/incident gates. A cross-repository scheduling-
+doctrine synthesis adds eighteen
 principles and twenty-eight named pitfalls with structural countermeasures,
 retained-proof closure rules, and explicit separation between CRAFTWORKS-style
-workflow controls and transport capacity semantics. Work Packages must map the
-applicable doctrine IDs to evidence destinations. `WORK_PACKAGES` now settles
-that mapping across eleven blocked packages and separate adopter gates,
+workflow controls and transport capacity semantics. `WORK_PACKAGES` settles
+the doctrine mapping across eleven blocked packages and separate adopter gates,
 including saturation/deadline/starvation fixtures that test supplied schedules
 without creating a runtime dispatcher or generator. `VERIFICATION` now defines
 seventeen proof families, a separately implemented bounded checker oracle,
 future locked MSRV/stable Windows/Linux lanes, retained adversarial evidence,
-and hard stop rules without pretending greenfield tests ran. `VALIDATION` is
+and hard stop rules without pretending greenfield tests ran. `VALIDATION` now
+defines twelve actor/adopter scenarios, twelve non-compensating acceptance
+rules, independent GAUGE/TARMAC lanes, explicit shared-core pivot choices, and
+research/authority boundaries without preclaiming user evidence. `TRACE` is
 next; implementation remains unauthorized.
 
 ## Validation
