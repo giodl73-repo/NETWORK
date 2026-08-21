@@ -64,9 +64,10 @@ and an evidence-first capability bakeoff without selecting a solver product.
 deterministic ordering, one initial library package, dependency/unsafe policy,
 and L0/L1/L2 validation are fixed without creating code. A portfolio audit also
 defines how exact graph/math/optimization kernels can graduate into RLINE after
-real consumer evidence. The pre-code proof plan is next. No code is authorized
-until the right-side verification/validation plans reach a recorded pre-code
-review decision.
+real consumer evidence. `IMPLEMENTATION_PLAN` now fixes the checker-first
+sequence and keeps implementation deferred; `WORK_PACKAGES` is next. No code is
+authorized until the remaining right-side plans and final review record a
+pre-code decision.
 
 ## Validation
 
