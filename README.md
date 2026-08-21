@@ -68,8 +68,12 @@ real consumer evidence. The reopened `IMPLEMENTATION_PLAN` is now amended and
 deep-revalidated: it aligns with Product Plan ordering, separates SWITCHYARD,
 GAUGE, TARMAC, and TRACKER ownership, maps the full accepted baseline, chooses no
 solver through the experimental harness, and gates later bakeoff/generation/
-proof claims explicitly. `SOURCE_PLAN` is next; Work Packages remains unopened.
-No code is authorized.
+proof claims explicitly. `SOURCE_PLAN` is now settled with deny-by-default,
+first-slice synthetic/public-
+redistributable-only custody, owner-local adopter fixtures, declared rather than
+authenticated authorization, minimized capability views, and explicit
+derivation/projection/retention/incident gates. Work Packages is next. No code is
+authorized.
 
 ## Validation
 
