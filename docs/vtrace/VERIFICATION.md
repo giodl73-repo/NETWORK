@@ -61,8 +61,8 @@ allocations, not permission to implement the corresponding package.
 | Verification ID | Requirement coverage | Primary method and expected evidence | Owner / package | Minimum level | Status |
 |---|---|---|---|---|---|
 | VER-001 Exact admission | REQ-001..005, REQ-016, REQ-017, REQ-020, REQ-023, REQ-026, REQ-028..030, REQ-042 | Table-driven boundary tests, property checks, mutation, and source inspection accept one exact finite basis or return the required structural rejection before feasibility. | SWITCHYARD / WP-001 | L1 | passed for WP-001 L1 |
-| VER-002 Outcome truth | REQ-006..010, REQ-016..019, REQ-024, REQ-025, REQ-027, REQ-031, REQ-038, REQ-043 | Every primary class, downgrade, diagnostic strength, replay relation, qualification, custody projection, and non-authority label passes retained positive/negative fixtures. | SWITCHYARD / WP-002 | core L2 | blocked by separate WP-002 entry authorization |
-| VER-003 Independent checker agreement | REQ-002, REQ-006..010, REQ-019, REQ-023, REQ-038 | Production checker agrees with the separately reviewed simple oracle over the complete bounded domain; every mismatch blocks closure and is retained. | Verification custodian / WP-002 | core L2 | blocked by separate WP-002 entry authorization |
+| VER-002 Outcome truth | REQ-006..010, REQ-016..019, REQ-024, REQ-025, REQ-027, REQ-031, REQ-038, REQ-043 | Every WP-002-applicable primary class, downgrade, deterministic precedence, diagnostic strength, replay relation, qualification, custody projection, and non-authority label passes retained positive/negative fixtures; model infeasibility and no repair are absent by construction. | SWITCHYARD / WP-002 | core L2 | blocked by separate WP-002 entry authorization |
+| VER-003 Independent checker agreement | REQ-002, REQ-006..010, REQ-019, REQ-023, REQ-038 | Production checker and the separately reviewed simple oracle agree over the complete bounded domain on invalid versus complete candidate, satisfaction versus candidate violation, and normalized established violations; every mismatch blocks closure and is retained. | Verification custodian / WP-002 | core L2 | blocked by separate WP-002 entry authorization |
 | VER-004 Determinism and exactness | REQ-004, REQ-005, REQ-016..019, REQ-030, REQ-031 | Exact arithmetic boundaries, repeated runs, input permutations, stale mutations, and result-order assertions preserve truth and documented total order. | SWITCHYARD / WP-001..003 | package L1/L2 | passed for WP-001 exactness/determinism; later scope blocked |
 | VER-005 Neutral job-shop control | REQ-001..010, REQ-016..020, REQ-023, REQ-026..031, REQ-038, REQ-042, REQ-043 | Invented same-boundary job-shop fixtures cover capacity, precedence, separation, profiles, saturation, omission, hard deadlines, policy labels, and negative states without transport or runtime-dispatch concepts. | SWITCHYARD / WP-003 | job-shop L2 | blocked by core L2 |
 | VER-006 Rail contract canary | REQ-004, REQ-020, REQ-021, REQ-024..028, REQ-030..043 | Minimized synthetic round-trip/loss/custody/claim-removal tests preserve adapter-declared rail semantics and never produce a granted-path claim. | SWITCHYARD / WP-004 | L1 | blocked by WP-003 |
@@ -100,8 +100,9 @@ The oracle shall:
    arithmetic functions with the checker under test;
 3. independently evaluate range, completeness, order/precedence, interval,
    separation, and capacity conditions using the algorithm below;
-4. return only the semantic facts in its contract: valid/invalid candidate,
-   feasible/infeasible truth, and normalized established violation tuples;
+4. return only the semantic facts in its contract: invalid versus complete
+   candidate and, only for a complete candidate, satisfies versus violates the
+   projected exact hard basis plus normalized established violation tuples;
 5. compare that projection with a separately defined projection of the
    production result, so formatting and internal representation cannot create
    false agreement; and
@@ -166,12 +167,15 @@ For each projected candidate, the oracle independently:
 5. emits normalized violation tuples ordered by constraint family, stable
    identities, time region, relation identity, and an oracle-local final tie
    breaker; and
-6. derives feasible only when candidate validity is established and the
-   violation set is empty.
+6. returns invalid without a candidate-truth conclusion when validity fails,
+   `satisfies` only for a complete candidate with an empty violation set, and
+   `violates` only for a complete candidate with a nonempty violation set.
 
 The production checker and oracle must agree on the projected semantic result,
 not merely both avoid a panic. Any mismatch, oracle overflow, enumeration gap,
 projection loss, or nondeterministic corpus count is `failed` and blocks WP-002.
+Neither oracle branch nor its production projection can emit or imply model
+`infeasible` or `no admissible repair`.
 
 ## Fixture and Adversarial Test Families
 
@@ -179,7 +183,7 @@ projection loss, or nondeterministic corpus count is `failed` and blocks WP-002.
 |---|---|---|---|
 | VF-001 Admission | Minimal accepted basis; missing/duplicate/conflicting identities; cycle/order; unit/scale; unsupported semantics; applicability; custody denial; stale basis. | VER-001, CR-003/004/008 | SWITCHYARD synthetic |
 | VF-002 Exact boundaries | Touching intervals; zero/maximum values where admitted; signed-lag edges; overflow/underflow/narrowing; checked products/sums; scale mismatch. | VER-001/004, CR-004 | SWITCHYARD synthetic |
-| VF-003 Outcomes | One retained case for every primary class and downgrade; no candidate fabricated on invalid/incomplete/fault/stale/cancelled/limit paths. | VER-002, CR-003/013 | SWITCHYARD synthetic |
+| VF-003 Outcomes | One retained case for each WP-002-applicable class and downgrade; deterministic precedence; candidate violation never maps to model infeasibility; model infeasibility/no repair are absent; no candidate is fabricated on invalid/incomplete/fault/stale/cancelled/limit paths. | VER-002, CR-003/013 | SWITCHYARD synthetic |
 | VF-004 Permutation/replay | Every supported input permutation, repeated run, revision mutation, identical/changed/invalid/non-reproducible basis, deterministic total order. | VER-002/004, CR-005 | SWITCHYARD synthetic |
 | VF-005 Oracle | Complete `ORACLE-DOMAIN-001`, independent projections, deliberately injected checker/oracle mutants, mismatch retention. | VER-003 | Verification custodian |
 | VF-006 Saturation/policy | Simultaneous overcapacity, omitted operation, hard latest finish, equal-time permutation, protected operation, undeclared preemption, policy label, independent branch failure. | VER-005, PIT-15..20 | SWITCHYARD synthetic |
@@ -200,22 +204,25 @@ to an authorized synthetic reproducer or recorded as a safe withheld receipt.
 
 ## Validation Commands and Lanes
 
-### Documentation stage now
+### Current documentation amendment
 
-These are the only executable checks before implementation authorization:
+WP-001 Cargo/Rust now exists and passed L1. Before separate WP-002
+authorization, this outcome-alignment pulse runs documentation/scope checks
+only and proves the existing product surfaces are unchanged:
 
 ```powershell
 git diff --check
 $VerificationDocs = @(
-    "README.md",
     "docs/vtrace/VERIFICATION.md",
-    "context/waves/2026-08-20-vtrace-foundation/WAVE.md",
-    "context/waves/2026-08-20-vtrace-foundation/pulses/pulse-09g.md",
-    "signals/roles/check/switchyard-verification-roles-check-2026-08-21.md"
+    "context/waves/2026-08-21-wp002-candidate-truth-entry/WAVE.md",
+    "context/waves/2026-08-21-wp002-candidate-truth-entry/pulses/pulse-04c-verification-outcome.md",
+    "signals/roles/check/switchyard-wp002-candidate-outcome-verification-roles-check-2026-08-21.md"
 )
 $Unfinished = rg -n -i "T[B]D|T[O]DO|F[I]XME|P[L]ACEHOLDER|X[X]X" -- $VerificationDocs
 if ($LASTEXITCODE -gt 1) { exit $LASTEXITCODE }
 if ($Unfinished) { $Unfinished; exit 1 }
+$ProductDiff = git diff --name-only -- Cargo.toml Cargo.lock src tests
+if ($ProductDiff) { $ProductDiff; exit 1 }
 git status --short
 Test-Path Cargo.toml
 Test-Path Cargo.lock
@@ -224,8 +231,9 @@ Get-ChildItem -Recurse -Filter *.rs
 ```
 
 Expected result: hygiene checks pass, unfinished-token search returns no actionable
-planning gap, and Cargo/Rust surfaces are absent. `Test-Path` returning `False`
-and no `*.rs` output are the required pre-code result.
+planning gap, Cargo/Rust surfaces are present from WP-001, and no Cargo/Rust path
+appears in this amendment's diff. These checks are not WP-002 implementation or
+core-L2 evidence.
 
 ### Future L0
 
@@ -377,8 +385,9 @@ defines it; no backend default becomes neutral policy.
 
 | Evidence ID | Type | Pointer / future receipt | Covers | Current result |
 |---|---|---|---|---|
-| EVID-VER-PLAN-001 | documentation commands | Pulse 09g command receipt | Verification artifact hygiene and no-code posture | passed |
+| EVID-VER-PLAN-001 | documentation commands | Pulse 09g command receipt | Historical Verification artifact hygiene and then-current no-code posture | passed |
 | EVID-VER-PLAN-002 | role review | `signals/roles/check/switchyard-verification-roles-check-2026-08-21.md` | Eight-role fixed point | passed |
+| EVID-VER-PLAN-003 | outcome-alignment role review | `signals/roles/check/switchyard-wp002-candidate-outcome-verification-roles-check-2026-08-21.md` | WP-002 outcome/oracle Verification amendment fixed point | passed for planning only |
 | EVID-VER-001 | L1 receipts | Pulse 03; product commit `f6361f4`; PR #25 run `32513639906` | VER-001/004/016/017 | passed at WP-001 L1 |
 | EVID-VER-002 | core L2 report | Oracle manifest, differential/property/fuzz/mutation and platform receipts | VER-002..004/016 | blocked by separate WP-002 entry authorization |
 | EVID-VER-003 | job-shop L2 report | Synthetic fixture inventory and receipts | VER-005/010/017 | blocked by core L2 |
@@ -396,7 +405,7 @@ defines it; no backend default becomes neutral policy.
 |---|---|---|
 | WP-001 exact admission exists, but no candidate checker, independent oracle, or later executable corpus exists. | WP-002 and later verification rows cannot run. | Keep later rows blocked and require a separate WP-002 entry authorization. |
 | Oracle projection, algorithm, domain enumeration, or corpus count is incomplete or shares production semantics. | Core checker independence is unproven. | Fail VER-003 and block WP-002 closure and every downstream package. |
-| A checker/oracle mismatch or nondeterministic truth/order remains unexplained. | Feasibility evidence is unreliable. | Retain mismatch, open P1/P2 review, and block core L2. |
+| A checker/oracle mismatch or nondeterministic truth/order remains unexplained. | Candidate validity/satisfaction/violation evidence is unreliable. | Retain mismatch, open P1/P2 review, and block core L2. |
 | A required negative, overflow, stale, limit, cancellation, custody, or claim-removal path lacks evidence. | Success-path tests can hide unsafe strengthening. | Block the affected package; do not accept aggregate coverage as a substitute. |
 | Restricted/raw operational material appears in a fixture, log, diagnostic, report, or evidence bundle. | Custody breach and tainted evidence. | Stop use/distribution, invoke Source Plan incident posture, quarantine safely, and invalidate downstream evidence. |
 | Job-shop fixture requires transport concepts or claims a queue/dispatcher. | Shared boundary is not neutral or scope has expanded. | Fail WP-003 L2 and perform shared-core/domain-local/pivot review. |
@@ -430,3 +439,8 @@ are explicit, future commands are separated from current results, and all gaps
 have blocking dispositions. Passing originally opened `VALIDATION.md` only.
 This later status amendment records WP-001 L1 closure and opens no subsequent
 package.
+
+The WP-002 candidate-outcome amendment review is recorded in
+`signals/roles/check/switchyard-wp002-candidate-outcome-verification-roles-check-2026-08-21.md`.
+It settles Verification planning only; Validation alignment is next, and no
+WP-002 implementation or core-L2 result is claimed.
