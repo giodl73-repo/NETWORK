@@ -56,9 +56,13 @@ authority boundaries and has reached an eight-role fixed point. `INTERFACES` is
 now settled as twelve encoding-neutral semantic surfaces covering all 31 target
 specifications, including solver isolation, evidence qualification, repair,
 replay, service profiles, adapter loss detection, custody, and compatibility.
-`DESIGN` is next but remains unopened. No code is authorized until the left-side
-design and right-side verification/validation plans reach a recorded pre-code
-review decision.
+A nineteen-source scheduling-method review then grounded `DESIGN`, which now
+selects exact scenario-local scheduling semantics, a deterministic independent
+candidate checker, explicit multiobjective comparison, immutable bounded repair,
+and an evidence-first capability bakeoff without selecting a solver product.
+`CODE_RIGOR` is next but remains unopened. No code is authorized until the
+left-side design and right-side verification/validation plans reach a recorded
+pre-code review decision.
 
 ## Validation
 

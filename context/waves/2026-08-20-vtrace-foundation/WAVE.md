@@ -26,7 +26,9 @@ independent rail and aviation review without absorbing their policy or authority
 | 06d | Major scheduling systems survey | complete | Eight commercial systems plus authority, standards, simulation, inertia, history, and 18 cross-system findings produced eight Architecture entry conditions. |
 | 07 | Architecture | settled | All 31 target specs are allocated across neutral, adapter, capability, evidence, custody, harness, and authority boundaries; eight-role fixed point reached. |
 | 07a | Interfaces | settled | Twelve semantic surfaces cover all 31 target specs with loss-detecting adapters, qualified evidence, custody, compatibility, and an eight-role fixed point. |
-| 08 | Design and code rigor | pending | Set algorithms, invariants, Rust constraints, and rejected alternatives. |
+| 07b | Scheduling-method literature | complete | Nineteen primary papers support exact checking, capability portfolios, local repair, explicit multiobjective comparison, and workload-specific evidence. |
+| 08 | Design | settled | Exact neutral scheduling semantics, independent candidate checking, bounded repair, comparison, and capability bakeoff reached an eight-role fixed point. |
+| 08a | Code Rigor | pending | Select Rust, dependency, safety, validation, and physical-package constraints without opening implementation. |
 | 09 | Pre-code proof plan | pending | Define implementation planning, work packages, verification, validation, trace, and review one artifact at a time. |
 
 ## Success criteria
@@ -64,3 +66,5 @@ Mission semantics and its `pass_with_risk` fixed point are unchanged.
 | SYSTEM_LANDSCAPE | `signals/discover/competitors/major-scheduling-systems-competitors-2026-08-21.md` | complete | `4cef424` | PR #9; exact merge SHA in child Git history | discover-competitors standard depth | Status quo plus eight commercial systems, six context families, 18 findings, table stakes, risk analysis, and three amendments. | `PROCEED` to Architecture with eight entry conditions | Architecture remains unopened. |
 | ARCHITECTURE | `docs/vtrace/ARCHITECTURE.md` | settled | `4558bf1` | `43df81c` via PR #11 | all eight SWITCHYARD roles | Standard-depth review: 0 P1, 8 P2 fixed in artifact, 16 P3 resolved or assigned to named later stages. | `pass_with_risk` for Architecture only | Interfaces remains unopened. |
 | INTERFACES | `docs/vtrace/INTERFACES.md` | settled | `19ea3e2` | `3ed8f19` via PR #12 | all eight SWITCHYARD roles | Standard-depth review: 0 P1, 8 P2 fixed in artifact, 16 P3 resolved or assigned to named later stages. | `pass_with_risk` for Interfaces only | Design remains unopened. |
+| SCHEDULING_METHOD_LITERATURE | `signals/discover/literature/scheduling-algorithm-and-proof-strategy-literature-2026-08-21.md` | complete | `445197c` | `bf7e0b3` via PR #13 | discover-literature standard depth | Nineteen sources across all four tiers; five claims strongly supported; one high-risk universal-hybrid claim scoped. | `PROCEED` to evidence-gated Design | Design completed in the same pulse; no solver selected. |
+| DESIGN | `docs/vtrace/DESIGN.md` | settled | `445197c` | `bf7e0b3` via PR #13 | all eight SWITCHYARD roles | Standard-depth review: 0 P1, 8 P2 fixed in artifact, 16 P3 resolved or assigned to named later stages. | `pass_with_risk` for Design only | Code Rigor remains unopened. |
