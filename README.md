@@ -80,8 +80,11 @@ workflow controls and transport capacity semantics. Work Packages must map the
 applicable doctrine IDs to evidence destinations. `WORK_PACKAGES` now settles
 that mapping across eleven blocked packages and separate adopter gates,
 including saturation/deadline/starvation fixtures that test supplied schedules
-without creating a runtime dispatcher or generator. `VERIFICATION` is next;
-implementation remains unauthorized.
+without creating a runtime dispatcher or generator. `VERIFICATION` now defines
+seventeen proof families, a separately implemented bounded checker oracle,
+future locked MSRV/stable Windows/Linux lanes, retained adversarial evidence,
+and hard stop rules without pretending greenfield tests ran. `VALIDATION` is
+next; implementation remains unauthorized.
 
 ## Validation
 
