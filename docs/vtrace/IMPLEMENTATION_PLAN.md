@@ -101,7 +101,7 @@ retroactive condition on the solver-free first slice.
 | DES-013; IF-003 | WP-009 / WP-010 | Evidence-gated capability evaluation and replaceable generation. |
 | DDES-004; IF-003/004/006 | WP-011 | Claim-specific proof/certificate and independent qualification. |
 | ARCH-010; R-series audit | future TRACKER portfolio wave | Conditional generic extraction only after demonstrated direct reuse. |
-| ARCH-001 through ARCH-009 | WP-001 through WP-011 plus Source Plan and external adopter gates | Preserve neutral/adaptor/capability/evidence/custody/harness/authority allocations while physical seams remain evidence-gated. |
+| ARCH-001 through ARCH-009; ARCH-011 through ARCH-014 | WP-001 through WP-011 plus Source Plan and external adopter gates | Preserve neutral/adaptor/capability/evidence/custody/harness/authority, local-only, workload-claim, evidence-qualification, and resource/cancellation allocations while physical seams remain evidence-gated. |
 | CR-001 through CR-014 | Every implementation package | Inherited; package-specific checks remain required. |
 
 No accepted source is declared satisfied by process documentation alone. The

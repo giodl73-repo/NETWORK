@@ -85,8 +85,11 @@ future locked MSRV/stable Windows/Linux lanes, retained adversarial evidence,
 and hard stop rules without pretending greenfield tests ran. `VALIDATION` now
 defines twelve actor/adopter scenarios, twelve non-compensating acceptance
 rules, independent GAUGE/TARMAC lanes, explicit shared-core pivot choices, and
-research/authority boundaries without preclaiming user evidence. `TRACE` is
-next; implementation remains unauthorized.
+research/authority boundaries without preclaiming user evidence. `TRACE` now
+provides 43 exact requirement rows, bidirectional package/proof/acceptance
+coverage, complete controlled-deferral and doctrine destinations, and strict
+status/evidence inheritance rules. Final `REVIEW` is next; implementation
+remains unauthorized.
 
 ## Validation
 

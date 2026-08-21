@@ -28,8 +28,8 @@ Every work package follows the same execution rules:
 3. change only the named product, test, evidence, and closeout surfaces;
 4. keep hard feasibility, generation, comparison, repair, qualification,
    domain policy, custody, and authority boundaries separate;
-5. apply every `CR-001` through `CR-014` rule that is relevant to the changed
-   surface, with no silent exception;
+5. apply every `ARCH-001` through `ARCH-014` and `CR-001` through `CR-014`
+   control that is relevant to the changed surface, with no silent exception;
 6. use only Source Plan-authorized material and record fixture custody;
 7. run the declared L0, L1, and required L2 checks;
 8. close only after Verification, Validation, Trace, Evidence, review lanes,
@@ -411,7 +411,7 @@ pending proof artifacts:
 - [x] REQ-001 through REQ-043 are assigned through WP-001..011 and/or the
   external adopter gates as mapped in the Implementation Plan.
 - [x] SPEC-001 through SPEC-031, IF-001 through IF-012, DES-001 through
-  DES-015, DDES/DIF rows, ARCH-001 through ARCH-010, and CR-001 through CR-014
+  DES-015, DDES/DIF rows, ARCH-001 through ARCH-014, and CR-001 through CR-014
   have package or external-gate destinations.
 - [x] SP-01 through SP-18 and PIT-01 through PIT-28 have proof/disposition
   destinations.
