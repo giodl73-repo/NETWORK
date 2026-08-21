@@ -73,7 +73,11 @@ first-slice synthetic/public-
 redistributable-only custody, owner-local adopter fixtures, declared rather than
 authenticated authorization, minimized capability views, and explicit
 derivation/projection/retention/incident gates. Work Packages is next. No code is
-authorized.
+authorized. A cross-repository scheduling-doctrine synthesis now adds eighteen
+principles and twenty-eight named pitfalls with structural countermeasures,
+retained-proof closure rules, and explicit separation between CRAFTWORKS-style
+workflow controls and transport capacity semantics. Work Packages must map the
+applicable doctrine IDs to evidence destinations.
 
 ## Validation
 
