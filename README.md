@@ -34,9 +34,10 @@ infrastructure repo.
 
 ## Status
 
-VTRACE `MISSION` and `CONOPS` are settled. `REQUIREMENTS` is next but remains
-unopened. No code is authorized until the left-side design and right-side
-verification/validation plans reach a recorded pre-code review decision.
+VTRACE `MISSION`, `CONOPS`, and `REQUIREMENTS` are settled.
+`SPECIFICATION_BASELINE` is next but remains unopened. No code is authorized
+until the left-side design and right-side verification/validation plans reach a
+recorded pre-code review decision.
 
 ## Validation
 
