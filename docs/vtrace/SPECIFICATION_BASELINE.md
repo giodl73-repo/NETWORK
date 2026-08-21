@@ -30,7 +30,7 @@ performance thresholds, or implementation language details.
 | `README.md` and `PRODUCT_PLAN.md` | Governance-only status, product boundary, adopter sequence, and non-goals. | current and target | Product summary; not an implementation claim. |
 | `docs/vtrace/MISSION.md` | `NEED-001` through `NEED-008`, `CON-001` through `CON-010`, and first validation scenarios. | accepted target | Mission fixed point. |
 | `docs/vtrace/CONOPS.md` | `CO-SCN-001` through `CO-SCN-006`, outcome taxonomy, revisioned inputs, and authority handoffs. | accepted target | CONOPS fixed point. |
-| `docs/vtrace/REQUIREMENTS.md` | `REQ-001` through `REQ-028` with parent, priority, owner, and verification method. | accepted target | Requirements fixed point and primary parent for `SPEC-*`. |
+| `docs/vtrace/REQUIREMENTS.md` | `REQ-001` through `REQ-043` with parent, priority, owner, and verification method. | accepted target | Amended Requirements fixed point and primary parent for `SPEC-*`. |
 | `signals/discover/literature/service-success-and-network-form-literature-2026-08-20.md` | Twenty-source review of temporal accessibility, network form, first/last mile, resilience, and route-value objectives. | current evidence | Identifies an upstream requirement gap; does not select operator policy or architecture. |
 | Repo tree inspection | No `Cargo.toml`, `src/`, or Rust source. | current | Objective absence check; repeated at this pulse. |
 | Tests and fixtures | None. | current absence | Future evidence only; no behavior can be inferred. |
@@ -43,7 +43,7 @@ performance thresholds, or implementation language details.
 
 | Spec ID | Parent REQ IDs | Type | Classification | Specification Statement | Verification Method | Validation Method | Owner | Risk | Status |
 |---|---|---|---|---|---|---|---|---|---|
-| SPEC-001 | REQ-001, REQ-016 | product | target | One evaluation basis consists of the applicable request, resource/capacity, rule, objective, disruption, evaluation-configuration, and provenance revision identities; every result retains the complete applicable bond. | Contract inspection and missing-revision fixtures. | Replay and disruption scenarios. | SWITCHYARD | high | accepted target |
+| SPEC-001 | REQ-001, REQ-016 | product | target | One evaluation basis consists of the applicable request, resource/capacity, rule, objective, service-profile, accessibility, network-policy, service-value, resilience, disruption, evaluation-configuration, and provenance revision identities plus explicit non-applicability declarations; every result retains the complete applicable bond. | Contract inspection and missing-revision fixtures. | Replay, service-profile, and disruption scenarios. | SWITCHYARD | high | accepted target |
 | SPEC-002 | REQ-002 | software behavior | target | Input acceptance completes before feasibility evaluation. A missing, contradictory, unsupported, or internally inconsistent required element produces `invalid input/model` and no feasibility conclusion. | Negative fixtures with evaluation-entry observation. | Negative-outcome scenario. | SWITCHYARD | high | accepted target |
 | SPEC-003 | REQ-003 | product | target | Hard constraints, soft preferences, objectives, permitted relaxations, and uncertainty remain separately identifiable from input through result; no category changes implicitly. | Semantic contract inspection and paired fixtures. | Rail, aviation, disruption, and job-shop scenarios. | SWITCHYARD | high | accepted target |
 | SPEC-004 | REQ-004 | interface behavior | target | Consumer-provided identities and ordered request/path relationships survive evaluation and result handoff without neutral-core interpretation of domain policy. | Round-trip identity and ordering fixtures. | GAUGE, TARMAC, and job-shop demonstrations. | SWITCHYARD | high | accepted target |
@@ -80,25 +80,40 @@ performance thresholds, or implementation language details.
 | SPEC-015 | REQ-020, REQ-023 | product boundary | target | The neutral behavior contains no universal rail or aviation policy. The synthetic job-shop control uses only neutral concepts; requiring transport-specific semantics records a shared-boundary failure. | Boundary inspection and contrasting-domain fixtures. | GAUGE, TARMAC, and job-shop demonstrations. | SWITCHYARD | high | accepted target |
 | SPEC-016 | REQ-021 | interface behavior | target | The rail boundary preserves an ordered end-to-end path and GAUGE-declared resource, headway, connection, possession, recurrence, and time constraints while labeling every output as analytical rather than a granted train path. | GAUGE round-trip and constraint-visibility fixtures. | Rail capacity and authority review. | SWITCHYARD | high | accepted target |
 | SPEC-017 | REQ-022 | interface behavior | target | The aviation boundary preserves movement requests and TARMAC-declared capacity and separation constraints while keeping request, analytical candidate, and coordinator allocation semantically distinct. | TARMAC round-trip and label fixtures. | Aviation coordinator and authority review. | SWITCHYARD | high | accepted target |
-| SPEC-018 | REQ-024, REQ-025 | product boundary | target | A consumer handoff preserves primary outcome, revision bonds, assumptions, provenance posture, and analytical-authority disclaimer. SWITCHYARD exposes no capability that approves allocation, dispatches, signals, controls air traffic, actuates operations, certifies safety, or decides regulatory compliance. | Handoff round-trip tests and capability-surface inspection. | Safety and authority scenario review. | SWITCHYARD | high | accepted target |
+| SPEC-018 | REQ-024, REQ-025 | product boundary | target | A consumer handoff preserves primary outcome, revision bonds, assumptions, applicability declarations, applicable service-value and resilience posture, provenance posture, and analytical-authority disclaimer. SWITCHYARD exposes no capability that approves allocation, dispatches, signals, controls air traffic, actuates operations, certifies safety, or decides regulatory compliance. | Handoff round-trip tests and capability-surface inspection. | Safety and authority scenario review. | SWITCHYARD | high | accepted target |
 | SPEC-019 | REQ-026, REQ-028 | data custody | target | Every nontrivial input and fixture records its applicable synthetic, licensed, public, restricted, or pointer-only posture plus source pointer, citation, license, and redistribution metadata; synthetic material remains labeled in inventories and reports. | Custody completeness fixtures and inventory inspection. | Source-custodian review across validation scenarios. | SWITCHYARD | high | accepted target |
 | SPEC-020 | REQ-027 | data custody | target | Results and diagnostics retain source linkage but do not reproduce restricted or sensitive source payload into an output lacking authorization for that material. | Restricted-source output fixtures and leakage inspection. | Source-custodian and operator-context review. | SWITCHYARD | high | accepted target |
 
-## Upstream Service-success Gap
+### Service Profiles, Accessibility, and Network Form
 
-The accepted requirements allow objectives and policy to be supplied, but they
-do not require the following concepts to remain explicit. The cited literature
-review found strong, qualified support for all five. Adding orphan `SPEC-*` items
-would break traceability, so these are blockers for a Requirements amendment,
-not implied target behavior.
+| Spec ID | Parent REQ IDs | Type | Classification | Specification Statement | Verification Method | Validation Method | Owner | Risk | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| SPEC-021 | REQ-029 | product | target | Each service-success dimension has exactly one applicability posture for an evaluation: applicable with a bonded revision, or explicitly non-applicable with its declaring owner. Missing applicable, numeric zero, satisfied, unavailable, and non-applicable are distinct states. | Applicability-state enumeration and omission/zero mutation fixtures. | Cross-domain neutrality and service-portfolio scenarios. | SWITCHYARD | high | accepted target |
+| SPEC-022 | REQ-030, REQ-031 | product | target | Each applicable temporal profile retains immutable identity, covered-period meaning, and comparison role. Cross-profile results preserve one separately attributable outcome and service-value posture per profile, including explicit incomplete or unevaluated status, before any aggregate rendering. | Profile identity, calendar-boundary mutation, and per-profile result fixtures. | Peak/midday/evening/overnight/weekend portfolio review. | SWITCHYARD | high | accepted target |
+| SPEC-023 | REQ-032, REQ-033 | interface behavior | target | Applicable accessibility declarations preserve consumer identities for purposes, destinations, populations, access/egress, waits, transfers, connections, reliability, measures, and thresholds. Results identify exact scope and revision and classify each component as supplied, derived under a later-controlled method, unavailable, or unevaluated; SWITCHYARD does not invent forecast input. | Round-trip, missing-component, derivation-label, and scope mutation fixtures. | End-to-end access and first/last-mile scenario review. | SWITCHYARD with consumer adapter | high | accepted target |
+| SPEC-024 | REQ-034 | product boundary | target | Network-form eligibility is a bonded consumer policy declaration. Evaluation admits only declared eligible forms and contains no undocumented preference for direct, point-to-point, hub-and-spoke, pulsed/timed-hub, grid, trunk-feeder, or flexible-feeder behavior. | Eligibility mutation and prohibited-default fixtures. | Contrasting operator-policy and neutrality-control demonstrations. | SWITCHYARD | high | accepted target |
+| SPEC-025 | REQ-035 | interface behavior | target | Each applicable network-form candidate retains the declared end-to-end path and attributable access/egress, wait, transfer, connection-protection, and reliability consequences needed for comparison; omission produces invalid or incomplete comparison rather than a favorable default. | Direct/hub/feeder round-trip and omitted-consequence fixtures. | Timed-hub, direct, and flexible-feeder comparison review. | SWITCHYARD with consumer adapter | high | accepted target |
 
-| Gap ID | Missing required concept | Why REQ-003 is insufficient | Required upstream disposition |
+### Service Value, Resilience, and Policy
+
+| Spec ID | Parent REQ IDs | Type | Classification | Specification Statement | Verification Method | Validation Method | Owner | Risk | Status |
+|---|---|---|---|---|---|---|---|---|---|
+| SPEC-026 | REQ-036 | product | target | Applicable ridership/productivity, coverage, equity, accessibility, network contribution, cost, and protected-obligation dimensions remain separately identified. Hard, protected, soft, objective, relaxed, unavailable, and unevaluated postures cannot change category implicitly. | Category permutation and implicit-conversion fixtures. | Service policy owner review. | SWITCHYARD | high | accepted target |
+| SPEC-027 | REQ-037, REQ-038 | product | target | A candidate comparison exposes declared criteria, priority or dominance posture, per-dimension tradeoffs, unevaluated evidence, and applied relaxations. Feasibility does not confer successful, preferred, accessible, equitable, resilient, or obligation-satisfying status; each such label requires exact scoped evidence, and no universal route-value score is implied. | Claim-removal, dominance, missing-evidence, and scalarization fixtures. | Route-retention and multiobjective portfolio review. | SWITCHYARD | high | accepted target |
+| SPEC-028 | REQ-039 | product | target | A resilience basis is accepted only when it bonds one nominal basis, disruption revision, comparison horizon, declared degradation and recovery measures, protected slack or alternatives, commitments, obligations, and repair bounds. Missing or mismatched elements stop the resilience comparison before interpretation. | Per-element omission and revision-mutation fixtures. | Missed-connection, outage, and capacity-loss scenarios. | SWITCHYARD | high | accepted target |
+| SPEC-029 | REQ-040, REQ-041 | product | target | A resilience result links nominal and disrupted outcomes and separately reports degradation, recovery posture, changed commitments, conflicts, service-value tradeoffs, and declared reserved capacity, slack, or alternatives. Recovery reserves remain identifiable and cannot be rendered only as nominal inefficiency; nominal utilization is not resilience. | Nominal/disrupted linkage and paired-reserve fixtures. | Disruption planner and operator review. | SWITCHYARD | high | accepted target |
+| SPEC-030 | REQ-042 | product boundary | target | Service purposes, populations, thresholds, weights, protected obligations, topology eligibility, and acceptance decisions retain consumer owner identity and contain no universal neutral-core value or approval policy. | Contrasting-consumer fixtures and policy-default inspection. | GAUGE, TARMAC, job-shop, and service-planner boundary review. | SWITCHYARD | high | accepted target |
+| SPEC-031 | REQ-043 | data custody | target | Applicable population, activity, origin/destination, accessibility, and operator-policy material retains provenance, permitted-use, authorization, derivation, and disclosure posture. Results preserve linkage while unauthorized outputs omit restricted payload and do not imply observed evidence from synthetic inputs. | Authorization, derivation-lineage, redaction, and synthetic-label fixtures. | Source-custodian and consumer-context review. | SWITCHYARD | high | accepted target |
+
+## Closed Service-success Gaps
+
+| Gap ID | Amended parent coverage | Controlled specification | Closure status |
 |---|---|---|---|
-| GAP-SVC-001 | Configurable service profiles across peak, midday, evening, overnight, weekday, and weekend periods. | REQ-003 separates supplied objectives but does not require temporal profiles or comparisons between them. | Add parent need, operating scenario, and verifiable requirement. |
-| GAP-SVC-002 | Accessibility outcomes for operator-declared purposes, destinations, populations, and first/last-mile conditions. | A generic objective can optimize vehicle movement while omitting end-to-end usefulness. | Add explicit accessibility semantics while keeping policy and population definitions adapter-owned. |
-| GAP-SVC-003 | Explicit network-form alternatives and transfer costs: direct, hub-and-spoke, pulsed/timed hub, grid, trunk-feeder, and flexible feeder. | Identity and ordering preservation do not require topology or passenger transfer burden to survive comparison. | Add comparison behavior without selecting a universal topology. |
-| GAP-SVC-004 | Resilience posture covering robustness, protected slack or alternatives, degradation, and recovery. | Disruption repair exists, but nominal candidates need not expose how utilization choices affect recovery capability. | Add resilience objectives/constraints and nominal-versus-disrupted comparison. |
-| GAP-SVC-005 | Multiobjective route value including ridership/productivity, coverage, equity, access, network contribution, cost, and protected obligations. | Merely keeping objectives distinct does not require the policy tradeoff or prevent boardings-only route elimination. | Add operator-owned value dimensions and tradeoff reporting; prohibit a hidden universal score. |
+| GAP-SVC-001 | NEED-009; CON-011; CO-SCN-007; REQ-029 through REQ-031 | SPEC-001, SPEC-021, SPEC-022 | closed at target semantic baseline; exact calendar representation deferred |
+| GAP-SVC-002 | NEED-010; CON-012, CON-013, CON-016; CO-SCN-007; REQ-032, REQ-033 | SPEC-023, SPEC-031 | closed at target semantic baseline; exact measures and authorization deferred |
+| GAP-SVC-003 | NEED-011; CON-014; CO-SCN-007; REQ-034, REQ-035 | SPEC-024, SPEC-025 | closed at target semantic baseline; no universal topology selected |
+| GAP-SVC-004 | NEED-012; CON-015; CO-SCN-008; REQ-039 through REQ-041 | SPEC-028, SPEC-029 | closed at target semantic baseline; exact resilience measures deferred |
+| GAP-SVC-005 | NEED-013; CON-012, CON-013; CO-SCN-007, CO-SCN-008; REQ-036 through REQ-038, REQ-042 | SPEC-026, SPEC-027, SPEC-030 | closed at target semantic baseline; values and policy remain consumer-owned |
 
 ## Target Contract Families
 
@@ -113,12 +128,15 @@ later Interfaces work; their concrete surfaces and encodings remain unknown.
 | CONTRACT-004 | SPEC-013, SPEC-014 | Replay and reproducibility contract. | Basis classification and detectable-divergence guarantees remain interpretable across compatible versions. | Change to revision identity, comparison class, or reproducibility posture. | Repeated-run and comparison fixtures. |
 | CONTRACT-005 | SPEC-015 through SPEC-018 | Domain-adapter and authority-handoff contract. | Domain policy remains consumer-owned and analytical status cannot be upgraded during rendering. | Change to neutral/domain ownership, handoff content, or prohibited capability boundary. | Cross-domain demonstrations and capability inspection. |
 | CONTRACT-006 | SPEC-019, SPEC-020 | Provenance and information-handling contract. | Custody posture and source linkage cannot be weakened across compatible versions. | Change to custody class, required metadata, diagnostic exposure, or redistribution behavior. | Custody and restricted-output fixtures. |
+| CONTRACT-007 | SPEC-021 through SPEC-025 | Applicability, temporal-profile, accessibility, and network-form comparison contract. | Missing, zero, unavailable, unevaluated, and non-applicable meanings remain distinct; topology and access consequences cannot disappear across compatible versions. | Change to applicability, profile identity, access scope, topology eligibility, or transfer/connection semantics. | Applicability, profile, round-trip, and omitted-consequence fixtures. |
+| CONTRACT-008 | SPEC-026 through SPEC-030 | Service-value, claim-integrity, resilience, and policy-ownership contract. | Dimension categories, claim evidence, nominal/disrupted linkage, reserve identity, and consumer policy ownership cannot loosen implicitly. | Change to value category, success claim, resilience basis/result, reserve posture, or policy owner. | Category, claim-removal, resilience-linkage, reserve, and contrasting-policy fixtures. |
+| CONTRACT-009 | SPEC-031 | Sensitive service-success custody contract. | Authorization, derivation, disclosure, redaction, and synthetic-evidence posture cannot be weakened. | Change to sensitive input class, authorization, derived lineage, diagnostic disclosure, or synthetic labeling. | Authorization, lineage, redaction, and synthetic-label fixtures. |
 
 ## Package and Language Allocation
 
 | Spec IDs | Current allocation | Target responsibility | Forbidden responsibility | Status |
 |---|---|---|---|---|
-| SPEC-001 through SPEC-020 | none | Architecture shall allocate product responsibilities before Interfaces or implementation planning. | No crate, module, solver, dependency, persistence layer, or RLINE extraction is implied by this baseline. | unknown; deferred to Architecture |
+| SPEC-001 through SPEC-031 | none | Architecture shall allocate product responsibilities before Interfaces or implementation planning. | No crate, module, solver, dependency, persistence layer, or RLINE extraction is implied by this baseline. | unknown; deferred to Architecture |
 
 Rust remains the intended implementation language from the product plan, but
 edition, MSRV, crate graph, dependencies, unsafe policy, numeric/time types, and
@@ -135,6 +153,11 @@ Rust package.
 | SPEC-NF-004 | SPEC-015 through SPEC-018 | Authority isolation | No product surface may claim or perform operational approval, allocation, control, safety certification, or compliance decision. | Capability inspection and role review. | accepted target |
 | SPEC-NF-005 | SPEC-019, SPEC-020 | Custody preservation | Applicable provenance is complete and restricted payload is absent from unauthorized outputs. | Custody completeness and leakage tests. | accepted target |
 | SPEC-NF-006 | all | Performance | No throughput, latency, scale, memory, optimality-gap, or real-time threshold is accepted without workload and benchmark evidence. | Specification inspection; later benchmark study. | explicit unknown |
+| SPEC-NF-007 | SPEC-021 through SPEC-025 | Applicability and comparison integrity | No missing applicable dimension or omitted connection consequence may be rendered as zero, satisfied, non-applicable, or favorable. | State-enumeration, omission, and mutation fixtures. | accepted target |
+| SPEC-NF-008 | SPEC-026, SPEC-027 | Service-claim integrity | Feasibility or throughput alone may not confer successful, preferred, accessible, equitable, resilient, or obligation-satisfying status. | Claim-removal and evidence-scope fixtures. | accepted target |
+| SPEC-NF-009 | SPEC-028, SPEC-029 | Resilience integrity | Every resilience result preserves exact nominal/disrupted linkage, declared measures, and reserve posture; utilization alone is not resilience. | Linkage, basis mutation, and paired-reserve fixtures. | accepted target |
+| SPEC-NF-010 | SPEC-030 | Policy isolation | No neutral behavior supplies universal service values, topology preferences, protected obligations, or acceptance decisions. | Contrasting-consumer and capability inspection. | accepted target |
+| SPEC-NF-011 | SPEC-031 | Sensitive service-data custody | No unauthorized output reproduces restricted service-success payload or presents synthetic material as observed. | Authorization, redaction, and synthetic-label fixtures. | accepted target |
 
 ## Assumptions and Controlled Unknowns
 
@@ -150,11 +173,12 @@ Rust package.
 | SPEC-UNK-008 | Package/crate/module allocation and RLINE dependency or extraction. | Dependency direction and maintenance risk. | Resolve in Architecture from demonstrated responsibilities only. | SWITCHYARD |
 | SPEC-UNK-009 | Compatibility versioning and migration policy. | Consumer upgrade and replay risk. | Resolve in Interfaces before any public surface is accepted. | SWITCHYARD |
 | SPEC-UNK-010 | Rust edition, MSRV, unsafe policy, dependency policy, and L0/L1/L2 commands. | Build, portability, and reviewability risk. | Resolve in Code Rigor before implementation planning. | SWITCHYARD |
-| SPEC-UNK-011 | Service time-profile taxonomy and cross-profile comparison posture. | Peak-only modeling could strand evening, overnight, or weekend demand. | Resolve through upstream VTRACE amendment before Architecture. | SWITCHYARD with operator/adopter review |
-| SPEC-UNK-012 | Accessibility purpose, population, destination, access/egress, and threshold semantics. | Throughput could be mistaken for useful end-to-end service. | Resolve ownership and required neutral preservation through upstream VTRACE amendment. | SWITCHYARD with consumer adapters |
-| SPEC-UNK-013 | Network-form vocabulary and transfer/generalized-cost semantics. | Hub, feeder, grid, and direct candidates could be compared on an incomplete basis. | Resolve through upstream VTRACE amendment; do not choose a default topology. | SWITCHYARD with rail/transit adopters |
-| SPEC-UNK-014 | Resilience capability and protected-slack semantics. | High nominal utilization could erase recovery options. | Resolve through upstream VTRACE amendment and later disruption fixtures. | SWITCHYARD with disruption operations review |
-| SPEC-UNK-015 | Route-value dimensions, protected obligations, and policy ownership. | Low-ridership but necessary coverage could be silently optimized away. | Resolve through upstream VTRACE amendment; keep weights and obligations operator-owned. | SWITCHYARD with operator/adopter review |
+| SPEC-UNK-011 | Concrete service-profile taxonomy, calendar boundaries, civil-time recurrence, and aggregate comparison posture. | Incorrect profile boundaries could misclassify night, weekend, seasonal, or exceptional service. | Allocate responsibility in Architecture; resolve contract shape in Interfaces and exact representation in Design. | SWITCHYARD with operator/adopter review |
+| SPEC-UNK-012 | Concrete accessibility, generalized-time, population, destination, access/egress, wait, transfer, reliability, measure, and threshold semantics. | Throughput could be mistaken for useful end-to-end service. | Allocate neutral versus adapter responsibility in Architecture; resolve measures with adopter evidence in Interfaces/Design/Validation. | SWITCHYARD with consumer adapters |
+| SPEC-UNK-013 | Concrete neutral network-form vocabulary and transfer/connection encoding. | Hub, feeder, grid, and direct candidates could be compared on an incomplete basis. | Allocate adapter/core responsibility in Architecture and resolve interfaces without choosing a default topology. | SWITCHYARD with rail/transit adopters |
+| SPEC-UNK-014 | Concrete robustness, degradation, recovery, protected-slack, alternative-capacity, and comparison-horizon measures. | High nominal utilization could erase recovery options. | Allocate responsibility in Architecture; select measures and methods in Design/Validation. | SWITCHYARD with disruption operations review |
+| SPEC-UNK-015 | Concrete route-value dimensions, dominance/weight representation, protected-obligation encoding, and policy owner mechanics. | Low-ridership but necessary coverage could be silently optimized away. | Allocate policy boundary in Architecture; resolve interfaces/design while keeping values operator-owned. | SWITCHYARD with operator/adopter review |
+| SPEC-UNK-016 | Authorization, aggregation, derivation-lineage, redaction, and disclosure mechanics for sensitive service-success data. | Accessibility analysis could expose restricted population, activity, OD, or policy material. | Allocate custody boundary in Architecture and resolve enforcement in Interfaces/Design/Source Plan. | SWITCHYARD with source custodian and consumer review |
 
 All unknowns are explicit deferrals to named stages. None is evidence of
 current behavior, and no implementation work package may assume its answer.
@@ -191,6 +215,21 @@ current behavior, and no implementation work package may assume its answer.
 | REQ-026 | SPEC-019 | covered |
 | REQ-027 | SPEC-020 | covered |
 | REQ-028 | SPEC-019 | covered |
+| REQ-029 | SPEC-021 | covered |
+| REQ-030 | SPEC-022 | covered |
+| REQ-031 | SPEC-022 | covered |
+| REQ-032 | SPEC-023 | covered |
+| REQ-033 | SPEC-023 | covered |
+| REQ-034 | SPEC-024 | covered |
+| REQ-035 | SPEC-025 | covered |
+| REQ-036 | SPEC-026 | covered |
+| REQ-037 | SPEC-027 | covered |
+| REQ-038 | SPEC-027 | covered |
+| REQ-039 | SPEC-028 | covered |
+| REQ-040 | SPEC-029 | covered |
+| REQ-041 | SPEC-029 | covered |
+| REQ-042 | SPEC-030 | covered |
+| REQ-043 | SPEC-031 | covered |
 
 ## Spec-to-Future-Evidence Coverage
 
@@ -205,34 +244,39 @@ unopened. The table records planned evidence classes only.
 | SPEC-013, SPEC-014 | Replay-class and repeated-run fixtures. | Basis class and reproducibility posture remain visible. | future `VERIFICATION.md` | planned |
 | SPEC-015 through SPEC-018 | Cross-domain, adapter round-trip, capability, and authority inspections. | Neutral boundary survives without operational authority. | future `VERIFICATION.md` and `VALIDATION.md` | planned |
 | SPEC-019, SPEC-020 | Custody-completeness and restricted-output fixtures. | Provenance remains complete without unauthorized payload reproduction. | future `VERIFICATION.md` | planned |
+| SPEC-021 through SPEC-025 | Applicability, temporal-profile, accessibility, topology-eligibility, and connection-consequence fixtures. | Profile and topology comparisons remain complete without missing-as-zero or erased-transfer behavior. | future `VERIFICATION.md` and `VALIDATION.md` | planned |
+| SPEC-026, SPEC-027 | Category, scalarization, dominance, claim-removal, and evidence-scope fixtures. | Value dimensions and obligations remain separate and every service-success claim has exact evidence. | future `VERIFICATION.md` and `VALIDATION.md` | planned |
+| SPEC-028, SPEC-029 | Resilience-basis, nominal/disrupted-linkage, and paired-reserve fixtures. | Degradation, recovery, and reserve posture remain visible without utilization-as-resilience claims. | future `VERIFICATION.md` and `VALIDATION.md` | planned |
+| SPEC-030, SPEC-031 | Contrasting-policy, authorization, lineage, redaction, and synthetic-label fixtures. | Policy remains consumer-owned and sensitive material remains within its custody posture. | future `VERIFICATION.md` | planned |
 
 ## Role Review Notes
 
 The standard-depth review is recorded in
-`signals/roles/check/switchyard-specification-baseline-roles-check-2026-08-20.md`.
+`signals/roles/check/switchyard-service-success-specification-amendment-roles-check-2026-08-20.md`.
 
 | Role | Highest finding | Disposition |
 |---|---|---|
-| Scheduling Researcher | A target spec could overstate proof, explanation minimality, or optimality. | resolved in SPEC-007, SPEC-009, SPEC-012, and SPEC-NF-002. |
-| Rail Capacity Planner | Generic contracts could erase path continuity or turn analysis into path allocation. | resolved in SPEC-004, SPEC-015, SPEC-016, and CONTRACT-005. |
-| Aviation Slot Coordinator | Request, candidate, and allocated-slot semantics require a stable target distinction. | resolved in SPEC-017, SPEC-018, and CONTRACT-005. |
-| Disruption Operations Lead | Repair specification needs exact baseline, commitment, bound, and staleness behavior. | resolved in SPEC-005 and SPEC-010 through SPEC-012. |
-| Safety and Authority Guardian | A “public contract” heading could imply an operational service or approved decision surface. | resolved by Target Contract Families, SPEC-018, and explicit current absence. |
-| Rust Systems Engineer | Greenfield baseline must not invent packages, time types, algorithms, or deterministic thresholds. | resolved by package non-allocation, SPEC-NF-003/006, and controlled unknowns. |
-| Scope Keeper | Current, target, and unknown behavior could blur into fictional implementation. | resolved in Baseline Truth, source classification, and status columns. |
-| Source Custody Auditor | Provenance and restricted-output behavior need controlled acceptance rules. | resolved in SPEC-019, SPEC-020, SPEC-NF-005, and SPEC-UNK-007. |
+| Scheduling Researcher | Missing, zero, unavailable, and non-applicable states plus value categories and claims require stable semantics. | resolved in SPEC-021, SPEC-026, SPEC-027, and SPEC-NF-007/008. |
+| Rail Capacity Planner | Network-form comparison must preserve profile basis, end-to-end paths, transfers, connections, and reliability. | resolved in SPEC-022, SPEC-024, SPEC-025, and CONTRACT-007. |
+| Aviation Slot Coordinator | Service dimensions and topology policy must remain scenario-applicable and consumer-owned. | resolved in SPEC-021, SPEC-024, SPEC-030, and CONTRACT-008. |
+| Disruption Operations Lead | Resilience needs a complete basis, nominal/disrupted linkage, visible reserves, and service tradeoffs. | resolved in SPEC-028, SPEC-029, SPEC-NF-009, and CONTRACT-008. |
+| Safety and Authority Guardian | Feasible or resilient labels could imply operational quality, safety, or acceptance. | resolved in SPEC-018, SPEC-027, SPEC-030, and SPEC-NF-008/010. |
+| Rust Systems Engineer | Semantic closure must not invent calendar types, formulas, topology encoding, objective representation, or algorithms. | resolved through controlled unknowns, contract families, and package non-allocation. |
+| Scope Keeper | Specification could expand into forecasting, routing, universal transit policy, or fictional implementation. | resolved in SPEC-023, SPEC-024, SPEC-030, Baseline Truth, and product boundaries. |
+| Source Custody Auditor | Sensitive service-success inputs and derived measures need authorization, lineage, redaction, and synthetic posture. | resolved in SPEC-031, SPEC-NF-011, CONTRACT-009, and SPEC-UNK-016. |
 
-Fixed-point decision: `blocked` for Specification Baseline scope after the
-service-success literature review. The earlier standard-depth eight-role review
-raised no P1 blockers within the then-declared scope, but `GAP-SVC-001` through
-`GAP-SVC-005` now expose a material upstream product gap. Architecture remains
-unopened pending amended VTRACE and a repeated fixed-point review.
+Fixed-point decision: `pass_with_risk` for the amended Specification Baseline
+scope. The standard-depth eight-role review raised no P1 blockers. Eight P2
+findings were amended in this artifact; none remains open. Sixteen P3 findings
+are resolved or assigned to Architecture, Interfaces, Design, Source Plan, or
+Validation. `GAP-SVC-001` through `GAP-SVC-005` are closed at the target semantic
+baseline without selecting policy, topology, measures, representation, or code.
 
 ## Specification Gate
 
-Decision: `blocked` pending an upstream service-success amendment.
+Decision: `pass_with_risk` for the amended target specification baseline.
 
-- [x] All 28 accepted `REQ-*` rows map to one or more accepted `SPEC-*` items.
+- [x] All 43 accepted `REQ-*` rows map to one or more accepted `SPEC-*` items.
 - [x] Current absence, accepted targets, and unknowns are visibly distinct.
 - [x] Target contract families have an owner, compatibility rule, and
   change-control trigger without inventing a concrete interface.
@@ -242,11 +286,12 @@ Decision: `blocked` pending an upstream service-success amendment.
   or evidence collection.
 - [x] Every controlled specification names credible future verification and
   validation methods while claiming no current evidence.
-- [ ] Time-profile, accessibility, network-form, resilience, and multiobjective
+- [x] Time-profile, accessibility, network-form, resilience, and multiobjective
   route-value behavior has accepted parent requirements and mapped specs.
 
-Rationale: the existing twenty specs remain valid within their scope, but the
-scope is not sufficient to define service success. Architecture would otherwise
-harden a peak/capacity-centric model before the operator can configure nighttime
-and weekend service or compare hubs, transfers, direct routes, and flexible
-first/last-mile alternatives. Reopen upstream VTRACE first.
+Rationale: thirty-one target specs now control the existing feasibility,
+explanation, repair, replay, authority, and custody behavior plus customizable
+time profiles, accessibility, network form, service value, resilience, and
+sensitive service data. Architecture may open one deliverable to allocate these
+responsibilities, but Interfaces, Design, Code Rigor, implementation, and
+right-side proof artifacts remain unopened.

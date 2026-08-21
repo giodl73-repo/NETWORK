@@ -34,15 +34,14 @@ infrastructure repo.
 
 ## Status
 
-VTRACE `MISSION`, `CONOPS`, and `REQUIREMENTS` now have settled service-success amendments
+VTRACE `MISSION`, `CONOPS`, `REQUIREMENTS`, and `SPECIFICATION_BASELINE` now have settled service-success amendments
 covering time-of-week profiles, accessibility, topology and transfer comparison,
 resilience, multiobjective route value, actors, revisioned inputs, workflows,
-negative paths, authority handoffs, and 15 new testable obligations. The reopened
-`SPECIFICATION_BASELINE` must be amended next to map all 43 requirements and
-close its five gaps. `ARCHITECTURE` remains unopened. No code is authorized
-until the upstream amendment is fully traced and the left-side design and
-right-side verification/validation plans reach a recorded pre-code review
-decision.
+negative paths, authority handoffs, 43 testable requirements, and 31 controlled
+target specifications. All five service-success gaps are closed at the semantic
+baseline. `ARCHITECTURE` is next but remains unopened. No code is authorized
+until the left-side design and right-side verification/validation plans reach a
+recorded pre-code review decision.
 
 ## Validation
 

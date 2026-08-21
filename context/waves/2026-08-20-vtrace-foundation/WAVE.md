@@ -22,8 +22,8 @@ independent rail and aviation review without absorbing their policy or authority
 | 06 | Service-success Mission amendment | settled | Added five needs, six constraints, two validation scenarios, and an eight-role fixed point without selecting policy or architecture. |
 | 06a | Service-success CONOPS amendment | settled | Added revisioned service-policy inputs, two workflows, six open questions, and an eight-role fixed point. |
 | 06b | Service-success Requirements amendment | settled | Added 15 testable requirements, six controlled deferrals, coverage, and an eight-role fixed point. |
-| 06c | Service-success Specification amendment | pending | Map all 43 requirements and close `GAP-SVC-001` through `GAP-SVC-005`. |
-| 07 | Architecture and interfaces | blocked | Allocate consumer and solver boundaries only after the amendment closes `GAP-SVC-001` through `GAP-SVC-005`. |
+| 06c | Service-success Specification amendment | settled | Added 11 target specs, three contract families, complete coverage, and an eight-role fixed point; all five gaps closed. |
+| 07 | Architecture and interfaces | pending | Allocate consumer, policy, custody, and solver boundaries one artifact at a time. |
 | 08 | Design and code rigor | pending | Set algorithms, invariants, Rust constraints, and rejected alternatives. |
 | 09 | Pre-code proof plan | pending | Define implementation planning, work packages, verification, validation, trace, and review one artifact at a time. |
 
@@ -58,3 +58,4 @@ Mission semantics and its `pass_with_risk` fixed point are unchanged.
 | MISSION_AMENDMENT | `docs/vtrace/MISSION.md` | settled on amendment branch | `bc36857` | pending child commit and PR | all eight SWITCHYARD roles | Standard-depth review: 0 P1, 8 P2 fixed in artifact, 16 P3 resolved or assigned to named later stages. | `pass_with_risk` for amended Mission only | Amend CONOPS separately; Architecture remains blocked. |
 | CONOPS_AMENDMENT | `docs/vtrace/CONOPS.md` | settled on amendment branch | `be2ca00` | pending child commit and PR | all eight SWITCHYARD roles | Standard-depth review: 0 P1, 8 P2 fixed in artifact, 16 P3 resolved or assigned to named later stages. | `pass_with_risk` for amended CONOPS only | Amend Requirements separately; Architecture remains blocked. |
 | REQUIREMENTS_AMENDMENT | `docs/vtrace/REQUIREMENTS.md` | settled on amendment branch | `8d21c99` | pending child commit and PR | all eight SWITCHYARD roles | Standard-depth review: 0 P1, 8 P2 fixed in artifact, 16 P3 resolved or assigned to named later stages. | `pass_with_risk` for amended Requirements only | Amend Specification Baseline separately; Architecture remains blocked. |
+| SPECIFICATION_AMENDMENT | `docs/vtrace/SPECIFICATION_BASELINE.md` | settled on amendment branch | `52e83a4` | pending child commit and PR | all eight SWITCHYARD roles | Standard-depth review: 0 P1, 8 P2 fixed in artifact, 16 P3 resolved or assigned to named later stages; five gaps closed. | `pass_with_risk` for amended Specification Baseline only | Architecture is next but remains unopened. |
