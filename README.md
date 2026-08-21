@@ -77,7 +77,11 @@ authorized. A cross-repository scheduling-doctrine synthesis now adds eighteen
 principles and twenty-eight named pitfalls with structural countermeasures,
 retained-proof closure rules, and explicit separation between CRAFTWORKS-style
 workflow controls and transport capacity semantics. Work Packages must map the
-applicable doctrine IDs to evidence destinations.
+applicable doctrine IDs to evidence destinations. `WORK_PACKAGES` now settles
+that mapping across eleven blocked packages and separate adopter gates,
+including saturation/deadline/starvation fixtures that test supplied schedules
+without creating a runtime dispatcher or generator. `VERIFICATION` is next;
+implementation remains unauthorized.
 
 ## Validation
 
