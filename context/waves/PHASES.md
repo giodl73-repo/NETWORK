@@ -4,6 +4,11 @@ Work is organized into small waves and pulses.
 
 ## Active wave
 
+- None. WP-002 remains unopened and requires a separate entry authorization.
+
+Completed waves:
+
+- `2026-08-21-wp001-exact-foundation`
 - `2026-08-20-vtrace-foundation`
 
 ## Protocol

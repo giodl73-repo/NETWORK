@@ -10,9 +10,9 @@ not authorize Cargo, Rust, schemas, a CLI, a solver/backend, source acquisition,
 GAUGE/TARMAC changes, RLINE extraction, operational use, or a TRACKER pointer
 update.
 
-WP-001 is `authorized for entry / not started` by final `REVIEW.md` under the
-no-solver decision. Its pre-manifest checkpoint must still pass before Cargo
-files exist. All later packages remain `blocked` and require their own entry
+WP-001 is `implemented / L1 passed` under the final `REVIEW.md` no-solver
+decision. Its pre-manifest checkpoint and exact structural-admission exit have
+passed. All later packages remain `blocked` and require their own entry
 evidence; listing them here is not authorization.
 
 VTRACE, work-package, readiness, proof, role, and evidence-ledger concepts are
@@ -84,8 +84,8 @@ Consumer Gate for comparison, repair, bakeoff, or generation.
 
 | ID | Objective | Parent IDs | Affected surfaces | Entry | Exit / level | Status |
 |---|---|---|---|---|---|---|
-| WP-001 | Admit an exact finite neutral scheduling basis or reject it structurally. | REQ-001..005, 016, 017, 020, 023, 026, 028..030, 042; SPEC-001..005; DES-001..005, 014, 015; CR-* | First single library package, private exact model/admission modules, unit/property fixtures. | Final Review authorizes WP-001; package/name/dependency/tool posture passes before manifest creation. | Exact types/admission L1; no adoption or feasibility claim. | authorized for entry / not started |
-| WP-002 | Check one caller-supplied complete candidate and emit truthful qualified outcomes, conflicts, evidence bonds, limits, and replay. | REQ-006..010, 016..019, 024, 025, 027, 031, 038, 043; SPEC-006..009, 013, 014; DES-006, 007, 012, 014, 015; IF-004..006, 008; CR-* | Checker, outcome, qualification, diagnostic, replay modules; independent oracle and negative fixtures. | WP-001 L1 and accepted Verification oracle contract. | Core L2 including exhaustive oracle comparison and all result classes. | blocked by WP-001 |
+| WP-001 | Admit an exact finite neutral scheduling basis or reject it structurally. | REQ-001..005, 016, 017, 020, 023, 026, 028..030, 042; SPEC-001..005; DES-001..005, 014, 015; CR-* | First single library package, private exact model/admission modules, unit/property fixtures. | Final Review authorizes WP-001; package/name/dependency/tool posture passes before manifest creation. | Exact types/admission L1; no adoption or feasibility claim. | implemented / L1 passed |
+| WP-002 | Check one caller-supplied complete candidate and emit truthful qualified outcomes, conflicts, evidence bonds, limits, and replay. | REQ-006..010, 016..019, 024, 025, 027, 031, 038, 043; SPEC-006..009, 013, 014; DES-006, 007, 012, 014, 015; IF-004..006, 008; CR-* | Checker, outcome, qualification, diagnostic, replay modules; independent oracle and negative fixtures. | WP-001 L1 and accepted Verification oracle contract. | Core L2 including exhaustive oracle comparison and all result classes. | blocked by separate WP-002 entry authorization |
 | WP-003 | Prove the same boundary is transport-neutral with a synthetic job-shop control and saturation/failure scenarios. | REQ-001..010, 016..020, 023, 026..031, 038, 042, 043; SPEC-015, 018..021; IF-001, 002, 010, 012; CR-*; SP/PIT doctrine | Test-only scenario builder and invented synthetic fixtures; no public format/CLI or runtime scheduler. | WP-002 core L2. | Job-shop L2 and neutrality decision; no scheduling-policy or generator claim. | blocked by WP-002 |
 | WP-004 | Fix the neutral rail mapping canary and receipt expectations without owning rail semantics. | REQ-021, 024..028, 030..043; SPEC-016, 018..031; IF-009..011; CR-* | SWITCHYARD-owned minimized synthetic canary, semantic mapping/loss/custody expectations. | WP-003 L2; rail role and Source Plan check. | Canary L1; external GAUGE adopter L2 remains open. | blocked by WP-003 |
 | WP-005 | Fix the neutral aviation mapping canary and receipt expectations without owning aviation semantics. | REQ-022, 024..028, 030..043; SPEC-017..031; IF-009..011; CR-* | SWITCHYARD-owned minimized synthetic canary, semantic mapping/loss/custody expectations. | WP-003 L2; aviation role and Source Plan check. | Canary L1; external TARMAC adopter L2 remains open. | blocked by WP-003 |
@@ -419,13 +419,13 @@ pending proof artifacts:
   rollback boundary, custody posture, and forbidden claim.
 - [x] GAUGE/TARMAC adoption and RLINE extraction remain separate repository
   decisions; TRACKER-relative builds are forbidden.
-- [x] Only WP-001 entry is authorized; no solver/backend is selected and no
-  runtime queue/fairness capability is claimed.
+- [x] WP-001 alone is implemented and closed at L1; no solver/backend is
+  selected and no runtime queue/fairness capability is claimed.
 
 ## Gate
 
 This artifact reached fixed point when the `.roles` review had no open P1/P2
 and all controlled deferrals named Verification, Validation, Trace, Review,
-external adopter gates, or a later conditional package. Final Review now
-authorizes WP-001 entry only. WP-002 through WP-011, cross-repo adopter work,
+external adopter gates, or a later conditional package. WP-001 has now closed
+at L1 under that authorization. WP-002 through WP-011, cross-repo adopter work,
 and generic RLINE extraction retain their own later gates.

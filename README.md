@@ -1,13 +1,15 @@
 # SWITCHYARD
 
-SWITCHYARD is a planned, product-neutral system for testing whether requested
+SWITCHYARD is a product-neutral system for testing whether requested
 paths can use scarce resources at compatible times, explaining conflicts, and
 proposing bounded schedule repairs after disruptions.
 
 Its destination is a working Rust scheduling engine with an experimental
-scenario harness and consumer-owned adapters. The repository has completed its
-principles-first pre-code phase: it contains no solver, Rust crate, operational
-timetable, airport slot allocator, or dispatch integration yet.
+scenario harness and consumer-owned adapters. The repository now contains the
+first Rust foundation: exact neutral scheduling records and deterministic
+structural admission. It still contains no candidate checker, solver,
+operational timetable, airport slot allocator, adapter, or dispatch
+integration.
 
 “Principles first” is a sequencing rule, not the final product. We are studying
 successful scheduling systems and settling the meaning of capacity, service,
@@ -62,7 +64,7 @@ candidate checker, explicit multiobjective comparison, immutable bounded repair,
 and an evidence-first capability bakeoff without selecting a solver product.
 `CODE_RIGOR` is now settled: Rust 2024/MSRV 1.85.0, exact checked arithmetic,
 deterministic ordering, one initial library package, dependency/unsafe policy,
-and L0/L1/L2 validation are fixed without creating code. A portfolio audit also
+and L0/L1/L2 validation are fixed. A portfolio audit also
 defines how exact graph/math/optimization kernels can graduate into RLINE after
 real consumer evidence. The reopened `IMPLEMENTATION_PLAN` is now amended and
 deep-revalidated: it aligns with Product Plan ordering, separates SWITCHYARD,
@@ -88,25 +90,32 @@ rules, independent GAUGE/TARMAC lanes, explicit shared-core pivot choices, and
 research/authority boundaries without preclaiming user evidence. `TRACE` now
 provides 43 exact requirement rows, bidirectional package/proof/acceptance
 coverage, complete controlled-deferral and doctrine destinations, and strict
-status/evidence inheritance rules. Final `REVIEW` now passes with risk for
-WP-001 Exact Foundation only. WP-001 is authorized for a fail-closed
-pre-manifest entry checkpoint and then exact structural admission on a separate
-branch/PR; it is not started or implemented. WP-002 and every solver, adapter,
-adopter, operational, RLINE, publication, and TRACKER action remain blocked.
+status/evidence inheritance rules. Final `REVIEW` passed with risk for WP-001
+Exact Foundation only. WP-001 is now implemented and passes L1 on pinned
+MSRV/current-stable Windows and Linux lanes: the dependency-free
+`switchyard-core` package admits one complete finite exact basis or rejects it
+structurally. This is not feasibility, usefulness, adoption, authority, or
+operational evidence. WP-002 and every solver, adapter, adopter, operational,
+RLINE, publication, and TRACKER action remain blocked.
 
 ## Validation
 
-For the governance-only foundation:
+For WP-001:
 
 ```powershell
+rustup run 1.85.0 cargo fmt --all --check
+rustup run 1.85.0 cargo check --locked --all-targets --all-features
+rustup run 1.85.0 cargo clippy --locked --all-targets --all-features -- -D warnings
+rustup run 1.85.0 cargo test --locked --all-targets --all-features
+rustup run 1.85.0 cargo package --locked
+cargo deny check
+cargo audit
 git diff --check
 rg -n "T[B]D|T[O]DO"
-git ls-files
 ```
 
-Future Rust validation commands and MSRV/release lanes are selected in
-`docs/vtrace/CODE_RIGOR.md`; they become executable only after the pre-code gate
-authorizes a package scaffold. No solver has been selected.
+CI repeats the Cargo checks on exact Rust 1.85.0 and 1.95.0 on Windows and
+Ubuntu. No solver has been selected.
 
 ## License
 
