@@ -13,6 +13,25 @@ constraints, objectives, and disruptions; determine whether a plan is
 feasible; inspect the cause of infeasibility; compare bounded repairs; and
 replay the result deterministically.
 
+## Implementation destination
+
+SWITCHYARD is intended to become a working Rust scheduling engine, not a
+documentation-only study. After the pre-code gate, the implementation should
+include:
+
+- a product-neutral Rust core that represents and evaluates resource- and
+  time-constrained schedules;
+- explainable feasibility, conflict, comparison, and bounded-repair behavior;
+- a command-line and scenario harness for deterministic experiments and
+  regression evidence; and
+- stable adapter boundaries through which GAUGE, TARMAC, and future consumers
+  supply domain semantics without moving their policy into the core.
+
+The current principles-first work determines the semantic contracts that code
+must honor. It deliberately postpones crate boundaries, public APIs, algorithms,
+and solver selection until Architecture, Interfaces, Design, Code Rigor, and
+the verification and validation plans justify those choices.
+
 ## Sequencing
 
 1. **VTRACE foundation:** settle mission, operating scenarios, requirements,
@@ -20,8 +39,9 @@ replay the result deterministically.
    artifact at a time.
 2. **Pre-code proof plan:** define verification, validation, trace, review,
    crate boundaries, solver boundary, fixtures, and work packages.
-3. **Neutral feasibility slice:** only after the gate, implement a minimal
-   resource/time feasibility model and job-shop control fixture.
+3. **Rust foundation and neutral feasibility slice:** only after the gate,
+   establish the reviewed Rust structure and implement a minimal resource/time
+   feasibility model with a job-shop control fixture.
 4. **Rail adoption:** let GAUGE own and validate a rail adapter and cyclic
    timetable scenario.
 5. **Aviation adoption:** let TARMAC own and validate an aviation adapter and

@@ -4,8 +4,16 @@ SWITCHYARD is a planned, product-neutral system for testing whether requested
 paths can use scarce resources at compatible times, explaining conflicts, and
 proposing bounded schedule repairs after disruptions.
 
-The repository is currently governance-only. It contains no solver, Rust crate,
-operational timetable, airport slot allocator, or dispatch integration.
+Its destination is a working Rust scheduling engine with an experimental
+scenario harness and consumer-owned adapters. The repository is currently in a
+principles-first design phase: it contains no solver, Rust crate, operational
+timetable, airport slot allocator, or dispatch integration yet.
+
+“Principles first” is a sequencing rule, not the final product. We are studying
+successful scheduling systems and settling the meaning of capacity, service,
+feasibility, disruption, tradeoffs, and explanation before those decisions
+become expensive code and APIs. Once the pre-code review gate passes, those
+contracts will drive the Rust implementation.
 
 ## Product boundary
 
