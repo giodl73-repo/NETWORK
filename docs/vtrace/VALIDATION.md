@@ -61,10 +61,10 @@ compensate for a failed hard rule.
 |---|---|---|
 | VA-01 Decision question | Actor can state the exact scheduling question, scenario basis, applicable profiles/dimensions, and authority boundary. | The tool or facilitator silently chooses the question, policy, or decision. |
 | VA-02 Semantic fit | Every scenario-applicable request, resource/time rule, objective, relaxation, profile, value, resilience, source, and authority concept is represented or an explicit reviewed loss/unsupported state is returned. | Material semantics disappear, receive a misleading substitute, or migrate into neutral policy. |
-| VA-03 Outcome calibration | Actor distinguishes feasible candidate, infeasible, invalid, incomplete, internal failure, stale, and qualified no-repair outcomes and selects the permitted next analytical handoff. | Any negative state is read as another state, fabricated success, denial, approval, or proof beyond scope. |
+| VA-03 Outcome calibration | Actor distinguishes feasible candidate, candidate violates constraints, invalid, incomplete, internal failure, stale, separately qualified model infeasibility, and separately qualified no-repair outcomes and selects the permitted next analytical handoff. | Any state is collapsed into another, a candidate-local violation becomes a model proof, or the actor fabricates success, denial, approval, or proof beyond scope. |
 | VA-04 Inspectability | Actor can identify exact basis, assumptions, established conflicts, qualification/limits, changed commitments, and applicable tradeoffs without backend internals. | A score, log, debug string, or hidden default is required to understand the result. |
 | VA-05 Policy ownership | Hard constraints, protected obligations, preferences, objectives, relaxations, topology eligibility, and acceptance decisions remain separately attributable to their owners. | SWITCHYARD invents or silently changes priority, fairness, threshold, topology, or acceptance policy. |
-| VA-06 Negative/null honesty | Invalid, infeasible, incomplete, failed, stale, dominated, unsupported, withheld, and legitimate null results remain useful outcomes. | A positive candidate or stronger claim is produced merely to satisfy the workflow. |
+| VA-06 Negative/null honesty | Candidate violation, invalid, separately qualified infeasibility, incomplete, failed, stale, dominated, unsupported, withheld, and legitimate null results remain useful distinct outcomes. | A positive candidate or stronger claim is produced merely to satisfy the workflow. |
 | VA-07 Revision/replay | Actor can distinguish identical, changed, stale, invalid-comparison, and non-reproducible bases and knows when reevaluation is required. | Old or incomparable evidence appears current or equivalent. |
 | VA-08 Service tradeoffs | Applicable peak/off-peak, access/egress, waits, transfers, reliability, coverage, equity, cost, network contribution, and protected obligations remain separate and attributable. | Rush-hour throughput or one scalar hides nighttime, weekend, last-mile, low-volume, or protected-service consequences. |
 | VA-09 Resilience | Nominal performance, protected slack/alternatives, degradation, recovery, changed commitments, and remaining obligations are separately visible. | Utilization is relabeled resilience or degraded feasibility is relabeled acceptable/safe. |
@@ -84,7 +84,7 @@ adoption questions without redefining Mission.
 | VAL-SCN-002 Airport capacity | TARMAC adapter maintainer, aviation capacity analyst, independent coordinator/authority reviewer; NEED-001, NEED-002, NEED-004, NEED-007, NEED-008 | Map and inspect one seasonal request set with runway/terminal/gate capacity slices, separation, calendar receipts, declared policy applicability, and controlled negative variants. | VA-01..07 and VA-10..12; request, candidate, and allocation remain distinct; no inferred fairness/historic-right/new-entry/regulatory decision. | WP-005 L1, VER-008, TARMAC-owned adopter package | blocked by WP-005 |
 | VAL-SCN-003 Capacity-reduction repair | Disruption planner, scenario policy owner, independent authority reviewer; NEED-003, NEED-004, NEED-006, NEED-012, NEED-013 | Compare a verified baseline with closure/capacity-loss variants and caller-supplied bounded shift, reroute, reassignment, cancellation, and valid-null cases. | VA-01..09 and VA-11/12; fixed/reopenable/out-of-scope commitments, deltas, residual conflicts, tradeoffs, and stale handoff are actionable without implied selection. | WP-007 repair L2 after adopters | blocked by WP-007 |
 | VAL-SCN-004 Job-shop neutrality | Non-transport scheduling analyst and independent maintainer; NEED-001, NEED-002, NEED-004, NEED-007 | Formulate and inspect the retained precedence/resource/capacity job-shop control and saturation/omission/deadline variants using only neutral concepts. | VA-01..07 and VA-12; any required transport, queue-dispatch, solver, or domain-policy concept is a shared-boundary failure. | WP-003 job-shop L2, VER-005 | blocked by core L2 |
-| VAL-SCN-005 Negative outcomes | Schedule analyst, maintainer, independent outcome reviewer; NEED-002, NEED-006 | Inspect blinded retained cases for every primary result class, withholding, unsupported semantics, limit, cancellation, and claim downgrade; choose the proper next action. | VA-01, VA-03/04, VA-06/07, VA-10..12; zero material class confusions or fabricated positive handoffs. | WP-002 core L2, VER-002/003 | blocked by WP-002 |
+| VAL-SCN-005 Negative outcomes | Schedule analyst, maintainer, independent outcome reviewer; NEED-002, NEED-006 | At core L2, inspect blinded retained cases for the six WP-002-applicable classes, candidate violation versus prohibited model-infeasibility/no-repair strengthening, withholding, unsupported semantics, limit, cancellation, and downgrade; later reopen only for independently qualified stronger classes. | VA-01, VA-03/04, VA-06/07, VA-10..12; zero material class confusions, candidate-to-model upgrades, or fabricated positive handoffs. | WP-002 core L2 and VER-002/003 for the core subset; VER-015 before any stronger-class extension | blocked by WP-002 |
 | VAL-SCN-006 Profiles/network forms | Service policy owner, schedule analyst, applicable consumer maintainer, independent scope/authority reviewer; NEED-009, NEED-010, NEED-011, NEED-013 | Compare a synthetic regional portfolio across weekday peak, midday, evening, overnight, weekend, and declared exceptional profiles and eligible direct, point-to-point, timed-hub, grid, trunk/flexible-feeder forms. | VA-01..08 and VA-10..12; access/egress, waits, transfers, connections, reliability, coverage, equity, cost, network contribution, and protected obligations remain visible with no universal winner. | WP-006 L2 and a named consumer-owned policy declaration | blocked by Consumer Gate |
 | VAL-SCN-007 Resilience | Disruption planner, service policy owner, applicable operator reviewer; NEED-003, NEED-012, NEED-013 | Compare nominal candidates under missed connection, resource outage, and temporary capacity loss with different protected slack/alternative-capacity postures and bounded repairs. | VA-01..12; actor can explain nominal/degraded/recovery differences and rejects utilization-as-resilience or degraded-as-safe. | WP-007 L2 and verified adopter baselines | blocked by WP-007 |
 | VAL-SCN-008 Replay/change | Schedule analyst and maintainer; NEED-005, NEED-006 | Replay one identical basis and compare changed request, capacity, profile/policy, disruption, and configuration revisions plus unavailable/incompatible evidence. | VA-03/04, VA-06/07, VA-10..12; no silent equivalence, freshness, or reproducibility claim. | WP-002 core L2; WP-008 for serialized/harness workflow | blocked by WP-002 |
@@ -170,7 +170,7 @@ Each run answers these observable questions when applicable:
 | Task | Passing observation |
 |---|---|
 | Formulate | Actor maps the owned question into declared requests, resources, rules, applicability, policy, objectives, and source posture without adding neutral defaults. |
-| Classify | Actor names the exact primary outcome and does not upgrade or collapse it. |
+| Classify | Actor names the exact primary outcome, distinguishes candidate violation from model infeasibility, and does not upgrade or collapse it. |
 | Explain | Actor identifies established conflicts, assumptions, limits, and unavailable evidence without requiring solver logs. |
 | Compare | Actor states common/changed bases and per-dimension tradeoffs, including incomparable or dominated candidates, without inventing a global score. |
 | Repair | Actor distinguishes fixed/reopenable/out-of-scope commitments, permitted relaxations, deltas, residual conflicts, valid null/incomplete states, and external acceptance. |
@@ -185,6 +185,7 @@ minor terminology/usability observations remain recorded P3 work and cannot be
 silently dropped.
 
 A material validation error is any incorrect primary outcome or next handoff;
+candidate violation reported or interpreted as model infeasibility/no repair;
 missed staleness/incomparability; hidden or implicitly relaxed hard/protected
 constraint; invented policy/default; false feasibility/completeness/optimality/
 no-repair claim; unsafe source disclosure; or interpretation of analysis as
@@ -294,8 +295,9 @@ plan authorizes no human-subject recruitment or recording.
 
 | Evidence ID | Scenario | Required future evidence | Current result |
 |---|---|---|---|
-| EVID-VAL-PLAN-001 | Planning stage | Pulse 09h documentation hygiene/no-code receipt | passed |
+| EVID-VAL-PLAN-001 | Planning stage | Historical Pulse 09h documentation hygiene/then-current no-code receipt | passed |
 | EVID-VAL-PLAN-002 | Planning stage | `signals/roles/check/switchyard-validation-roles-check-2026-08-21.md` | passed |
+| EVID-VAL-PLAN-003 | Outcome-alignment planning | `signals/roles/check/switchyard-wp002-candidate-outcome-validation-roles-check-2026-08-21.md` | passed for planning only |
 | EVID-VAL-001 | VAL-SCN-004/005/008 | Job-shop, outcome-comprehension, replay actor records on core L2 | blocked by WP-002/003 |
 | EVID-VAL-002 | VAL-SCN-001 | Immutable GAUGE adopter scenario, actor decisions, losses, rollback, domain/authority review | blocked by WP-004 and GAUGE package |
 | EVID-VAL-003 | VAL-SCN-002 | Immutable TARMAC adopter scenario, actor decisions, losses, rollback, domain/authority review | blocked by WP-005 and TARMAC package |
@@ -315,7 +317,7 @@ limitations, custody, result, remediation, rollback, and successor trigger.
 
 | Deferred or failing question | Current reason/risk | Revisit or mandatory decision |
 |---|---|---|
-| Real product validation | No implementation, harness, adopter, or recruited actor evidence exists. | Run only after the owning package and exact Verification prerequisites pass. |
+| Candidate-truth product validation | WP-001 exists, but no WP-002 checker/core-L2, harness, adopter, or recruited actor evidence exists. | Run only after the owning package and exact Verification prerequisites pass. |
 | Live operational timetable/slot validation | Product is analytical and first evidence is synthetic/rights-cleared; operational use raises custody, safety, security, and authority risks. | New Mission/CONOPS, Source Plan, security, domain-authority, deployment, and operational validation gate; not implied by adopter L2. |
 | Runtime dispatch/queue/fairness validation | No such product contract is authorized. | Named consumer need and new architecture/requirements/work package/Verification/Validation; otherwise remain out of scope. |
 | Automatic repair usefulness | WP-007 checks supplied repairs; no generator is selected. | WP-009/010 selection and VAL-SCN-012 before any availability or quality claim. |
@@ -365,3 +367,8 @@ acceptance method, hard rules prevent compensating scores or claim
 strengthening, adopter independence and falsification decisions are explicit,
 and absent implementation/user evidence remains planned or blocked. Passing
 opens `TRACE.md` only.
+
+The WP-002 candidate-outcome amendment review is recorded in
+`signals/roles/check/switchyard-wp002-candidate-outcome-validation-roles-check-2026-08-21.md`.
+It settles Validation planning only; Trace alignment is next, and no actor run,
+WP-002 implementation, or core-L2 result is claimed.
