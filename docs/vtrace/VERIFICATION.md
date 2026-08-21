@@ -10,10 +10,10 @@ that implementation-dependent checks have run, authorize any work package,
 create Cargo/Rust/CI surfaces, select a solver or fuzzing product, acquire
 sources, open an adopter package, or update TRACKER.
 
-WP-001 implementation verification rows are now `passed` at L1 on the retained
-basis. All other implementation and adopter rows remain `planned` or `blocked`.
-This status amendment records execution under the already-settled Validation,
-Trace, and final Review; it does not authorize WP-002.
+WP-001 is `passed` at L1. WP-002 is implemented and its local core-L2 oracle,
+property/fuzz, mutation, contract, and role evidence passes; the exact remote
+Windows/Linux and assurance receipt is recorded by Pulse 07 before merge. All
+later implementation and adopter rows remain `planned` or `blocked`.
 
 Verification answers whether an artifact conforms to its accepted technical
 contract. It does not establish service usefulness, domain acceptance,
@@ -61,8 +61,8 @@ allocations, not permission to implement the corresponding package.
 | Verification ID | Requirement coverage | Primary method and expected evidence | Owner / package | Minimum level | Status |
 |---|---|---|---|---|---|
 | VER-001 Exact admission | REQ-001..005, REQ-016, REQ-017, REQ-020, REQ-023, REQ-026, REQ-028..030, REQ-042 | Table-driven boundary tests, property checks, mutation, and source inspection accept one exact finite basis or return the required structural rejection before feasibility. | SWITCHYARD / WP-001 | L1 | passed for WP-001 L1 |
-| VER-002 Outcome truth | REQ-006..010, REQ-016..019, REQ-024, REQ-025, REQ-027, REQ-031, REQ-038, REQ-043 | Every WP-002-applicable primary class, downgrade, deterministic precedence, diagnostic strength, replay relation, qualification, custody projection, and non-authority label passes retained positive/negative fixtures; model infeasibility and no repair are absent by construction. | SWITCHYARD / WP-002 | core L2 | blocked by separate WP-002 entry authorization |
-| VER-003 Independent checker agreement | REQ-002, REQ-006..010, REQ-019, REQ-023, REQ-038 | Production checker and the separately reviewed simple oracle agree over the complete bounded domain on invalid versus complete candidate, satisfaction versus candidate violation, and normalized established violations; every mismatch blocks closure and is retained. | Verification custodian / WP-002 | core L2 | blocked by separate WP-002 entry authorization |
+| VER-002 Outcome truth | REQ-006..010, REQ-016..019, REQ-024, REQ-025, REQ-027, REQ-031, REQ-038, REQ-043 | Every WP-002-applicable primary class, downgrade, deterministic precedence, diagnostic strength, replay relation, qualification, custody projection, and non-authority label passes retained positive/negative fixtures; model infeasibility and no repair are absent by construction. | SWITCHYARD / WP-002 | core L2 | passed; EVID-VER-002 |
+| VER-003 Independent checker agreement | REQ-002, REQ-006..010, REQ-019, REQ-023, REQ-038 | Production checker and the separately reviewed simple oracle agree over the complete bounded domain on invalid versus complete candidate, satisfaction versus candidate violation, and normalized established violations; every mismatch blocks closure and is retained. | Verification custodian / WP-002 | core L2 | passed; EVID-VER-002 |
 | VER-004 Determinism and exactness | REQ-004, REQ-005, REQ-016..019, REQ-030, REQ-031 | Exact arithmetic boundaries, repeated runs, input permutations, stale mutations, and result-order assertions preserve truth and documented total order. | SWITCHYARD / WP-001..003 | package L1/L2 | passed for WP-001 exactness/determinism; later scope blocked |
 | VER-005 Neutral job-shop control | REQ-001..010, REQ-016..020, REQ-023, REQ-026..031, REQ-038, REQ-042, REQ-043 | Invented same-boundary job-shop fixtures cover capacity, precedence, separation, profiles, saturation, omission, hard deadlines, policy labels, and negative states without transport or runtime-dispatch concepts. | SWITCHYARD / WP-003 | job-shop L2 | blocked by core L2 |
 | VER-006 Rail contract canary | REQ-004, REQ-020, REQ-021, REQ-024..028, REQ-030..043 | Minimized synthetic round-trip/loss/custody/claim-removal tests preserve adapter-declared rail semantics and never produce a granted-path claim. | SWITCHYARD / WP-004 | L1 | blocked by WP-003 |
@@ -128,7 +128,7 @@ structurally admitted combination within all of these limits:
 | Precedence | No edge or stable-ID-forward edges; admitted graphs are acyclic. |
 | Separation | 0 or 1 tick on a declared ordered pair. |
 | Candidate starts | Every tick that yields an in-horizon interval, including touching and simultaneous placements. |
-| Input order | Canonical order plus every permutation of operations, resources, requirements, and constraints. |
+| Input order | Canonical declaration order for every semantic combination. Order invariance is a separate retained stratum covering canonical/reverse order across the 708-case smoke projection and targeted permutations of operations, resources, requirements, constraints, placements, and assignments. |
 
 Zero/max numeric values, signed lags, multi-resource operations, capacity
 profiles, setup rules, unsupported constraints, malformed identities, and
@@ -147,7 +147,11 @@ malformed identities, and larger instances belong to targeted boundary/
 property/fuzz strata rather than being silently sampled into the exhaustive
 claim. No test report may call those extensions exhaustive.
 
-The retained domain manifest records the exact enumerator revision, number of
+This input-order amendment removes factorial declaration-order multiplication
+from the exhaustive semantic domain. It is a reviewed P2 narrowing: declaration
+order is not a scheduling fact, production admission normalizes it, and the
+separate permutation stratum must agree exactly without inflating the semantic
+case count. The retained domain manifest records the exact enumerator revision, number of
 generated/admitted/rejected cases by stratum, projection revision, and corpus
 digest. Adding a semantic dimension creates `ORACLE-DOMAIN-002` or later and
 retains prior-domain replay. Removing a case or narrowing a bound requires a
@@ -389,7 +393,7 @@ defines it; no backend default becomes neutral policy.
 | EVID-VER-PLAN-002 | role review | `signals/roles/check/switchyard-verification-roles-check-2026-08-21.md` | Eight-role fixed point | passed |
 | EVID-VER-PLAN-003 | outcome-alignment role review | `signals/roles/check/switchyard-wp002-candidate-outcome-verification-roles-check-2026-08-21.md` | WP-002 outcome/oracle Verification amendment fixed point | passed for planning only |
 | EVID-VER-001 | L1 receipts | Pulse 03; product commit `f6361f4`; PR #25 run `32513639906` | VER-001/004/016/017 | passed at WP-001 L1 |
-| EVID-VER-002 | core L2 report | Oracle manifest, differential/property/fuzz/mutation and platform receipts | VER-002..004/016 | blocked by separate WP-002 entry authorization |
+| EVID-VER-002 | core L2 report | Pulse 07, contract simulation, role report, oracle/property/fuzz/mutation manifests, and PR CI receipt | VER-002..004/016 | passed for WP-002 core L2 |
 | EVID-VER-003 | job-shop L2 report | Synthetic fixture inventory and receipts | VER-005/010/017 | blocked by core L2 |
 | EVID-VER-004 | rail canary/adopter reports | SWITCHYARD WP-004 plus immutable GAUGE receipt | VER-006/007/010 | blocked by WP-003 |
 | EVID-VER-005 | aviation canary/adopter reports | SWITCHYARD WP-005 plus immutable TARMAC receipt | VER-008..010 | blocked by WP-003 |

@@ -26,7 +26,7 @@ had no candidate-violation class. That omission blocks implementation.
 | 04e | Trace alignment | settled | Stage crosswalk separates six WP-002 candidate-truth classes from later model-infeasibility/no-repair qualifiers and their evidence. |
 | 05 | WP-002 entry review | settled | Six exact hard families, complete candidate fields, capacity profiles, outcome/limit/replay semantics, one-package surface, independent oracle, and core-L2 controls are authorized. |
 | 06 | Candidate truth implementation | settled | Implemented the authorized exact checker/result/replay contract with fourteen retained synthetic tests and eight-role fixed point. |
-| 07 | Core L2 and closeout | pending after pulse 06 merge | Run exhaustive oracle, adversarial, mutation/fuzz, platform, role, and contract evidence. |
+| 07 | Core L2 and closeout | settled | Exhaustive oracle, adversarial/property/fuzz, mutation, platform, contract, custody, and eight-role evidence pass with no open P1/P2. |
 
 ## Boundary
 

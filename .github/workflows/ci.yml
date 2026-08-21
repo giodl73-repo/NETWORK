@@ -57,3 +57,39 @@ jobs:
         run: |
           cargo deny check
           cargo audit
+
+  core-l2-campaigns:
+    name: Core L2 / oracle and 100k campaigns
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - name: Install current stable toolchain
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal
+          rustup override set 1.95.0
+      - name: Run exhaustive and fuzz-style campaigns
+        run: |
+          cargo test --locked --release --test oracle_domain oracle_domain_001_exhaustive -- --ignored --exact --nocapture
+          cargo test --locked --release --test wp002_campaigns -- --ignored --nocapture
+
+  core-l2-mutation:
+    name: Core L2 / mutation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - name: Install pinned mutation toolchain
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal
+          rustup override set 1.95.0
+          cargo install cargo-mutants --version 27.1.0 --locked
+      - name: Kill every non-equivalent WP-002 mutant
+        run: |
+          cargo mutants --no-times --jobs 2 --timeout 60 \
+            -f src/candidate.rs \
+            -f src/checker.rs \
+            -f src/outcome.rs \
+            -f src/replay.rs \
+            -E '^src/checker.rs:518:5: replace check_domain' \
+            -E '^src/checker.rs:767:33: replace > with >= in check_cumulative$'

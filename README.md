@@ -96,8 +96,9 @@ passes L1 on pinned
 MSRV/current-stable Windows and Linux lanes: the dependency-free
 `switchyard-core` package admits one complete finite exact basis or rejects it
 structurally. WP-002 now implements exact candidate checking for six authorized
-hard families and passes its initial local Pulse 06 checks; independent oracle,
-mutation/fuzz, cross-platform core-L2, and closeout evidence remain open. A
+hard families and passes core L2: the independent bounded oracle, deterministic
+property and 100,000-case fuzz-style campaigns, semantic mutation gate, and
+pinned Windows/Linux lanes are retained as EVID-VER-002. A
 feasible candidate is analytical evidence for only the supplied candidate and
 is not model feasibility, usefulness, adoption, approval, safety, or
 operational authority. Every solver, adapter, adopter, operational, RLINE,

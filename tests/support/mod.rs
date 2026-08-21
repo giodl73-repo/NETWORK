@@ -29,6 +29,13 @@ pub struct Options {
     pub typed_constraint: bool,
     pub capacity_profile: bool,
     pub narrow_window: bool,
+    pub structural_limit: Option<usize>,
+    pub large_sweep: bool,
+    pub cumulative_constraint: bool,
+    pub reference_limit: Option<usize>,
+    pub omit_constraint: bool,
+    pub capacity_profile_gap: bool,
+    pub capacity_profile_dimension_mismatch: bool,
 }
 
 impl Default for Options {
@@ -54,6 +61,13 @@ impl Default for Options {
             typed_constraint: false,
             capacity_profile: false,
             narrow_window: false,
+            structural_limit: None,
+            large_sweep: false,
+            cumulative_constraint: false,
+            reference_limit: None,
+            omit_constraint: false,
+            capacity_profile_gap: false,
+            capacity_profile_dimension_mismatch: false,
         }
     }
 }
@@ -78,7 +92,8 @@ pub fn synthetic_scenario(options: Options) -> ScenarioDraft {
     let constraint = reference(&owner, ArtifactKind::Constraint, "constraint-a");
     let authorization = reference(&owner, ArtifactKind::Authorization, "authorization-a");
 
-    let horizon = HalfOpenInterval::new(Tick::new(0), Tick::new(100)).unwrap();
+    let horizon_end = if options.large_sweep { 1_024 } else { 100 };
+    let horizon = HalfOpenInterval::new(Tick::new(0), Tick::new(horizon_end)).unwrap();
     let mut time_parents = vec![source.clone(), transform.clone()];
     if options.duplicate_parent {
         time_parents.push(source.clone());
@@ -102,7 +117,14 @@ pub fn synthetic_scenario(options: Options) -> ScenarioDraft {
         ValidatedText::try_from("research").unwrap(),
         ValidatedText::try_from("developer").unwrap(),
         time_domain,
-        StructuralLimits::new(if options.low_structural_limit { 1 } else { 64 }, 8, 8).unwrap(),
+        StructuralLimits::new(
+            options
+                .structural_limit
+                .unwrap_or(if options.low_structural_limit { 1 } else { 64 }),
+            options.reference_limit.unwrap_or(8),
+            options.reference_limit.unwrap_or(8),
+        )
+        .unwrap(),
     )
     .unwrap();
 
@@ -204,7 +226,7 @@ fn add_neutral_entities(
         requirement,
         options,
     );
-    add_constraint(draft, operation, constraint, options);
+    add_constraint(draft, operation, resource, constraint, options);
 }
 
 fn add_request_operations(
@@ -261,17 +283,36 @@ fn add_resource_requirements(
 ) {
     let scale = Scale::new(1).unwrap();
     let resource_header = header(resource.clone(), vec![scenario.clone()]);
-    let resource_value = if options.capacity_profile {
+    let resource_value = if options.large_sweep {
+        NeutralResource::with_capacity_profile(
+            resource_header,
+            (0..1_024)
+                .map(|start| {
+                    CapacitySegment::new(
+                        HalfOpenInterval::new(Tick::new(start), Tick::new(start + 1)).unwrap(),
+                        ExactQuantity::new(2, "capacity", scale).unwrap(),
+                    )
+                })
+                .collect(),
+        )
+        .unwrap()
+    } else if options.capacity_profile {
+        let first_end = if options.capacity_profile_gap { 40 } else { 50 };
+        let second_unit = if options.capacity_profile_dimension_mismatch {
+            "other"
+        } else {
+            "capacity"
+        };
         NeutralResource::with_capacity_profile(
             resource_header,
             vec![
                 CapacitySegment::new(
-                    HalfOpenInterval::new(Tick::new(0), Tick::new(50)).unwrap(),
+                    HalfOpenInterval::new(Tick::new(0), Tick::new(first_end)).unwrap(),
                     ExactQuantity::new(2, "capacity", scale).unwrap(),
                 ),
                 CapacitySegment::new(
                     HalfOpenInterval::new(Tick::new(50), Tick::new(100)).unwrap(),
-                    ExactQuantity::new(0, "capacity", scale).unwrap(),
+                    ExactQuantity::new(0, second_unit, scale).unwrap(),
                 ),
             ],
         )
@@ -333,17 +374,28 @@ fn add_resource_requirements(
 fn add_constraint(
     draft: &mut ScenarioDraft,
     operation: &ArtifactRef,
+    resource: &ArtifactRef,
     constraint: &ArtifactRef,
     options: Options,
 ) {
+    if options.omit_constraint {
+        return;
+    }
     if options.typed_constraint && !options.category_mismatch {
+        let semantics = if options.cumulative_constraint {
+            ConstraintSemantics::CumulativeResource {
+                resource: resource.clone(),
+            }
+        } else {
+            ConstraintSemantics::TimeWindow {
+                operation: operation.clone(),
+            }
+        };
         draft.add_constraint(
             Constraint::typed(
-                header(constraint.clone(), vec![operation.clone()]),
+                header(constraint.clone(), semantics.references()),
                 ConstraintCategory::Hard,
-                ConstraintSemantics::TimeWindow {
-                    operation: operation.clone(),
-                },
+                semantics,
             )
             .unwrap(),
         );
@@ -390,10 +442,15 @@ fn add_basis(
     authorization: ArtifactRef,
     options: Options,
 ) {
+    let rule_revisions = if options.omit_constraint {
+        Vec::new()
+    } else {
+        vec![constraint]
+    };
     let applicable = [
         (BasisDimension::Request, vec![request]),
         (BasisDimension::ResourceCapacity, vec![resource]),
-        (BasisDimension::Rule, vec![constraint]),
+        (BasisDimension::Rule, rule_revisions),
         (BasisDimension::Provenance, vec![source, authorization]),
     ];
     let mut declarations: Vec<_> = BasisDimension::ALL
@@ -403,6 +460,7 @@ fn add_basis(
             let posture = applicable
                 .iter()
                 .find(|(candidate, _)| *candidate == dimension)
+                .filter(|(_, references)| !references.is_empty())
                 .map_or_else(
                     || Applicability::NotApplicable {
                         owner: owner.clone(),

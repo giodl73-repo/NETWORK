@@ -248,10 +248,9 @@ settles.
 | analytical result to external decision | New accept/reject/revise provenance from the authorized process. | Relabeling or mutation of SWITCHYARD evidence. |
 | package evidence to release/claim | Final package/release review, exact supported claim, limitations, compatibility/custody, and retained receipts. | Inheriting a broader claim from earlier L2. |
 
-`EVID-VER-001` exists for WP-001 L1. `EVID-VER-002` through `EVID-VER-010` and
-`EVID-VAL-001` through `EVID-VAL-009` remain planned destinations, not existing
-receipts. Trace planning evidence includes the historical foundation receipts
-and this outcome-alignment role review.
+`EVID-VER-001` exists for WP-001 L1 and `EVID-VER-002` exists for WP-002 core
+L2. `EVID-VER-003` through `EVID-VER-010` and `EVID-VAL-001` through
+`EVID-VAL-009` remain planned destinations, not existing receipts.
 
 | Planning evidence | Pointer | Result |
 |---|---|---|

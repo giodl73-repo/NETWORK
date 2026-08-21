@@ -4,10 +4,11 @@ Work is organized into small waves and pulses.
 
 ## Active wave
 
-- `2026-08-21-wp002-candidate-truth-entry`
+- none; WP-003 requires a separate entry decision
 
 Completed waves:
 
+- `2026-08-21-wp002-candidate-truth-entry`
 - `2026-08-21-wp001-exact-foundation`
 - `2026-08-20-vtrace-foundation`
 

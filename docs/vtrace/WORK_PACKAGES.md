@@ -85,7 +85,7 @@ Consumer Gate for comparison, repair, bakeoff, or generation.
 | ID | Objective | Parent IDs | Affected surfaces | Entry | Exit / level | Status |
 |---|---|---|---|---|---|---|
 | WP-001 | Admit an exact finite neutral scheduling basis or reject it structurally. | REQ-001..005, 016, 017, 020, 023, 026, 028..030, 042; SPEC-001..005; DES-001..005, 014, 015; CR-* | First single library package, private exact model/admission modules, unit/property fixtures. | Final Review authorizes WP-001; package/name/dependency/tool posture passes before manifest creation. | Exact types/admission L1; no adoption or feasibility claim. | implemented / L1 passed |
-| WP-002 | Check one caller-supplied complete candidate and emit truthful qualified outcomes, conflicts, evidence bonds, limits, and replay. | REQ-006..010, 016..019, 024, 025, 027, 031, 038, 043; SPEC-006..009, 013, 014; DES-006, 007, 012, 014, 015; IF-004..006, 008; CR-* | Existing single library package: exact checkable constraint/candidate payloads plus checker, outcome, qualification, diagnostic, and replay modules; independent oracle and negative fixtures. | WP-001 L1; settled candidate-outcome contracts; accepted Verification oracle; reviewed family/payload, package/API, limit/cancellation, and core-L2 entry plan. | Core L2 including exhaustive oracle comparison and every WP-002-applicable result class; model infeasibility and no-repair remain unavailable. | blocked by separate WP-002 entry authorization |
+| WP-002 | Check one caller-supplied complete candidate and emit truthful qualified outcomes, conflicts, evidence bonds, limits, and replay. | REQ-006..010, 016..019, 024, 025, 027, 031, 038, 043; SPEC-006..009, 013, 014; DES-006, 007, 012, 014, 015; IF-004..006, 008; CR-* | Existing single library package: exact checkable constraint/candidate payloads plus checker, outcome, qualification, diagnostic, and replay modules; independent oracle and negative fixtures. | WP-001 L1; settled candidate-outcome contracts; accepted Verification oracle; reviewed family/payload, package/API, limit/cancellation, and core-L2 entry plan. | Core L2 including exhaustive oracle comparison and every WP-002-applicable result class; model infeasibility and no-repair remain unavailable. | implemented / core L2 passed; EVID-VER-002 |
 | WP-003 | Prove the same boundary is transport-neutral with a synthetic job-shop control and saturation/failure scenarios. | REQ-001..010, 016..020, 023, 026..031, 038, 042, 043; SPEC-015, 018..021; IF-001, 002, 010, 012; CR-*; SP/PIT doctrine | Test-only scenario builder and invented synthetic fixtures; no public format/CLI or runtime scheduler. | WP-002 core L2. | Job-shop L2 and neutrality decision; no scheduling-policy or generator claim. | blocked by WP-002 |
 | WP-004 | Fix the neutral rail mapping canary and receipt expectations without owning rail semantics. | REQ-021, 024..028, 030..043; SPEC-016, 018..031; IF-009..011; CR-* | SWITCHYARD-owned minimized synthetic canary, semantic mapping/loss/custody expectations. | WP-003 L2; rail role and Source Plan check. | Canary L1; external GAUGE adopter L2 remains open. | blocked by WP-003 |
 | WP-005 | Fix the neutral aviation mapping canary and receipt expectations without owning aviation semantics. | REQ-022, 024..028, 030..043; SPEC-017..031; IF-009..011; CR-* | SWITCHYARD-owned minimized synthetic canary, semantic mapping/loss/custody expectations. | WP-003 L2; aviation role and Source Plan check. | Canary L1; external TARMAC adopter L2 remains open. | blocked by WP-003 |
@@ -462,7 +462,7 @@ pending proof artifacts:
   rollback boundary, custody posture, and forbidden claim.
 - [x] GAUGE/TARMAC adoption and RLINE extraction remain separate repository
   decisions; TRACKER-relative builds are forbidden.
-- [x] WP-001 alone is implemented and closed at L1; no solver/backend is
+- [x] WP-001 is closed at L1 and WP-002 at core L2; no solver/backend is
   selected and no runtime queue/fairness capability is claimed.
 - [x] WP-002 candidate violation is candidate-local; model infeasibility and no
   repair remain later qualified claims, and structural family tags alone do not
@@ -472,11 +472,9 @@ pending proof artifacts:
 
 This artifact reached fixed point when the `.roles` review had no open P1/P2
 and all controlled deferrals named Verification, Validation, Trace, Review,
-external adopter gates, or a later conditional package. WP-001 has now closed
-at L1 under that authorization. WP-002 through WP-011, cross-repo adopter work,
-and generic RLINE extraction retain their own later gates.
+external adopter gates, or a later conditional package. WP-001 is closed at L1
+and WP-002 at core L2. WP-003 through WP-011, cross-repo adopter work, and
+generic RLINE extraction retain their own later gates.
 
-The WP-002 outcome/entry amendment review is recorded in
-`signals/roles/check/switchyard-wp002-candidate-outcome-work-packages-roles-check-2026-08-21.md`.
-It settles Work Packages only; Verification alignment is next and WP-002 code
-remains unauthorized.
+The WP-002 entry and core-L2 reviews are retained in `signals/roles/check/`.
+No later work package inherits that authorization.
