@@ -39,7 +39,10 @@ covering time-of-week profiles, accessibility, topology and transfer comparison,
 resilience, multiobjective route value, actors, revisioned inputs, workflows,
 negative paths, authority handoffs, 43 testable requirements, and 31 controlled
 target specifications. All five service-success gaps are closed at the semantic
-baseline. `ARCHITECTURE` is next but remains unopened. No code is authorized
+baseline. A major-systems survey now covers representative rail, transit,
+airline, airport-resource, and network-flow platforms plus the Patrick
+Winston/Ascent history and converts their lessons into eight Architecture entry
+conditions. `ARCHITECTURE` is next but remains unopened. No code is authorized
 until the left-side design and right-side verification/validation plans reach a
 recorded pre-code review decision.
 
