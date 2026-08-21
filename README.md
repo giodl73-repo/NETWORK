@@ -5,8 +5,8 @@ paths can use scarce resources at compatible times, explaining conflicts, and
 proposing bounded schedule repairs after disruptions.
 
 Its destination is a working Rust scheduling engine with an experimental
-scenario harness and consumer-owned adapters. The repository is currently in a
-principles-first design phase: it contains no solver, Rust crate, operational
+scenario harness and consumer-owned adapters. The repository has completed its
+principles-first pre-code phase: it contains no solver, Rust crate, operational
 timetable, airport slot allocator, or dispatch integration yet.
 
 “Principles first” is a sequencing rule, not the final product. We are studying
@@ -88,8 +88,11 @@ rules, independent GAUGE/TARMAC lanes, explicit shared-core pivot choices, and
 research/authority boundaries without preclaiming user evidence. `TRACE` now
 provides 43 exact requirement rows, bidirectional package/proof/acceptance
 coverage, complete controlled-deferral and doctrine destinations, and strict
-status/evidence inheritance rules. Final `REVIEW` is next; implementation
-remains unauthorized.
+status/evidence inheritance rules. Final `REVIEW` now passes with risk for
+WP-001 Exact Foundation only. WP-001 is authorized for a fail-closed
+pre-manifest entry checkpoint and then exact structural admission on a separate
+branch/PR; it is not started or implemented. WP-002 and every solver, adapter,
+adopter, operational, RLINE, publication, and TRACKER action remain blocked.
 
 ## Validation
 
