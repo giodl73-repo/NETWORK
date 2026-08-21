@@ -2,7 +2,7 @@
 
 ## Goal
 
-Define PATHCLOCK's product boundary and proof obligations before selecting an
+Define SWITCHYARD's product boundary and proof obligations before selecting an
 algorithm, solver, schema, crate layout, or implementation package.
 
 ## Thesis
@@ -36,8 +36,14 @@ independent rail and aviation review without absorbing their policy or authority
 - GitHub repo or TRACKER submodule creation.
 - CONOPS or requirements work during the Mission pulse.
 
+## Identity decision
+
+The owner selected SWITCHYARD as the final identity on 2026-08-20 before any
+remote, submodule registration, package scaffold, or implementation. The settled
+Mission semantics and its `pass_with_risk` fixed point are unchanged.
+
 ## Stage ledger
 
 | Stage | File | Status | Input SHA | Output SHA | Roles | Findings | Decision | Next |
 |---|---|---|---|---|---|---|---|---|
-| MISSION | `docs/vtrace/MISSION.md` | settled | greenfield | current local `main` HEAD; exact SHA belongs in TRACKER | all eight PATHCLOCK roles | One major disruption-staleness finding resolved with `CON-010`; domain details deferred to named later stages. | `pass_with_risk` for Mission only | Record the local child SHA in TRACKER; CONOPS remains unopened. |
+| MISSION | `docs/vtrace/MISSION.md` | settled | greenfield | current local `main` HEAD; exact SHA belongs in TRACKER | all eight SWITCHYARD roles | One major disruption-staleness finding resolved with `CON-010`; domain details deferred to named later stages. | `pass_with_risk` for Mission only | Record the local child SHA in TRACKER; CONOPS remains unopened. |

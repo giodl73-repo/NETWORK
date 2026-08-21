@@ -1,4 +1,4 @@
-# PATHCLOCK Product Plan
+# SWITCHYARD Product Plan
 
 ## Thesis
 
@@ -8,7 +8,7 @@ hidden inside a solver score or operator spreadsheet.
 
 ## Product outcome
 
-PATHCLOCK should let an analyst provide versioned requests, resources,
+SWITCHYARD should let an analyst provide versioned requests, resources,
 constraints, objectives, and disruptions; determine whether a plan is
 feasible; inspect the cause of infeasibility; compare bounded repairs; and
 replay the result deterministically.
@@ -41,6 +41,6 @@ replay the result deterministically.
 
 ## Consumer gate
 
-PATHCLOCK remains shared infrastructure only while GAUGE and TARMAC provide two
+SWITCHYARD remains shared infrastructure only while GAUGE and TARMAC provide two
 real, independently validated adopter paths. Reusable kernels may move to RLINE
 only after repeated, stable needs are demonstrated.

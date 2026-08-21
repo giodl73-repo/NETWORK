@@ -2,7 +2,7 @@
 
 ## Goal
 
-Settle `docs/vtrace/MISSION.md` through the PATHCLOCK role panel without
+Settle `docs/vtrace/MISSION.md` through the SWITCHYARD role panel without
 starting CONOPS, requirements, design, or code.
 
 ## Allowed changes

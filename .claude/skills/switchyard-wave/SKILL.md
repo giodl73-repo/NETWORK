@@ -1,12 +1,12 @@
 ---
-name: pathclock-wave
-description: Start or review PATHCLOCK development waves and pulse plans.
+name: switchyard-wave
+description: Start or review SWITCHYARD development waves and pulse plans.
 allowed-tools: [Read, Write, Glob, Grep]
 ---
 
-# PATHCLOCK Wave
+# SWITCHYARD Wave
 
-Use this skill to create or update PATHCLOCK waves.
+Use this skill to create or update SWITCHYARD waves.
 
 - Keep goals product-neutral and name GAUGE and TARMAC adoption impacts.
 - Advance one VTRACE deliverable at a time.

@@ -1,10 +1,10 @@
 ---
-name: pathclock-research
-description: Run cited PATHCLOCK research for scheduling history, standards, algorithms, benchmarks, or adoption decisions.
+name: switchyard-research
+description: Run cited SWITCHYARD research for scheduling history, standards, algorithms, benchmarks, or adoption decisions.
 allowed-tools: [Read, Write, Glob, Grep, Bash]
 ---
 
-# PATHCLOCK Research
+# SWITCHYARD Research
 
 1. State the research question and decision it informs.
 2. Inspect repo and consumer evidence first.

@@ -1,4 +1,4 @@
-# PATHCLOCK Waves
+# SWITCHYARD Waves
 
 Work is organized into small waves and pulses.
 

@@ -12,4 +12,4 @@ tier: parliament
 
 Ask whether declared capacity and airport slot semantics remain adapter-owned;
 whether fairness, historic rights, new-entry, and regulatory policy stay
-explicit; and whether PATHCLOCK avoids claiming coordinator authority.
+explicit; and whether SWITCHYARD avoids claiming coordinator authority.

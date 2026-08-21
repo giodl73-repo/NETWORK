@@ -1,4 +1,4 @@
-# PATHCLOCK Role Index
+# SWITCHYARD Role Index
 
 These archetype roles review VTRACE deliverables and later product artifacts.
 They do not represent employers, regulators, operators, standards bodies, or

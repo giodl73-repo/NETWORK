@@ -2,11 +2,11 @@
 
 ## Scope
 
-Repo: PATHCLOCK
+Repo: SWITCHYARD
 
 VTRACE adoption scope: establish the greenfield mission baseline before CONOPS,
 requirements, specifications, architecture, interfaces, design, code rigor,
-solver selection, package creation, or implementation. PATHCLOCK is currently
+solver selection, package creation, or implementation. SWITCHYARD is currently
 governance-only; every capability below is intent, not implemented behavior.
 
 ## Mission Need
@@ -30,16 +30,16 @@ governance-only; every capability below is intent, not implemented behavior.
 | Disruption planner | Compare bounded recovery choices after capacity or requests change. | Alternatives show changed commitments and tradeoffs and remain subject to operator approval. |
 | GAUGE rail adapter maintainer | Express train-path, timetable, infrastructure, and connection semantics without losing rail ownership. | Rail rules remain in GAUGE-owned adapter artifacts and validation scenarios. |
 | TARMAC aviation adapter maintainer | Express declared-capacity and airport-slot semantics without losing aviation ownership. | Aviation rules remain in TARMAC-owned adapter artifacts and validation scenarios. |
-| Operator, coordinator, or authority reviewer | Know what PATHCLOCK did, did not prove, and requires human authorization. | Outputs clearly separate analytical candidates from approved operating decisions. |
-| PATHCLOCK maintainer | Evolve a deterministic Rust system without coupling it to one solver or consumer. | Interfaces, invariants, dependencies, and validation commands are controlled before implementation. |
+| Operator, coordinator, or authority reviewer | Know what SWITCHYARD did, did not prove, and requires human authorization. | Outputs clearly separate analytical candidates from approved operating decisions. |
+| SWITCHYARD maintainer | Evolve a deterministic Rust system without coupling it to one solver or consumer. | Interfaces, invariants, dependencies, and validation commands are controlled before implementation. |
 | Future contributor or coding agent | Resume work without inventing policy, evidence, or readiness. | The active VTRACE stage, open risks, and allowed changes are explicit. |
 
 ## Operating Context
 
-PATHCLOCK is intended as local-first shared infrastructure used before or beside
+SWITCHYARD is intended as local-first shared infrastructure used before or beside
 human planning and approval workflows. A consumer provides versioned resources,
 requests, time semantics, constraints, objectives, and disruptions through an
-owned adapter. PATHCLOCK evaluates the neutral problem, returns inspectable
+owned adapter. SWITCHYARD evaluates the neutral problem, returns inspectable
 status and candidate artifacts, and hands every operational or policy decision
 back to the authorized domain process.
 
@@ -52,7 +52,7 @@ and the neutral core does not absorb their standards or policy.
 
 | ID | Constraint | Rationale | Status |
 |---|---|---|---|
-| CON-001 | PATHCLOCK outputs are analytical candidates, not operational allocations, dispatch instructions, safety proof, regulatory compliance, or approval. | Preserves human and institutional authority. | accepted |
+| CON-001 | SWITCHYARD outputs are analytical candidates, not operational allocations, dispatch instructions, safety proof, regulatory compliance, or approval. | Preserves human and institutional authority. | accepted |
 | CON-002 | Consumer adapters own domain standards, capacity declarations, policy priorities, civil-time interpretation, and authority semantics. | Prevents a generic engine from silently governing rail or aviation. | accepted |
 | CON-003 | Hard constraints, soft preferences, objectives, relaxations, and uncertainty must remain distinguishable. | Prevents hidden policy and misleading optimality claims. | accepted |
 | CON-004 | Status must distinguish feasible, infeasible, invalid input/model, incomplete search, and internal failure. | Prevents absence of a solution from being misreported as proof of infeasibility. | accepted |
@@ -79,9 +79,9 @@ and the neutral core does not absorb their standards or policy.
 
 | ID | Scenario | Mission question |
 |---|---|---|
-| VAL-SCN-001 | Cyclic rail timetable over blocks, junctions, platforms, turnbacks, separation, and protected connections. | Can a GAUGE-owned adapter express rail constraints and inspect conflicts without granting PATHCLOCK allocation authority? |
+| VAL-SCN-001 | Cyclic rail timetable over blocks, junctions, platforms, turnbacks, separation, and protected connections. | Can a GAUGE-owned adapter express rail constraints and inspect conflicts without granting SWITCHYARD allocation authority? |
 | VAL-SCN-002 | Seasonal airport movement requests evaluated against declared runway, terminal, and gate capacity. | Can a TARMAC-owned adapter keep slot policy and coordinator authority outside the neutral core? |
-| VAL-SCN-003 | Temporary capacity reduction with bounded shift, reroute, reassignment, or cancellation alternatives. | Can PATHCLOCK preserve hard constraints, expose changed commitments, and return authority to an operator? |
+| VAL-SCN-003 | Temporary capacity reduction with bounded shift, reroute, reassignment, or cancellation alternatives. | Can SWITCHYARD preserve hard constraints, expose changed commitments, and return authority to an operator? |
 | VAL-SCN-004 | Small job-shop problem with precedence and exclusive resources. | Does the neutral model work without transport vocabulary or policy? |
 | VAL-SCN-005 | Invalid, contradictory, and deliberately infeasible inputs. | Does status distinguish model/input failure, infeasibility, and incomplete search? |
 

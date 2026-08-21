@@ -1,6 +1,6 @@
-# PATHCLOCK
+# SWITCHYARD
 
-PATHCLOCK is a planned, product-neutral system for testing whether requested
+SWITCHYARD is a planned, product-neutral system for testing whether requested
 paths can use scarce resources at compatible times, explaining conflicts, and
 proposing bounded schedule repairs after disruptions.
 
@@ -11,11 +11,11 @@ operational timetable, airport slot allocator, or dispatch integration.
 
 | Owner | Responsibility |
 |---|---|
-| PATHCLOCK | Time/resource requests, feasibility, conflict explanations, bounded repair alternatives, and deterministic scenario replay. |
+| SWITCHYARD | Time/resource requests, feasibility, conflict explanations, bounded repair alternatives, and deterministic scenario replay. |
 | RLINE | Reusable graph, statistics, math, and optimization kernels after a demonstrated shared edge. |
 | GAUGE | Rail timetable, infrastructure, service, standards, and authority semantics. |
 | TARMAC | Aviation capacity, airport, airline, slot-policy, standards, and authority semantics. |
-| VTRACE / ROLES | Engineering process and review evidence; never PATHCLOCK product commands or schedule concepts. |
+| VTRACE / ROLES | Engineering process and review evidence; never SWITCHYARD product commands or schedule concepts. |
 
 GAUGE and TARMAC are the first intended adopters. If only one domain proves the
 model, the capability should remain in that domain rather than forcing a shared

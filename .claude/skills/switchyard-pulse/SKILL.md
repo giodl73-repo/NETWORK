@@ -1,10 +1,10 @@
 ---
-name: pathclock-pulse
-description: Execute one PATHCLOCK wave pulse with scoped changes and validation.
+name: switchyard-pulse
+description: Execute one SWITCHYARD wave pulse with scoped changes and validation.
 allowed-tools: [Read, Write, Glob, Grep, Bash]
 ---
 
-# PATHCLOCK Pulse
+# SWITCHYARD Pulse
 
 1. Read `AGENTS.md`, `context/waves/PHASES.md`, the active wave, and pulse.
 2. Advance only the named VTRACE deliverable or accepted work package.
