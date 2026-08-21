@@ -34,12 +34,13 @@ infrastructure repo.
 
 ## Status
 
-VTRACE `MISSION`, `CONOPS`, and `REQUIREMENTS` reached earlier fixed points. The
-`SPECIFICATION_BASELINE` is reopened and blocked after research exposed missing
-requirements for time-of-week service profiles, accessibility, topology and
-transfer comparison, resilience, and multiobjective route value. `ARCHITECTURE`
-remains unopened. No code is authorized until the upstream amendment is traced
-and the left-side design and right-side verification/validation plans reach a
+VTRACE `MISSION` now has a settled service-success amendment covering
+time-of-week profiles, accessibility, topology and transfer comparison,
+resilience, and multiobjective route value. `CONOPS` and `REQUIREMENTS` retain
+their earlier fixed points and must be amended separately before the reopened
+`SPECIFICATION_BASELINE` can close its five gaps. `ARCHITECTURE` remains
+unopened. No code is authorized until the upstream amendment is fully traced and
+the left-side design and right-side verification/validation plans reach a
 recorded pre-code review decision.
 
 ## Validation
