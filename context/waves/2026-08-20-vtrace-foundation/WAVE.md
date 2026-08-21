@@ -15,7 +15,7 @@ independent rail and aviation review without absorbing their policy or authority
 | Pulse | Title | Status | Outcome |
 |---:|---|---|---|
 | 01 | Mission baseline | settled | Users, needs, constraints, non-goals, validation scenarios, and input-revision repair bond reached role-review fixed point. |
-| 02 | CONOPS | pending | Define rail, aviation, disruption, and failure workflows after Mission fixed point. |
+| 02 | CONOPS | settled | Rail, aviation, disruption, replay, neutrality-control, and negative-result workflows reached role-review fixed point. |
 | 03 | Requirements | pending | Derive testable requirements from accepted needs and scenarios. |
 | 04 | Specification baseline | pending | Control target behavior and explicit unknowns for the greenfield repo. |
 | 05 | Architecture and interfaces | pending | Proceed one artifact per pulse; allocate consumer and solver boundaries. |
@@ -46,4 +46,5 @@ Mission semantics and its `pass_with_risk` fixed point are unchanged.
 
 | Stage | File | Status | Input SHA | Output SHA | Roles | Findings | Decision | Next |
 |---|---|---|---|---|---|---|---|---|
-| MISSION | `docs/vtrace/MISSION.md` | settled | greenfield | current local `main` HEAD; exact SHA belongs in TRACKER | all eight SWITCHYARD roles | One major disruption-staleness finding resolved with `CON-010`; domain details deferred to named later stages. | `pass_with_risk` for Mission only | Record the local child SHA in TRACKER; CONOPS remains unopened. |
+| MISSION | `docs/vtrace/MISSION.md` | settled | greenfield | current local `main` HEAD; exact SHA belongs in TRACKER | all eight SWITCHYARD roles | One major disruption-staleness finding resolved with `CON-010`; domain details deferred to named later stages. | `pass_with_risk` for Mission only | CONOPS settled separately; Requirements remains unopened. |
+| CONOPS | `docs/vtrace/CONOPS.md` | settled | `b6b7333c631bd2448fb2b67df9650633b675b1bd` | settled child commit; exact SHA belongs in TRACKER | all eight SWITCHYARD roles | Standard-depth review: 0 P1, 8 P2 fixed in artifact, 16 P3 resolved or assigned to named later stages. | `pass_with_risk` for CONOPS only | Requirements is next but remains unopened. |

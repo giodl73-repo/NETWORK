@@ -34,9 +34,9 @@ infrastructure repo.
 
 ## Status
 
-The active stage is VTRACE `MISSION`. No code is authorized until the left-side
-design and right-side verification/validation plans reach a recorded pre-code
-review decision.
+VTRACE `MISSION` and `CONOPS` are settled. `REQUIREMENTS` is next but remains
+unopened. No code is authorized until the left-side design and right-side
+verification/validation plans reach a recorded pre-code review decision.
 
 ## Validation
 
