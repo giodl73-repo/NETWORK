@@ -10,12 +10,12 @@ Verification, Validation, evidence, and review. It does not claim that planned
 code, tests, adopters, user evidence, performance, operational authority, or
 release evidence exists.
 
-The current repository is greenfield. Requirement status is `accepted target`;
-implementation, product verification, product validation, and adopter evidence
-remain blocked. Only this planning artifact's hygiene and `.roles` review may
-be recorded as passed. Passing opens final `REVIEW.md`; it does not authorize
-WP-001, Cargo/Rust, a solver, adapters, source acquisition, RLINE extraction,
-or a TRACKER pointer update.
+WP-001 exact admission is implemented and passed L1. Requirement status remains
+`accepted target`; WP-002 and later implementation, product validation, and
+adopter evidence remain blocked. This outcome-alignment artifact may record
+only its planning hygiene and `.roles` review as passed. It does not authorize
+WP-002 Rust, a solver, adapters, source acquisition, RLINE extraction, or a
+TRACKER pointer update.
 
 ## Trace Semantics
 
@@ -66,6 +66,23 @@ backend qualification by WP-002/WP-011 and VER-003/VER-015; resource and
 cancellation posture by WP-002/WP-009/WP-010 and VER-002/VER-014. This is no
 new scope. A future package that contradicts these bonds must reopen its parent
 plans rather than treating prior omission as permission.
+
+## Candidate Outcome Stage Trace
+
+The global taxonomy is exhaustive, but no package inherits authority to emit
+every class. This crosswalk controls the staged evidence boundary:
+
+| Outcome scope | Parent contract | Owning implementation stage | Verification | Validation | Evidence / prohibited shortcut |
+|---|---|---|---|---|---|
+| Complete candidate satisfies the exact accepted hard basis | REQ-006..008; SPEC-006..008; IF-004/005; DES-006/007 | WP-002 | VER-002/003 core L2 | VAL-SCN-005 core subset | EVID-VER-002 and EVID-VAL-001; checker/oracle agreement is not approval, safety, or optimality. |
+| Complete candidate violates one or more checked constraints | REQ-006/007/009/010; SPEC-006..009; IF-004..006; DES-006/007 | WP-002 | VER-002/003 core L2 | VAL-SCN-005 core subset | EVID-VER-002 and EVID-VAL-001; candidate-local evidence cannot become model infeasibility or no repair. |
+| Invalid input/model, incomplete evaluation, internal failure, or stale result | REQ-006/007/010; SPEC-006..008; IF-004/005; DES-006/007/012 | WP-002 as applicable | VER-002/004 core L2 | VAL-SCN-005/008 core subset | EVID-VER-002 and EVID-VAL-001; partial facts cannot overwrite deterministic precedence. |
+| Model `infeasible` | REQ-006/007/009; SPEC-006/007/009; IF-003..006; DES-007 and deferred DDES-004 | WP-011 after applicable WP-009/010 evidence | VER-015 per-claim L2 | VAL-SCN-005 stronger-class extension and VAL-SCN-012 | EVID-VER-010 and EVID-VAL-001/009; candidate violation, search exhaustion, or backend status is not a proof. |
+| `no admissible repair` | REQ-006/010 plus repair contract; SPEC-006/008 and IF-004/005/007; DES-007/009 | WP-007 supplied-repair truth plus WP-011 completion qualifier | VER-012 and VER-015 per-claim L2 | VAL-SCN-003/005 stronger-class extension/012 | EVID-VER-007/010 and EVID-VAL-001/004/009; an empty or rejected supplied set is not completion. |
+
+WP-002 closes only the first three rows. Its six available primary classes are
+`feasible candidate`, `candidate violates constraints`, `invalid input/model`,
+`incomplete evaluation`, `internal failure`, and `stale result`.
 
 ## Requirement Forward Trace
 
@@ -144,7 +161,7 @@ before evaluating coverage.
 | Downstream owner | Upstream contract set | Verification / Validation | Closure rule |
 |---|---|---|---|
 | WP-001 Exact Foundation | REQ-001..005, REQ-016, REQ-017, REQ-020, REQ-023, REQ-026, REQ-028..030, REQ-042; TA-01/05/06/07/10 | VER-001/004/016/017; planning and later VAL-SCN-004/009 | Final Review authorizes exact package; L1 only, no feasibility/adoption claim. |
-| WP-002 Candidate Truth | REQ-006..010, REQ-016..019, REQ-024, REQ-025, REQ-027, REQ-031, REQ-038, REQ-043; TA-02/04/06/07/08/09/10 | VER-002..004/016/017; VAL-SCN-005/008/009 | Core L2 and independent oracle; no generator/search-completeness claim. |
+| WP-002 Candidate Truth | REQ-006..010, REQ-016..019, REQ-024, REQ-025, REQ-027, REQ-031, REQ-038, REQ-043; TA-02/04/06/07/08/09/10 | VER-002..004/016/017; VAL-SCN-005 core subset/008/009 | Exact typed constraint/candidate entry plus core L2 and independent oracle over the six available classes; no model infeasibility, no repair, generator, or search-completeness claim. |
 | WP-003 Neutral Control | REQ-001..010, REQ-016..020, REQ-023, REQ-026..031, REQ-038, REQ-042, REQ-043; TA-01/02/05..10 | VER-005/010/016/017; VAL-SCN-004/009 | Job-shop L2; no adopter or runtime queue claim. |
 | WP-004 / GAUGE gate | REQ-021, REQ-024..028, REQ-030..043; TA-05..10 | VER-006/007/010/016/017; VAL-SCN-001/006/007/009/010 | Canary L1 then independent GAUGE adopter L2. |
 | WP-005 / TARMAC gate | REQ-022, REQ-024..028, REQ-030..043; TA-05..10 | VER-008..010/016/017; VAL-SCN-002/006/007/009/010 | Canary L1 then independent TARMAC adopter L2. |
@@ -154,7 +171,7 @@ before evaluating coverage.
 | WP-008 Experiment Harness | REQ-001..010, REQ-016..020, REQ-023..031, REQ-038, REQ-042, REQ-043; TA-01/02/04..10 | VER-013/016/017; VAL-SCN-008/009/011 | Separate entry; no new analytical truth or public compatibility by default. |
 | WP-009 Capability Bakeoff | applicable REQ-006..010/014/015/019/024/025/027/038/043; TA-02/03/04/06/08..10 | VER-014/016/017; VAL-SCN-012 | Correctness/custody gate before measurement; select-none remains valid. |
 | WP-010 Conditional Generator | WP-009 selected contract; TA-02/03/06/08..10 | VER-014/016/017; VAL-SCN-012 | New authorization, replaceable adapter, every candidate rechecked. |
-| WP-011 Claim Qualifiers | REQ-006..010, REQ-014, REQ-015, REQ-019, REQ-024, REQ-025, REQ-038; TA-02/03/04/05/08/10 | VER-015..017; VAL-SCN-012 | One independent qualifier per claim; unsupported claims unavailable. |
+| WP-011 Claim Qualifiers | REQ-006..010, REQ-014, REQ-015, REQ-019, REQ-024, REQ-025, REQ-038; TA-02/03/04/05/08/10 | VER-015..017; VAL-SCN-005 stronger-class extension/012 | One independent qualifier per model-level claim; unsupported claims remain unavailable and cannot borrow WP-002 candidate evidence. |
 | Future RLINE wave | ARCH-010 and demonstrated generic kernel only | equivalence/deletion/release/adopter evidence defined by TRACKER wave | Two direct consumers; separate upstream release and rollback. |
 
 ## Controlled Unknown and Deferral Trace
@@ -231,15 +248,16 @@ settles.
 | analytical result to external decision | New accept/reject/revise provenance from the authorized process. | Relabeling or mutation of SWITCHYARD evidence. |
 | package evidence to release/claim | Final package/release review, exact supported claim, limitations, compatibility/custody, and retained receipts. | Inheriting a broader claim from earlier L2. |
 
-Evidence IDs `EVID-VER-001` through `EVID-VER-010` and `EVID-VAL-001`
-through `EVID-VAL-009` are planned destinations, not existing receipts. Current
-planning evidence is limited to `EVID-TRACE-PLAN-001` (hygiene/no-code check)
-and `EVID-TRACE-PLAN-002` (eight-role Trace review).
+`EVID-VER-001` exists for WP-001 L1. `EVID-VER-002` through `EVID-VER-010` and
+`EVID-VAL-001` through `EVID-VAL-009` remain planned destinations, not existing
+receipts. Trace planning evidence includes the historical foundation receipts
+and this outcome-alignment role review.
 
 | Planning evidence | Pointer | Result |
 |---|---|---|
-| EVID-TRACE-PLAN-001 | Pulse 09i mechanical coverage, hygiene, scope, and no-code receipt | passed |
+| EVID-TRACE-PLAN-001 | Historical Pulse 09i mechanical coverage, hygiene, scope, and then-current no-code receipt | passed |
 | EVID-TRACE-PLAN-002 | `signals/roles/check/switchyard-trace-roles-check-2026-08-21.md` | passed |
+| EVID-TRACE-PLAN-003 | `signals/roles/check/switchyard-wp002-candidate-outcome-trace-roles-check-2026-08-21.md` | passed for planning only |
 
 ## Change and Drift Control
 
@@ -276,13 +294,17 @@ Review unless it is explicitly prohibited or deferred with owner and trigger.
   reverse-trace to accepted parents and evidence rules.
 - [x] VER-001..017, VAL-SCN-001..012, VA-01..12, SP-01..18, and PIT-01..28 have
   forward/reverse destinations without preclaiming execution.
-- [x] No implementation, source, solver, user/adopter, operational, or TRACKER
-  pointer evidence is claimed by this planning matrix.
+- [x] WP-001 implementation/L1 is acknowledged; no WP-002 implementation,
+  source, solver, user/adopter, operational, or TRACKER pointer evidence is
+  claimed by this planning matrix.
 
 ## Gate
 
 This Trace matrix reaches fixed point when mechanical ID coverage and reverse
 orphan review pass, all eight roles report no open P1/P2, every open decision is
 selected, prohibited, or owned by a named later gate, and status/evidence fields
-remain honest about the greenfield repository. Passing opens final `REVIEW.md`
-only; implementation remains blocked.
+remain honest about WP-001 and later blocked work. The WP-002 candidate-outcome
+amendment review is recorded in
+`signals/roles/check/switchyard-wp002-candidate-outcome-trace-roles-check-2026-08-21.md`.
+It settles Trace alignment only; the WP-002 entry review is next and WP-002
+implementation remains blocked.

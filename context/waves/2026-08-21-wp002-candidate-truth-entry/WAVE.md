@@ -23,8 +23,8 @@ had no candidate-violation class. That omission blocks implementation.
 | 04b | Work Packages alignment | settled | WP-002 entry now requires complete typed constraint/candidate semantics; exit covers only its six available classes and prohibits model infeasibility/no repair. |
 | 04c | Verification alignment | settled | Oracle agreement now covers invalid/complete and satisfies/violates candidate facts; WP-002 outcome fixtures exclude model infeasibility/no repair. |
 | 04d | Validation alignment | settled | Core actor acceptance distinguishes candidate violation from model infeasibility/no repair; stronger-class exercises wait for VER-015. |
-| 04e | Trace alignment | pending | Restore bidirectional candidate-outcome coverage. |
-| 05 | WP-002 entry review | blocked by pulse 04e | Confirm WP-001 L1, the frozen independent oracle, package surface, and core-L2 plan. |
+| 04e | Trace alignment | settled | Stage crosswalk separates six WP-002 candidate-truth classes from later model-infeasibility/no-repair qualifiers and their evidence. |
+| 05 | WP-002 entry review | pending | Confirm WP-001 L1, exact typed constraint/candidate semantics, the frozen independent oracle, package surface, and core-L2 plan. |
 | 06 | Candidate truth implementation | blocked by pulse 05 | Implement only the authorized checker/result/replay contract. |
 | 07 | Core L2 and closeout | blocked by pulse 06 | Run exhaustive oracle, adversarial, mutation/fuzz, platform, role, and contract evidence. |
 
