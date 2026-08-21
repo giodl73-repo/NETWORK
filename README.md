@@ -5,11 +5,11 @@ paths can use scarce resources at compatible times, explaining conflicts, and
 proposing bounded schedule repairs after disruptions.
 
 Its destination is a working Rust scheduling engine with an experimental
-scenario harness and consumer-owned adapters. The repository now contains the
-first Rust foundation: exact neutral scheduling records and deterministic
-structural admission. It still contains no candidate checker, solver,
-operational timetable, airport slot allocator, adapter, or dispatch
-integration.
+scenario harness and consumer-owned adapters. The repository now contains
+exact neutral scheduling records, deterministic structural admission, and a
+bounded checker for one complete caller-supplied candidate. It still contains
+no candidate generator, solver, operational timetable, airport slot allocator,
+adapter, or dispatch integration.
 
 “Principles first” is a sequencing rule, not the final product. We are studying
 successful scheduling systems and settling the meaning of capacity, service,
@@ -90,17 +90,22 @@ rules, independent GAUGE/TARMAC lanes, explicit shared-core pivot choices, and
 research/authority boundaries without preclaiming user evidence. `TRACE` now
 provides 43 exact requirement rows, bidirectional package/proof/acceptance
 coverage, complete controlled-deferral and doctrine destinations, and strict
-status/evidence inheritance rules. Final `REVIEW` passed with risk for WP-001
-Exact Foundation only. WP-001 is now implemented and passes L1 on pinned
+status/evidence inheritance rules. `REVIEW` passed WP-001 and subsequently
+authorized the bounded WP-002 Candidate Truth entry. WP-001 is implemented and
+passes L1 on pinned
 MSRV/current-stable Windows and Linux lanes: the dependency-free
 `switchyard-core` package admits one complete finite exact basis or rejects it
-structurally. This is not feasibility, usefulness, adoption, authority, or
-operational evidence. WP-002 and every solver, adapter, adopter, operational,
-RLINE, publication, and TRACKER action remain blocked.
+structurally. WP-002 now implements exact candidate checking for six authorized
+hard families and passes its initial local Pulse 06 checks; independent oracle,
+mutation/fuzz, cross-platform core-L2, and closeout evidence remain open. A
+feasible candidate is analytical evidence for only the supplied candidate and
+is not model feasibility, usefulness, adoption, approval, safety, or
+operational authority. Every solver, adapter, adopter, operational, RLINE,
+publication, and TRACKER action remains blocked.
 
 ## Validation
 
-For WP-001:
+For the current WP-001/WP-002 library surface:
 
 ```powershell
 rustup run 1.85.0 cargo fmt --all --check

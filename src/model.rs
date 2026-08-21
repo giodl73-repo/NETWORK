@@ -132,6 +132,8 @@ pub enum ArtifactKind {
     Disruption,
     EvaluationConfiguration,
     Provenance,
+    Candidate,
+    EvaluationResult,
 }
 
 #[derive(Clone, Debug, Eq, Ord, PartialEq, PartialOrd)]
@@ -666,16 +668,72 @@ impl NeutralAlternative {
 pub struct NeutralResource {
     header: ArtifactHeader,
     capacity: ExactQuantity,
+    capacity_segments: Vec<CapacitySegment>,
 }
 
 impl NeutralResource {
     pub fn new(header: ArtifactHeader, capacity: ExactQuantity) -> Result<Self, Diagnostic> {
         require_kind(&header, ArtifactKind::Resource)?;
-        Ok(Self { header, capacity })
+        Ok(Self {
+            header,
+            capacity,
+            capacity_segments: Vec::new(),
+        })
+    }
+
+    pub fn with_capacity_profile(
+        header: ArtifactHeader,
+        capacity_segments: Vec<CapacitySegment>,
+    ) -> Result<Self, Diagnostic> {
+        require_kind(&header, ArtifactKind::Resource)?;
+        let capacity = capacity_segments
+            .first()
+            .ok_or_else(|| Diagnostic::leaf(AdmissionCode::EmptyReferenceSet))?
+            .capacity
+            .clone();
+        Ok(Self {
+            header,
+            capacity,
+            capacity_segments,
+        })
     }
     #[must_use]
     pub const fn header(&self) -> &ArtifactHeader {
         &self.header
+    }
+    #[must_use]
+    pub const fn capacity(&self) -> &ExactQuantity {
+        &self.capacity
+    }
+    #[must_use]
+    pub fn capacity_segments(&self) -> &[CapacitySegment] {
+        &self.capacity_segments
+    }
+
+    pub(crate) fn normalize(&mut self, horizon: HalfOpenInterval) {
+        self.header.normalize();
+        if self.capacity_segments.is_empty() {
+            self.capacity_segments
+                .push(CapacitySegment::new(horizon, self.capacity.clone()));
+        }
+        self.capacity_segments.sort();
+    }
+}
+
+#[derive(Clone, Debug, Eq, Ord, PartialEq, PartialOrd)]
+pub struct CapacitySegment {
+    interval: HalfOpenInterval,
+    capacity: ExactQuantity,
+}
+
+impl CapacitySegment {
+    #[must_use]
+    pub const fn new(interval: HalfOpenInterval, capacity: ExactQuantity) -> Self {
+        Self { interval, capacity }
+    }
+    #[must_use]
+    pub const fn interval(&self) -> HalfOpenInterval {
+        self.interval
     }
     #[must_use]
     pub const fn capacity(&self) -> &ExactQuantity {
@@ -749,12 +807,66 @@ pub enum ConstraintFamily {
     Unsupported(ValidatedText),
 }
 
+#[derive(Clone, Debug, Eq, Ord, PartialEq, PartialOrd)]
+pub enum ConstraintSemantics {
+    DomainRange {
+        operation: ArtifactRef,
+    },
+    Selection {
+        request: ArtifactRef,
+    },
+    Precedence {
+        before: ArtifactRef,
+        after: ArtifactRef,
+        minimum_lag: u64,
+    },
+    TimeWindow {
+        operation: ArtifactRef,
+    },
+    ExclusiveResource {
+        resource: ArtifactRef,
+        separation: u64,
+    },
+    CumulativeResource {
+        resource: ArtifactRef,
+    },
+}
+
+impl ConstraintSemantics {
+    #[must_use]
+    pub const fn family(&self) -> ConstraintFamily {
+        match self {
+            Self::DomainRange { .. } => ConstraintFamily::DomainRange,
+            Self::Selection { .. } => ConstraintFamily::Selection,
+            Self::Precedence { .. } => ConstraintFamily::Precedence,
+            Self::TimeWindow { .. } => ConstraintFamily::TimeWindow,
+            Self::ExclusiveResource { .. } => ConstraintFamily::ExclusiveResource,
+            Self::CumulativeResource { .. } => ConstraintFamily::CumulativeResource,
+        }
+    }
+
+    #[must_use]
+    pub fn references(&self) -> Vec<ArtifactRef> {
+        match self {
+            Self::DomainRange { operation } | Self::TimeWindow { operation } => {
+                vec![operation.clone()]
+            }
+            Self::Selection { request } => vec![request.clone()],
+            Self::Precedence { before, after, .. } => vec![before.clone(), after.clone()],
+            Self::ExclusiveResource { resource, .. } | Self::CumulativeResource { resource } => {
+                vec![resource.clone()]
+            }
+        }
+    }
+}
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct Constraint {
     header: ArtifactHeader,
     category: ConstraintCategory,
     family: ConstraintFamily,
     references: Vec<ArtifactRef>,
+    semantics: Option<ConstraintSemantics>,
 }
 
 impl Constraint {
@@ -770,6 +882,23 @@ impl Constraint {
             category,
             family,
             references,
+            semantics: None,
+        })
+    }
+    pub fn typed(
+        header: ArtifactHeader,
+        category: ConstraintCategory,
+        semantics: ConstraintSemantics,
+    ) -> Result<Self, Diagnostic> {
+        require_kind(&header, ArtifactKind::Constraint)?;
+        let family = semantics.family();
+        let references = semantics.references();
+        Ok(Self {
+            header,
+            category,
+            family,
+            references,
+            semantics: Some(semantics),
         })
     }
     #[must_use]
@@ -787,6 +916,10 @@ impl Constraint {
     #[must_use]
     pub fn references(&self) -> &[ArtifactRef] {
         &self.references
+    }
+    #[must_use]
+    pub const fn semantics(&self) -> Option<&ConstraintSemantics> {
+        self.semantics.as_ref()
     }
 }
 
@@ -912,6 +1045,25 @@ impl ScenarioDraft {
     pub fn add_basis_declaration(&mut self, value: BasisDeclaration) {
         self.basis.push(value);
     }
+    #[must_use]
+    pub fn add_applicable_revision(
+        &mut self,
+        dimension: BasisDimension,
+        reference: ArtifactRef,
+    ) -> bool {
+        let Some(declaration) = self
+            .basis
+            .iter_mut()
+            .find(|item| item.dimension == dimension)
+        else {
+            return false;
+        };
+        let Applicability::Applicable(references) = &mut declaration.applicability else {
+            return false;
+        };
+        references.push(reference);
+        true
+    }
     pub fn add_profile(&mut self, value: ProfileDeclaration) {
         self.profiles.push(value);
     }
@@ -974,6 +1126,7 @@ impl ScenarioDraft {
     }
 
     fn normalize_headers(&mut self) {
+        let horizon = self.time_domain.horizon();
         self.header.normalize();
         self.time_domain.header.normalize();
         for header in &mut self.basis_artifacts {
@@ -998,7 +1151,7 @@ impl ScenarioDraft {
             item.header.normalize();
         }
         for item in &mut self.resources {
-            item.header.normalize();
+            item.normalize(horizon);
         }
         for item in &mut self.requirements {
             item.header.normalize();

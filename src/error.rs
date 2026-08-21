@@ -52,6 +52,8 @@ pub enum AdmissionCode {
     MissingOperation,
     MissingResource,
     QuantityDimensionMismatch,
+    CapacityProfileInvalid,
+    ConstraintPayloadMismatch,
     PolicyOwnerMismatch,
 }
 

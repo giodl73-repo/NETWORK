@@ -16,7 +16,11 @@ impl Tick {
     }
 
     pub fn checked_add(self, duration: Duration) -> Result<Self, Diagnostic> {
-        let delta = i64::try_from(duration.get()).map_err(|_| Diagnostic::numeric_overflow())?;
+        self.checked_add_ticks(duration.get())
+    }
+
+    pub fn checked_add_ticks(self, ticks: u64) -> Result<Self, Diagnostic> {
+        let delta = i64::try_from(ticks).map_err(|_| Diagnostic::numeric_overflow())?;
         self.0
             .checked_add(delta)
             .map(Self)

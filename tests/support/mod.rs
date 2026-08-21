@@ -1,5 +1,6 @@
 use switchyard_core::*;
 
+#[allow(dead_code)]
 #[derive(Clone, Copy, Debug)]
 pub enum BasisOrder {
     Forward,
@@ -25,6 +26,9 @@ pub struct Options {
     pub duplicate_parent: bool,
     pub category_mismatch: bool,
     pub low_structural_limit: bool,
+    pub typed_constraint: bool,
+    pub capacity_profile: bool,
+    pub narrow_window: bool,
 }
 
 impl Default for Options {
@@ -47,6 +51,9 @@ impl Default for Options {
             duplicate_parent: false,
             category_mismatch: false,
             low_structural_limit: false,
+            typed_constraint: false,
+            capacity_profile: false,
+            narrow_window: false,
         }
     }
 }
@@ -219,6 +226,8 @@ fn add_request_operations(
             duration,
             if options.horizon_mismatch {
                 HalfOpenInterval::new(Tick::new(0), Tick::new(101)).unwrap()
+            } else if options.narrow_window {
+                HalfOpenInterval::new(Tick::new(10), Tick::new(50)).unwrap()
             } else {
                 HalfOpenInterval::new(Tick::new(0), Tick::new(100)).unwrap()
             },
@@ -251,13 +260,30 @@ fn add_resource_requirements(
     options: Options,
 ) {
     let scale = Scale::new(1).unwrap();
-    draft.add_resource(
+    let resource_header = header(resource.clone(), vec![scenario.clone()]);
+    let resource_value = if options.capacity_profile {
+        NeutralResource::with_capacity_profile(
+            resource_header,
+            vec![
+                CapacitySegment::new(
+                    HalfOpenInterval::new(Tick::new(0), Tick::new(50)).unwrap(),
+                    ExactQuantity::new(2, "capacity", scale).unwrap(),
+                ),
+                CapacitySegment::new(
+                    HalfOpenInterval::new(Tick::new(50), Tick::new(100)).unwrap(),
+                    ExactQuantity::new(0, "capacity", scale).unwrap(),
+                ),
+            ],
+        )
+        .unwrap()
+    } else {
         NeutralResource::new(
-            header(resource.clone(), vec![scenario.clone()]),
+            resource_header,
             ExactQuantity::new(2, "capacity", scale).unwrap(),
         )
-        .unwrap(),
-    );
+        .unwrap()
+    };
+    draft.add_resource(resource_value);
     if options.duplicate_order {
         let second = reference(&owner(), ArtifactKind::Operation, "operation-b");
         draft.add_operation(
@@ -310,6 +336,19 @@ fn add_constraint(
     constraint: &ArtifactRef,
     options: Options,
 ) {
+    if options.typed_constraint && !options.category_mismatch {
+        draft.add_constraint(
+            Constraint::typed(
+                header(constraint.clone(), vec![operation.clone()]),
+                ConstraintCategory::Hard,
+                ConstraintSemantics::TimeWindow {
+                    operation: operation.clone(),
+                },
+            )
+            .unwrap(),
+        );
+        return;
+    }
     let family = if options.unsupported_constraint {
         ConstraintFamily::Unsupported(ValidatedText::try_from("opaque-rule").unwrap())
     } else {

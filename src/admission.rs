@@ -46,6 +46,34 @@ impl AcceptedBasis {
     pub fn constraints(&self) -> &[crate::Constraint] {
         &self.scenario.constraints
     }
+
+    pub(crate) const fn horizon(&self) -> crate::HalfOpenInterval {
+        self.scenario.time_domain.horizon()
+    }
+
+    pub(crate) fn requests(&self) -> &[crate::NeutralRequest] {
+        &self.scenario.requests
+    }
+
+    pub(crate) fn operations(&self) -> &[crate::NeutralOperation] {
+        &self.scenario.operations
+    }
+
+    pub(crate) fn alternatives(&self) -> &[crate::NeutralAlternative] {
+        &self.scenario.alternatives
+    }
+
+    pub(crate) fn resources(&self) -> &[crate::NeutralResource] {
+        &self.scenario.resources
+    }
+
+    pub(crate) fn requirements(&self) -> &[crate::OperationRequirement] {
+        &self.scenario.requirements
+    }
+
+    pub(crate) const fn structural_limits(&self) -> crate::StructuralLimits {
+        self.scenario.limits
+    }
 }
 
 /// Structurally admits one finite exact basis without evaluating feasibility.
@@ -643,9 +671,55 @@ fn validate_structure(
 ) {
     validate_operations(scenario, references, diagnostics);
     validate_alternatives(scenario, references, diagnostics);
+    validate_resource_profiles(scenario, diagnostics);
     validate_requirements(scenario, references, diagnostics);
     validate_constraints(scenario, references, diagnostics);
     validate_policies(scenario, diagnostics);
+}
+
+fn validate_resource_profiles(scenario: &ScenarioDraft, diagnostics: &mut Vec<Diagnostic>) {
+    let horizon = scenario.time_domain.horizon();
+    let total_segments = scenario
+        .resources
+        .iter()
+        .map(|resource| resource.capacity_segments().len().max(1))
+        .try_fold(0_usize, usize::checked_add);
+    if total_segments.is_none_or(|total| total > crate::model::ABSOLUTE_ENTITY_LIMIT) {
+        diagnostics.push(diag(
+            AdmissionStage::Limits,
+            AdmissionCode::StructuralLimitExceeded,
+            None,
+        ));
+    }
+    for resource in &scenario.resources {
+        if resource.capacity_segments().is_empty() {
+            continue;
+        }
+        let mut segments = resource.capacity_segments().to_vec();
+        segments.sort();
+        let dimensions_match = segments
+            .iter()
+            .all(|segment| segment.capacity().same_dimension(resource.capacity()));
+        let coverage_starts = segments
+            .first()
+            .is_some_and(|item| item.interval().start() == horizon.start());
+        let coverage_ends = segments
+            .last()
+            .is_some_and(|item| item.interval().end() == horizon.end());
+        let contiguous = segments
+            .windows(2)
+            .all(|pair| pair[0].interval().end() == pair[1].interval().start());
+        let within_horizon = segments
+            .iter()
+            .all(|segment| horizon.contains(segment.interval()));
+        if !(dimensions_match && coverage_starts && coverage_ends && contiguous && within_horizon) {
+            diagnostics.push(subject_diag(
+                AdmissionStage::Structure,
+                AdmissionCode::CapacityProfileInvalid,
+                resource.header().reference(),
+            ));
+        }
+    }
 }
 
 fn validate_operations(
@@ -785,6 +859,74 @@ fn validate_constraints(
                 AdmissionCode::CategoryMismatch,
                 constraint.header().reference(),
             ));
+        }
+        if let Some(semantics) = constraint.semantics() {
+            validate_constraint_semantics(constraint, semantics, references, diagnostics);
+        }
+    }
+}
+
+fn validate_constraint_semantics(
+    constraint: &crate::Constraint,
+    semantics: &crate::ConstraintSemantics,
+    references: &BTreeSet<ArtifactRef>,
+    diagnostics: &mut Vec<Diagnostic>,
+) {
+    if constraint.category() != ConstraintCategory::Hard
+        || constraint.family() != &semantics.family()
+        || constraint.references() != semantics.references()
+    {
+        diagnostics.push(subject_diag(
+            AdmissionStage::Structure,
+            AdmissionCode::ConstraintPayloadMismatch,
+            constraint.header().reference(),
+        ));
+    }
+    use crate::ConstraintSemantics as Semantics;
+    match semantics {
+        Semantics::DomainRange { operation } | Semantics::TimeWindow { operation } => {
+            validate_typed_reference(operation, ArtifactKind::Operation, references, diagnostics);
+        }
+        Semantics::Selection { request } => {
+            validate_typed_reference(request, ArtifactKind::Request, references, diagnostics);
+        }
+        Semantics::Precedence {
+            before,
+            after,
+            minimum_lag,
+        } => {
+            validate_typed_reference(before, ArtifactKind::Operation, references, diagnostics);
+            validate_typed_reference(after, ArtifactKind::Operation, references, diagnostics);
+            if before == after {
+                diagnostics.push(subject_diag(
+                    AdmissionStage::Structure,
+                    AdmissionCode::RelationshipMismatch,
+                    constraint.header().reference(),
+                ));
+            }
+            if i64::try_from(*minimum_lag).is_err() {
+                diagnostics.push(subject_diag(
+                    AdmissionStage::Structure,
+                    AdmissionCode::NumericOverflow,
+                    constraint.header().reference(),
+                ));
+            }
+        }
+        Semantics::ExclusiveResource {
+            resource,
+            separation,
+        } => {
+            validate_typed_reference(resource, ArtifactKind::Resource, references, diagnostics);
+            if i64::try_from(*separation).is_err() {
+                diagnostics.push(subject_diag(
+                    AdmissionStage::Structure,
+                    AdmissionCode::NumericOverflow,
+                    constraint.header().reference(),
+                ));
+            }
+        }
+        Semantics::CumulativeResource { resource } => {
+            validate_typed_reference(resource, ArtifactKind::Resource, references, diagnostics);
         }
     }
 }
