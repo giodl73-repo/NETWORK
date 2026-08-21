@@ -4,7 +4,7 @@ Work is organized into small waves and pulses.
 
 ## Active wave
 
-- None. WP-002 remains unopened and requires a separate entry authorization.
+- `2026-08-21-wp002-candidate-truth-entry`
 
 Completed waves:
 

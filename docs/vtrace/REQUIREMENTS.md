@@ -5,12 +5,12 @@
 Repo: SWITCHYARD
 
 Baseline: target product requirements derived from the amended Mission and
-CONOPS. The 2026-08-20 service-success amendment adds testable obligations
-before the Specification Baseline is amended in its own pulse. The repository
-remains governance-only, so every accepted requirement below is unimplemented
-target behavior. This stage does not select schemas, APIs, algorithms, solvers,
-persistence, crates, numeric or time representation, performance limits, or
-operational integrations.
+CONOPS. WP-001 now implements exact structural admission at L1. This WP-002
+entry amendment reopens only the outcome requirements needed to distinguish a
+concrete candidate that violates constraints from an established claim that the
+model itself is infeasible. It does not authorize candidate-checker code,
+schemas, APIs, algorithms, solvers, persistence, new crates, performance claims,
+or operational integrations.
 
 ## Requirement Language
 
@@ -38,11 +38,11 @@ operational integrations.
 
 | ID | Requirement | Parent Need / Scenario | Rationale | Priority | Owner | Verification Method | Status |
 |---|---|---|---|---|---|---|---|
-| REQ-006 | Every completed evaluation shall expose exactly one primary outcome class from `feasible candidate`, `infeasible`, `invalid input/model`, `incomplete evaluation`, `internal failure`, `no admissible repair`, or `stale result`, with any subordinate detail unable to change that class implicitly. | NEED-002, NEED-006, CON-004; Outcome Taxonomy | Makes negative and degraded states unambiguous. | must | SWITCHYARD | Exhaustive outcome fixture suite and result-contract inspection establish one-and-only-one primary class. | accepted target |
-| REQ-007 | SWITCHYARD shall report `infeasible` only when infeasibility has been established for the exact accepted bundle and declared model scope; reaching an evaluation limit or encountering an internal failure shall not produce `infeasible`. | NEED-002, CON-004; CO-SCN-005, OQ-006 | Avoids false proof from failed search. | must | SWITCHYARD | Controlled infeasible, limit-exhausted, and fault-injected fixtures assert distinct outcomes and absence of a candidate. | accepted target |
+| REQ-006 | Every completed evaluation shall expose exactly one primary outcome class from `feasible candidate`, `candidate violates constraints`, `infeasible`, `invalid input/model`, `incomplete evaluation`, `internal failure`, `no admissible repair`, or `stale result`, with any subordinate detail unable to change that class implicitly. | NEED-002, NEED-006, CON-004; Outcome Taxonomy | Makes candidate rejection, model infeasibility, and degraded states unambiguous. | must | SWITCHYARD | Exhaustive outcome fixture suite and result-contract inspection establish one-and-only-one primary class, including distinct candidate-violation and model-infeasibility cases. | accepted target |
+| REQ-007 | SWITCHYARD shall report `candidate violates constraints` when a complete caller-supplied candidate has one or more checker-established violations. It shall report `infeasible` only when infeasibility has been established for the exact accepted bundle and declared model scope; candidate rejection, reaching an evaluation limit, or encountering an internal failure shall not produce `infeasible`. | NEED-002, CON-004; CO-SCN-005, OQ-006 | Prevents rejection of one concrete candidate or failed search from becoming a false model-level proof. | must | SWITCHYARD | Controlled feasible-candidate, candidate-violation, model-infeasible, limit-exhausted, and fault-injected fixtures assert distinct outcomes, scopes, and candidate posture. | accepted target |
 | REQ-008 | A feasible result shall be labeled as an analytical candidate and shall identify its revision basis, assumptions, evaluation posture, and objective posture. | NEED-002, NEED-004; Authority Handoffs | Feasibility alone does not establish approval or optimality. | must | SWITCHYARD | Result-contract test and authority-role inspection verify required labels and fields for every feasible fixture. | accepted target |
-| REQ-009 | An infeasible result shall identify the participating requests, resources, time regions, and declared constraints to the extent established by the evaluation, and shall distinguish established conflict evidence from heuristic explanation. | NEED-002; CO-SCN-001, CO-SCN-002, CO-SCN-005 | Gives analysts inspectable conflict evidence without overclaiming minimality. | must | SWITCHYARD | Known-conflict fixtures assert traceable references; inspection confirms evidence-strength labeling. | accepted target |
-| REQ-010 | An invalid, incomplete, failed, stale, or no-repair result shall preserve diagnostics sufficient to choose the corresponding correction, reevaluation, escalation, or defect-reporting handoff without fabricating a feasible candidate. | NEED-002, NEED-006; CO-SCN-005 | Negative results are valid product outcomes. | must | SWITCHYARD | Negative-path fixtures verify diagnostic class, permitted handoff, and absence of fabricated candidates. | accepted target |
+| REQ-009 | A `candidate violates constraints` or `infeasible` result shall identify the participating requests, resources, time regions, and declared constraints only to the extent established by its evidence and shall distinguish established conflict evidence from heuristic explanation. | NEED-002; CO-SCN-001, CO-SCN-002, CO-SCN-005 | Gives analysts inspectable conflict evidence without promoting candidate-local violations into model-level infeasibility or overclaiming minimality. | must | SWITCHYARD | Candidate-violation and qualified model-infeasibility fixtures assert traceable references, exact scope, and evidence-strength labels. | accepted target |
+| REQ-010 | A candidate-violation, invalid, incomplete, failed, stale, or no-repair result shall preserve diagnostics sufficient to choose the corresponding candidate revision, input correction, reevaluation, escalation, or defect-reporting handoff without fabricating a feasible candidate or model-infeasibility proof. | NEED-002, NEED-006; CO-SCN-005 | Negative results are valid product outcomes with different corrective paths. | must | SWITCHYARD | Negative-path fixtures verify diagnostic class, exact claim scope, permitted handoff, and absence of fabricated candidates or strengthened infeasibility. | accepted target |
 
 ### Repair and Comparison
 
@@ -149,8 +149,8 @@ operational integrations.
 - [x] Product behavior is separate from VTRACE process and evidence records.
 - [x] No requirement selects a schema, API, algorithm, solver, crate, or
   operational integration.
-- [x] Current status is not overstated: all rows are accepted targets, not
-  implemented capabilities.
+- [x] Current status is not overstated: WP-001 evidence remains limited to exact
+  structural admission; this amendment records target WP-002 behavior only.
 
 ## Controlled Deferrals
 
@@ -171,8 +171,10 @@ operational integrations.
 
 ## Role Review Notes
 
-The standard-depth review is recorded in
+The original standard-depth review is recorded in
 `signals/roles/check/switchyard-service-success-requirements-amendment-roles-check-2026-08-20.md`.
+The WP-002 outcome amendment review is recorded separately in
+`signals/roles/check/switchyard-wp002-candidate-outcome-requirements-roles-check-2026-08-21.md`.
 
 | Role | Highest finding | Disposition |
 |---|---|---|
@@ -185,16 +187,16 @@ The standard-depth review is recorded in
 | Scope Keeper | Accessibility and flexibility must not create forecasting, routing, or universal service policy. | resolved in REQ-032, REQ-034, REQ-042, and retained product boundary. |
 | Source Custody Auditor | Sensitive population, OD, accessibility, and policy material needs authorization-aware handling. | resolved in REQ-027, REQ-033, REQ-043, and DREQ-012. |
 
-Fixed-point decision: `pass_with_risk` for amended Requirements scope. The
-standard-depth eight-role review raised no P1 blockers. Eight P2 findings were
-amended in this artifact; none remains open. Sixteen P3 findings are resolved or
-assigned to a named later stage. The Specification Baseline amendment is next
-and remains unopened in this pulse.
+WP-002 amendment fixed-point decision: `pass_with_risk` for the outcome
+Requirements only. The standard-depth eight-role review raised no P1 blockers;
+eight P2 findings are fixed in REQ-006, REQ-007, REQ-009, and REQ-010. Sixteen
+P3 findings are fixed or assigned to the Specification, Interfaces, Design,
+Verification, Source Plan, and WP-002 implementation gates. The Specification
+Baseline outcome amendment is next and remains unopened in this pulse.
 
 ## Forward Trace
 
-The next stage shall classify all 43 accepted `REQ-*` rows as target behavior in
-`SPECIFICATION_BASELINE.md`, define its controlled `SPEC-*` acceptance basis or
-explicit disposition, and preserve the deferred decisions above. No
-architecture, interface, design, implementation, verification, validation,
-trace, or review artifact is opened by this Requirements decision.
+The next pulse shall amend only the affected outcome rows in
+`SPECIFICATION_BASELINE.md`. Interfaces, Design, implementation, Verification,
+Validation, Trace, and final WP-002 entry Review remain unopened by this
+Requirements decision. No Rust change is authorized.

@@ -1,0 +1,38 @@
+# Wave: WP-002 Candidate Truth Entry
+
+## Goal
+
+Settle the candidate-checker truth contract, independent-oracle entry basis,
+and explicit WP-002 authorization before changing Rust.
+
+## Trigger
+
+WP-001 closed at L1. During WP-002 entry inspection, the accepted Design
+distinguished a concrete candidate that violates constraints from model-level
+infeasibility, but the exhaustive Requirements and Interfaces outcome taxonomy
+had no candidate-violation class. That omission blocks implementation.
+
+## Pulse table
+
+| Pulse | Deliverable | Status | Outcome |
+|---:|---|---|---|
+| 01 | Requirements outcome amendment | settled | Candidate-local violation is distinct from model infeasibility and every degraded/failure class. |
+| 02 | Specification outcome amendment | pending | Propagate the settled requirement into controlled target behavior. |
+| 03 | Interfaces outcome amendment | blocked by pulse 02 | Add the exhaustive result class and conditional content without weakening compatibility. |
+| 04 | Downstream contract alignment | blocked by pulse 03 | Reconcile Design, Work Packages, Verification, Validation, and Trace one deliverable at a time. |
+| 05 | WP-002 entry review | blocked by pulse 04 | Confirm WP-001 L1, the frozen independent oracle, package surface, and core-L2 plan. |
+| 06 | Candidate truth implementation | blocked by pulse 05 | Implement only the authorized checker/result/replay contract. |
+| 07 | Core L2 and closeout | blocked by pulse 06 | Run exhaustive oracle, adversarial, mutation/fuzz, platform, role, and contract evidence. |
+
+## Boundary
+
+No candidate generation, search, solver/backend, model-infeasibility qualifier,
+comparison, repair, adapter, domain policy, CLI/schema, ambient I/O, RLINE, or
+TRACKER pointer update belongs in this wave.
+
+## Stop rule
+
+Advance exactly one VTRACE deliverable at a time. Any ambiguous primary outcome,
+uncheckable constraint payload, shared production/oracle evaluator, false
+infeasibility implication, nondeterminism, custody leak, authority claim, or open
+P1/P2 blocks the next pulse.
