@@ -25,7 +25,7 @@ independent rail and aviation review without absorbing their policy or authority
 | 06c | Service-success Specification amendment | settled | Added 11 target specs, three contract families, complete coverage, and an eight-role fixed point; all five gaps closed. |
 | 06d | Major scheduling systems survey | complete | Eight commercial systems plus authority, standards, simulation, inertia, history, and 18 cross-system findings produced eight Architecture entry conditions. |
 | 07 | Architecture | settled | All 31 target specs are allocated across neutral, adapter, capability, evidence, custody, harness, and authority boundaries; eight-role fixed point reached. |
-| 07a | Interfaces | pending | Define concrete semantic surfaces and loss-detecting adapter contracts without opening Design. |
+| 07a | Interfaces | settled | Twelve semantic surfaces cover all 31 target specs with loss-detecting adapters, qualified evidence, custody, compatibility, and an eight-role fixed point. |
 | 08 | Design and code rigor | pending | Set algorithms, invariants, Rust constraints, and rejected alternatives. |
 | 09 | Pre-code proof plan | pending | Define implementation planning, work packages, verification, validation, trace, and review one artifact at a time. |
 
@@ -63,3 +63,4 @@ Mission semantics and its `pass_with_risk` fixed point are unchanged.
 | SPECIFICATION_AMENDMENT | `docs/vtrace/SPECIFICATION_BASELINE.md` | settled and merged | `52e83a4` | `ac66791` via PR #7 | all eight SWITCHYARD roles | Standard-depth review: 0 P1, 8 P2 fixed in artifact, 16 P3 resolved or assigned to named later stages; five gaps closed. | `pass_with_risk` for amended Specification Baseline only | Architecture is next but remains unopened. |
 | SYSTEM_LANDSCAPE | `signals/discover/competitors/major-scheduling-systems-competitors-2026-08-21.md` | complete | `4cef424` | PR #9; exact merge SHA in child Git history | discover-competitors standard depth | Status quo plus eight commercial systems, six context families, 18 findings, table stakes, risk analysis, and three amendments. | `PROCEED` to Architecture with eight entry conditions | Architecture remains unopened. |
 | ARCHITECTURE | `docs/vtrace/ARCHITECTURE.md` | settled | `4558bf1` | `43df81c` via PR #11 | all eight SWITCHYARD roles | Standard-depth review: 0 P1, 8 P2 fixed in artifact, 16 P3 resolved or assigned to named later stages. | `pass_with_risk` for Architecture only | Interfaces remains unopened. |
+| INTERFACES | `docs/vtrace/INTERFACES.md` | settled | `19ea3e2` | `3ed8f19` via PR #12 | all eight SWITCHYARD roles | Standard-depth review: 0 P1, 8 P2 fixed in artifact, 16 P3 resolved or assigned to named later stages. | `pass_with_risk` for Interfaces only | Design remains unopened. |

@@ -53,9 +53,12 @@ Winston/Ascent history and converted their lessons into eight Architecture
 entry conditions. `ARCHITECTURE` now allocates all 31 target specifications
 across neutral, adapter, evaluation-capability, evidence, custody, harness, and
 authority boundaries and has reached an eight-role fixed point. `INTERFACES` is
-next but remains unopened. No code is authorized until the left-side design and
-right-side verification/validation plans reach a recorded pre-code review
-decision.
+now settled as twelve encoding-neutral semantic surfaces covering all 31 target
+specifications, including solver isolation, evidence qualification, repair,
+replay, service profiles, adapter loss detection, custody, and compatibility.
+`DESIGN` is next but remains unopened. No code is authorized until the left-side
+design and right-side verification/validation plans reach a recorded pre-code
+review decision.
 
 ## Validation
 
