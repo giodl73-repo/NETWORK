@@ -1,0 +1,43 @@
+# Wave: VTRACE Foundation
+
+## Goal
+
+Define PATHCLOCK's product boundary and proof obligations before selecting an
+algorithm, solver, schema, crate layout, or implementation package.
+
+## Thesis
+
+A shared scheduler is justified only if a neutral time/resource model survives
+independent rail and aviation review without absorbing their policy or authority.
+
+## Pulse table
+
+| Pulse | Title | Status | Outcome |
+|---:|---|---|---|
+| 01 | Mission baseline | settled | Users, needs, constraints, non-goals, validation scenarios, and input-revision repair bond reached role-review fixed point. |
+| 02 | CONOPS | pending | Define rail, aviation, disruption, and failure workflows after Mission fixed point. |
+| 03 | Requirements | pending | Derive testable requirements from accepted needs and scenarios. |
+| 04 | Specification baseline | pending | Control target behavior and explicit unknowns for the greenfield repo. |
+| 05 | Architecture and interfaces | pending | Proceed one artifact per pulse; allocate consumer and solver boundaries. |
+| 06 | Design and code rigor | pending | Set algorithms, invariants, Rust constraints, and rejected alternatives. |
+| 07 | Pre-code proof plan | pending | Define implementation planning, work packages, verification, validation, trace, and review one artifact at a time. |
+
+## Success criteria
+
+- Every accepted need has a future verification and validation path.
+- GAUGE and TARMAC retain their domain standards, policy, and authority.
+- RLINE adoption is evidence-driven rather than speculative.
+- Missing evidence remains visible.
+- No code begins before a VTRACE pre-code gate decision.
+
+## Non-goals
+
+- Cargo or solver setup.
+- GitHub repo or TRACKER submodule creation.
+- CONOPS or requirements work during the Mission pulse.
+
+## Stage ledger
+
+| Stage | File | Status | Input SHA | Output SHA | Roles | Findings | Decision | Next |
+|---|---|---|---|---|---|---|---|---|
+| MISSION | `docs/vtrace/MISSION.md` | settled | greenfield | current local `main` HEAD; exact SHA belongs in TRACKER | all eight PATHCLOCK roles | One major disruption-staleness finding resolved with `CON-010`; domain details deferred to named later stages. | `pass_with_risk` for Mission only | Record the local child SHA in TRACKER; CONOPS remains unopened. |
