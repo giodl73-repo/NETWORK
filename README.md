@@ -64,11 +64,12 @@ and an evidence-first capability bakeoff without selecting a solver product.
 deterministic ordering, one initial library package, dependency/unsafe policy,
 and L0/L1/L2 validation are fixed without creating code. A portfolio audit also
 defines how exact graph/math/optimization kernels can graduate into RLINE after
-real consumer evidence. A deep eight-role consistency review preserved the
-checker-first thesis but reopened `IMPLEMENTATION_PLAN`: its package ordering,
-cross-repo ownership, requirement coverage, source/custody planning, and
-pre-code-versus-empirical bakeoff split need amendment before `WORK_PACKAGES`
-opens. No code is authorized.
+real consumer evidence. The reopened `IMPLEMENTATION_PLAN` is now amended and
+deep-revalidated: it aligns with Product Plan ordering, separates SWITCHYARD,
+GAUGE, TARMAC, and TRACKER ownership, maps the full accepted baseline, chooses no
+solver through the experimental harness, and gates later bakeoff/generation/
+proof claims explicitly. `SOURCE_PLAN` is next; Work Packages remains unopened.
+No code is authorized.
 
 ## Validation
 
