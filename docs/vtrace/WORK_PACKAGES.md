@@ -85,7 +85,7 @@ Consumer Gate for comparison, repair, bakeoff, or generation.
 | ID | Objective | Parent IDs | Affected surfaces | Entry | Exit / level | Status |
 |---|---|---|---|---|---|---|
 | WP-001 | Admit an exact finite neutral scheduling basis or reject it structurally. | REQ-001..005, 016, 017, 020, 023, 026, 028..030, 042; SPEC-001..005; DES-001..005, 014, 015; CR-* | First single library package, private exact model/admission modules, unit/property fixtures. | Final Review authorizes WP-001; package/name/dependency/tool posture passes before manifest creation. | Exact types/admission L1; no adoption or feasibility claim. | implemented / L1 passed |
-| WP-002 | Check one caller-supplied complete candidate and emit truthful qualified outcomes, conflicts, evidence bonds, limits, and replay. | REQ-006..010, 016..019, 024, 025, 027, 031, 038, 043; SPEC-006..009, 013, 014; DES-006, 007, 012, 014, 015; IF-004..006, 008; CR-* | Checker, outcome, qualification, diagnostic, replay modules; independent oracle and negative fixtures. | WP-001 L1 and accepted Verification oracle contract. | Core L2 including exhaustive oracle comparison and all result classes. | blocked by separate WP-002 entry authorization |
+| WP-002 | Check one caller-supplied complete candidate and emit truthful qualified outcomes, conflicts, evidence bonds, limits, and replay. | REQ-006..010, 016..019, 024, 025, 027, 031, 038, 043; SPEC-006..009, 013, 014; DES-006, 007, 012, 014, 015; IF-004..006, 008; CR-* | Existing single library package: exact checkable constraint/candidate payloads plus checker, outcome, qualification, diagnostic, and replay modules; independent oracle and negative fixtures. | WP-001 L1; settled candidate-outcome contracts; accepted Verification oracle; reviewed family/payload, package/API, limit/cancellation, and core-L2 entry plan. | Core L2 including exhaustive oracle comparison and every WP-002-applicable result class; model infeasibility and no-repair remain unavailable. | blocked by separate WP-002 entry authorization |
 | WP-003 | Prove the same boundary is transport-neutral with a synthetic job-shop control and saturation/failure scenarios. | REQ-001..010, 016..020, 023, 026..031, 038, 042, 043; SPEC-015, 018..021; IF-001, 002, 010, 012; CR-*; SP/PIT doctrine | Test-only scenario builder and invented synthetic fixtures; no public format/CLI or runtime scheduler. | WP-002 core L2. | Job-shop L2 and neutrality decision; no scheduling-policy or generator claim. | blocked by WP-002 |
 | WP-004 | Fix the neutral rail mapping canary and receipt expectations without owning rail semantics. | REQ-021, 024..028, 030..043; SPEC-016, 018..031; IF-009..011; CR-* | SWITCHYARD-owned minimized synthetic canary, semantic mapping/loss/custody expectations. | WP-003 L2; rail role and Source Plan check. | Canary L1; external GAUGE adopter L2 remains open. | blocked by WP-003 |
 | WP-005 | Fix the neutral aviation mapping canary and receipt expectations without owning aviation semantics. | REQ-022, 024..028, 030..043; SPEC-017..031; IF-009..011; CR-* | SWITCHYARD-owned minimized synthetic canary, semantic mapping/loss/custody expectations. | WP-003 L2; aviation role and Source Plan check. | Canary L1; external TARMAC adopter L2 remains open. | blocked by WP-003 |
@@ -152,23 +152,66 @@ Doctrine: SP-02..05, SP-11, SP-12, SP-15; PIT-02, 04, 05, 09..14, 21, 22,
 ### Product contract
 
 Accept one complete caller-supplied candidate for one accepted basis; check all
-applicable neutral constraints using exact arithmetic; return exactly one
-primary outcome; order established violations deterministically; distinguish
-established conflict from heuristic explanation; retain minimized basis,
+applicable authorized hard constraints using exact arithmetic; return exactly
+one primary outcome; order established violations deterministically;
+distinguish established conflict from heuristic explanation; retain exact
+candidate, accepted-basis, checked-inventory, checker/contract revision,
 custody, limit, assumption, qualification, non-authority, and replay bonds.
+
+The candidate-truth fork occurs only after structural completeness, freshness,
+representability, limits, cancellation, and internal integrity are settled. An
+empty established-violation set returns `feasible candidate`; a nonempty set
+returns `candidate violates constraints`. Earlier invalid, stale, internal-
+failure, or incomplete states cannot be overwritten by a partial candidate
+fact.
 
 The checker neither generates nor improves a candidate. Cancellation,
 exhaustion, internal fault, missing evidence, or unsupported semantics cannot
 become infeasibility, completeness, optimality, or no repair.
 
+### Entry contract
+
+The separate WP-002 authorization may pass only when all of these are reviewed
+at one immutable parent revision:
+
+1. WP-001 L1 evidence and the settled Requirements, Specification, Interfaces,
+   and Design candidate-outcome contracts remain current;
+2. a family-by-family inventory fixes the exact typed payload, reference kinds,
+   applicability, qualification, violation evidence, and deterministic order
+   for every constraint family admitted into WP-002;
+3. every operation placement, selected alternative/resource, completeness
+   rule, and candidate identity/revision field needed by those families has one
+   exact representable contract;
+4. the frozen independent-oracle domain and both production/oracle projection
+   contracts can express the same authorized semantic facts without sharing
+   evaluation code;
+5. the existing single-library package surface, private API/error changes,
+   exact limits/cancellation checkpoints, and rollback unit are fixed with no
+   new crate, dependency, serialization, CLI, solver, or ambient I/O; and
+6. the core-L2 command/fixture/mutation/custody evidence plan and required role
+   lanes have no open P1/P2 finding.
+
+The current WP-001 family/category/reference record is structural admission
+truth, not by itself a checkable WP-002 predicate. A family whose full semantics
+cannot be represented by the authorized typed payload is rejected or remains
+unsupported; the checker cannot infer missing lag, separation, quota, guard,
+capacity, selection, or policy meaning from reference order or family name.
+
 ### Exit evidence
 
-- every primary outcome and downgrade has a retained fixture;
-- complete valid, infeasible, invalid, incomplete, stale, fault, overflow,
-  cancellation-before/after-qualification, and resource-limit cases pass;
+- every WP-002-applicable primary outcome and downgrade has a retained fixture;
+- complete feasible-candidate, candidate-violation, invalid, incomplete, stale,
+  internal-failure, input-range, derived-overflow, cancellation-before/after-
+  qualification, and resource-limit cases pass with the settled precedence;
+- attempts to emit model `infeasible` or `no admissible repair` from WP-002 are
+  absent by construction and fail claim-removal/strengthening inspection;
+- every authorized constraint payload has positive, boundary, negative,
+  malformed/reference-kind, applicability, and deterministic-evidence cases;
 - conflicts name only established participating identities/time regions;
 - a separately reviewed simple oracle exhaustively agrees over its bounded
-  small-instance domain without calling production evaluation functions;
+  small-instance domain on candidate validity, satisfaction/violation truth,
+  and normalized violation tuples without calling production evaluation
+  functions;
 - candidate/input/constraint permutations preserve truth and total ordering;
 - mutation/substitution/claim-removal tests cannot detach or strengthen result;
   and
@@ -198,9 +241,9 @@ The retained job-shop corpus must still prove:
 
 | Scenario | Required result | Prohibited claim |
 |---|---|---|
-| Two operations exceed one resource's simultaneous capacity. | Candidate infeasible with exact overlap/capacity evidence. | A queue was formed or a winner selected. |
+| Two operations exceed one resource's simultaneous capacity. | `Candidate violates constraints` with exact overlap/capacity evidence. | A queue was formed or a winner selected. |
 | A required operation/request is omitted. | Invalid or incomplete candidate according to the accepted completeness contract. | Skipped demand is success or infeasibility. |
-| An operation finishes beyond a declared hard latest-finish/deadline bound. | Candidate infeasible on that exact constraint. | General deadline scheduling support. |
+| An operation finishes beyond a declared hard latest-finish/deadline bound. | `Candidate violates constraints` on that exact constraint. | General deadline scheduling support. |
 | Equal-time conflicts arrive in permuted input order. | Same truth and deterministic diagnostic order. | Diagnostic order is allocation priority. |
 | A low-frequency/protected operation is delayed or omitted. | Exact protected/hard violation when declared; otherwise no invented fairness rule. | Starvation prevention or fairness selection. |
 | A candidate contains undeclared segmentation/preemption. | Reject under the non-preemptive first baseline. | Preemptive scheduling support. |
@@ -421,6 +464,9 @@ pending proof artifacts:
   decisions; TRACKER-relative builds are forbidden.
 - [x] WP-001 alone is implemented and closed at L1; no solver/backend is
   selected and no runtime queue/fairness capability is claimed.
+- [x] WP-002 candidate violation is candidate-local; model infeasibility and no
+  repair remain later qualified claims, and structural family tags alone do not
+  authorize checker semantics.
 
 ## Gate
 
@@ -429,3 +475,8 @@ and all controlled deferrals named Verification, Validation, Trace, Review,
 external adopter gates, or a later conditional package. WP-001 has now closed
 at L1 under that authorization. WP-002 through WP-011, cross-repo adopter work,
 and generic RLINE extraction retain their own later gates.
+
+The WP-002 outcome/entry amendment review is recorded in
+`signals/roles/check/switchyard-wp002-candidate-outcome-work-packages-roles-check-2026-08-21.md`.
+It settles Work Packages only; Verification alignment is next and WP-002 code
+remains unauthorized.

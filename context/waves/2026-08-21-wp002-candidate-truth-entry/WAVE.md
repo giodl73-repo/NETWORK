@@ -20,8 +20,8 @@ had no candidate-violation class. That omission blocks implementation.
 | 02 | Specification outcome amendment | settled | Candidate/model claim scope, result bonds, handoffs, compatibility, and evidence expectations are controlled in SPEC-006..009. |
 | 03 | Interfaces outcome amendment | settled | IF-004..006 now preserve candidate-local violation, stronger model claims, conditional content, handoffs, error mapping, and compatibility. |
 | 04a | Design outcome alignment | settled | Deterministic checker mapping separates candidate satisfaction/violation from invalid, stale, incomplete, internal failure, model infeasibility, and no repair. |
-| 04b | Work Packages alignment | pending | Reconcile WP-002 entry/exit and prohibited claims with the settled outcome. |
-| 04c | Verification alignment | blocked by pulse 04b | Reconcile outcome/oracle fixtures and evidence scope. |
+| 04b | Work Packages alignment | settled | WP-002 entry now requires complete typed constraint/candidate semantics; exit covers only its six available classes and prohibits model infeasibility/no repair. |
+| 04c | Verification alignment | pending | Reconcile outcome/oracle fixtures and evidence scope. |
 | 04d | Validation alignment | blocked by pulse 04c | Reconcile actor classification and handoff acceptance. |
 | 04e | Trace alignment | blocked by pulse 04d | Restore bidirectional candidate-outcome coverage. |
 | 05 | WP-002 entry review | blocked by pulse 04e | Confirm WP-001 L1, the frozen independent oracle, package surface, and core-L2 plan. |
