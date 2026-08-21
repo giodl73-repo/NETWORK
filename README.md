@@ -60,9 +60,13 @@ A nineteen-source scheduling-method review then grounded `DESIGN`, which now
 selects exact scenario-local scheduling semantics, a deterministic independent
 candidate checker, explicit multiobjective comparison, immutable bounded repair,
 and an evidence-first capability bakeoff without selecting a solver product.
-`CODE_RIGOR` is next but remains unopened. No code is authorized until the
-left-side design and right-side verification/validation plans reach a recorded
-pre-code review decision.
+`CODE_RIGOR` is now settled: Rust 2024/MSRV 1.85.0, exact checked arithmetic,
+deterministic ordering, one initial library package, dependency/unsafe policy,
+and L0/L1/L2 validation are fixed without creating code. A portfolio audit also
+defines how exact graph/math/optimization kernels can graduate into RLINE after
+real consumer evidence. The pre-code proof plan is next. No code is authorized
+until the right-side verification/validation plans reach a recorded pre-code
+review decision.
 
 ## Validation
 
@@ -74,8 +78,9 @@ rg -n "T[B]D|T[O]DO"
 git ls-files
 ```
 
-Rust validation commands will be selected in `docs/vtrace/CODE_RIGOR.md`, not
-invented before package and solver decisions exist.
+Future Rust validation commands and MSRV/release lanes are selected in
+`docs/vtrace/CODE_RIGOR.md`; they become executable only after the pre-code gate
+authorizes a package scaffold. No solver has been selected.
 
 ## License
 
