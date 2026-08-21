@@ -17,8 +17,8 @@ had no candidate-violation class. That omission blocks implementation.
 | Pulse | Deliverable | Status | Outcome |
 |---:|---|---|---|
 | 01 | Requirements outcome amendment | settled | Candidate-local violation is distinct from model infeasibility and every degraded/failure class. |
-| 02 | Specification outcome amendment | pending | Propagate the settled requirement into controlled target behavior. |
-| 03 | Interfaces outcome amendment | blocked by pulse 02 | Add the exhaustive result class and conditional content without weakening compatibility. |
+| 02 | Specification outcome amendment | settled | Candidate/model claim scope, result bonds, handoffs, compatibility, and evidence expectations are controlled in SPEC-006..009. |
+| 03 | Interfaces outcome amendment | pending | Add the exhaustive result class and conditional content without weakening compatibility. |
 | 04 | Downstream contract alignment | blocked by pulse 03 | Reconcile Design, Work Packages, Verification, Validation, and Trace one deliverable at a time. |
 | 05 | WP-002 entry review | blocked by pulse 04 | Confirm WP-001 L1, the frozen independent oracle, package surface, and core-L2 plan. |
 | 06 | Candidate truth implementation | blocked by pulse 05 | Implement only the authorized checker/result/replay contract. |

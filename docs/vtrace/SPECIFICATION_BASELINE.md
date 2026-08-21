@@ -6,7 +6,7 @@ Repo: SWITCHYARD
 
 Baseline type: mixed observed-current and accepted-target
 
-Baseline date: 2026-08-20
+Baseline date: 2026-08-21
 
 This baseline controls what exists now, what behavior is accepted as a target,
 and what remains unknown. It does not select architecture, interfaces, schemas,
@@ -17,8 +17,8 @@ performance thresholds, or implementation language details.
 
 | Classification | Controlled statement |
 |---|---|
-| current | The repository contains governance, product intent, Mission, CONOPS, Requirements, role definitions, and review evidence only. |
-| current | There is no Cargo manifest, source tree, executable, library, solver, public product interface, package release, benchmark result, operational integration, or implemented product behavior. |
+| current | The repository contains the private `switchyard-core` Rust library implementing WP-001 exact structural admission at L1 plus its VTRACE governance and retained synthetic evidence. |
+| current | There is no candidate checker, feasibility result, solver, generator, adapter, public compatibility promise, package release, benchmark result, adopter evidence, operational integration, or authority claim. |
 | target | The accepted requirements define intended behavior that later architecture, interfaces, design, implementation, verification, and validation must satisfy. |
 | deprecated | No implemented behavior or public contract exists to deprecate. |
 | unknown | Representation, algorithm, package, compatibility, performance, and adopter-mapping decisions listed below remain unresolved and must not be inferred. |
@@ -27,13 +27,13 @@ performance thresholds, or implementation language details.
 
 | Source | Evidence | Classification | Notes |
 |---|---|---|---|
-| `README.md` and `PRODUCT_PLAN.md` | Governance-only status, product boundary, adopter sequence, and non-goals. | current and target | Product summary; not an implementation claim. |
+| `README.md` and `PRODUCT_PLAN.md` | WP-001 status, product boundary, adopter sequence, and non-goals. | current and target | Product summary; WP-002 remains target behavior. |
 | `docs/vtrace/MISSION.md` | `NEED-001` through `NEED-008`, `CON-001` through `CON-010`, and first validation scenarios. | accepted target | Mission fixed point. |
 | `docs/vtrace/CONOPS.md` | `CO-SCN-001` through `CO-SCN-006`, outcome taxonomy, revisioned inputs, and authority handoffs. | accepted target | CONOPS fixed point. |
 | `docs/vtrace/REQUIREMENTS.md` | `REQ-001` through `REQ-043` with parent, priority, owner, and verification method. | accepted target | Amended Requirements fixed point and primary parent for `SPEC-*`. |
 | `signals/discover/literature/service-success-and-network-form-literature-2026-08-20.md` | Twenty-source review of temporal accessibility, network form, first/last mile, resilience, and route-value objectives. | current evidence | Identifies an upstream requirement gap; does not select operator policy or architecture. |
-| Repo tree inspection | No `Cargo.toml`, `src/`, or Rust source. | current | Objective absence check; repeated at this pulse. |
-| Tests and fixtures | None. | current absence | Future evidence only; no behavior can be inferred. |
+| Repo tree inspection | One dependency-free private Rust package with exact admission modules; no checker/result/oracle module. | current | Objective boundary check repeated at this pulse. |
+| Tests and fixtures | Fourteen WP-001 synthetic integration tests; no WP-002 candidate-truth corpus. | current and current absence | Admission evidence cannot be promoted to feasibility evidence. |
 | CLI, API, schema, config, file, or event behavior | None. | current absence | Concrete interfaces remain unknown. |
 | Released package or downstream product use | None. | current absence | GAUGE and TARMAC are intended adopters, not adoption evidence. |
 
@@ -53,10 +53,10 @@ performance thresholds, or implementation language details.
 
 | Spec ID | Parent REQ IDs | Type | Classification | Specification Statement | Verification Method | Validation Method | Owner | Risk | Status |
 |---|---|---|---|---|---|---|---|---|---|
-| SPEC-006 | REQ-006 | product | target | Each evaluation result exposes exactly one primary class: `feasible candidate`, `infeasible`, `invalid input/model`, `incomplete evaluation`, `internal failure`, `no admissible repair`, or `stale result`. Subordinate detail cannot silently replace the primary class. | Exhaustive outcome enumeration and one-of contract tests. | Negative-outcome and repair scenarios. | SWITCHYARD | high | accepted target |
-| SPEC-007 | REQ-007 | software behavior | target | `infeasible` means established infeasibility for the exact accepted basis and declared model scope. Limit exhaustion and internal failure map only to their distinct primary classes. | Controlled infeasible, limited, and fault-injected fixtures. | Negative-outcome scenario and analyst review. | SWITCHYARD | high | accepted target |
-| SPEC-008 | REQ-008, REQ-010 | product | target | Every result carries its revision basis, assumptions, evaluation posture, objective posture where applicable, and handoff-safe diagnostics. A feasible result is explicitly an analytical candidate; every non-feasible class carries no fabricated feasible candidate. | Result-contract tests across every primary class. | Analyst and safety/authority review. | SWITCHYARD | high | accepted target |
-| SPEC-009 | REQ-009 | product | target | Infeasible-result explanation references the requests, resources, time regions, and declared constraints actually implicated by available evidence and labels whether each explanation is established evidence or heuristic. No minimality claim is implied without later proof. | Known-conflict fixture comparison and label inspection. | Rail, aviation, and negative-outcome scenarios. | SWITCHYARD | high | accepted target |
+| SPEC-006 | REQ-006 | product | target | Each evaluation result exposes exactly one primary class: `feasible candidate`, `candidate violates constraints`, `infeasible`, `invalid input/model`, `incomplete evaluation`, `internal failure`, `no admissible repair`, or `stale result`. Subordinate detail cannot silently replace, merge, or strengthen the primary class. | Exhaustive outcome enumeration, one-of contract tests, and compatibility inspection. | Negative-outcome and repair scenarios. | SWITCHYARD | high | accepted target |
+| SPEC-007 | REQ-007 | software behavior | target | `candidate violates constraints` means one complete supplied candidate has checker-established violations under its exact accepted basis. `infeasible` means separately qualified infeasibility for the exact accepted basis and declared model scope. Candidate rejection, limit/cancellation, search behavior, and internal failure map only to their distinct classes and cannot establish model infeasibility. | Paired candidate-violation/model-infeasibility, limit, cancellation, and fault fixtures with claim-scope inspection. | Negative-outcome scenario and analyst review. | SWITCHYARD | high | accepted target |
+| SPEC-008 | REQ-008, REQ-010 | product | target | Every result carries its revision basis, assumptions, evaluation posture, objective posture where applicable, and handoff-safe diagnostics. A feasible result is explicitly an analytical candidate. A candidate-violation result identifies the rejected candidate and permits revision/correction handoff without presenting it as feasible; every negative class carries no fabricated feasible candidate or model-infeasibility proof. | Result-contract, candidate-bond, and class-specific handoff tests across every primary class. | Analyst and safety/authority review. | SWITCHYARD | high | accepted target |
+| SPEC-009 | REQ-009 | product | target | Candidate-violation and model-infeasibility explanations reference only the requests, resources, time regions, and declared constraints actually implicated by their respective established evidence, identify exact claim scope, and distinguish established evidence from heuristic explanation. Participation implies neither model infeasibility, causality, blame, nor minimality without separate proof. | Candidate-local and model-scope known-conflict fixtures, evidence substitution/removal, and label inspection. | Rail, aviation, and negative-outcome scenarios. | SWITCHYARD | high | accepted target |
 
 ### Repair and Candidate Comparison
 
@@ -123,7 +123,7 @@ later Interfaces work; their concrete surfaces and encodings remain unknown.
 | Contract ID | Spec IDs | Target semantic surface | Compatibility rule | Change-control trigger | Planned verification |
 |---|---|---|---|---|---|
 | CONTRACT-001 | SPEC-001 through SPEC-005 | Scenario acceptance and evaluation-basis contract. | Existing accepted revision categories and semantic separations may not be removed or reinterpreted without parent requirement change. | Change to required revision, semantic category, identity/order preservation, or stale-baseline behavior. | Contract fixtures and mutation tests. |
-| CONTRACT-002 | SPEC-006 through SPEC-009 | Outcome and explanation contract. | Primary outcome meanings and analytical labeling remain stable; additions require compatibility and exhaustiveness analysis. | Added, removed, merged, or redefined outcome or evidence-strength class. | Exhaustive outcome and known-conflict fixtures. |
+| CONTRACT-002 | SPEC-006 through SPEC-009 | Outcome and explanation contract. | Candidate violation, model infeasibility, and every degraded/failure class remain exhaustive, exclusive, and scope-stable; additions require parent requirement change plus compatibility/exhaustiveness analysis. | Added, removed, merged, strengthened, or redefined outcome, claim-scope, handoff, or evidence-strength class. | Exhaustive outcome, candidate/model scope, handoff, and known-conflict fixtures. |
 | CONTRACT-003 | SPEC-010 through SPEC-012 | Repair and comparison contract. | Baseline, commitment, bound, change, and objective meanings cannot loosen implicitly. | Change to repair scope, relaxation, candidate, null, or optimality semantics. | Repair boundary and candidate-set fixtures. |
 | CONTRACT-004 | SPEC-013, SPEC-014 | Replay and reproducibility contract. | Basis classification and detectable-divergence guarantees remain interpretable across compatible versions. | Change to revision identity, comparison class, or reproducibility posture. | Repeated-run and comparison fixtures. |
 | CONTRACT-005 | SPEC-015 through SPEC-018 | Domain-adapter and authority-handoff contract. | Domain policy remains consumer-owned and analytical status cannot be upgraded during rendering. | Change to neutral/domain ownership, handoff content, or prohibited capability boundary. | Cross-domain demonstrations and capability inspection. |
@@ -136,19 +136,20 @@ later Interfaces work; their concrete surfaces and encodings remain unknown.
 
 | Spec IDs | Current allocation | Target responsibility | Forbidden responsibility | Status |
 |---|---|---|---|---|
-| SPEC-001 through SPEC-031 | none | Architecture shall allocate product responsibilities before Interfaces or implementation planning. | No crate, module, solver, dependency, persistence layer, or RLINE extraction is implied by this baseline. | unknown; deferred to Architecture |
+| SPEC-001 through SPEC-005 | private `switchyard-core` exact foundation for the WP-001 structural subset | Preserve the accepted Architecture/Interfaces/Design allocation while retaining admission-only evidence limits. | WP-001 cannot claim candidate truth, feasibility, solver behavior, adoption, or full SPEC completion. | partial implementation at WP-001 L1; target contract remains broader |
+| SPEC-006 through SPEC-031 | no current implementation | Follow the accepted Architecture/Interfaces/Design allocation only after each package entry gate. | No solver, dependency, persistence layer, adapter, or RLINE extraction is implied by this amendment. | accepted target / blocked by owning package |
 
-Rust remains the intended implementation language from the product plan, but
-edition, MSRV, crate graph, dependencies, unsafe policy, numeric/time types, and
-validation profiles remain Code Rigor and Design decisions. There is no current
-Rust package.
+Rust 2024, MSRV 1.85.0, the one-package foundation, exact numeric/time posture,
+unsafe prohibition, and validation profiles are now controlled by settled Code
+Rigor and WP-001 evidence. This amendment selects no additional package,
+dependency, feature, type, algorithm, or solver.
 
 ## Nonfunctional Acceptance Constraints
 
 | Constraint ID | Parent Spec IDs | Constraint | Threshold or rule | Verification Method | Status |
 |---|---|---|---|---|---|
 | SPEC-NF-001 | SPEC-001, SPEC-005, SPEC-011, SPEC-013 | Revision integrity | No result may omit an applicable revision bond or compare an unmatched baseline as current. | Completeness and per-revision mutation tests. | accepted target |
-| SPEC-NF-002 | SPEC-006 through SPEC-009, SPEC-012 | Claim integrity | No incomplete, invalid, failed, stale, or null outcome may be represented as feasible or proven infeasible contrary to its primary class. | Exhaustive outcome and negative-path tests. | accepted target |
+| SPEC-NF-002 | SPEC-006 through SPEC-009, SPEC-012 | Claim integrity | No candidate-violation, incomplete, invalid, failed, stale, or null outcome may be represented as feasible or model-infeasible contrary to its exact primary class and evidence scope. | Exhaustive outcome, claim-removal, and negative-path tests. | accepted target |
 | SPEC-NF-003 | SPEC-014 | Reproducibility visibility | Identical-basis reruns follow the later documented posture; permitted divergence is always detectable. | Repeated-run analysis. | accepted target; exact posture unknown |
 | SPEC-NF-004 | SPEC-015 through SPEC-018 | Authority isolation | No product surface may claim or perform operational approval, allocation, control, safety certification, or compliance decision. | Capability inspection and role review. | accepted target |
 | SPEC-NF-005 | SPEC-019, SPEC-020 | Custody preservation | Applicable provenance is complete and restricted payload is absent from unauthorized outputs. | Custody completeness and leakage tests. | accepted target |
@@ -233,13 +234,14 @@ current behavior, and no implementation work package may assume its answer.
 
 ## Spec-to-Future-Evidence Coverage
 
-No verification evidence exists because implementation and Verification remain
-unopened. The table records planned evidence classes only.
+WP-001 admission evidence exists at L1, but no candidate-truth, model-
+infeasibility, result, or explanation evidence exists. The table records planned
+evidence classes for all unimplemented specification surfaces.
 
 | Spec IDs | Planned verification | Expected result | Evidence pointer | Status |
 |---|---|---|---|---|
 | SPEC-001 through SPEC-005 | Contract, mutation, invalid-input, identity, and ordering fixtures. | Exact basis accepted or rejected without stale ambiguity. | future `VERIFICATION.md` | planned |
-| SPEC-006 through SPEC-009 | Exhaustive outcome, fault, limit, and known-conflict fixtures. | One truthful primary outcome with correctly qualified explanation. | future `VERIFICATION.md` | planned |
+| SPEC-006 through SPEC-009 | Exhaustive outcome, candidate/model-scope, fault, limit, cancellation, handoff, substitution, claim-removal, and known-conflict fixtures. | One truthful primary outcome with correctly scoped evidence and no candidate-to-model claim strengthening. | future `VERIFICATION.md` / VER-002 and VER-003 | planned / blocked by WP-002 entry |
 | SPEC-010 through SPEC-012 | Repair-bound, null-repair, and candidate-comparison fixtures. | Only admissible, fully described candidates or valid null outcome. | future `VERIFICATION.md` | planned |
 | SPEC-013, SPEC-014 | Replay-class and repeated-run fixtures. | Basis class and reproducibility posture remain visible. | future `VERIFICATION.md` | planned |
 | SPEC-015 through SPEC-018 | Cross-domain, adapter round-trip, capability, and authority inspections. | Neutral boundary survives without operational authority. | future `VERIFICATION.md` and `VALIDATION.md` | planned |
@@ -251,8 +253,10 @@ unopened. The table records planned evidence classes only.
 
 ## Role Review Notes
 
-The standard-depth review is recorded in
+The original standard-depth review is recorded in
 `signals/roles/check/switchyard-service-success-specification-amendment-roles-check-2026-08-20.md`.
+The WP-002 outcome review is recorded separately in
+`signals/roles/check/switchyard-wp002-candidate-outcome-specification-roles-check-2026-08-21.md`.
 
 | Role | Highest finding | Disposition |
 |---|---|---|
@@ -265,12 +269,11 @@ The standard-depth review is recorded in
 | Scope Keeper | Specification could expand into forecasting, routing, universal transit policy, or fictional implementation. | resolved in SPEC-023, SPEC-024, SPEC-030, Baseline Truth, and product boundaries. |
 | Source Custody Auditor | Sensitive service-success inputs and derived measures need authorization, lineage, redaction, and synthetic posture. | resolved in SPEC-031, SPEC-NF-011, CONTRACT-009, and SPEC-UNK-016. |
 
-Fixed-point decision: `pass_with_risk` for the amended Specification Baseline
-scope. The standard-depth eight-role review raised no P1 blockers. Eight P2
-findings were amended in this artifact; none remains open. Sixteen P3 findings
-are resolved or assigned to Architecture, Interfaces, Design, Source Plan, or
-Validation. `GAP-SVC-001` through `GAP-SVC-005` are closed at the target semantic
-baseline without selecting policy, topology, measures, representation, or code.
+WP-002 amendment fixed-point decision: `pass_with_risk` for SPEC-006 through
+SPEC-009 and directly affected baseline/contract/evidence truth only. The
+standard-depth eight-role review raised no P1 blockers; eight P2 findings are
+fixed and sixteen P3 findings are fixed or assigned to Interfaces, Design, Code
+Rigor, Source Plan, Verification, Validation, and the WP-002 entry gate.
 
 ## Specification Gate
 
@@ -280,8 +283,8 @@ Decision: `pass_with_risk` for the amended target specification baseline.
 - [x] Current absence, accepted targets, and unknowns are visibly distinct.
 - [x] Target contract families have an owner, compatibility rule, and
   change-control trigger without inventing a concrete interface.
-- [x] Package and language allocations remain unselected and cannot be assumed
-  by future work.
+- [x] WP-001's one-package Rust allocation is recorded without authorizing a
+  WP-002 module/type/package/dependency decision.
 - [x] Unknowns are assigned to Architecture, Interfaces, Design, Code Rigor,
   or evidence collection.
 - [x] Every controlled specification names credible future verification and
@@ -289,9 +292,8 @@ Decision: `pass_with_risk` for the amended target specification baseline.
 - [x] Time-profile, accessibility, network-form, resilience, and multiobjective
   route-value behavior has accepted parent requirements and mapped specs.
 
-Rationale: thirty-one target specs now control the existing feasibility,
-explanation, repair, replay, authority, and custody behavior plus customizable
-time profiles, accessibility, network form, service value, resilience, and
-sensitive service data. Architecture may open one deliverable to allocate these
-responsibilities, but Interfaces, Design, Code Rigor, implementation, and
-right-side proof artifacts remain unopened.
+Rationale: thirty-one target specs control the intended product. SPEC-006
+through SPEC-009 now prevent a checked violation of one supplied candidate from
+becoming a stronger claim that the accepted model is infeasible. The Interfaces
+outcome amendment is next; Design alignment, WP-002 entry, implementation, and
+right-side proof execution remain unopened.
