@@ -6,27 +6,28 @@ Repo: SWITCHYARD
 
 Gate type: successive work-package implementation-entry review
 
-Date: 2026-08-21
+Date: 2026-08-29
 
-Decision: `pass_with_risk` for **WP-002 Candidate Truth**. The earlier WP-001
-authorization is retained below as historical basis; WP-001 is implemented and
-passed L1.
+Decision: `pass_with_risk` for **WP-003 Neutral Control**. The WP-001 and
+WP-002 authorizations are retained below as historical basis; WP-001 passed L1
+and WP-002 passed core L2.
 
-The amended principles-first VTRACE chain is complete enough to add one bounded
-candidate checker to the existing Rust library. After this Review merges, the
-decision authorizes only the WP-002 implementation surface and required tests/
-evidence defined below. It does not claim WP-002 is implemented, verified,
-validated, adopted, safe for operations, or approved by any allocation or
-transport authority.
+The settled chain is complete enough to test whether the implemented exact
+boundary remains transport-neutral on an invented job-shop control. After this
+Review merges, the decision authorizes only a test-only scenario builder,
+invented fixtures, and WP-003 evidence in the existing Rust package. It does
+not authorize a scheduler/generator, optimization, queue/dispatcher, new
+semantics, public API or format, or a claim that WP-003 is already verified,
+validated, adopted, safe, or operationally approved.
 
-WP-003 through WP-011, GAUGE and TARMAC adoption, a Consumer Gate decision,
+WP-004 through WP-011, GAUGE and TARMAC adoption, a Consumer Gate decision,
 solver/backend selection, a runtime queue or dispatcher, RLINE extraction,
 publication, and any TRACKER pointer update remain blocked.
 
 ## Review Basis
 
-The WP-002 gate reviewed child-repository `main` at
-`3a653c4e4d43b6b47e0eb8f3061c403fe4d808d1` and the complete settled chain:
+The WP-003 gate reviewed child-repository `main` at
+`b1ac33cdd8377bcacee3bd1bf41347bdf471b029` and the complete settled chain:
 
 | Basis | Gate result used here |
 |---|---|
@@ -36,13 +37,14 @@ The WP-002 gate reviewed child-repository `main` at
 | Code Rigor | Rust 2024, MSRV 1.85.0, exact checked arithmetic, deterministic ordering, committed lockfile, `#![forbid(unsafe_code)]`, and L0/L1/L2 policy are fixed. |
 | Implementation Plan and Source Plan | One package first; no generator/solver through WP-008; in-memory, synthetic-first, deny-by-default custody; later physical and source capabilities remain gated. |
 | Work Packages | WP-001..011 have explicit entries, exits, owners, prohibitions, rollback units, and stop boundaries. |
-| Verification and Validation | WP-001 VER-001/004/016/017 L1 evidence is retained; later VER and all VAL rows have planned owners/evidence destinations and are not preclaimed. |
+| Verification and Validation | WP-002 core L2 is retained; the WP-002 comprehension component is explicitly `simulated_pass` for this entry only; VER-005 and the WP-003 component of VAL-SCN-004/EVID-VAL-001 remain to be earned. |
 | Trace | Every controlled ID family has forward/reverse coverage, explicit status inheritance, deferral destinations, and orphan/drift controls. |
-| Eight-role WP-002 entry review | 0 P1, 8 P2 fixed in this gate, and 16 P3 fixed or assigned to WP-002 core L2 or named later gates. |
+| Eight-role WP-003 entry review | 0 P1, 8 P2 fixed in this gate, and 16 P3 fixed or assigned to WP-003 L2 or named later gates. |
 
 The repository contains the one standard-library-only `switchyard-core` package,
-committed lockfile, WP-001 source/tests, and retained L1 receipts. It contains no
-candidate checker/oracle corpus, solver, adapter, adopter evidence, or
+committed lockfile, implemented candidate checker, retained WP-002 core-L2
+evidence, and the bounded AI-comprehension receipt. It contains no job-shop
+control corpus, scheduler/generator, solver, adapter, adopter evidence, or
 operational integration. That is the correct input state for this gate.
 
 ## Gate Checklist
@@ -54,7 +56,7 @@ operational integration. That is the correct input state for this gate.
 - [x] Bidirectional controlled-ID and evidence-destination coverage is complete.
 - [x] All P1/P2 findings from prior stages are closed.
 - [x] Domain policy and authority remain with GAUGE, TARMAC, and authorized processes.
-- [x] The first implementation slice requires no solver, generator, adapter, external payload, persistence, network, or public compatibility contract.
+- [x] This implementation slice requires no solver, generator, adapter, external payload, persistence, network, or public compatibility contract.
 - [x] Missing implementation, validation, adoption, and authority evidence remains visibly blocked.
 - [x] WP-001 has a bounded product contract, entry checkpoint, L1 exit, rollback unit, and stop rule.
 - [x] WP-001 L1 is retained and the candidate-outcome amendments through Trace
@@ -62,6 +64,11 @@ operational integration. That is the correct input state for this gate.
 - [x] WP-002 has exact candidate fields, an authorized typed constraint-family
   subset, result precedence/bonds, deterministic limits/cancellation, an
   independent oracle projection, and a core-L2 exit.
+- [x] WP-002 core L2 is retained at the immutable entry basis and the bounded
+  AI-comprehension gate is `simulated_pass` for WP-003 entry only.
+- [x] WP-003 is narrowed to representable exact checker semantics and cannot
+  smuggle objective evaluation, protected-obligation, fairness, preemption,
+  queue policy, or partial-runtime semantics into fixtures.
 - [x] Advanced constraint families and every model-level proof remain
   unavailable rather than inferred.
 
@@ -333,24 +340,143 @@ second fuzz crate or runtime dependency. Missing tools, incomplete enumeration,
 surviving semantic mutants, nondeterministic counts/truth/order, shared oracle
 logic, or any open P1/P2 blocks closure.
 
-After WP-002 core L2 and actor-comprehension prerequisites close, stop. WP-003
-and every later capability retain separate entry; no later package may share the
-WP-002 changeset or inherit this authorization.
+After WP-002 core L2 and actor-comprehension prerequisites close, stop. That
+historical stop was satisfied by core-L2 merge `a8e096e` and the bounded
+`simulated_pass` merge `b1ac33c`. WP-003 receives only the separate successor
+authorization below; no later package inherits the WP-002 authorization.
+
+## WP-003 Authorization Contract
+
+### Immutable entry basis
+
+WP-003 implementation may begin only after this Review merges. Its branch must
+record parent commit `b1ac33cdd8377bcacee3bd1bf41347bdf471b029`, this Review's
+merge commit, the retained WP-002 core-L2 receipts, and the exact test-only
+contract below. The WP-002 AI-comprehension receipt is usable only as
+`simulated_pass` for this entry; it is not user, adopter, domain, safety,
+operational, or product validation.
+
+Any changed production semantics, stale basis, new dependency, expanded
+package/API surface, or attempt to inherit a stronger validation claim returns
+to Review.
+
+### Authorized neutral-control surface
+
+WP-003 may add only test/support Rust inside the existing `switchyard-core`
+package:
+
+1. a locally authored scenario builder that composes the existing public
+   admission, candidate, checking, result, replay, and custody contracts;
+2. invented, unmistakably synthetic job/operation/resource/time/capacity
+   fixtures using opaque identities and scenario-local ticks; and
+3. focused WP-003 integration tests plus the fixture inventory and L2 receipts
+   required by VER-005, applicable VER-010/017, VF-006, and VAL-SCN-004.
+
+The builder is test infrastructure, not a product API. It may not be reachable
+from production modules, exported by `src/lib.rs`, serialized, installed, or
+presented as a reusable scheduling harness. No production source or manifest/
+lockfile change is authorized. Existing tests may be reused but their helpers
+do not become new scheduling semantics.
+
+Every retained scenario must traverse the same admitted-basis and supplied-
+candidate checker boundary used by WP-002. Hand-computed assertions may verify
+the expected result; a scenario-specific alternate scheduler/checker may not
+replace or mask that boundary.
+
+### Exact scenario disposition
+
+WP-003 tests only facts already representable by the WP-002 contract. The
+required corpus has this fixed interpretation:
+
+| Control | Authorized construction and required observation | Boundary |
+|---|---|---|
+| Simultaneous saturation | Two or more supplied operations exceed one `CumulativeResource` segment. Return `candidate violates constraints` with exact region, capacity, sum, operation, requirement, and resource evidence. | No queue, winner, allocation, or model-infeasibility claim. |
+| Omitted required work | Omit a selected operation placement or required assignment from a supplied candidate. Return `invalid input/model` under candidate completeness precedence. | No skipped-demand success, repair, search, or infeasibility claim. |
+| Hard latest finish | Use an admitted hard `TimeWindow`; a supplied operation ending after its exact bound violates that constraint. | This is one checked candidate, not general deadline-scheduling support. |
+| Equal-time permutation | Permute declaration, placement, assignment, and constraint order for the same facts. Truth and normalized evidence order remain identical. | Diagnostic order is never priority or allocation order. |
+| Protected/low-frequency posture | Exercise only an exact existing hard predicate when the asserted fact is identical without the narrative label; otherwise retain a rejected/unsupported case. | No protected-obligation, equity, fairness, or starvation semantics are inferred. |
+| Undeclared preemption | Attempt multiple/segmented placements for one non-preemptive operation and require candidate rejection. | No preemptive scheduling support or runtime execution model. |
+| Queue-policy label | An existing declaration may survive only in its already defined policy/qualification field; a label that requests FIFO, aging, backlog, retry, reservation, or skip behavior is unsupported and cannot affect truth. | No engine-owned queue policy or metadata-to-behavior conversion. |
+| Independent branches | Supply valid facts for one disconnected branch and a candidate-local violation in another; retain the failing evidence while checked inventory proves the full candidate was inspected. | Existing primary outcomes are unchanged; no partial-runtime-status or failure-propagation enum. |
+
+The supporting corpus also covers touching and separated intervals, serial and
+parallel operations, multi-resource requirements, static and segmented finite
+capacity profiles, zero separation, deterministic permutation, overflow,
+stale basis, cancellation/limit precedence, custody denial, replay, and the
+non-authority label where those cases are already supported.
+
+`ObjectivePosture` remains `NotEvaluated`. WP-003 does not add or evaluate an
+objective, score, preference, protected-obligation family, `WindowQuota`,
+`CoupledChoice`, `Guarded`, or any other unsupported family. The Work Package's
+phrase “exact objectives” is satisfied only by proving that no objective is
+silently selected or evaluated at this boundary. A future positive objective
+contract requires its own VTRACE amendment and entry review.
+
+### Prohibited surface and claims
+
+WP-003 shall not add or imply:
+
+- a candidate generator, scheduler, optimizer, search, repair, comparison,
+  solver/backend, runtime queue, dispatcher, worker, retry/circuit behavior, or
+  fairness/starvation policy;
+- a new crate/workspace member, feature, runtime/build/development dependency,
+  public Rust API, schema, serialization, CLI, filesystem/network access,
+  persistence, logging initialization, or ambient I/O;
+- rail, aviation, passenger, worker, workflow-engine, civil-time, recurrence,
+  standards, GAUGE/TARMAC adapter, or operational vocabulary in the neutral
+  fixture contract; or
+- feasibility of the model, infeasibility, completeness of search, optimality,
+  no repair, objective achievement, service quality, resilience, approval,
+  allocation, dispatch, safety, or regulatory authority.
+
+Generic job/operation/resource language is the control vocabulary. A fixture
+that needs a train, airport, passenger, workforce, workflow-runtime, queue, or
+solver-specific concept fails neutrality and blocks WP-003 rather than widening
+the shared core.
+
+### Job-shop L2 exit and stop rule
+
+WP-003 closes only when:
+
+- every row in the exact scenario-disposition table has a retained positive or
+  fail-closed test and deterministic semantic assertion;
+- the same-boundary builder is visibly test-only, all values/sources are
+  invented synthetic material, and no transport/runtime-policy term is needed;
+- `ObjectivePosture::NotEvaluated`, supplied-candidate-only behavior, exact
+  result precedence, checked inventory, custody, replay, and non-authority
+  posture survive every applicable case;
+- existing L1, dependency/license/advisory, oracle/100k, and mutation CI gates
+  remain green, and local format/clippy/test/docs/package/tree/metadata and
+  clean-scope receipts are retained as applicable;
+- a focused contract simulation confirms the fixtures use production admission
+  and checking without a hidden substitute; and
+- the eight-role closeout has zero open P1/P2 findings and EVID-VER-003 plus the
+  WP-003 component of EVID-VAL-001 are recorded without upgrading
+  `simulated_pass` into real validation.
+
+Any new semantic field, production-code change, changed outcome meaning,
+transport or runtime-policy dependency, fabricated positive result, authority
+strengthening, nondeterminism, stale evidence, hidden scenario-specific checker,
+CI regression, or open P1/P2 blocks closure. Roll back the WP-003 test branch;
+do not weaken the existing core contract to make the control pass.
+
+After WP-003 job-shop L2 closes, stop. WP-004 and every later capability retain
+separate entry and may not share the WP-003 changeset or inherit neutrality,
+validation, adoption, domain, safety, or operational claims.
 
 ## Controlled Risks and Deferrals
 
-| Risk or deferral | Why it does not block WP-001 | Controlling destination |
+| Risk or deferral | Why it does not block WP-003 | Controlling destination |
 |---|---|---|
-| Provisional package identity and exact verification tools | Authorized only as a pre-manifest entry investigation; failure stops WP-001. | WP-001 entry record and review |
-| Concrete Rust type/API names and encodings | May remain private while implementing the already fixed exact semantics. | WP-001; public/versioned schema waits for WP-008 |
-| Advanced constraint families | Full quota, coupled, guarded, and protected-obligation semantics are not needed for the frozen core oracle and cannot be inferred safely. | Later requirements/design/package amendment before use; unsupported in WP-002 |
+| Concrete Rust type/API names and encodings | WP-003 composes the existing contract only and adds no production/public surface. | Public/versioned schema waits for WP-008 |
+| Advanced constraint families and objectives | Neutrality can be tested against the existing hard subset and explicit unsupported states; absent semantics are not simulated. | Later requirements/design/package amendment before use |
 | Model infeasibility and no repair | Candidate checking supplies no search/neighborhood completion proof. | WP-011 qualifiers; WP-007 supplied-repair truth |
-| Comparison, repair, generator, solver, and harness | Explicitly absent from candidate-truth WP-002. | WP-006..011 and WP-008 as assigned |
-| Domain mappings, civil time, standards, service measures, and policy | No adapter or domain vocabulary is admitted in WP-001. | WP-004/005 and independent GAUGE/TARMAC adopter gates |
+| Comparison, repair, generator, solver, and harness | Explicitly absent from the test-only neutral control. | WP-006..011 and WP-008 as assigned |
+| Domain mappings, civil time, standards, service measures, and policy | Neutral control intentionally excludes consumer-owned domain semantics. | WP-004/005 and independent GAUGE/TARMAC adopter gates |
 | Persistence, credentials, encryption, network, restricted sources, and caches | Absent and prohibited, rather than incompletely implemented. | Source Plan reopening and package-specific security/custody gate |
 | Solver/backend/generator selection and proof certificates | No generator or solver is needed to represent/admit a finite basis. | WP-009..011 with a new authorization |
 | Generic exact-kernel extraction | First-use code is not evidence of a shared generic seam. | Future TRACKER-owned RLINE wave after two direct consumers |
-| Product verification, actor validation, adoption, and operational approval | Still planned/blocked; this review authorizes work, not outcomes. | Package evidence, Validation, adopter, consumer, and authority gates |
+| Human/product validation, adoption, and operational approval | AI simulation unblocks only this synthetic entry; test evidence does not establish use or authority. | Validation, adopter, consumer, and authority gates |
 
 ## Role Disposition
 
@@ -358,15 +484,19 @@ The historical WP-001 report is retained at
 `signals/roles/check/switchyard-final-review-roles-check-2026-08-21.md`. The
 WP-002 entry report is retained at
 `signals/roles/check/switchyard-wp002-candidate-truth-entry-roles-check-2026-08-21.md`.
-All eight WP-002 P2 findings are fixed by the typed family/candidate contract,
-outcome precedence, independent oracle, bounded physical surface, and core-L2
-stop rule. All P3 findings are fixed or assigned to WP-002 implementation/core
-L2, a named later package, an adopter/authority gate, or Source Plan reopening.
+The WP-003 entry report is retained at
+`signals/roles/check/switchyard-wp003-neutral-control-entry-roles-check-2026-08-29.md`.
+All eight WP-003 P2 findings are fixed by the test-only same-boundary surface,
+exact scenario disposition, unsupported-semantics posture, immutable evidence
+basis, and job-shop L2 stop rule. All P3 findings are fixed or assigned to
+WP-003 L2, a named later package, an adopter/authority gate, or Source Plan
+reopening.
 
 ## Final Result
 
-`pass_with_risk`: the successor entry gate is settled and WP-002 Candidate
-Truth is authorized for implementation after this Review merges. The
-authorization is limited to the exact contract above and does not preclaim its
-core-L2 exit. No later package, other repository, stronger product claim, or
-operational action is authorized.
+`pass_with_risk`: the successor entry gate is settled and WP-003 Neutral
+Control is authorized for implementation after this Review merges. The
+authorization is limited to the exact test-only contract above and does not
+preclaim job-shop L2, real validation, adoption, neutrality beyond the tested
+boundary, or any operational result. No later package, other repository,
+stronger product claim, or operational action is authorized.

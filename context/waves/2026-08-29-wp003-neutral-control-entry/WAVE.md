@@ -18,13 +18,15 @@ walkthrough, creating a circular receipt and stale blocker text.
 |---:|---|---|---|
 | 01 | WP-002 Validation readiness | settled | Split WP-002 and WP-003 actor receipts, froze a blinded WP-002 packet, and retained the missing-actor block without claiming role simulation as validation. |
 | 02 | WP-002 AI comprehension simulation | settled | Three separated AI lenses evaluated every frozen outcome, custody, cancellation, and replay card with zero material error; result is `simulated_pass`, not user validation. |
-| 03 | WP-003 entry review | pending after Pulse 02 merge | May authorize only the synthetic test-only neutral-control surface and cannot inherit real validation claims. |
+| 03 | WP-003 entry review | settled | Authorized only an invented, test-only, same-boundary job-shop corpus on immutable main `b1ac33c`; unsupported objectives/policy remain unavailable and real validation is not inherited. |
+| 04 | WP-003 implementation and job-shop L2 | pending after Pulse 03 merge | May add test/support Rust and evidence only under the exact Review contract. |
 
 ## Boundary
 
 No Rust, job-shop fixture, generator, solver, runtime queue/dispatcher,
 comparison, repair, adapter, domain policy, schema/CLI, RLINE, TRACKER pointer,
-or operational claim belongs in Pulse 01.
+or operational claim belongs in Pulses 01 through 03. Pulse 04 may add only the
+test/support Rust and evidence authorized by the merged Review.
 
 ## Stop rule
 
