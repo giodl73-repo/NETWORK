@@ -4,7 +4,7 @@ Work is organized into small waves and pulses.
 
 ## Active wave
 
-- none; WP-003 requires a separate entry decision
+- `2026-08-29-wp003-neutral-control-entry`
 
 Completed waves:
 
