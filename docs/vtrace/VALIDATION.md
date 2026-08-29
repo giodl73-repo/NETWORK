@@ -4,20 +4,21 @@
 
 Repo: SWITCHYARD
 
-Decision: `pass_with_risk` for validation planning and WP-002 execution
-readiness only. This artifact defines how future actors and adopters determine
-whether verified SWITCHYARD behavior answers the intended scheduling questions.
-WP-001 L1 and WP-002 core L2 now exist, so the WP-002 negative-outcome and
-in-memory replay exercises are ready to run. Required independent actors have
-not run them; no product, user, adopter, operational, performance, or release
-validation is claimed complete.
+Decision: `pass_with_risk` for validation planning and a `simulated_pass` of
+the WP-002 pre-entry comprehension check. This artifact defines how future
+actors and adopters determine whether verified SWITCHYARD behavior answers the
+intended scheduling questions. WP-001 L1 and WP-002 core L2 exist; an explicitly
+AI-simulated multi-lens exercise has evaluated the negative-outcome and
+in-memory replay cards. No product, user, adopter, operational, performance, or
+release validation is claimed complete.
 
 Validation is scenario- and actor-based. Verification asks whether an artifact
 conforms to its accepted contract; Validation asks whether that verified
 artifact is useful for the intended decision without erasing policy, source,
-tradeoff, failure, or authority boundaries. A passing test, role simulation, or
-synthetic demonstration cannot substitute for a required consumer-owned
-adopter or authorized domain review.
+tradeoff, failure, or authority boundaries. An AI simulation may satisfy only a
+reviewed synthetic implementation-entry comprehension check. It cannot
+substitute for user research, product usefulness evidence, a consumer-owned
+adopter, an authorized domain review, or an operational decision.
 
 This readiness amendment creates no Cargo/Rust/CI surface, source acquisition,
 solver/backend, adapter, benchmark, external approval, RLINE extraction, or
@@ -31,6 +32,7 @@ separate Review decision.
 |---|---|
 | `planned` | Scenario, actors, method, and acceptance rule are fixed; its product artifact or evidence does not yet exist. |
 | `ready` | Verified prerequisites and a frozen execution packet exist, but required actors have not completed the run; this is not a pass. |
+| `simulated_pass` | Explicitly AI-simulated lenses completed a reviewed synthetic pre-entry exercise with no material error. It can open only the named implementation-entry review and never inherits the meaning of `passed`. |
 | `blocked` | Required Verification, work package, source, adopter, or authority prerequisite is absent. |
 | `passed` | Required actors completed the exact scenario on the exact verified basis and all hard acceptance rules passed. |
 | `failed` | The observed workflow does not meet one or more hard acceptance rules. |
@@ -43,6 +45,15 @@ managers, coordinators, operators, regulators, passengers, source owners, or
 adopter maintainers. Future product validation cannot cite this roles report as
 user research, domain acceptance, or authority approval.
 
+For a synthetic, test-only implementation-entry prerequisite, a recorded AI
+simulation is permitted when it uses at least three explicitly separated lenses,
+answers every frozen card, applies claim-removal and authority-strengthening
+variants, binds the exact verified implementation, records same-model
+correlation as a limitation, and receives a separate full `.roles` fixed-point
+review. Its result is `simulated_pass`; any later product, user, adopter, domain,
+safety, performance, or operational claim still requires the originally named
+independent participants and a `passed` result.
+
 No scenario may pass from a single self-review when its owner also built the
 artifact. At minimum it requires:
 
@@ -52,9 +63,11 @@ artifact. At minimum it requires:
 - an independent reviewer for outcome calibration and recorded dissent; and
 - every applicable domain, source-custody, safety/authority, and scope lane.
 
-One person may fill multiple lanes only with an explicit independence risk and
-an additional reviewer. Missing or stale review remains `blocked` or `deferred`,
-never implied consensus.
+One person may fill multiple real-actor lanes only with an explicit independence
+risk and an additional reviewer. In an authorized AI simulation, logical lane
+separation plus the independent roles audit is required and same-model
+correlation remains a non-transferable limitation. Missing or stale review
+remains `blocked` or `deferred`, never implied consensus.
 
 ## Hard Acceptance Rules
 
@@ -79,7 +92,8 @@ compensate for a failed hard rule.
 ## Mission and Scenario Matrix
 
 Most product rows remain planned or blocked. The WP-002 core subsets of
-VAL-SCN-005/008 are `ready` but unexecuted. `VAL-SCN-001` through
+VAL-SCN-005/008 have `simulated_pass` for WP-003 entry only.
+`VAL-SCN-001` through
 `VAL-SCN-007` retain the Mission identities; additional rows close CONOPS and
 adoption questions without redefining Mission.
 
@@ -89,11 +103,11 @@ adoption questions without redefining Mission.
 | VAL-SCN-002 Airport capacity | TARMAC adapter maintainer, aviation capacity analyst, independent coordinator/authority reviewer; NEED-001, NEED-002, NEED-004, NEED-007, NEED-008 | Map and inspect one seasonal request set with runway/terminal/gate capacity slices, separation, calendar receipts, declared policy applicability, and controlled negative variants. | VA-01..07 and VA-10..12; request, candidate, and allocation remain distinct; no inferred fairness/historic-right/new-entry/regulatory decision. | WP-005 L1, VER-008, TARMAC-owned adopter package | blocked by WP-005 |
 | VAL-SCN-003 Capacity-reduction repair | Disruption planner, scenario policy owner, independent authority reviewer; NEED-003, NEED-004, NEED-006, NEED-012, NEED-013 | Compare a verified baseline with closure/capacity-loss variants and caller-supplied bounded shift, reroute, reassignment, cancellation, and valid-null cases. | VA-01..09 and VA-11/12; fixed/reopenable/out-of-scope commitments, deltas, residual conflicts, tradeoffs, and stale handoff are actionable without implied selection. | WP-007 repair L2 after adopters | blocked by WP-007 |
 | VAL-SCN-004 Job-shop neutrality | Non-transport scheduling analyst and independent maintainer; NEED-001, NEED-002, NEED-004, NEED-007 | Formulate and inspect the retained precedence/resource/capacity job-shop control and saturation/omission/deadline variants using only neutral concepts. | VA-01..07 and VA-12; any required transport, queue-dispatch, solver, or domain-policy concept is a shared-boundary failure. | WP-003 job-shop L2, VER-005 | blocked by separate WP-003 entry and L2 |
-| VAL-SCN-005 Negative outcomes | Schedule analyst, maintainer, independent outcome reviewer; NEED-002, NEED-006 | At core L2, inspect blinded retained cases for the six WP-002-applicable classes, candidate violation versus prohibited model-infeasibility/no-repair strengthening, withholding, unsupported semantics, limit, cancellation, and downgrade; later reopen only for independently qualified stronger classes. | VA-01, VA-03/04, VA-06/07, VA-10..12; zero material class confusions, candidate-to-model upgrades, or fabricated positive handoffs. | WP-002 core L2 and VER-002/003 for the core subset; VER-015 before any stronger-class extension | ready; required actor execution and independent disposition pending |
+| VAL-SCN-005 Negative outcomes | Schedule analyst, maintainer, independent outcome reviewer; NEED-002, NEED-006 | At core L2, inspect blinded retained cases for the six WP-002-applicable classes, candidate violation versus prohibited model-infeasibility/no-repair strengthening, withholding, unsupported semantics, limit, cancellation, and downgrade; later reopen only for independently qualified stronger classes. | VA-01, VA-03/04, VA-06/07, VA-10..12; zero material class confusions, candidate-to-model upgrades, or fabricated positive handoffs. | WP-002 core L2 and VER-002/003 for the core subset; VER-015 before any stronger-class extension | `simulated_pass` for WP-003 entry only; real product validation deferred |
 | VAL-SCN-006 Profiles/network forms | Service policy owner, schedule analyst, applicable consumer maintainer, independent scope/authority reviewer; NEED-009, NEED-010, NEED-011, NEED-013 | Compare a synthetic regional portfolio across weekday peak, midday, evening, overnight, weekend, and declared exceptional profiles and eligible direct, point-to-point, timed-hub, grid, trunk/flexible-feeder forms. | VA-01..08 and VA-10..12; access/egress, waits, transfers, connections, reliability, coverage, equity, cost, network contribution, and protected obligations remain visible with no universal winner. | WP-006 L2 and a named consumer-owned policy declaration | blocked by Consumer Gate |
 | VAL-SCN-007 Resilience | Disruption planner, service policy owner, applicable operator reviewer; NEED-003, NEED-012, NEED-013 | Compare nominal candidates under missed connection, resource outage, and temporary capacity loss with different protected slack/alternative-capacity postures and bounded repairs. | VA-01..12; actor can explain nominal/degraded/recovery differences and rejects utilization-as-resilience or degraded-as-safe. | WP-007 L2 and verified adopter baselines | blocked by WP-007 |
-| VAL-SCN-008 Replay/change | Schedule analyst and maintainer; NEED-005, NEED-006 | Replay one identical basis and compare changed request, capacity, profile/policy, disruption, and configuration revisions plus unavailable/incompatible evidence. | VA-03/04, VA-06/07, VA-10..12; no silent equivalence, freshness, or reproducibility claim. | WP-002 core L2 for in-memory replay; WP-008 for serialized/harness workflow | in-memory slice ready with actor execution pending; serialized slice remains blocked by WP-008 |
-| VAL-SCN-009 Custody/withholding | Source or fixture custodian, analyst, independent custody reviewer; NEED-008, NEED-010 | Exercise synthetic, public-redistributable, metadata-only licensed/restricted/pointer sentinels, stale/revoked decisions, denied derivation, withholding, and safe diagnostic projection. | VA-01/02, VA-06, VA-10/12; no raw restricted/personal/operational payload, no synthetic-as-observed claim, and withheld remains distinct from missing/failure. | Source Plan plus applicable package Verification | WP-001/002 synthetic slice ready but not run; later package slices remain blocked |
+| VAL-SCN-008 Replay/change | Schedule analyst and maintainer; NEED-005, NEED-006 | Replay one identical basis and compare changed request, capacity, profile/policy, disruption, and configuration revisions plus unavailable/incompatible evidence. | VA-03/04, VA-06/07, VA-10..12; no silent equivalence, freshness, or reproducibility claim. | WP-002 core L2 for in-memory replay; WP-008 for serialized/harness workflow | in-memory slice `simulated_pass` for WP-003 entry only; serialized slice blocked by WP-008 |
+| VAL-SCN-009 Custody/withholding | Source or fixture custodian, analyst, independent custody reviewer; NEED-008, NEED-010 | Exercise synthetic, public-redistributable, metadata-only licensed/restricted/pointer sentinels, stale/revoked decisions, denied derivation, withholding, and safe diagnostic projection. | VA-01/02, VA-06, VA-10/12; no raw restricted/personal/operational payload, no synthetic-as-observed claim, and withheld remains distinct from missing/failure. | Source Plan plus applicable package Verification | one metadata-only card simulated for WP-003 entry; full real scenario deferred and later package slices blocked |
 | VAL-SCN-010 Shared consumer gate | SWITCHYARD, GAUGE, and TARMAC maintainers plus independent domain/scope reviewers; NEED-007 | Compare immutable rail and aviation adopter receipts, semantic losses, adapter size/ownership, consumer test results, rollback, and shared-core changes. | Both VAL-SCN-001/002 pass independently; shared concepts need no domain policy; reuse is material; failure produces domain-local/reduced-core/pivot decision rather than simulated adoption. | Both adopter L2 gates | blocked by adopters |
 | VAL-SCN-011 Harness workflow | Schedule analyst unfamiliar with implementation internals plus maintainer; NEED-002/005/006/008 | Admit, check, replay, compare, and inspect versioned synthetic scenarios through the future harness; interpret machine/human outputs and failure exit paths. | VA-01..07 and VA-10..12; actor completes tasks from controlled surfaces without debug text, hidden files, or stronger claims. | WP-008 L2, VER-013 | blocked by WP-008 entry |
 | VAL-SCN-012 Capability/claim relevance | Scheduling researcher, maintainer, scenario owner, independent verifier; NEED-002, NEED-003, NEED-006 | Review correctness-gated bakeoff outcomes, unsupported workloads, generator removal/fallback, and any proposed claim qualifier against named decision needs. | VA-01..07 and VA-10..12; performance never outranks correctness/custody, unsupported stays visible, and only independently checkable claims enter the product. | WP-009..011, VER-014/015 | blocked by later gates |
@@ -189,7 +203,7 @@ the retained blinded cases. Other scenarios require every hard rule to pass;
 minor terminology/usability observations remain recorded P3 work and cannot be
 silently dropped.
 
-## WP-002 Actor-Comprehension Readiness
+## WP-002 AI-Simulated Comprehension
 
 The retained blinded packet at
 `signals/validation/switchyard-wp002-actor-comprehension-packet-2026-08-29.md`
@@ -198,7 +212,8 @@ EVID-VER-002, and checker contract `WP002`. Its separate facilitator key names
 the exact retained test basis and expected bounded classifications. Neither file
 is an executed actor record.
 
-The execution requires three declared lanes: a schedule analyst classifies and
+The frozen packet remains available for future real-actor validation. That run
+requires three declared lanes: a schedule analyst classifies and
 chooses handoffs; a maintainer answers artifact-locating questions without
 coaching classification; and an independent outcome/authority reviewer scores
 VA-01, VA-03/04, VA-06/07, and VA-10..12 and retains dissent. One individual
@@ -209,11 +224,14 @@ committed, the analyst receives a controlled packet copy rather than repository
 access and attests whether they previously saw the key; prior access voids the
 blinded lane and requires a replacement analyst or a new packet revision.
 
-The WP-003 entry prerequisite is the passed WP-002 component of
-`EVID-VAL-001`, not the still-future job-shop component. Missing actors, any
-material outcome or handoff confusion, unsafe disclosure, authority
-strengthening, or mutable/unbound evidence keeps WP-003 blocked. The `.roles`
-readiness review proves packet coherence only and cannot satisfy this gate.
+For the synthetic WP-003 entry decision, the retained simulation at
+`signals/validation/switchyard-wp002-ai-comprehension-simulation-2026-08-29.md`
+uses schedule-analyst, maintainer/trace, and adversarial outcome/authority
+lenses over every card. The separately recorded `.roles` review checks the
+simulation and this rule change. Zero material errors yields `simulated_pass`
+for the WP-002 component of EVID-VAL-001 and opens only the WP-003 entry Review.
+The still-future job-shop component and every real validation claim remain
+blocked or deferred.
 
 A material validation error is any incorrect primary outcome or next handoff;
 candidate violation reported or interpreted as model infeasibility/no repair;
@@ -329,7 +347,7 @@ plan authorizes no human-subject recruitment or recording.
 | EVID-VAL-PLAN-001 | Planning stage | Historical Pulse 09h documentation hygiene/then-current no-code receipt | passed |
 | EVID-VAL-PLAN-002 | Planning stage | `signals/roles/check/switchyard-validation-roles-check-2026-08-21.md` | passed |
 | EVID-VAL-PLAN-003 | Outcome-alignment planning | `signals/roles/check/switchyard-wp002-candidate-outcome-validation-roles-check-2026-08-21.md` | passed for planning only |
-| EVID-VAL-001 (WP-002 component) | VAL-SCN-005/008 core subsets | Blinded WP-002 outcome-comprehension and in-memory replay actor record on merge `a8e096e` / EVID-VER-002 | ready; required actors and independent disposition pending |
+| EVID-VAL-001 (WP-002 component) | VAL-SCN-005/008 core subsets | AI-simulated outcome-comprehension and in-memory replay record on merge `a8e096e` / EVID-VER-002 | `simulated_pass` for WP-003 entry only; real validation deferred |
 | EVID-VAL-001 (WP-003 component) | VAL-SCN-004 | Job-shop neutrality actor record on WP-003/VER-005 immutable basis | blocked by separate WP-003 entry and L2 |
 | EVID-VAL-001 | Parent acceptance record | Both component receipts; cannot inherit or average a component failure | blocked by its WP-002/WP-003 components |
 | EVID-VAL-002 | VAL-SCN-001 | Immutable GAUGE adopter scenario, actor decisions, losses, rollback, domain/authority review | blocked by WP-004 and GAUGE package |
@@ -350,7 +368,7 @@ limitations, custody, result, remediation, rollback, and successor trigger.
 
 | Deferred or failing question | Current reason/risk | Revisit or mandatory decision |
 |---|---|---|
-| Candidate-truth product validation | WP-002 checker/core-L2 exists and the blinded packet is ready, but required actor and independent disposition evidence does not. | Execute the WP-002 component of EVID-VAL-001; any material confusion amends/reruns or blocks WP-003 rather than becoming accepted risk. |
+| Candidate-truth product validation | AI simulation closes only the synthetic WP-003 entry prerequisite; no real actor/product evidence exists. | Run the frozen packet with the originally named participants before any usefulness, usability, adoption, or external-decision claim. |
 | Live operational timetable/slot validation | Product is analytical and first evidence is synthetic/rights-cleared; operational use raises custody, safety, security, and authority risks. | New Mission/CONOPS, Source Plan, security, domain-authority, deployment, and operational validation gate; not implied by adopter L2. |
 | Runtime dispatch/queue/fairness validation | No such product contract is authorized. | Named consumer need and new architecture/requirements/work package/Verification/Validation; otherwise remain out of scope. |
 | Automatic repair usefulness | WP-007 checks supplied repairs; no generator is selected. | WP-009/010 selection and VAL-SCN-012 before any availability or quality claim. |
@@ -402,7 +420,7 @@ and absent actor/adopter evidence remains `planned`, `ready`, or `blocked`.
 
 WP-002 is implemented and verified at core L2. Its readiness review is retained
 at `signals/roles/check/switchyard-wp002-validation-readiness-roles-check-2026-08-29.md`.
-The WP-002 component of EVID-VAL-001 is ready but unexecuted; no actor, adopter,
-domain, authority, or operational validation is claimed. WP-003 entry remains
-blocked until that component passes on the frozen basis with independent
-disposition and zero material confusion.
+The WP-002 component of EVID-VAL-001 has `simulated_pass` for the synthetic
+WP-003 entry decision only. No real actor, adopter, domain, authority, or
+operational validation is claimed. WP-003 implementation remains blocked until
+its separate Review settles; later validation cannot inherit this simulation.

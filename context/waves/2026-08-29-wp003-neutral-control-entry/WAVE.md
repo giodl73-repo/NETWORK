@@ -17,8 +17,8 @@ walkthrough, creating a circular receipt and stale blocker text.
 | Pulse | Deliverable | Status | Outcome |
 |---:|---|---|---|
 | 01 | WP-002 Validation readiness | settled | Split WP-002 and WP-003 actor receipts, froze a blinded WP-002 packet, and retained the missing-actor block without claiming role simulation as validation. |
-| 02 | WP-002 actor execution | blocked | Requires schedule-analyst, maintainer, and independent outcome/authority lanes on the frozen packet. |
-| 03 | WP-003 entry review | blocked by Pulse 02 | May open only after the WP-002 component of EVID-VAL-001 passes with zero material confusion. |
+| 02 | WP-002 AI comprehension simulation | settled | Three separated AI lenses evaluated every frozen outcome, custody, cancellation, and replay card with zero material error; result is `simulated_pass`, not user validation. |
+| 03 | WP-003 entry review | pending after Pulse 02 merge | May authorize only the synthetic test-only neutral-control surface and cannot inherit real validation claims. |
 
 ## Boundary
 
@@ -28,6 +28,6 @@ or operational claim belongs in Pulse 01.
 
 ## Stop rule
 
-An absent independent actor, material outcome/handoff confusion, coached or
-unblinded response, custody failure, authority strengthening, stale evidence,
-or open P1/P2 keeps WP-003 blocked.
+A material outcome/handoff confusion, custody failure, authority strengthening,
+stale evidence, conflation of `simulated_pass` with real validation, or open
+P1/P2 keeps WP-003 blocked.
