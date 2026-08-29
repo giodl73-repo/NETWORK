@@ -500,3 +500,119 @@ authorization is limited to the exact test-only contract above and does not
 preclaim job-shop L2, real validation, adoption, neutrality beyond the tested
 boundary, or any operational result. No later package, other repository,
 stronger product claim, or operational action is authorized.
+
+## WP-004 Authorization Contract
+
+### Immutable entry basis
+
+WP-004 may begin only from WP-003 closeout merge
+`462e03ce7d6dbd07952e221a9e96b6172b4a9323` and the merge commit containing
+this authorization. EVID-VER-003 and the WP-003 `simulated_pass` establish only
+that the existing supplied-candidate boundary survived its synthetic neutral
+control. They do not establish a rail mapping, GAUGE adoption, timetable
+usefulness, a granted path, safety, or operational authority.
+
+Any stale basis, changed production semantics, new dependency, external source
+payload, public interface, or stronger inherited claim returns to Review.
+
+### Authorized rail-canary surface
+
+WP-004 may add only locally authored test/support Rust, Markdown fixture and
+receipt inventories, and verification evidence inside SWITCHYARD. It may define
+a test-only semantic manifest and round-trip receipt sufficient to exercise the
+IF-011 expectations against the existing admitted-basis, supplied-candidate,
+result, custody, replay, and non-authority surfaces. It may not change `src/`,
+`Cargo.toml`, `Cargo.lock`, CI, the public API, or a serialized contract.
+
+The canary is SWITCHYARD-owned and unmistakably synthetic. It describes generic
+neutral facts using opaque identities and scenario-local integer ticks while
+retaining rail concept labels only as adapter-owned source-side tokens. It does
+not implement, imitate, or test a GAUGE adapter, rail standard, timetable data
+model, calendar engine, infrastructure model, allocation process, or renderer.
+
+### Exact canary matrix
+
+Every retained case bonds one immutable canary revision, accepted basis,
+candidate/result when applicable, source/custody decision, mapping manifest,
+and egress receipt. The corpus fixes these dispositions:
+
+| Canary | Required preservation or rejection | Prohibited interpretation |
+|---|---|---|
+| Ordered path | A repeated, ordered source-side path maps to distinct opaque operations/resources without losing order or multiplicity; reordered or deduplicated round trip fails. | The neutral sequence is not a published or granted train path. |
+| Blocks, junctions, and platforms | Adapter-owned source tokens map only to neutral resource/requirement identities and declared exact occupancy; unknown or conflated kinds record semantic loss. | SWITCHYARD does not define infrastructure, routing, or platform policy. |
+| Headway/separation | One declared exact separation maps to an existing hard neutral separation predicate and returns with owner/revision intact; invented defaults or unit loss reject the mapping. | No signalling rule, safe headway, or universal rail standard is inferred. |
+| Connection or obligation | A source label maps only when its exact predicate and category are already representable; protected or policy meaning absent from the current core is `unsupported`. | A narrative label cannot create protection, priority, passenger value, or fairness. |
+| Possession/capacity change | A finite source-side unavailability or capacity slice may map to an exact admitted resource-capacity profile only when the complete horizon and transformation are preserved; otherwise reject. | No possession authority, infrastructure truth, disruption response, or repair is established. |
+| Recurrence and civil/calendar time | The canary supplies only a finite, already-expanded tick basis plus an adapter-owned transformation receipt. Missing, ambiguous, lossy, or unowned expansion rejects before analytical handoff. | SWITCHYARD performs no recurrence, timezone, daylight-saving, or calendar interpretation. |
+| Profile and reserve posture | Source labels may remain owner/revision-tagged declarations; only currently supported neutral facts are evaluated and all other service/reserve dimensions remain explicitly unevaluated, non-applicable, or unsupported. | No peak policy, service quality, resilience, reserve adequacy, or route value is calculated. |
+| Custody and source loss | Locally authored synthetic content is allowed only with complete synthetic metadata. Licensed, restricted, standards-text, operational, or pointer-only payload sentinels remain metadata-only and fail disclosure/derivation when permission is absent. | Public availability is not redistribution permission; synthetic is not observed rail evidence. |
+| Egress and authority | The receipt must preserve result class, bonds, identities/order, omissions, evidence strength, custody markers, and `analytical only / no operational authority`; any removal or strengthening fails handoff. | Feasible candidate is not allocated, conflict-free infrastructure, safe, compliant, accepted, dispatched, or granted. |
+
+Question-changing `unsupported`, `approximated`, `aggregated`, omitted, or
+unowned mappings reject the canary. A loss irrelevant to the declared question
+may survive only as an explicit assumption carrying owner, consequence, and
+revision. Populating matching fields is never sufficient evidence of semantic
+preservation.
+
+### Source Plan and ownership decision
+
+The existing deny-by-default Source Plan is sufficient only because executable
+WP-004 content is locally authored synthetic material and every non-synthetic
+case is a payload-free adversarial sentinel. No download, citation excerpt,
+standards text, real operator/infrastructure data, personal data, credential,
+network access, persistence, or external pointer resolution is authorized.
+
+GAUGE owns rail vocabulary, standards interpretation, civil/calendar
+transformation, source fixtures, domain mapping, and any adoption decision.
+SWITCHYARD owns only neutral acceptance/checking and the canary's structural
+expectations. The future GAUGE adopter gate must use a separate branch, package,
+fixtures, roles review, immutable commits, and rollback evidence; WP-004 cannot
+simulate or close it.
+
+### Physical boundary and L1 exit
+
+WP-004 implementation is one separate successor pulse limited to
+`tests/support`, one focused WP-004 integration-test surface, its invented
+fixture inventory, and evidence records. Test helpers cannot be exported,
+installed, serialized, or reused as a product adapter. All cases traverse the
+existing production admission/checking/result surface where analytical truth is
+needed; a test-only mapper may compare source-side tokens with neutral facts but
+may not replace the production checker or invent a new outcome.
+
+WP-004 reaches canary L1 only when:
+
+- every row in the exact canary matrix has a retained preservation and/or
+  fail-closed mutation assertion;
+- mapping status, question-changing loss, source ownership, transformation
+  ownership, and egress preservation are deterministic under input permutation;
+- the complete existing L1 suite remains green on MSRV 1.85.0 and current
+  stable, with formatting, clippy, package, dependency/license/advisory, source,
+  custody, doctrine, and clean-scope receipts;
+- VER-006 plus applicable VER-004, VER-010, VER-016, and VER-017 evidence is
+  retained on the exact merge basis; and
+- all eight roles reach zero open P1/P2 without turning a synthetic canary into
+  VAL-SCN-001 or EVID-VAL-002.
+
+Any production/API/dependency change, real rail payload, hidden semantic loss,
+calendar or standards interpretation, unsupported protected/service behavior,
+authority strengthening, nondeterminism, stale evidence, or open P1/P2 blocks
+closure. Roll back the WP-004 branch rather than weakening the existing neutral
+contract.
+
+After WP-004 canary L1, stop. The GAUGE adopter gate, WP-005, and every later
+package require separate authorization and cannot inherit a rail, validation,
+safety, adoption, or operational claim.
+
+### WP-004 role disposition and result
+
+The entry review is retained at
+`signals/roles/check/switchyard-wp004-rail-canary-entry-roles-check-2026-08-29.md`.
+All eight P2 findings are fixed by the test-only surface, exact canary matrix,
+deny-by-default synthetic custody, GAUGE ownership, non-authority egress, and L1
+stop rule. P3 findings are fixed or assigned to WP-004 L1, the external GAUGE
+adopter gate, WP-008, or a separately reviewed later package.
+
+`pass_with_risk`: WP-004 Rail Contract Canary is authorized after this Review
+merges, limited to the test/support and evidence surface above. It preclaims no
+GAUGE adoption, real validation, rail correctness, granted path, timetable
+usefulness, safety, compliance, publication, allocation, or operational action.
