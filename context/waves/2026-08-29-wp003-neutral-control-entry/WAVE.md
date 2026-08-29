@@ -19,7 +19,8 @@ walkthrough, creating a circular receipt and stale blocker text.
 | 01 | WP-002 Validation readiness | settled | Split WP-002 and WP-003 actor receipts, froze a blinded WP-002 packet, and retained the missing-actor block without claiming role simulation as validation. |
 | 02 | WP-002 AI comprehension simulation | settled | Three separated AI lenses evaluated every frozen outcome, custody, cancellation, and replay card with zero material error; result is `simulated_pass`, not user validation. |
 | 03 | WP-003 entry review | settled | Authorized only an invented, test-only, same-boundary job-shop corpus on immutable main `b1ac33c`; unsupported objectives/policy remain unavailable and real validation is not inherited. |
-| 04 | WP-003 implementation and job-shop L2 | pending after Pulse 03 merge | May add test/support Rust and evidence only under the exact Review contract. |
+| 04 | WP-003 implementation and job-shop L2 Verification | settled | Eight invented same-boundary controls and all retained regressions pass; EVID-VER-003 is settled without production changes. |
+| 05 | WP-003 AI validation simulation | pending after Pulse 04 merge | Must test comprehension of the job-shop control and cannot upgrade synthetic evidence into observed use. |
 
 ## Boundary
 

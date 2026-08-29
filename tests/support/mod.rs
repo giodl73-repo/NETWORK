@@ -36,6 +36,7 @@ pub struct Options {
     pub omit_constraint: bool,
     pub capacity_profile_gap: bool,
     pub capacity_profile_dimension_mismatch: bool,
+    pub policy_label: bool,
 }
 
 impl Default for Options {
@@ -68,6 +69,7 @@ impl Default for Options {
             omit_constraint: false,
             capacity_profile_gap: false,
             capacity_profile_dimension_mismatch: false,
+            policy_label: false,
         }
     }
 }
@@ -90,6 +92,11 @@ pub fn synthetic_scenario(options: Options) -> ScenarioDraft {
     let resource = reference(&owner, ArtifactKind::Resource, "resource-a");
     let requirement = reference(&owner, ArtifactKind::Requirement, "requirement-a");
     let constraint = reference(&owner, ArtifactKind::Constraint, "constraint-a");
+    let policy = reference(
+        &owner,
+        ArtifactKind::Policy,
+        "caller-label-fifo-no-engine-behavior",
+    );
     let authorization = reference(&owner, ArtifactKind::Authorization, "authorization-a");
 
     let horizon_end = if options.large_sweep { 1_024 } else { 100 };
@@ -141,12 +148,18 @@ pub fn synthetic_scenario(options: Options) -> ScenarioDraft {
         &constraint,
         options,
     );
+    if options.policy_label {
+        draft.add_policy(
+            PolicyDeclaration::new(header(policy.clone(), vec![scenario]), owner.clone()).unwrap(),
+        );
+    }
     add_basis(
         &mut draft,
         &owner,
         request,
         resource,
         constraint,
+        policy,
         source,
         authorization,
         options,
@@ -438,6 +451,7 @@ fn add_basis(
     request: ArtifactRef,
     resource: ArtifactRef,
     constraint: ArtifactRef,
+    policy: ArtifactRef,
     source: ArtifactRef,
     authorization: ArtifactRef,
     options: Options,
@@ -447,10 +461,16 @@ fn add_basis(
     } else {
         vec![constraint]
     };
+    let policy_revisions = if options.policy_label {
+        vec![policy]
+    } else {
+        Vec::new()
+    };
     let applicable = [
         (BasisDimension::Request, vec![request]),
         (BasisDimension::ResourceCapacity, vec![resource]),
         (BasisDimension::Rule, rule_revisions),
+        (BasisDimension::NetworkPolicy, policy_revisions),
         (BasisDimension::Provenance, vec![source, authorization]),
     ];
     let mut declarations: Vec<_> = BasisDimension::ALL

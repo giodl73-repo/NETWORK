@@ -10,10 +10,11 @@ that implementation-dependent checks have run, authorize any work package,
 create Cargo/Rust/CI surfaces, select a solver or fuzzing product, acquire
 sources, open an adopter package, or update TRACKER.
 
-WP-001 is `passed` at L1. WP-002 is implemented and its local core-L2 oracle,
-property/fuzz, mutation, contract, and role evidence passes; the exact remote
-Windows/Linux and assurance receipt is recorded by Pulse 07 before merge. All
-later implementation and adopter rows remain `planned` or `blocked`.
+WP-001 is `passed` at L1. WP-002 is implemented at core L2. WP-003 is
+implemented as a test-only neutral job-shop control and its exact local/remote
+test, regression, contract, and role evidence passes at job-shop L2. Its
+separate Validation component remains open. All later implementation and
+adopter rows remain `planned` or `blocked`.
 
 Verification answers whether an artifact conforms to its accepted technical
 contract. It does not establish service usefulness, domain acceptance,
@@ -63,20 +64,20 @@ allocations, not permission to implement the corresponding package.
 | VER-001 Exact admission | REQ-001..005, REQ-016, REQ-017, REQ-020, REQ-023, REQ-026, REQ-028..030, REQ-042 | Table-driven boundary tests, property checks, mutation, and source inspection accept one exact finite basis or return the required structural rejection before feasibility. | SWITCHYARD / WP-001 | L1 | passed for WP-001 L1 |
 | VER-002 Outcome truth | REQ-006..010, REQ-016..019, REQ-024, REQ-025, REQ-027, REQ-031, REQ-038, REQ-043 | Every WP-002-applicable primary class, downgrade, deterministic precedence, diagnostic strength, replay relation, qualification, custody projection, and non-authority label passes retained positive/negative fixtures; model infeasibility and no repair are absent by construction. | SWITCHYARD / WP-002 | core L2 | passed; EVID-VER-002 |
 | VER-003 Independent checker agreement | REQ-002, REQ-006..010, REQ-019, REQ-023, REQ-038 | Production checker and the separately reviewed simple oracle agree over the complete bounded domain on invalid versus complete candidate, satisfaction versus candidate violation, and normalized established violations; every mismatch blocks closure and is retained. | Verification custodian / WP-002 | core L2 | passed; EVID-VER-002 |
-| VER-004 Determinism and exactness | REQ-004, REQ-005, REQ-016..019, REQ-030, REQ-031 | Exact arithmetic boundaries, repeated runs, input permutations, stale mutations, and result-order assertions preserve truth and documented total order. | SWITCHYARD / WP-001..003 | package L1/L2 | passed for WP-001 exactness/determinism; later scope blocked |
-| VER-005 Neutral job-shop control | REQ-001..010, REQ-016..020, REQ-023, REQ-026..031, REQ-038, REQ-042, REQ-043 | Invented same-boundary job-shop fixtures cover capacity, precedence, separation, profiles, saturation, omission, hard deadlines, policy labels, and negative states without transport or runtime-dispatch concepts. | SWITCHYARD / WP-003 | job-shop L2 | blocked by core L2 |
+| VER-004 Determinism and exactness | REQ-004, REQ-005, REQ-016..019, REQ-030, REQ-031 | Exact arithmetic boundaries, repeated runs, input permutations, stale mutations, and result-order assertions preserve truth and documented total order. | SWITCHYARD / WP-001..003 | package L1/L2 | passed through WP-003 applicable scope |
+| VER-005 Neutral job-shop control | REQ-001..010, REQ-016..020, REQ-023, REQ-026..031, REQ-038, REQ-042, REQ-043 | Invented same-boundary job-shop fixtures cover capacity, precedence, separation, profiles, saturation, omission, hard deadlines, policy labels, and negative states without transport or runtime-dispatch concepts. | SWITCHYARD / WP-003 | job-shop L2 | passed; EVID-VER-003 |
 | VER-006 Rail contract canary | REQ-004, REQ-020, REQ-021, REQ-024..028, REQ-030..043 | Minimized synthetic round-trip/loss/custody/claim-removal tests preserve adapter-declared rail semantics and never produce a granted-path claim. | SWITCHYARD / WP-004 | L1 | blocked by WP-003 |
 | VER-007 Rail adoption | REQ-021, REQ-024, REQ-025, applicable REQ-029..043 | GAUGE-owned cyclic timetable demonstration, transformation receipts, negative/stale cases, cross-repo tests, domain/authority review, and rollback evidence pass on immutable commits. | GAUGE / external adopter gate | adopter L2 | blocked by WP-004 |
 | VER-008 Aviation contract canary | REQ-004, REQ-020, REQ-022, REQ-024..028, REQ-030..043 | Minimized synthetic round-trip/loss/custody/claim-removal tests preserve adapter-declared aviation semantics and keep request, candidate, and allocation distinct. | SWITCHYARD / WP-005 | L1 | blocked by WP-003 |
 | VER-009 Aviation adoption | REQ-022, REQ-024, REQ-025, applicable REQ-029..043 | TARMAC-owned seasonal declared-capacity demonstration, transformation receipts, negative/stale cases, cross-repo tests, domain/authority review, and rollback evidence pass on immutable commits. | TARMAC / external adopter gate | adopter L2 | blocked by WP-005 |
-| VER-010 Profile and service posture | REQ-029..038, REQ-042, REQ-043 | Applicable/missing/zero/excluded, peak through exceptional profiles, accessibility, last-mile, network-form, protected-obligation, tradeoff, and claim-removal fixtures preserve declared consumer posture without defaults. | SWITCHYARD plus adopters / WP-003..006 | applicable L2 | blocked by owning packages |
+| VER-010 Profile and service posture | REQ-029..038, REQ-042, REQ-043 | Applicable/missing/zero/excluded, peak through exceptional profiles, accessibility, last-mile, network-form, protected-obligation, tradeoff, and claim-removal fixtures preserve declared consumer posture without defaults. | SWITCHYARD plus adopters / WP-003..006 | applicable L2 | WP-003 declared-policy/unsupported-protected subset passed; later service scope blocked |
 | VER-011 Candidate comparison | REQ-011..015, REQ-029..043 | Exact lexicographic, threshold, Pareto, and within-tier fixtures cover dominance, incomparability, missing evidence, category swaps, topology eligibility, and claim strengthening without a universal winner. | SWITCHYARD / WP-006 | comparison L2 | blocked by Consumer Gate |
 | VER-012 Repair semantics | REQ-005, REQ-011..017, REQ-024, REQ-025, REQ-029..043 | Baseline mutation, allowed/forbidden relaxation, complete changed-commitment lineage, outage/capacity loss, cancellation, residual-conflict, and stale-handoff fixtures check supplied repairs only. | SWITCHYARD / WP-007 | repair L2 | blocked by WP-006 |
 | VER-013 Harness compatibility | REQ-001..010, REQ-016..020, REQ-023..031, REQ-038, REQ-042, REQ-043 | Canonical/unknown-version, corrupt/oversized input, atomic-output, path, exit-code, machine/human parity, restricted-canary, packaging, and migration tests add no new analytical truth. | SWITCHYARD / WP-008 | harness L2 | blocked by separate entry review |
 | VER-014 Capability integrity | REQ-006..010, REQ-014, REQ-015, REQ-019, REQ-024, REQ-025, REQ-027, REQ-038, REQ-043 | Frozen-corpus correctness gates, unsupported-feature results, boundary cancellation/fault tests, minimized-view inspection, diagnostic quarantine, removal, and clean no-backend behavior precede any measurement or selection. | SWITCHYARD / WP-009/010 | capability L2 | blocked by later gates |
 | VER-015 Claim qualifiers | REQ-006..010, REQ-014, REQ-015, REQ-019, REQ-024, REQ-025, REQ-038 | Each infeasibility, bound, optimality, completeness, minimality, or no-repair qualifier passes an independent valid/malformed/substituted/stale/incomplete/overflow/cancellation checker suite; unavailable verification downgrades the claim. | Independent verifier owner / WP-011 | per-claim L2 | blocked by claim gate |
-| VER-016 Code rigor | CR-001..014 | Static analysis, source/API inspection, exact boundary tests, dependency/license/advisory checks, packaging, role review, and required L0/L1/L2 commands pass without an active waiver. | SWITCHYARD / every package | package level | passed for WP-001 L1 |
-| VER-017 Doctrine regression | SP-01..18, PIT-01..28 | Named structural checks and adversarial fixtures remain linked to every applicable package closeout; a deferred pitfall retains its named later owner and prohibited claim. | SWITCHYARD / every package | package level | passed for WP-001 applicable doctrine; later scope blocked |
+| VER-016 Code rigor | CR-001..014 | Static analysis, source/API inspection, exact boundary tests, dependency/license/advisory checks, packaging, role review, and required L0/L1/L2 commands pass without an active waiver. | SWITCHYARD / every package | package level | passed through WP-003 job-shop L2 |
+| VER-017 Doctrine regression | SP-01..18, PIT-01..28 | Named structural checks and adversarial fixtures remain linked to every applicable package closeout; a deferred pitfall retains its named later owner and prohibited claim. | SWITCHYARD / every package | package level | passed through WP-003 applicable doctrine; later scope blocked |
 
 No row verifies runtime FIFO, aging, fairness selection, backlog dispatch,
 deadline dispatch, retry/circuit execution, or starvation prevention in
@@ -208,36 +209,33 @@ to an authorized synthetic reproducer or recorded as a safe withheld receipt.
 
 ## Validation Commands and Lanes
 
-### Current documentation amendment
+### Current WP-003 verification amendment
 
-WP-001 Cargo/Rust now exists and passed L1. Before separate WP-002
-authorization, this outcome-alignment pulse runs documentation/scope checks
-only and proves the existing product surfaces are unchanged:
+WP-003 adds only the authorized test/support surface and Verification evidence.
+The retained commands prove the production package surface is unchanged:
 
 ```powershell
 git diff --check
-$VerificationDocs = @(
+$VerificationPaths = @(
     "docs/vtrace/VERIFICATION.md",
-    "context/waves/2026-08-21-wp002-candidate-truth-entry/WAVE.md",
-    "context/waves/2026-08-21-wp002-candidate-truth-entry/pulses/pulse-04c-verification-outcome.md",
-    "signals/roles/check/switchyard-wp002-candidate-outcome-verification-roles-check-2026-08-21.md"
+    "tests/support/mod.rs",
+    "tests/wp003_neutral_control.rs",
+    "context/waves/2026-08-29-wp003-neutral-control-entry/WAVE.md",
+    "context/waves/2026-08-29-wp003-neutral-control-entry/pulses/pulse-04-wp003-verification.md",
+    "signals/simulate/contract/switchyard-wp003-neutral-control-contract-2026-08-29.md",
+    "signals/roles/check/switchyard-wp003-neutral-control-closeout-roles-check-2026-08-29.md"
 )
-$Unfinished = rg -n -i "T[B]D|T[O]DO|F[I]XME|P[L]ACEHOLDER|X[X]X" -- $VerificationDocs
+$Unfinished = rg -n -i "T[B]D|T[O]DO|F[I]XME|P[L]ACEHOLDER|X[X]X" -- $VerificationPaths
 if ($LASTEXITCODE -gt 1) { exit $LASTEXITCODE }
 if ($Unfinished) { $Unfinished; exit 1 }
-$ProductDiff = git diff --name-only -- Cargo.toml Cargo.lock src tests
+$ProductDiff = git diff main...HEAD --name-only -- Cargo.toml Cargo.lock src .github
 if ($ProductDiff) { $ProductDiff; exit 1 }
 git status --short
-Test-Path Cargo.toml
-Test-Path Cargo.lock
-Test-Path src
-Get-ChildItem -Recurse -Filter *.rs
+cargo test --locked --test wp003_neutral_control
 ```
 
-Expected result: hygiene checks pass, unfinished-token search returns no actionable
-planning gap, Cargo/Rust surfaces are present from WP-001, and no Cargo/Rust path
-appears in this amendment's diff. These checks are not WP-002 implementation or
-core-L2 evidence.
+Expected result: hygiene and all eight controls pass; only test/support Rust and
+evidence paths differ; production, manifest/lockfile, and CI surfaces do not.
 
 ### Future L0
 
@@ -394,7 +392,7 @@ defines it; no backend default becomes neutral policy.
 | EVID-VER-PLAN-003 | outcome-alignment role review | `signals/roles/check/switchyard-wp002-candidate-outcome-verification-roles-check-2026-08-21.md` | WP-002 outcome/oracle Verification amendment fixed point | passed for planning only |
 | EVID-VER-001 | L1 receipts | Pulse 03; product commit `f6361f4`; PR #25 run `32513639906` | VER-001/004/016/017 | passed at WP-001 L1 |
 | EVID-VER-002 | core L2 report | Pulse 07, contract simulation, role report, oracle/property/fuzz/mutation manifests, and PR CI receipt | VER-002..004/016 | passed for WP-002 core L2 |
-| EVID-VER-003 | job-shop L2 report | Synthetic fixture inventory and receipts | VER-005/010/017 | blocked by core L2 |
+| EVID-VER-003 | job-shop L2 report | Pulse 04, WP-003 contract simulation, closeout role report, `tests/wp003_neutral_control.rs`, and PR #40 CI receipt | VER-004/005, applicable VER-010, VER-016/017 | passed for WP-003 job-shop L2 |
 | EVID-VER-004 | rail canary/adopter reports | SWITCHYARD WP-004 plus immutable GAUGE receipt | VER-006/007/010 | blocked by WP-003 |
 | EVID-VER-005 | aviation canary/adopter reports | SWITCHYARD WP-005 plus immutable TARMAC receipt | VER-008..010 | blocked by WP-003 |
 | EVID-VER-006 | comparison L2 report | Future WP-006 receipt | VER-010/011 | blocked by Consumer Gate |
@@ -407,7 +405,7 @@ defines it; no backend default becomes neutral policy.
 
 | Condition or gap | Impact | Required disposition |
 |---|---|---|
-| WP-001 exact admission exists, but no candidate checker, independent oracle, or later executable corpus exists. | WP-002 and later verification rows cannot run. | Keep later rows blocked and require a separate WP-002 entry authorization. |
+| WP-003 control passes, but its separate Validation component is not settled. | Verification cannot close usefulness or comprehension claims. | Keep WP-003 closure and WP-004/005 entry blocked until the bounded WP-003 Validation pulse settles. |
 | Oracle projection, algorithm, domain enumeration, or corpus count is incomplete or shares production semantics. | Core checker independence is unproven. | Fail VER-003 and block WP-002 closure and every downstream package. |
 | A checker/oracle mismatch or nondeterministic truth/order remains unexplained. | Candidate validity/satisfaction/violation evidence is unreliable. | Retain mismatch, open P1/P2 review, and block core L2. |
 | A required negative, overflow, stale, limit, cancellation, custody, or claim-removal path lacks evidence. | Success-path tests can hide unsafe strengthening. | Block the affected package; do not accept aggregate coverage as a substitute. |
@@ -441,10 +439,8 @@ P1/P2, every accepted requirement and Code Rigor constraint has a credible
 method/evidence destination, oracle independence and bounded exhaustive scope
 are explicit, future commands are separated from current results, and all gaps
 have blocking dispositions. Passing originally opened `VALIDATION.md` only.
-This later status amendment records WP-001 L1 closure and opens no subsequent
-package.
-
-The WP-002 candidate-outcome amendment review is recorded in
-`signals/roles/check/switchyard-wp002-candidate-outcome-verification-roles-check-2026-08-21.md`.
-It settles Verification planning only; Validation alignment is next, and no
-WP-002 implementation or core-L2 result is claimed.
+This later status amendment records WP-003 job-shop L2 Verification only. The
+contract simulation and eight-role closeout are retained with EVID-VER-003.
+The separate WP-003 Validation component is next; no user/adopter/domain,
+safety, operational, objective, generator, scheduler, or authority result is
+claimed.
