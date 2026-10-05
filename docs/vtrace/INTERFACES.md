@@ -136,3 +136,7 @@ Evidence: future VER-001 (command review).
 Fixed-point note: no actionable finding required a change; interfaces are
 consistent with SPEC public contracts and architecture boundaries. No unresolved
 critical/major finding. Schema and output-format details deferred to IFQ-001..003.
+
+## IF-007: Rating sandbox JSON (WP-007)
+
+Accepted extension: evaluate_json accepts branches_mw:[f64;3], demand_mw:f64, multiplier_percent:f64, denies unknown fields, bounds finite values to0–5000/0–10000/0–100 and input size4KB. Output model pylon-rating-sandbox-v1 includes input, fixed baseline, scenario arithmetic, source context and held claims. Browser URLs additionally require slider-step alignment so restored controls reproduce inputs exactly. Future incompatible schemas increment the model version. Role fixed point: Numeracy validates units/bounds; Scope Keeper separates engineering outputs; Citation Auditor requires exported source context.

@@ -214,3 +214,28 @@ end-to-end run on a seed corpus regenerates artifacts deterministically (CR-008)
 
 Fixed-point note: no actionable finding required a change. Work packages are
 runnable and orphan-free. WP-001 is `ready`; the rest unblock in sequence.
+
+# WP-007: Browser capacity arithmetic sandbox
+
+Status: accepted for implementation, 2026-10-05. Parent: REQ-001/003/007/010, IF-001 native network graph, PKG-001 network and PKG-007 adapter, IF-007 JSON, SPEC-016/VER-016; CR-001..008. This is a product adapter, not the first promoted public transmission finding.
+
+Reader task: adjust three synthetic incident branch ratings (0–5000 MW each), hypothetical demand (0–10000 MW), and a uniform capacity multiplier (0–100%). Compare intact summed incident rating and rating remaining after removing the largest branch, using pylon-network::Grid. Zero ratings omit a branch. Output signed arithmetic margin versus demand. All topology, load and multiplier values are simulated; default ratings are 3100,1000,1000 MW and demand2500 MW. The 3100 scale is a separately cited historical BPA PDCI 2014 upgrade-project reference (planned3100→3220 MW), not the present rating or a representation of the PDCI network. Do not compute physical flows, voltages, power availability, delivered energy, operational reliability, NERC conformance, costs, climate effects, tier or DIM scores.
+
+Interface: pylon-web optional WASM adapter, bounded JSON 4KB, finite inputs, worker/latest-request handling, query URLs, JSON export including provenance/held claims, source/WASM/license downloads. Inputs and artifacts self-contained; no TRACKER-relative build dependence. Native-only pylon-network stays independently usable.
+
+## Role Review Notes (AI archetype lenses)
+
+| Role | Disposition | Contract |
+|---|---|---|
+| Grid Planner | resolved | Synthetic teaching topology, no grid upgrade recommendation or network finding. |
+| Transmission Engineer | resolved | Sum of ratings is arithmetic only, not a feasible transfer or power-flow solution. |
+| Reliability Engineer | resolved | Removing largest branch is a proxy, never N-1 certification or load-service proof. |
+| Energy Economist | defer | No costs, congestion savings or ratepayer benefits; later sourced research stage. |
+| Climate Engineer | resolved | Multiplier is a hypothetical sensitivity, not a temperature/hazard model. |
+| EJ Advocate | defer | No real siting, affected communities or equity assessment; later corpus/review stage. |
+| Renewable Developer | resolved | No queue headroom or deliverability claim. |
+| Citation Auditor | resolved | Dated BPA reference separate from simulated topology; source link exported. |
+| Scope Keeper | resolved | Browser adapter acceptance does not promote corpus, tier/SLA, design or first-public-run claims. PYL-PF-05 remains held. |
+| Numeracy Checker | resolved | MW is power capacity, not MWh; sum minus largest, finite bounds and signed margin. |
+
+Fixed point: no unresolved critical/major actionable finding under this contract. Exit: native arithmetic/bounds/zero tests, format/strict workspace clippy/full tests/CLI help/PITFALL policy, real WASM query/share/export/failure/mobile browser tests, clean Codex review, working Pages workflow on master. Downstream engineering acceptance remains required for any promoted finding and is not claimed here.

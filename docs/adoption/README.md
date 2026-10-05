@@ -32,6 +32,14 @@ interconnection-headroom question.
 The first run should prove the source-to-corpus-to-gap workflow, not solve a
 grid planning case.
 
+Before a first run becomes a promoted corpus, gap, corridor, design, or tier/SLA
+claim, use the
+[first public run review boundary](first-public-run-review-boundary.md). It
+requires dispositions from Grid Planner, Transmission Engineer, Reliability
+Engineer, Energy Economist, Climate Resilience Engineer, Environmental Justice
+Advocate, Renewable Developer, Citation Auditor, Scope Keeper, and Numeracy
+Checker, plus command, scale, source, held-claim, and downstream owner evidence.
+
 ## Contribution Targets
 
 - public source inventories for transmission interfaces, congestion,

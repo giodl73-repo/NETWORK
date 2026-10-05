@@ -102,3 +102,7 @@ public sources (EIA / HIFLD / ISO-RTO / FERC / NERC)
 Fixed-point note: one actionable finding (potential dependency cycle) was raised
 and applied by fixing the dependency direction. No unresolved critical/major
 finding. Detailed package boundaries deferred to `PACKAGE_BOUNDARIES.md`.
+
+## PKG-007: Portable browser adapter (WP-007)
+
+Accepted extension: pylon-web depends only on pylon-network and serialization/WASM bindings. Browser worker owns initialization and runs; JavaScript owns controls and rendering, never graph arithmetic. No product dependency for other repos. Role fixed point: Transmission/Reliability resolve arithmetic-only versus physical-flow claims; Scope Keeper passes separate adapter boundary; Citation Auditor passes separate reference fixture.

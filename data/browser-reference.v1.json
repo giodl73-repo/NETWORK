@@ -1,0 +1,17 @@
+{
+  "id": "bpa-pdci-upgrade-2014",
+  "basis": "Historical scale reference only; not a current operating rating",
+  "source_url": "https://www.bpa.gov/learn-and-participate/public-involvement-decisions/project-reviews/pacific-direct-current-intertie",
+  "source_context": "2014 upgrade project, DOE/EA-1937",
+  "pre_upgrade_mw": 3100,
+  "planned_upgrade_mw": 3220,
+  "retrieved": "2026-10-05",
+  "topology": "Three synthetic incident branches, not the PDCI system",
+  "held_claims": [
+    "Physical flows, voltage and stability",
+    "Delivered power or energy",
+    "NERC compliance or reliability certification",
+    "Real siting, costs, congestion savings and queue deliverability",
+    "Promoted corpus, gap, design or tier/SLA findings"
+  ]
+}

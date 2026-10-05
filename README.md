@@ -10,6 +10,12 @@ grid-upgrade arguments into inspectable corpus, tier, and gap artifacts.
 
 **Series:** [Applied Systems](https://github.com/giodl73-repo/giodl73-repo/blob/main/series/applied-systems.md)
 
+## Explore in your browser
+
+[Open the Rust-powered capacity sandbox](https://giodl73-repo.github.io/PYLON/).
+Adjust synthetic branch ratings, demand and a uniform multiplier; compare summed ratings and the arithmetic remaining after largest-branch loss. Share a scenario or export JSON with the dated source reference. This does not solve electrical flows or establish reliability, deliverability or NERC compliance. The first promoted transmission finding remains held.
+Build and scope: [browser explorer](docs/browser-explorer.md).
+
 ## Infrastructure 2.0 family
 
 PYLON is one domain implementation of a shared evidence-first method:
@@ -41,6 +47,13 @@ boundary.
 PYLON is public and open to use as a reference model for transmission-network
 evidence discipline. To scope the first public run or contribute source
 surfaces, start with [`docs/adoption/README.md`](docs/adoption/README.md).
+
+The [first public run review boundary](docs/adoption/first-public-run-review-boundary.md)
+keeps `PYL-PF-05` visible: no promoted corpus, gap, corridor, design, tier/SLA,
+reliability, compliance, procurement, regulatory, advocacy, or build claim can
+leave scoping until the seven-voice parliament, three editorial roles, source
+labels, held claims, regeneration command, and downstream owner acceptance are
+recorded.
 
 ### Reuse boundary
 
@@ -117,6 +130,7 @@ CORPUS -> SCORE -> TIER-SLA -> GAP -> CONCEPT -> REVIEW -> DESIGN
 - [`docs/vtrace/`](docs/vtrace)
 - [`context/waves/`](context/waves)
 - [`.roles/ROLE.md`](.roles/ROLE.md)
+- [`.pitfall/PITFALL.md`](.pitfall/PITFALL.md)
 
 ## License
 

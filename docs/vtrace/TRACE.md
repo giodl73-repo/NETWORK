@@ -77,3 +77,7 @@ exposes those gaps honestly rather than implying built surfaces exist.
 Fixed-point note: no actionable finding required a change; the matrix's value is
 exposing the greenfield gaps (no `WP-*`/`EVID-*` yet), which are recorded as
 `deferred`/`planned` rather than fabricated. No unresolved critical/major finding.
+
+## Browser adapter extension
+
+REQ-001/003/007/010 → SPEC-016 → PKG-007/IF-007 → WP-007 → VER-016. Product adapter implementation does not satisfy first-public-run engineering/research promotion. WP-007 role acceptance and source labels apply throughout.

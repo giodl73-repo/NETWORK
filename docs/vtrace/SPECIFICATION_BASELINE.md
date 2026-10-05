@@ -210,3 +210,7 @@ Rationale: the baseline is coherent enough to drive trace, verification, and the
 review gate. Residual risk is concentrated in data openness (SPEC-UNK-001/002)
 and provisional dimension weights, all of which are deferred to the corpus
 calibration wave rather than blocking the minimum slice.
+
+## SPEC-016: Browser rating sandbox
+
+Accepted WP-007 adapter requirement: native graph rating sums and largest-branch subtraction execute as actual WASM. Preserve input bounds, source versus simulation labels, hypothetical demand, baseline comparison, query/share/export and source/artifact/license downloads. No physical-flow or reliability proof. Role fixed point: all WP-007 lenses applied; Transmission/Reliability limitations resolved and equity/economics deferred to sourced research.

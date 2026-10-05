@@ -21,6 +21,15 @@ sources:
 | Intended finding boundary |  |
 | Claims that must stay held |  |
 
+## Review Boundary
+
+`PYL-PF-05` blocks promotion until the first public run records artifact path,
+regeneration command, scale, source owners, evidence labels, confidence limits,
+held claims, parliament review dispositions, editorial review dispositions, and
+downstream owner acceptance. Use
+[`first-public-run-review-boundary.md`](first-public-run-review-boundary.md)
+before treating this worksheet as anything more than scoping evidence.
+
 ## Source Surfaces
 
 | Source Surface | Path Or Link | Status |

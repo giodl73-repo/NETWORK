@@ -52,7 +52,7 @@ cargo test --workspace
 |---|---|---|---|
 | L0 | Fast doc/sanity for the active VTRACE stage. | `proof check .`, `git diff --check` | partial (`git diff --check` passed; `proof.exe` unavailable locally) |
 | L1 | Full repo confidence before push. | L0 + `cargo fmt --check`, `cargo clippy --workspace -- -D warnings`, `cargo test --workspace` | partial (WP-001/WP-002/WP-003/WP-004/WP-005/WP-006 Rust gates pass; local `proof.exe` unavailable) |
-| L2 | Readiness proof before a public claim. | seed corpus CLI artifact regeneration + role review | partial (seed CLI artifacts regenerate; role review remains risk-accepted) |
+| L2 | Readiness proof before a public claim. | seed corpus CLI artifact regeneration + role review + first public run review boundary | pass_with_risk (`PYL-PF-05` keeps first promoted claim blocked until claim-specific role dispositions are recorded) |
 
 ## Evidence Ledger
 
@@ -72,14 +72,15 @@ cargo test --workspace
 | EVID-014 | command + inspection | `cargo test -p pylon-tier`; tier classification and provisional SLA tests | REQ-014 | passed |
 | EVID-015 | command + inspection | `cargo test -p pylon-tier`; DIM-13 conformance and tier-SLA gap tests | REQ-015 | passed |
 | EVID-008 | command + inspection | `cargo test -p pylon-gap`; found-gap and null-result tests | REQ-008 | passed |
+| EVID-PF-05 | policy check | `pwsh -NoProfile -File tests\check-first-public-run-boundary.ps1` plus `docs/adoption/first-public-run-review-boundary.md` | REQ-009/010/011 / `PYL-PF-05` | passed |
 
 ## Gaps
 
 | Gap | Impact | Disposition |
 |---|---|---|
 | CLI implementation exists for product subcommands. | Process review gates remain risk-accepted until first promoted corpus claim. | closed by WP-006 |
-| Review gate not yet exercised on a real corpus claim. | REQ-009/010/011 are process-verified, not outcome-verified. | carry to first corpus-population/calibration wave |
-| No public-claim review exercise yet. | End-to-end CLI command execution exists; claim promotion remains unexercised. | accept risk until first corpus claim |
+| Review gate not yet exercised on a real corpus claim. | REQ-009/010/011 are process-verified, not outcome-verified. | mitigated by first public run review boundary; carry actual exercise to first corpus-population/calibration wave |
+| No public-claim review exercise yet. | End-to-end CLI command execution exists; claim promotion remains unexercised. | `REQ-009..011 remain` pass-with-risk until first corpus claim records role dispositions |
 
 ## Role Review Notes
 
@@ -93,3 +94,7 @@ cargo test --workspace
 Fixed-point note: no actionable finding required a change. The plan honestly
 separates verified-now (process/doc) from pending (implementation). No
 unresolved critical/major finding.
+
+## VER-016: Browser adapter (SPEC-016, IF-007, PKG-007, WP-007)
+
+Native tests verify largest-loss arithmetic, reinforcement, zero/derating and invalid inputs; workspace fmt/clippy/tests and CLI help preserve the native product. Real-WASM browser tests verify values, query/share/provenance export/reset/keyboard/mobile and load failure. Build rejects5MB artifacts. Exact master Pages deployment plus live interaction is required before publication marked verified. First-public-run review boundary policy test remains separate. Role fixed point: V&V accepts actual WASM evidence; Citation Auditor keeps engineering promotion held. Results pending closeout.

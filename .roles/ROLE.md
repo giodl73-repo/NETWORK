@@ -60,6 +60,14 @@ parliament and editorial.
 
 ---
 
+## PITFALL gates
+
+| Gate | Roles | Blocks |
+|---|---|---|
+| `PYL-PF-05` first public run review | Grid Planner (FERC/national); Transmission Engineer; Reliability Engineer (NERC lens); Energy Economist; Climate Resilience Engineer; Environmental Justice Advocate; Renewable Developer / Queue Advocate; Citation Auditor; Scope Keeper; Numeracy Checker | Promoting a corpus, gap, corridor, design, tier/SLA, reliability, compliance, procurement, regulatory, advocacy, or build claim until command, scale, sources, held claims, role dispositions, and downstream owner acceptance are visible. |
+
+---
+
 ## How reviews are recorded
 
 When a `docs/vtrace/` deliverable, corpus entry, gap finding, design proposal, or
