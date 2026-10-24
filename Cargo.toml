@@ -7,4 +7,12 @@ members = [
     "crates/drain-tier",
     "crates/drain-gap",
     "crates/drain-cli",
+    "crates/drain-web",
 ]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

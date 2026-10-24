@@ -38,6 +38,20 @@ boundary.
 
 ## Use DRAIN
 
+[Open the synthetic sewer workbench](https://giodl73-repo.github.io/DRAIN/):
+select a fictional plant, change or disable a sewer link, and compare incident
+MGD ratings and graph connectivity to the named outfall. The unchanged native
+Rust network library executes locally in a worker. Its undirected graph does
+not establish hydraulic flow, treatment, overflow control or permit compliance;
+those outcomes remain explicitly unassessed. Inputs are neither uploaded nor
+stored. Results, fixtures and WASM are downloadable.
+
+Build: `python tools/build-pages.py` with Rust 1.95.0 and the WASM target.
+Verify: locked workspace tests and strict Clippy, `npm ci`,
+`npx playwright install chromium`, and `npm test`. Native replay:
+`cargo run -p drain-web --bin drain-browser -- fixtures/browser-reset.json`.
+See [WP-WEB-001](docs/vtrace/WP_WEB_001.md) for the accepted scope and role review.
+
 DRAIN is public and open to use as a reference model for sanitation-system
 evidence discipline. To scope the first public run or contribute source
 surfaces, start with [`docs/adoption/README.md`](docs/adoption/README.md).

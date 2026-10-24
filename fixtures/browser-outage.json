@@ -1,0 +1,55 @@
+{
+  "scale": "local",
+  "jurisdiction": "fictional-cedar",
+  "comparison_window": "synthetic-wet-weather",
+  "selected_node": "plant",
+  "outfall": "outfall",
+  "nodes": [
+    {
+      "id": "upstream",
+      "name": "Cedar-upstream",
+      "role": "Pump"
+    },
+    {
+      "id": "lift",
+      "name": "Cedar-lift",
+      "role": "Pump"
+    },
+    {
+      "id": "plant",
+      "name": "Cedar-treatment",
+      "role": "Treatment"
+    },
+    {
+      "id": "outfall",
+      "name": "Cedar-outfall",
+      "role": "Outfall"
+    }
+  ],
+  "links": [
+    {
+      "id": "upstream-lift",
+      "from": "upstream",
+      "to": "lift",
+      "capacity_mgd": 15,
+      "basis": "WetWeather",
+      "enabled": true
+    },
+    {
+      "id": "lift-plant",
+      "from": "lift",
+      "to": "plant",
+      "capacity_mgd": 9,
+      "basis": "WetWeather",
+      "enabled": true
+    },
+    {
+      "id": "plant-outfall",
+      "from": "plant",
+      "to": "outfall",
+      "capacity_mgd": 12,
+      "basis": "WetWeather",
+      "enabled": false
+    }
+  ]
+}
