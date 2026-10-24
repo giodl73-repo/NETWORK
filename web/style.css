@@ -8,3 +8,4 @@
 .score-meter{display:inline-block;width:80px;height:7px;background:#dbe6df;margin-right:8px}.score-meter i{display:block;height:100%;background:#225d64}tr.selected{background:#edf3ec}footer{flex-wrap:wrap}
 
 .topology{display:flex;align-items:center;gap:24px;margin:24px 0}.topology>div{display:grid;gap:8px;flex:1}.topology span,.topology strong{background:#183d4c;color:white;border-radius:6px;padding:14px}.topology small{font-size:12px}#margin{background:#e8ece8;border-left:3px solid #a37236;padding:16px}
+header{flex-wrap:wrap}header #taxlane{font-size:14px}

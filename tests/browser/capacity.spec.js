@@ -5,7 +5,9 @@ test('real WASM largest-loss arithmetic, reinforce, share and provenance export'
  await page.locator('#reinforce').click();await expect(page.locator('#remaining')).toHaveText('2,000 → 2,500');await expect(page.locator('#margin')).toContainText('-500 → 0 MW');
  await page.locator('#share').click();await expect(page).toHaveURL(/scenario=/);await page.reload();await expect(page.locator('#remaining')).toHaveText('2,000 → 2,500');
  const pending=page.waitForEvent('download');await page.locator('#download').click();const file=await pending;const json=JSON.parse(await fs.readFile(await file.path(),'utf8'));expect(json.input.branches_mw).toEqual([3100,1500,1000]);expect(json.reference.source_context).toContain('2014');expect(json.reference.held_claims).toContain('Physical flows, voltage and stability');expect(json.scenario.loss_margin_mw).toBe(0);
- await page.getByRole('button',{name:'Reset',exact:true}).click();await expect(page.locator('#remaining')).toHaveText('2,000 → 2,000');expect(errors).toEqual([]);
+ await page.getByRole('button',{name:'Reset',exact:true}).click();await expect(page.locator('#remaining')).toHaveText('2,000 → 2,000');await expect(page.locator('#taxlane')).toHaveAttribute('href','https://giodl73-repo.github.io/TAXLANE/#evidence-environment-energy-natural-resources');
+ const provenance=await (await page.request.get('/PYLON/provenance.json')).json();expect(provenance.commit).toMatch(/^[0-9a-f]{40}$/);expect((await page.request.get('/PYLON/THIRD-PARTY-LICENSES.txt')).ok()).toBe(true);
+ expect(errors).toEqual([]);
 });
 test('zero multiplier, keyboard and mobile retain units and scope',async({page})=>{
  await page.setViewportSize({width:390,height:844});await page.goto('/PYLON/');await expect(page.locator('#status')).toContainText('Ready');await page.locator('#multiplier').focus();await page.keyboard.press('Home');await expect(page.locator('#total')).toHaveText('5,100 → 0');await expect(page.locator('#remaining')).toHaveText('2,000 → 0');
