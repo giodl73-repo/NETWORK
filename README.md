@@ -39,6 +39,20 @@ boundary.
 
 ## Use BASIN
 
+[Open the synthetic conveyance workbench](https://giodl73-repo.github.io/BASIN/):
+select a fictional local node, change a link rating or disable a link, and compare
+incident ratings with the rating remaining after its largest incident loss.
+The same Rust network library runs locally as WebAssembly in a worker. These
+undirected graph ratings do not establish hydraulic flow, water availability,
+rights, water quality or safe access; unassessed constraints remain null.
+Nothing is uploaded or stored. Download the graph results, fixtures and WASM.
+
+Build: `python tools/build-pages.py` with Rust 1.95.0 and the WASM target.
+Verify: `cargo test --locked --workspace --all-targets`, strict workspace Clippy,
+`npm ci`, `npx playwright install chromium`, and `npm test`. Native browser replay:
+`cargo run -p basin-web --bin basin-browser -- fixtures/browser-reset.json`.
+Scope and role review: [WP-WEB-001](docs/vtrace/WP_WEB_001.md).
+
 BASIN is public and open to use as a reference model for water-system evidence
 discipline. To scope the first public run or contribute source surfaces, start
 with [`docs/adoption/README.md`](docs/adoption/README.md).

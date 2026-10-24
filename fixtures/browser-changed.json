@@ -1,0 +1,54 @@
+{
+  "scale": "local",
+  "jurisdiction": "fictional-cedar",
+  "comparison_window": "synthetic-one-year-firm-yield",
+  "selected_node": "town",
+  "nodes": [
+    {
+      "id": "source",
+      "name": "Cedar-source",
+      "kind": "source"
+    },
+    {
+      "id": "hub",
+      "name": "Cedar-hub",
+      "kind": "junction"
+    },
+    {
+      "id": "reuse",
+      "name": "Cedar-reuse",
+      "kind": "reuse"
+    },
+    {
+      "id": "town",
+      "name": "Cedar-town",
+      "kind": "demand"
+    }
+  ],
+  "links": [
+    {
+      "id": "source-hub",
+      "from": "source",
+      "to": "hub",
+      "capacity_af": 1500,
+      "basis": "firm-yield",
+      "enabled": true
+    },
+    {
+      "id": "hub-town",
+      "from": "hub",
+      "to": "town",
+      "capacity_af": 900,
+      "basis": "firm-yield",
+      "enabled": true
+    },
+    {
+      "id": "reuse-town",
+      "from": "reuse",
+      "to": "town",
+      "capacity_af": 500,
+      "basis": "firm-yield",
+      "enabled": true
+    }
+  ]
+}

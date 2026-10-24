@@ -116,6 +116,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "basin-web"
+version = "0.1.0"
+dependencies = [
+ "basin-network",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "clap"
 version = "4.6.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
