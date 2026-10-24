@@ -19,3 +19,6 @@ Thumbs.db
 /node_modules/
 /test-results/
 /playwright-report/
+
+# Checksum-verified local/CI binding-generator downloads
+/.cache/
