@@ -16,8 +16,11 @@ where evidence supports them.
 
 ## Current evidence
 
-The implementation and fixture baseline are complete. The first cited
-end-to-end water-system run, source manifest, and findings report remain the
+The implementation and fixture baseline are complete. A separate frozen-source
+explorer compares Lees Ferry daily mean discharge for water years 2023/2024, with
+calendar coverage, approval qualifiers and complete-period mean holds. It does
+not calibrate the fictional graph or advance source-to-service/tier/gap claims.
+The first cited end-to-end water-system run, source manifest, and findings report remain the
 next publication milestone.
 
 ## Next public work

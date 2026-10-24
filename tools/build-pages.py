@@ -1,8 +1,9 @@
-"""Build the bounded synthetic graph task and native canonical references."""
+"""Verify frozen USGS custody and build independent streamflow/graph tasks."""
 import json
 import shutil
 import subprocess
 from pathlib import Path
+from usgs_source import verify
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -10,12 +11,18 @@ def output(*args):
     return subprocess.check_output(args,cwd=ROOT,text=True,encoding='utf-8')
 
 def main():
+    verify()
     cache=ROOT/'.cache';cache.mkdir(exist_ok=True)
     refs=[]
     for mode in ['reset','outage','changed']:
         path=f'fixtures/browser-{mode}.json'
         refs.append({'input':(ROOT/path).read_text(),'canonical':output('cargo','run','--locked','--quiet','-p','basin-web','--bin','basin-browser','--',path).strip()})
     (cache/'native-results.json').write_text(json.dumps(refs),encoding='utf-8')
+    source_refs=[]
+    for mode in ['annual','february','reverse','same']:
+        path=f'fixtures/usgs-query-{mode}.json'
+        source_refs.append({'input':(ROOT/path).read_text(),'canonical':output('cargo','run','--locked','--quiet','-p','basin-web','--bin','basin-browser','--',path).strip()})
+    (cache/'usgs-native-results.json').write_text(json.dumps(source_refs),encoding='utf-8')
     subprocess.run(['cargo','build','--locked','--release','--target','wasm32-unknown-unknown','-p','basin-web','--lib'],cwd=ROOT,check=True)
     metadata=json.loads(output('cargo','metadata','--no-deps','--format-version','1'))
     dest=ROOT/'dist/BASIN';(dest/'pkg').mkdir(parents=True,exist_ok=True)
@@ -24,7 +31,13 @@ def main():
         if file.is_file():shutil.copy2(file,dest/file.name)
     for mode,target in [('reset','example.json'),('outage','outage.json')]:shutil.copy2(ROOT/f'fixtures/browser-{mode}.json',dest/target)
     for name in ['LICENSE','THIRD-PARTY-LICENSES.txt']:shutil.copy2(ROOT/name,dest/name)
+    (dest/'sources').mkdir(exist_ok=True)
+    for name in ['lees-ferry-wy2023.json','lees-ferry-wy2024.json','custody.json']:shutil.copy2(ROOT/'data/usgs'/name,dest/'sources'/name)
+    shutil.copy2(ROOT/'fixtures/usgs/summary.json',dest/'usgs-summary.json')
+    shutil.copy2(ROOT/'data/sources.md',dest/'SOURCE-NOTICE.txt')
     provenance={'commit':output('git','rev-parse','HEAD').strip(),'dirty':bool(output('git','status','--porcelain').strip()),'rust':output('rustc','--version').strip(),'source':'https://github.com/giodl73-repo/BASIN','synthetic':True,'scope':'local fictional Cedar graph ratings'}
+    provenance.pop('synthetic');provenance.pop('scope')
+    provenance['tasks']=['frozen USGS Lees Ferry daily-mean discharge','independent fictional Cedar conveyance graph']
     (dest/'provenance.json').write_text(json.dumps(provenance,indent=2),encoding='utf-8');(dest/'.nojekyll').touch()
     size=sum(path.stat().st_size for path in dest.rglob('*') if path.is_file())
     if size>=5_000_000:raise ValueError('Artifact exceeds 5 MB')

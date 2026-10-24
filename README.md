@@ -39,6 +39,16 @@ boundary.
 
 ## Use BASIN
 
+[Compare frozen Lees Ferry streamflow](https://giodl73-repo.github.io/BASIN/#usgs-source):
+select matching months or full water years 2023/2024 from USGS daily mean discharge
+at station 09380000. Inspect coverage, approved daily means/extrema and all original
+qualifiers. Missing or other-qualified days withhold complete-period means; leap
+day remains. Observed cfs is not allocable supply, firm yield or conveyance AF.
+The source task is independent of the fictional graph below. [Source registry](data/sources.md)
+and [WP-WEB-002](docs/vtrace/WP_WEB_002.md) retain scope and custody.
+Verify: `python tools/usgs_source.py`. Native source replay:
+`cargo run -p basin-web --bin basin-browser -- fixtures/usgs-query-annual.json`.
+
 [Open the synthetic conveyance workbench](https://giodl73-repo.github.io/BASIN/):
 select a fictional local node, change a link rating or disable a link, and compare
 incident ratings with the rating remaining after its largest incident loss.

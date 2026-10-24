@@ -1,4 +1,4 @@
-name: BASIN conveyance ratings
+name: BASIN streamflow and conveyance ratings
 on:
   pull_request:
   push:

@@ -1,4 +1,5 @@
-//! Synthetic local graph-rating adapter. No hydraulic or rights determination.
+//! Independent frozen streamflow and fictional conveyance tasks.
+mod public_source;
 use basin_network::{Conveyance, HydroBasis, Network, Node};
 use serde::{Deserialize, Serialize};
 use std::collections::HashSet;
@@ -43,10 +44,14 @@ fn safe_id(text: &str) -> bool {
             .all(|c| c.is_ascii_alphanumeric() || b"-_".contains(&c))
 }
 
-/// Evaluate the native network's adjacent-capacity arithmetic only.
+/// Dispatch a bounded source query or evaluate the independent fictional graph.
 pub fn evaluate(input: &str) -> Result<String, String> {
     if input.len() > MAX_INPUT_BYTES {
-        return Err("Use at most 64 KiB of synthetic graph JSON".into());
+        return Err("Use at most 64 KiB of source-query or graph JSON".into());
+    }
+    let envelope: serde_json::Value = serde_json::from_str(input).map_err(|e| e.to_string())?;
+    if envelope.get("view").is_some() {
+        return public_source::evaluate(input);
     }
     let input: Input = serde_json::from_str(input).map_err(|error| error.to_string())?;
     if input.scale != "local"
