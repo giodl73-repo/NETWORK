@@ -38,6 +38,18 @@ boundary.
 
 ## Use DRAIN
 
+[Inspect frozen EPA reported capital needs](https://giodl73-repo.github.io/DRAIN/#cwns-source):
+select among four national CWNS categories and reconcile published amounts to the
+reported total. January 2022 dollars and the 20-year planning horizon remain
+visible, with source-rounded shares separate from derived ratios. Reported needs
+exclude Tribal wastewater needs and are not annual spending, a new funding request,
+delivered service or fiscal admission. The original PDF and exact custody accompany
+the task. [Source registry](data/sources.md) and [WP-WEB-002](docs/vtrace/WP_WEB_002.md).
+Install the pinned build-only verifier with
+`python -m pip install --only-binary=:all: --require-hashes -r tools/requirements-source.txt`.
+Verify: `python tools/cwns_source.py`. Native source replay:
+`cargo run -p drain-web --bin drain-browser -- fixtures/cwns-query-all.json`.
+
 [Open the synthetic sewer workbench](https://giodl73-repo.github.io/DRAIN/):
 select a fictional plant, change or disable a sewer link, and compare incident
 MGD ratings and graph connectivity to the named outfall. The unchanged native

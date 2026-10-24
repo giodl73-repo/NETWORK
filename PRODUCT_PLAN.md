@@ -13,6 +13,13 @@ only where evidence supports them.
 - Tier-SLA shortfall and explicit null-result artifacts.
 - Deterministic tests and machine-readable CLI output.
 
+## Frozen-source exploration
+
+The browser compares four national CWNS reported capital-needs categories, with
+original PDF custody, dated dollars/horizon and reporting/funding limitations.
+This bounded source task is independent of the fictional sewer graph and does
+not advance canonical treatment/service, dimension/tier/gap or fiscal findings.
+
 ## Next public work
 
 1. Select a bounded source-backed utility or watershed corpus.

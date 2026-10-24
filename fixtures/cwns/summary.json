@@ -1,0 +1,81 @@
+{
+  "source_id": "epa-cwns-2022-summary-2026-10-24",
+  "publication": "832F24005",
+  "url": "https://www.epa.gov/system/files/documents/2024-05/2022-cwns-summary.pdf",
+  "captured_at": "2026-10-24T18:40:00.694330+00:00",
+  "raw_sha256": "1f82cc58f28f8d4961b3f678fb6e28d988e2bb4134b2a7e107bde655c43c3065",
+  "parser": "pypdf 6.11.0",
+  "pages": 2,
+  "scale": "national",
+  "assessment_date": "2022-01-01",
+  "price_basis": "January 2022 USD",
+  "planning_horizon_years": 20,
+  "total_published": "$630.1 billion",
+  "total_tenths_billion": 6301,
+  "categories": [
+    {
+      "id": "wastewater",
+      "title": "Wastewater",
+      "source_heading": "WASTEWATER",
+      "page": 2,
+      "published_amount": "$345.7 Billion",
+      "amount_tenths_billion": 3457,
+      "published_share_percent": 55
+    },
+    {
+      "id": "stormwater",
+      "title": "Stormwater",
+      "source_heading": "STORMWATER",
+      "page": 2,
+      "published_amount": "$115.3 Billion",
+      "amount_tenths_billion": 1153,
+      "published_share_percent": 18
+    },
+    {
+      "id": "nonpoint",
+      "title": "Nonpoint source control",
+      "source_heading": "NONPOINT SOURCE CONTROL",
+      "page": 2,
+      "published_amount": "$94.4 Billion",
+      "amount_tenths_billion": 944,
+      "published_share_percent": 15
+    },
+    {
+      "id": "decentralized",
+      "title": "Decentralized wastewater treatment",
+      "source_heading": "DECENTRALIZED",
+      "page": 2,
+      "published_amount": "$74.7 Billion",
+      "amount_tenths_billion": 747,
+      "published_share_percent": 12
+    }
+  ],
+  "source_excerpts": [
+    {
+      "page": 1,
+      "text": "over the next 20 years"
+    },
+    {
+      "page": 2,
+      "text": "the reported $630.1 billion likely underestimates the true nationwide need"
+    },
+    {
+      "page": 2,
+      "text": "most planning documents are designed for 5-10 years"
+    },
+    {
+      "page": 2,
+      "text": "The CWNS does not include Tribal wastewater needs"
+    },
+    {
+      "page": 2,
+      "text": "should not be interpreted as a request for additional federal funding"
+    }
+  ],
+  "limitations": {
+    "reported_needs_may_be_incomplete": true,
+    "tribal_wastewater_needs_included": false,
+    "additional_federal_funding_request": false,
+    "planning_documents_may_cover_less_than_horizon": true
+  }
+}
