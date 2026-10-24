@@ -30,3 +30,8 @@ test('keyboard, mobile and source/artifact routes work under BASIN prefix',async
  const errors=[];page.on('pageerror',error=>errors.push(error.message));await page.setViewportSize({width:390,height:844});await ready(page);await page.locator('#compare').focus();await page.keyboard.press('Tab');await expect(page.locator('#reset')).toBeFocused();await page.keyboard.press('Enter');await expect(page.getByRole('status')).toContainText('Comparison ready');expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
  for(const file of ['pkg/basin_web.wasm','example.json','outage.json','LICENSE','THIRD-PARTY-LICENSES.txt','provenance.json'])expect((await page.request.get('/BASIN/'+file)).ok()).toBe(true);expect(errors).toEqual([]);
 });
+
+test('a newly added node has an explicitly unavailable reset observation',async({page})=>{
+ await ready(page);await page.locator('#editor summary').click();const input=JSON.parse(await page.locator('#input').inputValue());input.nodes.push({id:'new',name:'Cedar-new',kind:'junction'});input.selected_node='new';await page.locator('#input').fill(JSON.stringify(input));await page.getByRole('button',{name:'Compare graph'}).click();await expect(page.getByRole('status')).toContainText('Comparison ready');await expect(page.locator('#metric-rows')).toContainText('Not observed');
+ const [download]=await Promise.all([page.waitForEvent('download'),page.getByRole('button',{name:'Download results JSON'}).click()]);const result=JSON.parse(readFileSync(await download.path(),'utf8'));expect(result.baseline).toBeNull();expect(result.current.not_assessed.hydraulic_flow).toBeNull();
+});
