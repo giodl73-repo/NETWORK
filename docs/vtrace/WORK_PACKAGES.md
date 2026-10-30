@@ -239,3 +239,7 @@ Interface: pylon-web optional WASM adapter, bounded JSON 4KB, finite inputs, wor
 | Numeracy Checker | resolved | MW is power capacity, not MWh; sum minus largest, finite bounds and signed margin. |
 
 Fixed point: no unresolved critical/major actionable finding under this contract. Exit: native arithmetic/bounds/zero tests, format/strict workspace clippy/full tests/CLI help/PITFALL policy, real WASM query/share/export/failure/mobile browser tests, clean Codex review, working Pages workflow on master. Downstream engineering acceptance remains required for any promoted finding and is not claimed here.
+
+## WP-008: Historical source intake
+
+[Accepted source-only contract](WP-008.md), 2026-10-29; no first-public-run promotion.

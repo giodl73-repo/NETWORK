@@ -22,3 +22,6 @@ Thumbs.db
 
 # Checksum-verified local/CI binding-generator downloads
 /.cache/
+
+# Offline reconstruction of unchanged publisher bytes from committed parts
+/data/source-evidence/bpa-pdci-2014/bpa-pdci-fonsi-2014.pdf

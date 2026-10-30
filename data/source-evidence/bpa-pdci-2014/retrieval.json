@@ -1,0 +1,24 @@
+{
+  "requested_url": "https://www.bpa.gov/-/media/Aep/efw/nepa/completed/pacific-direct-current-intertie/pacific-direct-intertie-fonsi-map.pdf",
+  "resolved_url": "https://www.bpa.gov/-/media/Aep/efw/nepa/completed/pacific-direct-current-intertie/pacific-direct-intertie-fonsi-map.pdf",
+  "http_status": 200,
+  "content_type": "application/pdf",
+  "etag": null,
+  "last_modified": "Wed, 12 Oct 2022 20:02:01 GMT",
+  "retrieved_at_utc": "2026-10-30T00:35:54.881597+00:00",
+  "bytes": 520555,
+  "sha256": "a5cf652cb62c6745a7f743716d89069c0743146d2e9337ae85dcb539b7975e3c",
+  "source_id": "SRC-BPA-PDCI-FONSI-2014",
+  "document_vintage": "2014-08",
+  "document_pages": 20,
+  "inspected_pdf_pages": [
+    1,
+    2
+  ],
+  "locators": "page 1 Proposed Action final paragraph, continuing page 2; page 1 title/date",
+  "byte_scope": "unchanged full publisher PDF retrieved now; no claim to verify historical 2026-10-05 capture or original 2014 served bytes",
+  "rights": "BPA publisher material retained with attribution; not relicensed under PYLON software/content licenses; no endorsement",
+  "publication_date_from_last_modified": false,
+  "completion_verified": false,
+  "current_operating_limit_verified": false
+}

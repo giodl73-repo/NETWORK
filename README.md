@@ -16,6 +16,17 @@ grid-upgrade arguments into inspectable corpus, tier, and gap artifacts.
 Adjust synthetic branch ratings, demand and a uniform multiplier; compare summed ratings and the arithmetic remaining after largest-branch loss. Share a scenario or export JSON with the dated source reference. This does not solve electrical flows or establish reliability, deliverability or NERC compliance. The first promoted transmission finding remains held.
 Build and scope: [browser explorer](docs/browser-explorer.md).
 
+## Inspect the historical source
+
+[Compare the BPA historical figures](https://giodl73-repo.github.io/PYLON/#historical-source)
+from the preserved August 2014 DOE/EA-1937 FONSI: 3100 MW described pre-project,
+3220 MW proposed, north to south. Rust derives a 120 MW proposed increment,
+approximately 3.87% of the 3100 MW starting figure. One proposal is not a measured
+time series, current rating or completed gain. Original PDF, retrieval record,
+typed transcription and unchanged older sandbox reference have SHA-256 custody.
+[Source scope](docs/historical-source-note.md) · [Accepted WP-008](docs/vtrace/WP-008.md).
+The source view is independent of the synthetic grid; the first public run remains held.
+
 ## Infrastructure 2.0 family
 
 PYLON is one domain implementation of a shared evidence-first method:

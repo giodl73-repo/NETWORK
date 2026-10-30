@@ -214,3 +214,9 @@ calibration wave rather than blocking the minimum slice.
 ## SPEC-016: Browser rating sandbox
 
 Accepted WP-007 adapter requirement: native graph rating sums and largest-branch subtraction execute as actual WASM. Preserve input bounds, source versus simulation labels, hypothetical demand, baseline comparison, query/share/export and source/artifact/license downloads. No physical-flow or reliability proof. Role fixed point: all WP-007 lenses applied; Transmission/Reliability limitations resolved and equity/economics deferred to sourced research.
+
+## SPEC-017: Historical source inspection
+
+Accepted source-only [WP-008](WP-008.md): preserved original PDF and typed historical
+MW comparison; strict four-view queries, source custody and independent old
+simulation. No corpus/DIM/tier/gap or first-public-run promotion.

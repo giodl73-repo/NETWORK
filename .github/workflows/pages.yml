@@ -35,8 +35,11 @@ jobs:
       - name: Validate Rust
         run: |
           cargo fmt --all --check
+          cargo check --locked --workspace --all-targets
           cargo test --locked --workspace
           cargo clippy --locked --workspace --all-targets -- -D warnings
+          cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+          cargo clippy --locked -p pylon-web --lib --features wasm --target wasm32-unknown-unknown -- -D warnings
       - name: Build Pages and test browser
         run: |
           python tools/build-pages.py

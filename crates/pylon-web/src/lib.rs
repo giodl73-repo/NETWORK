@@ -1,4 +1,5 @@
 //! Bounded arithmetic sandbox; summed ratings do not solve electrical flows.
+pub mod historical_source;
 use pylon_network::{Bus, Grid, Line};
 use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, Deserialize, Serialize)]
@@ -107,6 +108,11 @@ pub fn evaluate_json(json: &str) -> Result<String, String> {
     )?)
     .map_err(|e| e.to_string())
 }
+#[cfg_attr(feature = "wasm", wasm_bindgen::prelude::wasm_bindgen)]
+pub fn inspect_source_json(input: &str) -> Result<String, String> {
+    historical_source::evaluate(input).map_err(|e| e.to_string())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

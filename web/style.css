@@ -9,3 +9,5 @@
 
 .topology{display:flex;align-items:center;gap:24px;margin:24px 0}.topology>div{display:grid;gap:8px;flex:1}.topology span,.topology strong{background:#183d4c;color:white;border-radius:6px;padding:14px}.topology small{font-size:12px}#margin{background:#e8ece8;border-left:3px solid #a37236;padding:16px}
 header{flex-wrap:wrap}header #taxlane{font-size:14px}
+
+#historical-source{margin-top:44px;padding-top:28px;border-top:2px solid #bd7d48;scroll-margin-top:20px}#source-controls{max-width:650px}textarea{width:100%;margin-top:8px;padding:12px;border:1px solid #b7c2bf;border-radius:5px;font:inherit;font-family:monospace;resize:vertical}#source-status.error{color:#a52525}#source-context,#source-capture{overflow-wrap:anywhere}#source-results{margin-top:22px}#source-results caption{text-align:left;padding:12px 0;font-weight:700}#source-results table{min-width:500px}#source-results td:last-child{text-align:left}#historical-source li{margin:12px 0}header{gap:16px}#source-change[hidden]{display:none}

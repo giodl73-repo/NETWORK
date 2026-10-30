@@ -7,11 +7,19 @@ Work is organized into small waves and pulses.
 | Wave | Status | Scope |
 |---|---|---|
 | `2026-06-25-vtrace-foundation` | complete | VTRACE left-side baseline, 12 stages (MISSION → WORK_PACKAGES), pulses 01–12. |
-| `2026-06-25-pylon-implementation` | planned | Build WP-001..006 bottom-up, one work package per pulse (pulses 01–06). No code until executed. |
+| `2026-06-25-pylon-implementation` | closed with risk accepted | WP-001..006 complete; see the existing 2026-06-26 CLOSE.md and retained risks. |
+| `2026-10-05-actionable-pages` | complete | WP-007 synthetic capacity sandbox; public grid claims held. |
+| `2026-10-23-pages-release-custody` | complete | Pinned delivery provenance and TAXLANE navigation. |
+| `2026-10-29-bpa-historical-source` | implemented; source-only | WP-008 historical source intake; independent browser comparison, no promoted grid finding. |
 
-## Active wave
+## Current implementation boundary
 
-- `2026-06-25-pylon-implementation` (all pulses defined; pending execution)
+- `2026-10-29-bpa-historical-source` (WP-008 implementation and local validation complete; hosted release custody is recorded separately).
+- No scored public grid finding or operating-corpus wave is active or promoted.
+
+The June implementation-planned text was stale; this status is reconciled to
+its existing close record. Original provisional weights, proof-tool and first
+real claim-review risks remain unchanged.
 
 ## Protocol
 
