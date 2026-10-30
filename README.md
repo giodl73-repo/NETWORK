@@ -1,5 +1,10 @@
 # DRAIN
 
+Source access: this repository is private; GitHub source/archive/research links
+require authorized access. The [public WASM demo](https://giodl73-repo.github.io/DRAIN/)
+and its site-local downloads need no account. Owner, portable subset and review
+triggers: [access record](context/waves/2026-10-29-private-source-access/README.md).
+
 **Wastewater & Sewer 2.0 — multi-scale sanitation-network analysis.**
 
 **A treatment plant cannot solve a network that fails before flow reaches it.**
