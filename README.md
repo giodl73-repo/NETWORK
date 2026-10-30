@@ -1,5 +1,10 @@
 # PYLON
 
+Source access: this repository is private; GitHub source/archive/research links
+require authorized access. The [public WASM demo](https://giodl73-repo.github.io/PYLON/)
+and its site-local downloads need no account. Owner, portable subset and review
+triggers: [access record](context/waves/2026-10-29-private-source-access/README.md).
+
 **Grid 2.0 — evidence-gated transmission-network analysis and conceptual design.**
 
 **A transmission line is valuable only when it improves a measured grid promise.**
@@ -55,7 +60,7 @@ boundary.
 
 ## Use PYLON
 
-PYLON is public and open to use as a reference model for transmission-network
+PYLON's public demo is available as a reference model for transmission-network
 evidence discipline. To scope the first public run or contribute source
 surfaces, start with [`docs/adoption/README.md`](docs/adoption/README.md).
 
