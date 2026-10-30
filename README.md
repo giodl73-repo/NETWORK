@@ -1,5 +1,10 @@
 # BASIN
 
+Source access: this repository is private; GitHub source/archive/research links
+require authorized access. The [public WASM demo](https://giodl73-repo.github.io/BASIN/)
+and its site-local downloads need no account. Owner, portable subset and review
+triggers: [access record](context/waves/2026-10-29-private-source-access/README.md).
+
 **Water 2.0 — multi-scale water supply and conveyance analysis.**
 
 **Water adequacy is not reservoir volume. It is a promise from source to user.**
@@ -63,7 +68,7 @@ Verify: `cargo test --locked --workspace --all-targets`, strict workspace Clippy
 `cargo run -p basin-web --bin basin-browser -- fixtures/browser-reset.json`.
 Scope and role review: [WP-WEB-001](docs/vtrace/WP_WEB_001.md).
 
-BASIN is public and open to use as a reference model for water-system evidence
+BASIN's public demo is available as a reference model for water-system evidence
 discipline. To scope the first public run or contribute source surfaces, start
 with [`docs/adoption/README.md`](docs/adoption/README.md).
 
