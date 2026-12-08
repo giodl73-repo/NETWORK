@@ -1,0 +1,6 @@
+{
+  "view": "usgs-flow-comparison",
+  "from_water_year": 2023,
+  "to_water_year": 2024,
+  "month": 0
+}

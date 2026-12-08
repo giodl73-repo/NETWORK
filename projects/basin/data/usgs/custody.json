@@ -1,0 +1,22 @@
+{
+  "captures": [
+    {
+      "water_year": 2023,
+      "file": "lees-ferry-wy2023.json",
+      "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=09380000&startDT=2022-10-01&endDT=2023-09-30&parameterCd=00060&statCd=00003&siteStatus=all",
+      "captured_at": "2026-10-24T17:47:04.277446+00:00",
+      "bytes": 29400,
+      "sha256": "f0c1bd109c0bcbfdf58c1e5e6f7c247847af8135ad4981c6f99403d7cdccd3ce"
+    },
+    {
+      "water_year": 2024,
+      "file": "lees-ferry-wy2024.json",
+      "url": "https://waterservices.usgs.gov/nwis/dv/?format=json&sites=09380000&startDT=2023-10-01&endDT=2024-09-30&parameterCd=00060&statCd=00003&siteStatus=all",
+      "captured_at": "2026-10-24T17:45:03.054358+00:00",
+      "bytes": 29560,
+      "sha256": "98db0fca8a6936abefdf49f80619b50c51fb8f607b32ce231ecfed3d81a94aea"
+    }
+  ],
+  "method": "HTTPS GET, original response bytes; BASIN-source-custody/1.0 user agent",
+  "upstream_can_be_revised": true
+}
