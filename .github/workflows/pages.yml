@@ -12,6 +12,13 @@ on:
       - projects/drain/**
       - projects/shield/**
       - projects/slate/**
+      - projects/route/**
+      - projects/gauge/**
+      - projects/packet/**
+      - projects/pylon/**
+      - projects/zones/**
+      - projects/turf/**
+      - tools/stage-network-transport.sh
       - tools/stage-terrain-pages.sh
       - tools/stage-network-domain.sh
       - .github/workflows/pages.yml
@@ -69,8 +76,31 @@ jobs:
           name: network-domain-${{ matrix.name }}
           path: target/domain-pages/
           if-no-files-found: error
+  transport:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [route, gauge, packet, pylon, zones, turf]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and verify the NETWORK-owned workbench
+        run: bash tools/stage-network-transport.sh "${{ matrix.name }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: network-domain-${{ matrix.name }}
+          path: target/domain-pages/
+          if-no-files-found: error
   deploy:
-    needs: [terrain, domain]
+    needs: [terrain, domain, transport]
     runs-on: ubuntu-24.04
     permissions:
       contents: read

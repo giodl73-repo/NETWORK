@@ -1,0 +1,157 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+root="$(git rev-parse --show-toplevel)"
+name="$1"
+case "$name" in
+    route) revision=392c3292d5b04941e743ba0ce4aa9d3d52ff55f0 ;;
+    gauge) revision=14bcc81d86e9ad8a3b6c88a7a4f68aba209d779a ;;
+    packet) revision=d17505d002e1646567cbe5995071a3eeecbd11eb ;;
+    pylon) revision=f83de813377643051de572d5239153baa0001dc2 ;;
+    zones) revision=2dd54aae84a2d67f4526380367d06b59ba1ad3d3 ;;
+    turf) revision=e7ef4215a167037c9f896fcc67a35597c1743636 ;;
+    *) echo "Unknown NETWORK transport or utility workbench: $name" >&2; exit 1 ;;
+esac
+
+source_dir="${RUNNER_TEMP:?}/network-$name-source"
+tree="$(git -C "$root" rev-parse "HEAD:projects/$name")"
+original_tree="$(git -C "$root" rev-parse "$revision^{tree}")"
+if [[ "$name" == zones && "$tree" != "$original_tree" ]]; then
+    # NETWORK tracks the same dependency revisions at their new GRAPH owner.
+    test "$(git -C "$root" diff --name-only "$original_tree" "$tree")" = $'Cargo.lock
+Cargo.toml'
+    owner_revision="$(git -C "$root" rev-parse HEAD)"
+    date="$(git -C "$root" show -s --format=%cI "$owner_revision")"
+    revision="$(printf 'ZONES source from NETWORK revision %s
+' "$owner_revision" |
+        GIT_AUTHOR_NAME='NETWORK Pages' GIT_COMMITTER_NAME='NETWORK Pages' \
+        GIT_AUTHOR_EMAIL='network-pages@example.invalid' GIT_COMMITTER_EMAIL='network-pages@example.invalid' \
+        GIT_AUTHOR_DATE="$date" GIT_COMMITTER_DATE="$date" \
+        git -C "$root" commit-tree "$tree" -p "$revision")"
+fi
+test "$(git -C "$root" rev-parse "$revision^{tree}")" = "$tree"
+git -C "$root" worktree add --detach "$source_dir" "$revision"
+cd "$source_dir"
+export CARGO_TARGET_DIR="$RUNNER_TEMP/$name-target"
+
+install_bindings() {
+    mkdir -p .cache/bindgen
+    curl --fail --location --retry 2 --max-time 60 https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.127/wasm-bindgen-0.2.127-x86_64-unknown-linux-musl.tar.gz -o .cache/bindgen.tar.gz
+    echo '61d4a7dc85acfa0d2354ccc0b8361928c7e52a746d17f28ebaa795ed3dc1614a  .cache/bindgen.tar.gz' | sha256sum --check
+    tar -xzf .cache/bindgen.tar.gz -C .cache/bindgen --strip-components=1
+    export PATH="$PWD/.cache/bindgen:$PATH"
+}
+
+case "$name" in
+    route)
+        rustup show
+        install_bindings
+        npm ci --fetch-retries=1 --fetch-timeout=60000
+        npx playwright install chromium
+        cargo fmt -p route-kernel -p route-web -p route-sim -p route-score -p route-report --check
+        cargo check --locked -p route-kernel -p route-web -p route-sim -p route-score -p route-report --all-targets
+        cargo test --locked -p route-kernel -p route-web -p route-sim -p route-score -p route-report
+        cargo clippy --locked -p route-kernel -p route-web --all-targets -- -D warnings
+        cargo clippy --locked -p route-score -p route-report --all-targets --no-deps -- -D warnings
+        cargo clippy --locked -p route-web --lib --features wasm --target wasm32-unknown-unknown -- -D warnings
+        python tools/build_i80_flagship_packet.py --check
+        python tools/build-pages.py
+        npm run test:pages
+        site=dist/ROUTE
+        ;;
+    gauge)
+        python -m pip install --require-hashes --only-binary=:all: -r tools/requirements-timetable.txt
+        rustup show
+        install_bindings
+        npm ci --fetch-retries=1 --fetch-timeout=60000
+        npx playwright install chromium
+        cargo fmt --all --check
+        cargo test --locked --workspace
+        cargo clippy --locked --workspace --all-targets -- -D warnings
+        cargo clippy --locked -p gauge-web --lib --features wasm --target wasm32-unknown-unknown -- -D warnings
+        python tools/build-pages.py
+        npm run test:pages
+        site=dist/GAUGE
+        ;;
+    packet)
+        export RUSTUP_TOOLCHAIN=1.95.0
+        rustup toolchain install 1.95.0 --profile minimal --component rustfmt --component clippy --target wasm32-unknown-unknown
+        install_bindings
+        npm ci --fetch-retries=1 --fetch-timeout=60000
+        npx playwright install --with-deps chromium
+        cargo fmt --all --check
+        cargo test --locked --workspace
+        pwsh -NoProfile -File tests/check-public-finding-boundary.ps1
+        cargo run --locked -p packet-cli -- --help
+        cargo doc --locked --workspace --no-deps
+        cargo test --locked --manifest-path web/adapter/Cargo.toml --all-features
+        cargo clippy --locked --workspace --all-targets -- -D warnings
+        cargo fmt --manifest-path web/adapter/Cargo.toml --check
+        cargo clippy --locked --manifest-path web/adapter/Cargo.toml --all-features --all-targets -- -D warnings
+        cargo clippy --locked --manifest-path web/adapter/Cargo.toml --lib --features wasm --target wasm32-unknown-unknown -- -D warnings
+        python -B tools/build-pages.py
+        python -c "import json; assert not json.load(open('dist/PACKET/provenance.json'))['dirty']"
+        npm run test:pages
+        site=dist/PACKET
+        ;;
+    pylon)
+        rustup show
+        install_bindings
+        npm ci --fetch-retries=1 --fetch-timeout=60000
+        npx playwright install chromium
+        cargo fmt --all --check
+        cargo check --locked --workspace --all-targets
+        cargo test --locked --workspace
+        cargo clippy --locked --workspace --all-targets -- -D warnings
+        cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+        cargo clippy --locked -p pylon-web --lib --features wasm --target wasm32-unknown-unknown -- -D warnings
+        python tools/build-pages.py
+        npm run test:pages
+        site=dist/PYLON
+        ;;
+    zones)
+        rustup show
+        install_bindings
+        npm ci --fetch-retries=1 --fetch-timeout=60000
+        npx playwright install chromium
+        cargo fmt --all --check
+        cargo check --locked --workspace --all-targets
+        cargo test --locked --workspace --all-targets
+        cargo clippy --locked --workspace --all-targets -- -D warnings
+        cargo clippy --locked -p zones-web --lib --features wasm --target wasm32-unknown-unknown -- -D warnings
+        python tools/build-pages.py
+        npm test
+        site=dist/ZONES
+        ;;
+    turf)
+        export CARGO_PROFILE_DEV_DEBUG=0 CARGO_PROFILE_TEST_DEBUG=0 CARGO_INCREMENTAL=0
+        rustup toolchain install 1.95.0 --profile minimal --component clippy --component rustfmt --component rust-docs --target wasm32-unknown-unknown
+        install_bindings
+        git diff --exit-code 447bd2d38db377ee5883761ae72c74ae8655724d HEAD -- turf-core turf-cli Cargo.toml Cargo.lock
+        cargo +1.95.0 fmt --all -- --check
+        cargo +1.95.0 fmt --manifest-path browser/market/Cargo.toml -- --check
+        cargo +1.95.0 clippy --workspace --locked --all-targets -- -D warnings
+        cargo +1.95.0 test --workspace --all-targets --locked
+        pwsh -NoProfile -File tools/check-pitfall-boundaries.ps1
+        cargo +1.95.0 test --manifest-path browser/market/Cargo.toml --locked
+        cargo +1.95.0 clippy --manifest-path browser/market/Cargo.toml --locked --all-targets -- -D warnings
+        cargo +1.95.0 clippy --manifest-path browser/market/Cargo.toml --locked --target wasm32-unknown-unknown --lib -- -D warnings
+        cargo +1.95.0 build --manifest-path browser/market/Cargo.toml --locked --release --target wasm32-unknown-unknown --lib
+        cargo +1.95.0 build --manifest-path browser/market/Cargo.toml --locked --bin turf-market-workbench-cli
+        (cd browser/market
+            npm ci --ignore-scripts
+            npx playwright install --with-deps chromium
+        )
+        python -B browser/market/build-prototype.py --bindgen "$(command -v wasm-bindgen)"
+        python -B browser/market/package-site.py
+        python -B browser/market/verify-site.py target/turf-release/TURF/market --commit "$(git rev-parse HEAD)"
+        (cd browser/market
+            npm run test:pages
+        )
+        python -B browser/market/verify-source.py --bindgen "$(command -v wasm-bindgen)"
+        site=target/turf-release/TURF
+        ;;
+esac
+
+mkdir -p "$root/target/domain-pages/$name"
+cp -a "$site/." "$root/target/domain-pages/$name/"
