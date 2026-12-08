@@ -227,7 +227,7 @@ dependencies = [
 [[package]]
 name = "rgraph-core"
 version = "0.1.0"
-source = "git+https://github.com/giodl73-repo/RLINE?rev=e4acc3dcc4eae47fcc3fd30f946ce0f136aa45b8#e4acc3dcc4eae47fcc3fd30f946ce0f136aa45b8"
+source = "git+https://github.com/giodl73-repo/GRAPH?rev=e4acc3dcc4eae47fcc3fd30f946ce0f136aa45b8#e4acc3dcc4eae47fcc3fd30f946ce0f136aa45b8"
 dependencies = [
  "thiserror",
 ]
@@ -235,7 +235,7 @@ dependencies = [
 [[package]]
 name = "rplan-core"
 version = "0.1.0"
-source = "git+https://github.com/giodl73-repo/RPLAN?rev=be9456a7a5eba21d8a350c2f9fb539bc4bcd7838#be9456a7a5eba21d8a350c2f9fb539bc4bcd7838"
+source = "git+https://github.com/giodl73-repo/GRAPH?rev=be9456a7a5eba21d8a350c2f9fb539bc4bcd7838#be9456a7a5eba21d8a350c2f9fb539bc4bcd7838"
 dependencies = [
  "serde",
  "serde_json",
