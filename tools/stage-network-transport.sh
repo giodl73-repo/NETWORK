@@ -35,11 +35,12 @@ cd "$source_dir"
 export CARGO_TARGET_DIR="$RUNNER_TEMP/$name-target"
 
 install_bindings() {
-    mkdir -p .cache/bindgen
-    curl --fail --location --retry 2 --max-time 60 https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.127/wasm-bindgen-0.2.127-x86_64-unknown-linux-musl.tar.gz -o .cache/bindgen.tar.gz
-    echo '61d4a7dc85acfa0d2354ccc0b8361928c7e52a746d17f28ebaa795ed3dc1614a  .cache/bindgen.tar.gz' | sha256sum --check
-    tar -xzf .cache/bindgen.tar.gz -C .cache/bindgen --strip-components=1
-    export PATH="$PWD/.cache/bindgen:$PATH"
+    local directory="$RUNNER_TEMP/$name-bindgen"
+    mkdir -p "$directory"
+    curl --fail --location --retry 2 --max-time 60 https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.127/wasm-bindgen-0.2.127-x86_64-unknown-linux-musl.tar.gz -o "$directory/bindgen.tar.gz"
+    echo "61d4a7dc85acfa0d2354ccc0b8361928c7e52a746d17f28ebaa795ed3dc1614a  $directory/bindgen.tar.gz" | sha256sum --check
+    tar -xzf "$directory/bindgen.tar.gz" -C "$directory" --strip-components=1
+    export PATH="$directory:$PATH"
 }
 
 case "$name" in
