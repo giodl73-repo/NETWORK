@@ -369,6 +369,13 @@ export const portfolios = {
       "path": "projects/ruins",
       "source": "https://github.com/giodl73-repo/ANNALS/tree/main/projects/ruins",
       "workbench": null
+    },
+    {
+      "id": "FONTES",
+      "label": "Educational source custody and reuse permissions",
+      "path": "projects/fontes",
+      "source": "https://github.com/giodl73-repo/ANNALS/tree/main/projects/fontes",
+      "workbench": null
     }
   ],
   "radix": [
