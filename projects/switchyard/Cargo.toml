@@ -1,0 +1,25 @@
+[package]
+name = "switchyard-core"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+authors = ["SWITCHYARD contributors"]
+description = "Exact admission and supplied-candidate checking for neutral scheduling bases"
+license = "MIT"
+repository = "https://github.com/giodl73-repo/SWITCHYARD"
+publish = false
+include = [
+    "Cargo.toml",
+    "Cargo.lock",
+    "LICENSE",
+    "README.md",
+    "deny.toml",
+    "src/**",
+    "tests/**",
+]
+
+[lib]
+name = "switchyard_core"
+path = "src/lib.rs"
+
+[dependencies]

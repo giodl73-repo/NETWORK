@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  l1:
+    name: L1 / ${{ matrix.os }} / Rust ${{ matrix.toolchain }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+        toolchain: [1.85.0, 1.95.0]
+    steps:
+      - name: Check out source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - name: Install pinned toolchain
+        shell: pwsh
+        run: |
+          rustup toolchain install ${{ matrix.toolchain }} --profile minimal --component rustfmt,clippy
+          rustup override set ${{ matrix.toolchain }}
+      - name: Run L1
+        shell: pwsh
+        run: |
+          cargo fmt --all --check
+          cargo check --locked --all-targets --all-features
+          cargo clippy --locked --all-targets --all-features -- -D warnings
+          cargo test --locked --all-targets --all-features
+          cargo test --locked --doc --all-features
+          cargo tree --locked --all-features
+          cargo metadata --locked --format-version 1 --no-deps
+          cargo package --locked
+
+  assurance:
+    name: Dependency / license / advisory policy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - name: Install assurance toolchain
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal
+          rustup override set 1.95.0
+          cargo install cargo-deny --version 0.20.2 --locked
+          cargo install cargo-audit --version 0.22.2 --locked
+      - name: Run assurance checks
+        run: |
+          cargo deny check
+          cargo audit
+
+  core-l2-campaigns:
+    name: Core L2 / oracle and 100k campaigns
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - name: Install current stable toolchain
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal
+          rustup override set 1.95.0
+      - name: Run exhaustive and fuzz-style campaigns
+        run: |
+          cargo test --locked --release --test oracle_domain oracle_domain_001_exhaustive -- --ignored --exact --nocapture
+          cargo test --locked --release --test wp002_campaigns -- --ignored --nocapture
+
+  core-l2-mutation:
+    name: Core L2 / mutation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - name: Install pinned mutation toolchain
+        run: |
+          rustup toolchain install 1.95.0 --profile minimal
+          rustup override set 1.95.0
+          cargo install cargo-mutants --version 27.1.0 --locked
+      - name: Kill every non-equivalent WP-002 mutant
+        run: |
+          cargo mutants --no-times --jobs 2 --timeout 60 \
+            -f src/candidate.rs \
+            -f src/checker.rs \
+            -f src/outcome.rs \
+            -f src/replay.rs \
+            -E '^src/checker.rs:518:5: replace check_domain' \
+            -E '^src/checker.rs:767:33: replace > with >= in check_cumulative$'
