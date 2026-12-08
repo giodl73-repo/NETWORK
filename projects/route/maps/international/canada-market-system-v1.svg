@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2200 1320" width="2200" height="1320">
+<rect width="2200" height="1320" fill="#f8fafc"/>
+<rect x="28" y="28" width="2144" height="1264" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="70.0" y="86.0" font-family="Segoe UI, Arial, sans-serif" font-size="38" font-weight="700" fill="#111827" text-anchor="start">Canada Candidate Market-System Map</text>
+<text x="70.0" y="124.0" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#475569" text-anchor="start">2D national service-market view: Pacific gateway, prairie spine, Great Lakes/St. Lawrence, Atlantic access, northern service, and resource</text>
+<text x="70.0" y="149.0" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="400" fill="#475569" text-anchor="start">connectors.</text>
+<path d="M141.0 439.1 L323.3 362.9 L505.6 425.2 L724.4 376.7 L1016.1 605.4 L1234.9 692.0 L1417.2 778.6 L1289.6 882.5 L1052.6 917.1 L779.1 674.6 L469.2 640.0 L286.8 688.5 Z" fill="#eef6f0" stroke="#94a3b8" stroke-width="2" opacity="0.92"/>
+<ellipse cx="286.848787446505" cy="633.072182596291" rx="82.03994293865907" ry="86.59771754636239" fill="#0f766e" opacity="0.08" stroke="#0f766e" stroke-width="2" stroke-dasharray="8 8"/>
+<text x="222.8" y="594.5" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#0f766e" text-anchor="start">Pacific gateway</text>
+<ellipse cx="615.0085592011412" cy="605.360912981455" rx="200.5420827389444" ry="79.66990014265332" fill="#16a34a" opacity="0.08" stroke="#16a34a" stroke-width="2" stroke-dasharray="8 8"/>
+<text x="432.5" y="555.7" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#16a34a" text-anchor="start">Prairie spine</text>
+<ellipse cx="1125.4793152639088" cy="820.1232524964337" rx="142.20256776034233" ry="76.20599144079893" fill="#2563eb" opacity="0.08" stroke="#2563eb" stroke-width="2" stroke-dasharray="8 8"/>
+<text x="1001.3" y="773.9" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#2563eb" text-anchor="start">Great Lakes / St. Lawrence</text>
+<ellipse cx="1335.1369472182598" cy="813.1954350927246" rx="83.8630527817403" ry="62.35035663338084" fill="#c2410c" opacity="0.08" stroke="#c2410c" stroke-width="2" stroke-dasharray="8 8"/>
+<text x="1269.3" y="780.8" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#c2410c" text-anchor="start">Atlantic access</text>
+<ellipse cx="633.2396576319544" cy="473.7323823109843" rx="328.15977175463627" ry="86.59771754636236" fill="#7c3aed" opacity="0.08" stroke="#7c3aed" stroke-width="2" stroke-dasharray="8 8"/>
+<text x="413.1" y="375.1" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#7c3aed" text-anchor="start">Northern service</text>
+<path d="M478.5 517.0 Q390.8 499.8 344.3 423.5" fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round" opacity="0.78" stroke-dasharray="10 9"><title>T3 Edmonton to Fort St. John: northern resource access</title></path>
+<path d="M776.5 643.5 Q752.0 543.5 763.4 441.2" fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round" opacity="0.78" stroke-dasharray="10 9"><title>T3 Winnipeg to Thompson: northern Manitoba access</title></path>
+<path d="M171.6 490.4 Q325.0 503.7 478.5 517.0" fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round" opacity="0.78" stroke-dasharray="10 9"><title>T3 Prince Rupert to Edmonton: northern Pacific port access</title></path>
+<path d="M302.9 664.9 Q299.8 684.7 317.3 675.0" fill="none" stroke="#d97706" stroke-width="5" stroke-linecap="round" opacity="0.78" stroke-dasharray="10 9"><title>T3 Vancouver to Pacific Border Gateway: Pacific border gateway access</title></path>
+<path d="M467.9 603.6 Q508.9 564.7 478.5 517.0" fill="none" stroke="#2563eb" stroke-width="8" stroke-linecap="round" opacity="0.78"><title>T2 Calgary to Edmonton: Alberta inland distribution reliability</title></path>
+<path d="M1206.2 795.9 Q1201.6 748.4 1249.3 750.5" fill="none" stroke="#2563eb" stroke-width="8" stroke-linecap="round" opacity="0.78"><title>T2 Montreal to Quebec City: St. Lawrence corridor access</title></path>
+<path d="M302.9 664.9 Q379.1 617.4 467.9 603.6" fill="none" stroke="#16a34a" stroke-width="12" stroke-linecap="round" opacity="0.78"><title>T1 Vancouver to Calgary: Pacific gateway to inland distribution</title></path>
+<path d="M467.9 603.6 Q554.0 614.0 640.2 624.4" fill="none" stroke="#16a34a" stroke-width="12" stroke-linecap="round" opacity="0.78"><title>T1 Calgary to Regina: Alberta-to-prairie reliability</title></path>
+<path d="M640.2 624.4 Q705.9 651.8 776.5 643.5" fill="none" stroke="#16a34a" stroke-width="12" stroke-linecap="round" opacity="0.78"><title>T1 Regina to Winnipeg: prairie continuity reliability</title></path>
+<path d="M776.5 643.5 Q918.4 781.6 1100.3 860.0" fill="none" stroke="#16a34a" stroke-width="12" stroke-linecap="round" opacity="0.78"><title>T1 Winnipeg to Toronto: long-haul market continuity</title></path>
+<path d="M1100.3 860.0 Q1134.6 797.1 1206.2 795.9" fill="none" stroke="#16a34a" stroke-width="12" stroke-linecap="round" opacity="0.78"><title>T1 Toronto to Montreal: Great Lakes-St. Lawrence reliability</title></path>
+<path d="M1206.2 795.9 Q1300.2 792.8 1388.4 825.3" fill="none" stroke="#16a34a" stroke-width="12" stroke-linecap="round" opacity="0.78"><title>T1 Montreal to Halifax: Atlantic port and resilience access</title></path>
+<path d="M1100.3 860.0 Q1067.0 883.2 1033.6 906.4" fill="none" stroke="#16a34a" stroke-width="12" stroke-linecap="round" opacity="0.78"><title>T1 Toronto to Windsor: southwest Ontario gateway access</title></path>
+<path d="M1100.3 860.0 Q1146.0 842.6 1167.4 798.6" fill="none" stroke="#16a34a" stroke-width="12" stroke-linecap="round" opacity="0.78"><title>T1 Toronto to Ottawa: eastern city-pair reliability</title></path>
+<path d="M1167.4 798.6 Q1189.4 833.2 1206.2 795.9" fill="none" stroke="#16a34a" stroke-width="12" stroke-linecap="round" opacity="0.78"><title>T1 Ottawa to Montreal: capital-to-St. Lawrence access</title></path>
+<circle cx="302.9" cy="664.9" r="15" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+<text x="320.9" y="700.9" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" text-anchor="start">Vancouver</text>
+<text x="320.9" y="718.9" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">YVR</text>
+<circle cx="467.9" cy="603.6" r="15" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+<text x="485.9" y="585.6" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" text-anchor="start">Calgary</text>
+<text x="485.9" y="603.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">CGY</text>
+<circle cx="640.2" cy="624.4" r="15" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+<text x="658.2" y="644.4" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" text-anchor="start">Regina</text>
+<text x="658.2" y="662.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">REG</text>
+<circle cx="776.5" cy="643.5" r="15" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+<text x="794.5" y="625.5" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" text-anchor="start">Winnipeg</text>
+<text x="794.5" y="643.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">WPG</text>
+<circle cx="1100.3" cy="860.0" r="15" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+<text x="1118.3" y="880.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" text-anchor="start">Toronto</text>
+<text x="1118.3" y="898.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">TOR</text>
+<circle cx="1206.2" cy="795.9" r="15" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+<text x="1224.2" y="767.9" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" text-anchor="start">Montreal</text>
+<text x="1224.2" y="785.9" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">MTL</text>
+<circle cx="1388.4" cy="825.3" r="15" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+<text x="1406.4" y="845.3" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" text-anchor="start">Halifax</text>
+<text x="1406.4" y="863.3" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">HFX</text>
+<circle cx="478.5" cy="517.0" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+<text x="496.5" y="499.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#111827" text-anchor="start">Edmonton</text>
+<text x="496.5" y="517.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">EDM</text>
+<circle cx="344.3" cy="423.5" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+<text x="360.3" y="415.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#111827" text-anchor="start">Fort St. John</text>
+<text x="360.3" y="433.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">FSJ</text>
+<circle cx="763.4" cy="441.2" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+<text x="779.4" y="433.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#111827" text-anchor="start">Thompson</text>
+<text x="779.4" y="451.2" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">THO</text>
+<circle cx="1033.6" cy="906.4" r="15" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+<text x="1051.6" y="930.4" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" text-anchor="start">Windsor</text>
+<text x="1051.6" y="948.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">WSR</text>
+<circle cx="1167.4" cy="798.6" r="15" fill="#ffffff" stroke="#0f172a" stroke-width="4"/>
+<text x="1089.4" y="782.6" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" text-anchor="start">Ottawa</text>
+<text x="1089.4" y="800.6" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">OTT</text>
+<circle cx="1249.3" cy="750.5" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+<text x="1267.3" y="738.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#111827" text-anchor="start">Quebec City</text>
+<text x="1267.3" y="756.5" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">QC</text>
+<circle cx="171.6" cy="490.4" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+<text x="187.6" y="482.4" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#111827" text-anchor="start">Prince Rupert</text>
+<text x="187.6" y="500.4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">PRR</text>
+<circle cx="317.3" cy="675.0" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+<text x="335.3" y="651.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#111827" text-anchor="start">Pacific Border Gateway</text>
+<text x="335.3" y="669.0" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="400" fill="#64748b" text-anchor="start">SEA</text>
+<rect x="1540" y="150" width="580" height="980" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="1574.0" y="205.0" font-family="Segoe UI, Arial, sans-serif" font-size="25" font-weight="700" fill="#111827" text-anchor="start">What this module demonstrates</text>
+<text x="1574.0" y="250.0" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#334155" text-anchor="start">Market layers</text>
+<text x="1592.0" y="284.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Pacific gateway: 2 candidate promises</text>
+<text x="1592.0" y="326.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#475569" text-anchor="start">prairie spine: 2 candidate promises</text>
+<text x="1592.0" y="368.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Great Lakes / St. Lawrence: 2 candidate promises</text>
+<text x="1592.0" y="410.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#475569" text-anchor="start">northern service: 2 candidate promises</text>
+<text x="1592.0" y="452.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#475569" text-anchor="start">eastern urban connector: 2 candidate promises</text>
+<text x="1592.0" y="494.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#475569" text-anchor="start">cross-country trunk: 1 candidate promises</text>
+<text x="1592.0" y="536.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Atlantic access: 1 candidate promises</text>
+<text x="1592.0" y="578.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#475569" text-anchor="start">Alberta inland market: 1 candidate promises</text>
+<text x="1574.0" y="650.0" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#334155" text-anchor="start">Tier mix</text>
+<line x1="1592" y1="690" x2="1670" y2="690" stroke="#16a34a" stroke-width="12" stroke-linecap="round"/>
+<text x="1692.0" y="695.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start">T1: 9 links - T1 candidate trunk promise</text>
+<line x1="1592" y1="744" x2="1670" y2="744" stroke="#2563eb" stroke-width="8" stroke-linecap="round"/>
+<text x="1692.0" y="749.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start">T2: 2 links - T2 candidate market connector</text>
+<line x1="1592" y1="798" x2="1670" y2="798" stroke="#d97706" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 9"/>
+<text x="1692.0" y="803.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#334155" text-anchor="start">T3: 4 links - T3 candidate access / terminal feeder</text>
+<text x="1574.0" y="880.0" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="700" fill="#334155" text-anchor="start">Proof posture</text>
+<text x="1592.0" y="914.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#475569" text-anchor="start">15 nodes, 15 candidate links, 4 source-needed access</text>
+<text x="1592.0" y="937.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="400" fill="#475569" text-anchor="start">links. Review surface only.</text>
+<text x="1592.0" y="980.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" text-anchor="start">Why this sells</text>
+<text x="1592.0" y="1002.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">Shows Canada as gateway, prairie, Great Lakes, Atlantic, and northern</text>
+<text x="1592.0" y="1022.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">service markets.</text>
+<text x="1592.0" y="1040.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" text-anchor="start">Client workshop</text>
+<text x="1592.0" y="1062.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">Rank port gateways, prairie reliability, cross-country trunk</text>
+<text x="1592.0" y="1082.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">continuity, northern access, winter resilience, and resource links.</text>
+<text x="1592.0" y="1100.0" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="700" fill="#111827" text-anchor="start">Still held</text>
+<text x="1592.0" y="1122.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">Official Canadian designation, legal SLAs, construction, cost, ROI,</text>
+<text x="1592.0" y="1142.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#475569" text-anchor="start">eligibility, endorsement, external validation, and public readiness.</text>
+<text x="70.0" y="1248.0" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#92400e" text-anchor="start">Held claims: official network, legal SLA, construction readiness, costs, numeric ROI, funding eligibility, compliance, endorsement, external validation, and public readiness.</text>
+<text x="70.0" y="1278.0" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="400" fill="#64748b" text-anchor="start">Use as a client discovery surface: replace heuristic rows with country-specific source rows before making stronger claims.</text>
+</svg>

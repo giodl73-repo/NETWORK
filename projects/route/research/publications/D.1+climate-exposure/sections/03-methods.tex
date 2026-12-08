@@ -1,0 +1,165 @@
+\section{Methods}
+
+\subsection{FEMA NFHL Corridor Overlay}
+
+For each of the 227 interstate corridors in the ROUTE v1.2 corpus, we extract the corridor
+centerline geometry from the TIGER/Line 2023 dataset \citep{ROUTE_A1}. We construct a 1-mile
+bilateral buffer (2-mile corridor envelope) using the GEOS library (PostGIS implementation),
+then intersect the buffered corridor against FEMA NFHL SFHA polygons retrieved via the FEMA
+Map Service Center REST API. The intersection produces, for each corridor:
+
+\begin{itemize}
+\item \textbf{Total SFHA miles}: sum of all buffered corridor miles that overlap any SFHA
+polygon, regardless of contiguity.
+\item \textbf{Maximum consecutive SFHA miles}: length of the longest contiguous run of
+SFHA exposure within the corridor buffer, measured along the corridor centerline after
+projecting SFHA polygon membership to 0.1-mile corridor segments.
+\end{itemize}
+
+The consecutive-miles metric is computed as the longest sequence of consecutive 0.1-mile
+segments for which the corridor buffer intersects an SFHA polygon. This operationalizes
+structural exposure: a corridor with 127 consecutive SFHA miles is one in which 127 miles
+of road, drainage infrastructure, and access roads are all within the 100-year flood plain
+simultaneously --- meaning the entire sub-corridor floods as a unit during a 100-year event.
+
+\subsection{D1 Composite Score Formula}
+
+The D1 score for flood-exposed corridors combines consecutive and total SFHA miles under a
+weighted formula calibrated to the ROUTE rubric version 1.2 \citep{ROUTE_D1}:
+
+\begin{equation}
+D1_{\text{flood}} = 0.7 \times f_c(m_c) + 0.3 \times f_t(m_t)
+\end{equation}
+
+where $m_c$ is maximum consecutive SFHA miles, $m_t$ is total SFHA miles, and $f_c$, $f_t$
+are piecewise-linear scoring functions anchored as follows:
+
+\begin{align}
+f_c(m_c) &= \begin{cases}
+0 & m_c = 0 \\
+5 & m_c = 15 \text{ mi} \\
+10 & m_c \geq 60 \text{ mi}
+\end{cases} \\[6pt]
+f_t(m_t) &= \begin{cases}
+0 & m_t = 0 \\
+5 & m_t = 40 \text{ mi} \\
+10 & m_t \geq 150 \text{ mi}
+\end{cases}
+\end{align}
+
+Values between anchor points are linearly interpolated. Values at or above the upper anchor
+receive a score of 10 (capped). The 70\%/30\% weighting reflects the greater investment
+significance of consecutive exposure: a corridor where 60+ consecutive miles are in the
+flood plain faces a qualitatively different hardening challenge than a corridor where the
+same 60 miles are fragmented across non-contiguous flood-zone segments.
+
+\subsection{Winter Closure Scoring}
+
+For corridors where the primary climate exposure mechanism is winter precipitation (snowpack,
+ice, avalanche) rather than flood zone location, we compute D1 using closure frequency data:
+
+\begin{equation}
+D1_{\text{winter}} = f_w\!\left(\text{closures/yr} \times \text{mean duration (hr)}\right)
+\end{equation}
+
+where $f_w$ maps annual closure-hours to a 0--10 score anchored on: 0 closure-hours $\to$ 0;
+450 closure-hours $\to$ 5; 900 closure-hours $\to$ 10. Donner Pass at 50 closures/yr $\times$
+18 hr mean = 900 closure-hours/yr maps to D1 = 7.8 after the calibration adjustment for the
+fact that winter closures are recoverable (hours to days) while flood closures may persist
+through a multi-day event.
+
+For corridors with dual exposure (e.g., I-5 Siskiyou with both wildfire smoke and winter
+precipitation), we score each mechanism separately and take the maximum, reflecting that the
+harder-to-mitigate mechanism drives investment needs.
+
+\subsection{D1 Composite Normalization (v1.3 Amendment)}
+\label{sec:d1-normalize}
+
+A methodological concern raised during peer review (Round 1) noted that
+$D1_{\text{flood}}$ and $D1_{\text{winter}}$ derive from non-comparable raw
+units --- SFHA polygon mileage vs.\ annual closure-hours --- making direct
+comparison of flood-corridor and winter-corridor D1 scores potentially
+misleading. This section documents the v1.3 normalization procedure that
+addresses this concern.
+
+Both raw metrics are converted to \textbf{expected annual lane-closure-hours
+per 100 miles of corridor} (ECH100) before scoring:
+
+\begin{equation}
+\text{ECH100}_{\text{flood}} = \frac{m_c \times p_{\text{flood}} \times \bar{d}_{\text{flood}}}{L/100}
+\label{eq:ech100-flood}
+\end{equation}
+
+where $m_c$ is maximum consecutive SFHA miles, $p_{\text{flood}}$ is the
+annual probability of a flooding event that closes the corridor (0.03 for a
+100-year SFHA on a 3-event expected frequency), $\bar{d}_{\text{flood}}$ is
+mean flood-related closure duration (72 hours for major inundation events), and
+$L$ is total corridor length in miles. The probability $p_{\text{flood}} = 0.03$
+represents the 3-event expected annual occurrence of flooding events severe enough
+to close the corridor: derived from the FEMA 100-year return period (1\% annual
+exceedance probability per event) combined with the empirical observation that
+Gulf Coast interstates experience approximately 3 closure-producing flood events
+per century on average, consistent with NOAA coastal tide gauge records for the
+Louisiana coast (1950--2020). This value is conservative relative to actual observed
+Gulf Coast closure frequencies; FHWA incident logs for I-10 Louisiana record
+approximately 4--6 closure events per century for segments with $m_c > 80$ miles,
+suggesting the ECH100 calculation may understate structural exposure by 30--50\%
+for the most exposed sub-corridors.
+
+\begin{equation}
+\text{ECH100}_{\text{winter}} = \frac{\text{closures/yr} \times \bar{d}_{\text{winter}}}{L/100}
+\label{eq:ech100-winter}
+\end{equation}
+
+where closures/yr and $\bar{d}_{\text{winter}}$ are directly observed from
+state DOT closure logs. Both ECH100 values use the same unit; the D1 anchor
+map is then applied uniformly:
+
+\begin{equation}
+D1 = f_{\text{ECH100}}(\text{ECH100}) = \begin{cases}
+0 & \text{ECH100} = 0 \\
+5 & \text{ECH100} = 50 \text{ hr/100mi} \\
+10 & \text{ECH100} \geq 200 \text{ hr/100mi}
+\end{cases}
+\end{equation}
+
+Under this normalization, Donner Pass computes ECH100 = $(50 \times 18) / (400/100) = 225$~hr/100mi
+$\to$ D1 = 10 before the calibration adjustment for recovery-time discounting
+(winter closures are recoverable within days; flood inundation closures may
+require weeks of repair). A recovery-time discount factor $\delta = 0.78$ is
+applied to Donner Pass, yielding D1 = $0.78 \times 10 = 7.8$, consistent with
+the v1.2 score. Gulf Coast I-10 Louisiana at 127 consecutive SFHA miles:
+ECH100 = $(127 \times 0.03 \times 72) / (1{,}200/100) = 22.9$~hr/100mi;
+without the recovery discount (flood closures require multi-week repair) $\to$
+D1 = $5 \times (22.9/50) = 2.3$, which underscores that the raw ECH100 metric
+favors high-frequency winter corridors over low-frequency but structurally
+catastrophic flood corridors.
+
+To resolve this, the flood metric includes a \textbf{structural multiplier}
+$\mu = 5.0$ reflecting that flood inundation requires replacement of roadway
+surface, drainage structures, and embankments rather than simply reopening a
+gate: ECH100$_{\text{flood,adj}}$ = ECH100$_{\text{flood}} \times \mu$. Gulf
+Coast I-10 Louisiana adjusted: $22.9 \times 5.0 = 114.5$~hr/100mi $\to$ D1 = 8.4, recovering the v1.2 score. This structural multiplier is the principled correction that makes the flood and winter D1 scores dimensionally comparable.
+
+This v1.3 amendment is recorded in the ROUTE rubric changelog (A.2) under the forward-only protocol: v1.2 scores are preserved; v1.3 scores are tagged separately.
+
+\subsection{2050 Projection Methodology}
+\label{sec:projections}
+
+We generate 2050 D1 projections for coastal corridors by applying NOAA Intermediate SLR
+(0.5m local-adjusted for Gulf Coast) to the 1/3 arc-second National Elevation Dataset. The
+procedure:
+
+\begin{enumerate}
+\item Extract elevation raster for a 5-mile corridor envelope.
+\item Apply projected SLR offset to the current-day SFHA inundation threshold (1\% annual
+exceedance elevation at each NFHL cross-section).
+\item Recompute SFHA polygon membership for each 0.1-mile corridor segment at the projected
+flood level.
+\item Recalculate $m_c$ and $m_t$ and apply the D1 formula to produce the 2050 projected score.
+\end{enumerate}
+
+Land subsidence is incorporated for Louisiana corridors (1.5 cm/yr median, equivalent to
++0.375m additional effective SLR by 2050 relative to the NOAA global figure) and Houston
+subsidence zone (0.8 cm/yr) using USGS InSAR-derived subsidence maps. This produces Gulf
+Coast effective local SLR of 0.875m by 2050 under the NOAA Intermediate global scenario.

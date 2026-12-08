@@ -1,0 +1,2 @@
+route,region_id,beck_corridor,service_class,close_parallel_count,close_parallel_corridors,selection_action,selection_basis,parallel_action,required_artifact,next_artifact,optimizer_effect,validation_status
+__all_t2_parallel_services__,,,,0,,clear,no-close-parallel-t2-services,no-parallel-service-work-needed,data/t2-service-selection.csv,data/game/t2-bundle-overlays.csv,all T2 service rows clear close-parallel review,pass

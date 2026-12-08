@@ -1,0 +1,22 @@
+[package]
+name = "route-map"
+description = "Corridor map rendering — SVG construction + PNG rasterization"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+route-network = { path = "../route-network" }
+route-score   = { path = "../route-score" }
+geo-types     = { workspace = true }
+resvg         = { workspace = true }
+tiny-skia     = { workspace = true }
+thiserror     = { workspace = true }
+anyhow        = { workspace = true }
+csv           = { workspace = true }
+toml          = { workspace = true }
+serde         = { workspace = true }
+
+[dev-dependencies]
+route-data = { path = "../route-data" }

@@ -1,0 +1,2 @@
+route,parent_trunks,observed_dual_contacts,validation_action,required_evidence,next_artifact,optimizer_effect,validation_status
+__all_t2_parent_contacts__,,0,parent-contact-clear,no parent-contact validation blockers remain,data/tier-candidate-columns.csv,parent-contact validation lane is clear,pass

@@ -1,0 +1,50 @@
+# Local/editor state (not public)
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+.DS_Store
+.vscode/
+.idea/
+*.swp
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.local
+node_modules/
+test-results/
+playwright-report/
+
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Large data files (not committed)
+data/raw/
+data/cache/
+# Keep committed data files (atri-bottlenecks.csv, scores-all.csv)
+data/hpms_*.csv
+data/*.geojson
+data/*.shp
+data/*.gdb
+data/cache/tiger-primary-roads/
+data/cache/tl_2023_us_primaryroads.zip
+data/cache/*.json
+target/
+target2/
+.cargo/config.toml
+
+/dist/
+/node_modules/
+/test-results/
+
+# Checksum-verified local/CI binding-generator downloads
+/.cache/

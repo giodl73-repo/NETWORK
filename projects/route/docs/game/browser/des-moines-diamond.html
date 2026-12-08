@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Des Moines Diamond</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172026;
+      --muted: #5c6770;
+      --line: #d2d8dd;
+      --panel: #f7f9fb;
+      --panel-strong: #edf2f6;
+      --route-a: #126e82;
+      --route-b: #8d4f1f;
+      --local: #66717a;
+      --connector: #24824d;
+      --warn: #b83b32;
+      --proof: #3b5ea8;
+      --focus: #111827;
+      font-family: Inter, Segoe UI, Arial, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      background: #ffffff;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .status-row,
+    .tracks,
+    .actions,
+    .score-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .badge,
+    .track,
+    .score-pill {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      padding: 6px 8px;
+      min-height: 32px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      line-height: 1.2;
+    }
+
+    .badge strong,
+    .track strong,
+    .score-pill strong {
+      font-weight: 700;
+    }
+
+    .badge.locked {
+      border-color: #d58b84;
+      background: #fff3f1;
+      color: #84251e;
+    }
+
+    .badge.heuristic {
+      border-color: #9db2dc;
+      background: #f1f5ff;
+      color: #264a98;
+    }
+
+    main {
+      display: grid;
+      grid-template-columns: minmax(250px, 1fr) minmax(360px, 1.45fr) minmax(260px, 0.9fr);
+      min-height: 0;
+    }
+
+    aside,
+    section.board {
+      min-width: 0;
+    }
+
+    aside {
+      padding: 16px;
+      border-right: 1px solid var(--line);
+      background: var(--panel);
+      overflow: auto;
+    }
+
+    aside.evidence {
+      border-right: 0;
+      border-left: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 16px;
+      line-height: 1.2;
+      letter-spacing: 0;
+    }
+
+    .project-list,
+    .evidence-list,
+    .event-log {
+      display: grid;
+      gap: 10px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 140px;
+      border: 1px solid var(--line);
+      padding: 8px;
+      resize: vertical;
+      font-family: Consolas, Menlo, monospace;
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    .project,
+    .evidence-item,
+    .event-item {
+      border: 1px solid var(--line);
+      background: #ffffff;
+      padding: 10px;
+    }
+
+    .project.selected {
+      border-color: var(--connector);
+      box-shadow: inset 3px 0 0 var(--connector);
+    }
+
+    .project.unselected {
+      opacity: 0.72;
+    }
+
+    .project h3,
+    .evidence-item h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      line-height: 1.25;
+      letter-spacing: 0;
+    }
+
+    .meta {
+      margin: 0;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.35;
+    }
+
+    .project button,
+    .evidence button,
+    .toolbar button {
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      min-height: 34px;
+      padding: 6px 9px;
+      cursor: pointer;
+    }
+
+    .project button:focus,
+    .evidence button:focus,
+    .toolbar button:focus {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .project button[aria-pressed="true"] {
+      border-color: var(--connector);
+      background: #e9f7ef;
+    }
+
+    .board {
+      display: grid;
+      grid-template-rows: auto minmax(360px, 1fr) auto;
+      gap: 12px;
+      padding: 16px;
+      background: #ffffff;
+      min-height: 0;
+    }
+
+    .map-wrap {
+      min-height: 360px;
+      border: 1px solid var(--line);
+      background: #fbfcfd;
+      position: relative;
+    }
+
+    svg {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      display: block;
+    }
+
+    .route-label {
+      font-size: 14px;
+      font-weight: 700;
+      fill: var(--ink);
+    }
+
+    .zone-label {
+      font-size: 12px;
+      fill: var(--muted);
+    }
+
+    .core-label {
+      font-size: 13px;
+      font-weight: 700;
+      fill: #84251e;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .playback {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      padding: 10px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .atlas-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      padding: 10px;
+      font-size: 13px;
+    }
+
+    .atlas-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .atlas-links a {
+      min-height: 32px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 8px;
+      text-decoration: none;
+    }
+
+    .atlas-links a:focus {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .meter {
+      display: grid;
+      grid-template-columns: 110px 1fr 52px;
+      gap: 8px;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .bar {
+      height: 12px;
+      border: 1px solid var(--line);
+      background: #ffffff;
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      background: var(--connector);
+    }
+
+    footer {
+      padding: 10px 18px;
+      border-top: 1px solid var(--line);
+      background: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    @media (max-width: 980px) {
+      main {
+        grid-template-columns: 1fr;
+      }
+
+      aside,
+      aside.evidence {
+        border: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .board {
+        order: -1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Des Moines Diamond</h1>
+        <div class="status-row" aria-label="Scenario status">
+          <span class="badge heuristic"><strong>Evidence</strong> Heuristic live ROUTE summary</span>
+          <span class="badge locked"><strong>Publication</strong> locked</span>
+          <span class="badge"><strong>Season</strong> <span id="season">3</span></span>
+        </div>
+      </div>
+      <div class="score-strip" aria-label="Score summary">
+        <span class="score-pill"><strong>Operational</strong> 100/100</span>
+        <span class="score-pill"><strong>Win band</strong> Operational win</span>
+      </div>
+    </header>
+
+    <main>
+      <aside aria-label="Projects">
+        <h2>Projects</h2>
+        <div class="project-list" id="projects"></div>
+      </aside>
+
+      <section class="board" aria-label="Scenario board">
+        <div class="tracks" aria-label="Resource tracks">
+          <span class="track"><strong>Budget</strong> <span id="budget">7</span></span>
+          <span class="track"><strong>Crews</strong> <span id="crews">3</span></span>
+          <span class="track"><strong>Political</strong> <span id="political">5</span></span>
+          <span class="track"><strong>Patience</strong> <span id="patience">4</span></span>
+          <span class="track"><strong>Ops</strong> <span id="ops">4</span></span>
+          <span class="track"><strong>Evidence</strong> <span id="evidence">2</span></span>
+        </div>
+
+        <div class="atlas-strip" aria-label="Campaign map atlas">
+          <span><strong>Atlas</strong> T1/T2/T3/T4 national context plus I-35 regional campaign map.</span>
+          <span class="atlas-links">
+            <a href="../../../maps/all-tiers.png">National tiers</a>
+            <a href="../../../maps/i35.png">I-35 regional</a>
+            <a href="../../../maps/beck-schematic.png">Relay schematic</a>
+            <a href="../../../maps/beck-schematic-t2.png">T2 local schematic</a>
+          </span>
+        </div>
+
+        <div class="map-wrap">
+          <svg viewBox="0 0 900 560" role="img" aria-label="I-35 and I-80 Des Moines transfer topology">
+            <defs>
+              <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+                <path d="M 0 0 L 10 5 L 0 10 z" fill="#172026"></path>
+              </marker>
+            </defs>
+            <line x1="450" y1="48" x2="450" y2="512" stroke="var(--route-a)" stroke-width="26" stroke-linecap="round"></line>
+            <line x1="70" y1="280" x2="830" y2="280" stroke="var(--route-b)" stroke-width="26" stroke-linecap="round"></line>
+            <path d="M 155 388 C 310 442, 590 442, 745 388" fill="none" stroke="var(--local)" stroke-width="12" stroke-linecap="round"></path>
+            <path id="connector" d="M 360 190 C 310 240, 315 330, 370 375" fill="none" stroke="var(--connector)" stroke-width="14" stroke-linecap="round" stroke-dasharray="0"></path>
+            <path d="M 540 190 C 590 240, 585 330, 530 375" fill="none" stroke="var(--connector)" stroke-width="14" stroke-linecap="round"></path>
+            <circle cx="450" cy="280" r="54" fill="#fff3f1" stroke="var(--warn)" stroke-width="4"></circle>
+            <circle cx="450" cy="280" r="15" fill="var(--warn)"></circle>
+            <rect x="340" y="222" width="220" height="116" fill="none" stroke="var(--warn)" stroke-width="2" stroke-dasharray="8 7"></rect>
+            <text x="462" y="92" class="route-label">I-35 north</text>
+            <text x="462" y="505" class="route-label">I-35 south</text>
+            <text x="74" y="260" class="route-label">I-80 west</text>
+            <text x="735" y="260" class="route-label">I-80 east</text>
+            <text x="358" y="460" class="zone-label">I-235 local bypass</text>
+            <text x="500" y="168" class="zone-label">independent transfer paths</text>
+            <text x="378" y="285" class="core-label">fragile core</text>
+            <text x="600" y="372" class="zone-label">relay/rest node</text>
+            <circle cx="650" cy="392" r="20" fill="#ffffff" stroke="var(--proof)" stroke-width="4"></circle>
+            <path d="M 650 392 L 650 360" stroke="var(--proof)" stroke-width="3" marker-end="url(#arrow)"></path>
+          </svg>
+        </div>
+
+        <div class="playback" aria-label="Pressure playback">
+          <div class="toolbar">
+            <strong>Closure Playback</strong>
+            <div class="actions">
+              <label class="meta" for="event-select">Event</label>
+              <select id="event-select" aria-label="Event card">
+                <option value="source-challenge">Source challenge</option>
+                <option value="night-work-zone-closure">Night work-zone closure</option>
+                <option value="relay-hub-surge">Relay hub surge</option>
+              </select>
+              <button type="button" id="advance-season">Advance Season</button>
+              <button type="button" id="before">Before</button>
+              <button type="button" id="after">After</button>
+            </div>
+          </div>
+          <div class="meter">
+            <span>Incident</span>
+            <div class="bar"><span id="incident-bar" style="width:96%"></span></div>
+            <strong id="incident-value">83,423</strong>
+          </div>
+          <div class="meter">
+            <span>Intervention</span>
+            <div class="bar"><span id="intervention-bar" style="width:100%"></span></div>
+            <strong id="intervention-value">86,671</strong>
+          </div>
+        </div>
+
+        <div class="playback" aria-label="After-action report">
+          <div class="toolbar">
+            <strong>After-Action</strong>
+            <span class="badge locked"><strong>Publication</strong> <span id="after-publication">locked</span></span>
+          </div>
+          <div class="meter">
+            <span>Operational</span>
+            <div class="bar"><span id="score-bar" style="width:100%"></span></div>
+            <strong id="score-value">100/100</strong>
+          </div>
+          <p class="meta" id="after-action-copy">Operational win recorded. Publication claim locked: observed closure evidence is still missing.</p>
+        </div>
+      </section>
+
+      <aside class="evidence" aria-label="Evidence">
+        <h2>Evidence</h2>
+        <div class="evidence-list" id="evidence-list"></div>
+        <h2 style="margin-top:16px">Event Log</h2>
+        <div class="event-log" id="event-log"></div>
+        <h2 style="margin-top:16px">Session Log</h2>
+        <button type="button" id="download-log">Download CSV</button>
+        <textarea id="session-log-output" aria-label="CLI-compatible session log" readonly rows="8"></textarea>
+      </aside>
+    </main>
+
+    <footer>
+      <span>Game result: operational win.</span>
+      <span>Publication claim locked until observed closure evidence and direct PTI/NPMRDS validation exist.</span>
+    </footer>
+  </div>
+
+  <script>
+    const state = {
+      season: 3,
+      budget: 7,
+      construction_crews: 3,
+      political_capital: 5,
+      public_patience: 4,
+      operations_capacity: 4,
+      evidence_confidence: 2,
+      completed_projects: ["diamond-connector-package"],
+      publication_gate: "locked: empirical closure evidence and direct PTI/NPMRDS validation missing"
+    };
+
+    const selectedProjects = new Set();
+
+    const projects = [
+      { slug: "diamond-connector-package", name: "Diamond connector package", cost: 5, crew: 2, time: 3, label: "Heuristic", effect: "Adds independent transfer paths." },
+      { slug: "express-freight-flyovers", name: "Express freight flyovers", cost: 4, crew: 2, time: 2, label: "Planned", effect: "Protects freight transfer from local capture." },
+      { slug: "work-zone-sequencing", name: "Work-zone sequencing", cost: 1, crew: 1, time: 1, label: "Heuristic", effect: "Protects public patience during closures." },
+      { slug: "general-purpose-widening", name: "General-purpose widening", cost: 4, crew: 2, time: 3, label: "Heuristic", effect: "Adds capacity, not independent transfer paths." },
+      { slug: "source-request", name: "Source request", cost: 1, crew: 0, time: 1, label: "Implemented as artifact plan", effect: "Names the missing observed source." }
+    ];
+
+    const evidence = [
+      ["Scenario run", "Known", "Bounded throughput outputs exist."],
+      ["Des Moines diamond analyzer", "Known", "I35xI80 recognized; k=0; 3 connectors needed."],
+      ["Campaign map atlas", "Known", "National tiers, I-35 regional map, and relay schematic are gated by data/map-atlas.csv."],
+      ["Iowa 511 sample", "Partial", "Annual depth and closure-rate confidence missing."],
+      ["NPMRDS/PTI", "Missing", "Direct extract and validation still required."],
+      ["Standards proof ledger", "Known", "T1/T1 acceptance gates exist."]
+    ];
+
+    const eventLog = [
+      "Season 1: connector package started.",
+      "Season 2: connector package under construction.",
+      "Season 3: closure stress sees redundant transfer paths.",
+      "After-action: operational win, publication locked."
+    ];
+
+    const sessionRows = [
+      {
+        season: 1,
+        accepted_projects: "work-zone-sequencing",
+        rejected_count: 0,
+        budget_remaining: 11,
+        political_capital: 5,
+        public_patience: 6,
+        operations_capacity: 4,
+        evidence_confidence: 2,
+        throughput_retention: "0.962",
+        recovery_hours: "0.9",
+        sla_status: "bounded heuristic",
+        publication_gate: state.publication_gate
+      },
+      {
+        season: 2,
+        accepted_projects: "relay-hub-reserve-staffing",
+        rejected_count: 0,
+        budget_remaining: 9,
+        political_capital: 5,
+        public_patience: 6,
+        operations_capacity: 4,
+        evidence_confidence: 2,
+        throughput_retention: "0.962",
+        recovery_hours: "0.9",
+        sla_status: "bounded heuristic",
+        publication_gate: state.publication_gate
+      }
+    ];
+
+    function renderProjects() {
+      const root = document.getElementById("projects");
+      root.innerHTML = "";
+      for (const project of projects) {
+        const completed = state.completed_projects.includes(project.slug);
+        const selected = selectedProjects.has(project.slug);
+        const el = document.createElement("article");
+        el.className = `project ${completed || selected ? "selected" : "unselected"}`;
+        el.innerHTML = `
+          <h3>${project.name}</h3>
+          <p class="meta">Cost ${project.cost}, crew ${project.crew}, time ${project.time}</p>
+          <p class="meta">Evidence: ${project.label}</p>
+          <p class="meta">${project.effect}</p>
+          <button type="button" data-project="${project.slug}" aria-pressed="${selected || completed}" ${completed ? "disabled" : ""}>${completed ? "Complete" : selected ? "Selected" : "Select"}</button>
+        `;
+        root.appendChild(el);
+      }
+      for (const button of root.querySelectorAll("button[data-project]")) {
+        button.addEventListener("click", () => {
+          const slug = button.getAttribute("data-project");
+          if (selectedProjects.has(slug)) {
+            selectedProjects.delete(slug);
+          } else {
+            selectedProjects.add(slug);
+          }
+          renderProjects();
+        });
+      }
+    }
+
+    function renderEvidence() {
+      const root = document.getElementById("evidence-list");
+      root.innerHTML = "";
+      for (const [name, status, body] of evidence) {
+        const el = document.createElement("article");
+        el.className = "evidence-item";
+        el.innerHTML = `<h3>${name}</h3><p class="meta">${status}: ${body}</p>`;
+        root.appendChild(el);
+      }
+    }
+
+    function renderEvents() {
+      const root = document.getElementById("event-log");
+      root.innerHTML = "";
+      for (const event of eventLog) {
+        const el = document.createElement("div");
+        el.className = "event-item";
+        el.textContent = event;
+        root.appendChild(el);
+      }
+    }
+
+    function updateTracks() {
+      document.getElementById("season").textContent = state.season;
+      document.getElementById("budget").textContent = state.budget;
+      document.getElementById("crews").textContent = state.construction_crews;
+      document.getElementById("political").textContent = state.political_capital;
+      document.getElementById("patience").textContent = state.public_patience;
+      document.getElementById("ops").textContent = state.operations_capacity;
+      document.getElementById("evidence").textContent = state.evidence_confidence;
+    }
+
+    function csvCell(value) {
+      const text = String(value);
+      return `"${text.replaceAll('"', '""')}"`;
+    }
+
+    function renderSessionLog() {
+      const columns = [
+        "season",
+        "accepted_projects",
+        "rejected_count",
+        "budget_remaining",
+        "political_capital",
+        "public_patience",
+        "operations_capacity",
+        "evidence_confidence",
+        "throughput_retention",
+        "recovery_hours",
+        "sla_status",
+        "publication_gate"
+      ];
+      const lines = [columns.join(",")];
+      for (const row of sessionRows) {
+        lines.push([
+          row.season,
+          csvCell(row.accepted_projects),
+          row.rejected_count,
+          row.budget_remaining,
+          row.political_capital,
+          row.public_patience,
+          row.operations_capacity,
+          row.evidence_confidence,
+          row.throughput_retention,
+          row.recovery_hours,
+          csvCell(row.sla_status),
+          csvCell(row.publication_gate)
+        ].join(","));
+      }
+      document.getElementById("session-log-output").value = lines.join("\n");
+    }
+
+    function scoreRows() {
+      const last = sessionRows.at(-1);
+      const throughput = sessionRows.some((row) => Number(row.throughput_retention) >= 0.8) ? 25 : 0;
+      const recovery = sessionRows.some((row) => Number(row.recovery_hours) <= 4.0) ? 20 : 0;
+      const sla = sessionRows.every((row) => row.sla_status.includes("bounded") || row.sla_status.includes("pass")) ? 15 : 0;
+      const budget = last.budget_remaining >= 0 ? 10 : 0;
+      const support = last.political_capital >= 0 && last.public_patience >= 0 ? 10 : 0;
+      const evidence = sessionRows.every((row) => row.publication_gate.includes("locked") || row.publication_gate.includes("unlocked")) ? 20 : 0;
+      return throughput + recovery + sla + budget + support + evidence;
+    }
+
+    function renderAfterAction() {
+      const score = scoreRows();
+      const locked = state.publication_gate.includes("locked");
+      document.getElementById("score-value").textContent = `${score}/100`;
+      document.getElementById("score-bar").style.width = `${score}%`;
+      document.getElementById("after-publication").textContent = locked ? "locked" : "unlocked";
+      document.getElementById("after-action-copy").textContent = locked
+        ? "Operational win recorded. Publication claim locked: observed closure evidence is still missing."
+        : "Operational win recorded. Publication claim unlocked.";
+    }
+
+    function downloadSessionLog() {
+      const csv = document.getElementById("session-log-output").value;
+      const blob = new Blob([csv], { type: "text/csv" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "des-moines-diamond-session.csv";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function applyProject(project) {
+      if (state.budget < project.cost) {
+        eventLog.push(`Season ${state.season}: ${project.name} rejected; budget ${state.budget} is below cost ${project.cost}.`);
+        return;
+      }
+      if (state.construction_crews < project.crew) {
+        eventLog.push(`Season ${state.season}: ${project.name} rejected; crews ${state.construction_crews} are below need ${project.crew}.`);
+        return;
+      }
+      state.budget -= project.cost;
+      state.construction_crews -= project.crew;
+      if (!state.completed_projects.includes(project.slug)) {
+        state.completed_projects.push(project.slug);
+      }
+      if (project.slug === "source-request") {
+        state.evidence_confidence += 1;
+      }
+      eventLog.push(`Season ${state.season}: ${project.name} completed.`);
+    }
+
+    function applyEvent(slug) {
+      if (slug === "night-work-zone-closure") {
+        if (state.completed_projects.includes("work-zone-sequencing")) {
+          eventLog.push(`Season ${state.season}: night closure sequenced; patience protected.`);
+        } else {
+          state.public_patience -= 1;
+          eventLog.push(`Season ${state.season}: night closure unsequenced; patience loses 1.`);
+        }
+      }
+      if (slug === "relay-hub-surge") {
+        if (state.completed_projects.includes("relay-hub-reserve-staffing")) {
+          eventLog.push(`Season ${state.season}: relay surge absorbed by reserve staffing.`);
+        } else {
+          state.operations_capacity -= 1;
+          eventLog.push(`Season ${state.season}: relay surge strains operations; capacity loses 1.`);
+        }
+      }
+      if (slug === "source-challenge") {
+        const status = state.evidence_confidence >= 4 ? "evidence threshold cleared" : "publication remains locked";
+        eventLog.push(`Season ${state.season}: source challenge; ${status}.`);
+      }
+    }
+
+    function advanceSeason() {
+      state.season += 1;
+      state.construction_crews = 3;
+      const eventSlug = document.getElementById("event-select").value;
+      const accepted = [];
+      let rejected = 0;
+      for (const slug of selectedProjects) {
+        const project = projects.find((item) => item.slug === slug);
+        if (project) {
+          const beforeBudget = state.budget;
+          const beforeCompleted = state.completed_projects.length;
+          applyProject(project);
+          if (state.budget !== beforeBudget || state.completed_projects.length > beforeCompleted) {
+            accepted.push(project.slug);
+          } else {
+            rejected += 1;
+          }
+        }
+      }
+      selectedProjects.clear();
+      applyEvent(eventSlug);
+      sessionRows.push({
+        season: state.season,
+        accepted_projects: accepted.join("; "),
+        rejected_count: rejected,
+        budget_remaining: state.budget,
+        political_capital: state.political_capital,
+        public_patience: state.public_patience,
+        operations_capacity: state.operations_capacity,
+        evidence_confidence: state.evidence_confidence,
+        throughput_retention: state.completed_projects.includes("diamond-connector-package") ? "1.000" : "0.962",
+        recovery_hours: "0.9",
+        sla_status: state.operations_capacity >= 0 ? "bounded heuristic" : "missed: operations capacity below zero",
+        publication_gate: state.publication_gate
+      });
+      updateTracks();
+      renderProjects();
+      renderEvents();
+      renderSessionLog();
+      renderAfterAction();
+    }
+
+    function setPlayback(mode) {
+      const after = mode === "after";
+      document.getElementById("incident-bar").style.width = after ? "96%" : "100%";
+      document.getElementById("incident-value").textContent = after ? "83,423" : "86,671";
+      document.getElementById("intervention-bar").style.width = after ? "100%" : "100%";
+      document.getElementById("intervention-value").textContent = "86,671";
+    }
+
+    document.getElementById("before").addEventListener("click", () => setPlayback("before"));
+    document.getElementById("after").addEventListener("click", () => setPlayback("after"));
+    document.getElementById("advance-season").addEventListener("click", advanceSeason);
+    document.getElementById("download-log").addEventListener("click", downloadSessionLog);
+
+    updateTracks();
+    renderProjects();
+    renderEvidence();
+    renderEvents();
+    renderSessionLog();
+    renderAfterAction();
+  </script>
+</body>
+</html>

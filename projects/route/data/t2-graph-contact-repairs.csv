@@ -1,0 +1,2 @@
+route,repair_class,source_exception_type,repair_action,required_evidence,next_artifact,optimizer_effect,validation_status
+__all_t2_graph_contact_repairs__,graph-contact-repair-clear,,graph-contact-repair-clear,no graph-contact repair blockers remain,data/tier-candidate-columns.csv,graph-contact repair lane is clear,pass

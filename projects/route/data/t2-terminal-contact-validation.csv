@@ -1,0 +1,2 @@
+route,held_action_type,endpoint_name,endpoint_role,exception_type,terminal_worthy,observed_t1_node_count,observed_dual_contacts,terminal_action,required_evidence,next_artifact,optimizer_effect,validation_status
+__all_t2_terminal_contacts__,terminal-contact-clear,,,,false,0,0,terminal-contact-clear,no terminal-contact validation blockers remain,data/tier-candidate-columns.csv,terminal-contact validation lane is clear,pass

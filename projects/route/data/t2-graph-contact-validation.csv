@@ -1,0 +1,2 @@
+route,observed_t1_node_count,observed_dual_contacts,observed_parent_trunks,contact_action,disposition,required_evidence,next_artifact,optimizer_effect,validation_status
+__all_t2_graph_contacts__,0,0,,graph-contact-clear,clear,no graph-contact validation blockers remain,data/tier-candidate-columns.csv,graph-contact validation lane is clear,pass
