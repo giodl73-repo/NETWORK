@@ -20,3 +20,11 @@ Verified locally with Chromium at 320, 390, and 1440 CSS pixels. At 390 pixels, 
 NETWORK Pages builds TERRAIN from its original source revision `fe8cb674cd51fc364f2c0cb2ec93b0457fb52e08` after verifying that its tree matches the imported project. The original dependency-custody, Rust validation, browser workflow, and outside-Git source replay checks run before publication.
 
 The old TERRAIN Pages URL and the new [NETWORK-owned workbench](https://giodl73-repo.github.io/NETWORK/workbenches/terrain/) both passed startup, keyboard input, links and a 22-feature GeoJSON export. The exported GeoJSON matched between URLs. Keep the original URL available for existing links.
+
+Changes after the original TERRAIN intake are built as a standalone Git source
+snapshot from the current NETWORK project tree. Its commit message records the
+owning NETWORK revision. The stage checks the packaged tree against that revision.
+
+The sample-loading regression holds the sample response while the user changes a
+setting. The sample still loads into the editor, uses the newer setting, and
+produces a current export. Manual CSV edits and stopped state retain precedence.
