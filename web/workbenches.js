@@ -58,14 +58,14 @@ function render() {
       (currentPortfolio === "taxlane" ? "integration/public-systems" : "main") +
       "/projects/" + project.toLowerCase();
   application.title = project + " · " + projects[project];
-  if (application.getAttribute("src") === destination) return;
   status.textContent = "Opening " + project + "…";
   clearTimeout(loadingTimeout);
   loadingTimeout = setTimeout(() => {
     status.textContent = "Still loading. You can also open the standalone workbench.";
   }, 10000);
   application.hidden = false;
-  application.src = destination;
+  // Replace the initial frame entry so Back returns to the previous project.
+  application.contentWindow.location.replace(destination);
 }
 
 function navigate(portfolio, project) {
