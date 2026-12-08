@@ -9,3 +9,5 @@ NETWORK is a workspace for network studies. It brings corridors, service areas, 
 | Possible consumers and dependencies | SHIELD and SLATE for service access. SWITCHYARD for scheduling. |
 
 Start with the [project requirements](contracts/project-requirements.md), [scenario receipt](contracts/scenario-receipt.md), [TAXLANE handoff](contracts/taxlane-handoff.md), and [review panel](.roles/ROLE.md). The [first wave](context/waves/2026-12-08-foundation/WAVE.md) records the pilot sequence.
+
+The [project index](context/waves/2026-12-08-foundation/imports.md) links the eight imported workspaces and records their source revisions.
