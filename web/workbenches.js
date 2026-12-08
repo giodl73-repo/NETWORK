@@ -80,6 +80,11 @@ selector.addEventListener("change", () => {
   navigate(currentPortfolio, project);
 });
 application.addEventListener("load", () => {
+  for (const link of application.contentDocument?.links ?? []) {
+    if (link.origin === location.origin && link.pathname === location.pathname) {
+      link.target = "_top";
+    }
+  }
   clearTimeout(loadingTimeout);
   status.textContent = "";
 });
