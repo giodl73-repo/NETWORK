@@ -301,6 +301,20 @@ export const portfolios = {
       "path": "projects/scenarium",
       "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/scenarium",
       "workbench": "https://giodl73-repo.github.io/SCENARIUM/"
+    },
+    {
+      "id": "RUNE",
+      "label": "Rust contract derivation and inspection",
+      "path": "projects/rune",
+      "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/rune",
+      "workbench": "https://giodl73-repo.github.io/RUNE/"
+    },
+    {
+      "id": "LEXICON",
+      "label": "Structured reference and factor tables",
+      "path": "projects/lexicon",
+      "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/lexicon",
+      "workbench": "https://giodl73-repo.github.io/LEXICON/inspector/"
     }
   ],
   "annals": [
@@ -364,6 +378,22 @@ export const portfolios = {
       "path": "projects/contour",
       "source": "https://github.com/giodl73-repo/RADIX/tree/main/projects/contour",
       "workbench": null
+    }
+  ],
+  "lattice": [
+    {
+      "id": "LATTICE",
+      "label": "Context composition and receipts",
+      "path": null,
+      "source": "https://github.com/giodl73-repo/LATTICE",
+      "workbench": "https://giodl73-repo.github.io/LATTICE/"
+    },
+    {
+      "id": "WITNESS",
+      "label": "Harness event capture and replay",
+      "path": "projects/witness",
+      "source": "https://github.com/giodl73-repo/LATTICE/tree/main/projects/witness",
+      "workbench": "https://giodl73-repo.github.io/WITNESS/"
     }
   ]
 };
