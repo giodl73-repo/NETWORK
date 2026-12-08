@@ -8,7 +8,8 @@ Use `projects/<id>/` for a named project. Its directory contains its own source,
 | `label` | A short description of the project |
 | `path` | Project directory relative to the destination repository root |
 | `source` | Public destination source URL |
-| `workbench` | Verified browser entry point, or null for a source-only project |
+| `workbench` | Verified browser entry point, or null for a project without a public runtime |
+| `build` | Optional build guide when the project ships a locally served browser adapter |
 
 The [shared launcher](https://giodl73-repo.github.io/NETWORK/) uses the catalog to route browsers to independently built project workbenches. Keep the project's inputs, Rust/WASM module, evidence, and outputs together. A browser release needs an accessible title, a readiness or error state, and reproducible scenario or build provenance. Preserve existing workspace boundaries, source access rules, share URLs, and downloads.
 

@@ -83,6 +83,13 @@ export const portfolios = {
       "path": "projects/turf",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/turf",
       "workbench": "https://giodl73-repo.github.io/TURF/"
+    },
+    {
+      "id": "SWITCHYARD",
+      "label": "Schedule feasibility and disruption repair",
+      "path": "projects/switchyard",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/switchyard",
+      "workbench": null
     }
   ],
   "taxlane": [
@@ -134,6 +141,13 @@ export const portfolios = {
       "path": "projects/tribunal",
       "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/tribunal",
       "workbench": "https://giodl73-repo.github.io/TRIBUNAL/"
+    },
+    {
+      "id": "RATIFY",
+      "label": "Citizen lawmaking and program reauthorization",
+      "path": "projects/ratify",
+      "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/ratify",
+      "workbench": null
     }
   ],
   "ruleyard": [
@@ -147,11 +161,11 @@ export const portfolios = {
   ],
   "maxim": [
     {
-      "id": "LUCIA",
-      "label": "Human Chronicle",
-      "path": "projects/lucia",
-      "source": "https://github.com/giodl73-repo/MAXIM/tree/master/projects/lucia",
-      "workbench": "https://giodl73-repo.github.io/LUCIA/"
+      "id": "MAXIM",
+      "label": "Reference encyclopedia",
+      "path": null,
+      "source": "https://github.com/giodl73-repo/MAXIM",
+      "workbench": "https://giodl73-repo.github.io/MAXIM/"
     }
   ],
   "reel": [
@@ -174,6 +188,13 @@ export const portfolios = {
       "label": "Music production",
       "path": "projects/score",
       "source": "https://github.com/giodl73-repo/REEL/tree/main/projects/score",
+      "workbench": null
+    },
+    {
+      "id": "PERFORM",
+      "label": "Singing performance and take review",
+      "path": "projects/perform",
+      "source": "https://github.com/giodl73-repo/REEL/tree/main/projects/perform",
       "workbench": null
     }
   ],
@@ -250,7 +271,8 @@ export const portfolios = {
       "label": "Lessons and checks",
       "path": "projects/pitfall",
       "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/pitfall",
-      "workbench": null
+      "workbench": null,
+      "build": "https://github.com/giodl73-repo/CHARTER/blob/main/projects/pitfall/browser/doctrine-workbench/BUILD.md"
     },
     {
       "id": "ROLES",
@@ -272,6 +294,69 @@ export const portfolios = {
       "path": "projects/scenarium",
       "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/scenarium",
       "workbench": "https://giodl73-repo.github.io/SCENARIUM/"
+    }
+  ],
+  "annals": [
+    {
+      "id": "LUCIA",
+      "label": "Human Chronicle",
+      "path": "projects/lucia",
+      "source": "https://github.com/giodl73-repo/ANNALS/tree/main/projects/lucia",
+      "workbench": "https://giodl73-repo.github.io/LUCIA/",
+      "build": "https://github.com/giodl73-repo/ANNALS/blob/main/projects/lucia/browser/inspector/BUILD.md"
+    },
+    {
+      "id": "DUCHY",
+      "label": "Titles and territorial control",
+      "path": "projects/duchy",
+      "source": "https://github.com/giodl73-repo/ANNALS/tree/main/projects/duchy",
+      "workbench": null,
+      "build": "https://github.com/giodl73-repo/ANNALS/blob/main/projects/duchy/browser/timeline-workbench/BUILD.md"
+    },
+    {
+      "id": "LEXIS",
+      "label": "Language history",
+      "path": "projects/lexis",
+      "source": "https://github.com/giodl73-repo/ANNALS/tree/main/projects/lexis",
+      "workbench": null,
+      "build": "https://github.com/giodl73-repo/ANNALS/blob/main/projects/lexis/browser/lineage-workbench/BUILD.md"
+    }
+  ],
+  "radix": [
+    {
+      "id": "ROOT",
+      "label": "Radicals and generative geometry",
+      "path": "projects/root",
+      "source": "https://github.com/giodl73-repo/RADIX/tree/main/projects/root",
+      "workbench": null
+    },
+    {
+      "id": "SQUAREBIT",
+      "label": "Dimensional bit computing",
+      "path": "projects/squarebit",
+      "source": "https://github.com/giodl73-repo/RADIX/tree/main/projects/squarebit",
+      "workbench": null
+    },
+    {
+      "id": "OXIGEN",
+      "label": "Checked semantics for Rust",
+      "path": "projects/oxigen",
+      "source": "https://github.com/giodl73-repo/RADIX/tree/main/projects/oxigen",
+      "workbench": null
+    },
+    {
+      "id": "MISER",
+      "label": "Memory representation experiments",
+      "path": "projects/miser",
+      "source": "https://github.com/giodl73-repo/RADIX/tree/main/projects/miser",
+      "workbench": null
+    },
+    {
+      "id": "CONTOUR",
+      "label": "Persistent structures in physical systems",
+      "path": "projects/contour",
+      "source": "https://github.com/giodl73-repo/RADIX/tree/main/projects/contour",
+      "workbench": null
     }
   ]
 };

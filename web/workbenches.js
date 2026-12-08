@@ -5,6 +5,7 @@ const application = document.querySelector("#application");
 const status = document.querySelector("#status");
 const standalone = document.querySelector("#standalone");
 const source = document.querySelector("#source");
+const build = document.querySelector("#build");
 const nav = document.querySelector("[aria-label=Portfolios]");
 let currentPortfolio;
 let currentProject;
@@ -29,6 +30,8 @@ function render() {
   }));
 
   source.href = project.source;
+  build.hidden = !project.build;
+  if (project.build) build.href = project.build;
   standalone.hidden = !project.workbench;
   if (!project.workbench) {
     status.textContent = project.id + " has project documentation and source available.";

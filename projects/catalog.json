@@ -29,6 +29,13 @@
       "path": "projects/turf",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/turf",
       "workbench": "https://giodl73-repo.github.io/TURF/"
+    },
+    {
+      "id": "SWITCHYARD",
+      "label": "Schedule feasibility and disruption repair",
+      "path": "projects/switchyard",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/switchyard",
+      "workbench": null
     }
   ]
 }
