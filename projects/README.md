@@ -24,3 +24,5 @@ Each workspace preserves its own entry points, license, and evidence. Verify the
 | [TERRAIN](../projects/terrain/) | [fe8cb674cd51](https://github.com/giodl73-repo/TERRAIN/commit/fe8cb674cd51fc364f2c0cb2ec93b0457fb52e08) |
 
 Each workspace preserves its own entry points, license, and evidence. Verify the project's original build, deployment, and downstream consumers before retiring the original repository.
+
+TERRAIN passed all 46 Rust workspace tests. The shared launcher opens the existing TERRAIN WebAssembly workbench.

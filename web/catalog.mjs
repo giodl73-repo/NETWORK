@@ -90,6 +90,13 @@ export const portfolios = {
       "path": "projects/switchyard",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/switchyard",
       "workbench": null
+    },
+    {
+      "id": "TERRAIN",
+      "label": "Balanced sales and service territories",
+      "path": "projects/terrain",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/terrain",
+      "workbench": "https://giodl73-repo.github.io/TERRAIN/"
     }
   ],
   "taxlane": [
@@ -315,6 +322,20 @@ export const portfolios = {
       "path": "projects/lexicon",
       "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/lexicon",
       "workbench": "https://giodl73-repo.github.io/LEXICON/inspector/"
+    },
+    {
+      "id": "SIGNALS",
+      "label": "Feature decisions and status-quo comparisons",
+      "path": "projects/signals",
+      "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/signals",
+      "workbench": null
+    },
+    {
+      "id": "STACK-AND-TRACK",
+      "label": "Impact planning and realized-gain review",
+      "path": "projects/stack-and-track",
+      "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/stack-and-track",
+      "workbench": null
     }
   ],
   "annals": [
@@ -341,6 +362,13 @@ export const portfolios = {
       "source": "https://github.com/giodl73-repo/ANNALS/tree/main/projects/lexis",
       "workbench": null,
       "build": "https://github.com/giodl73-repo/ANNALS/blob/main/projects/lexis/browser/lineage-workbench/BUILD.md"
+    },
+    {
+      "id": "RUINS",
+      "label": "Fragmentary evidence and responsible reconstruction",
+      "path": "projects/ruins",
+      "source": "https://github.com/giodl73-repo/ANNALS/tree/main/projects/ruins",
+      "workbench": null
     }
   ],
   "radix": [

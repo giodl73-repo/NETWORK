@@ -36,6 +36,13 @@
       "path": "projects/switchyard",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/switchyard",
       "workbench": null
+    },
+    {
+      "id": "TERRAIN",
+      "label": "Balanced sales and service territories",
+      "path": "projects/terrain",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/terrain",
+      "workbench": "https://giodl73-repo.github.io/TERRAIN/"
     }
   ]
 }
