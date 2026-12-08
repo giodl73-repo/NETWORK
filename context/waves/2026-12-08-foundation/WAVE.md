@@ -38,3 +38,12 @@ The original URLs remain available for existing links.
 
 Ten of the 37 original archived Pages routes now have active owner releases.
 Twenty-seven still use their original routes.
+
+ROUTE, GAUGE, PACKET, PYLON, ZONES, and TURF also passed their original
+qualification and exported the same example results at the NETWORK-owned URLs.
+ZONES retained its pinned dependency revisions through GRAPH. ANNALS now
+publishes LUCIA, and LATTICE publishes WITNESS. Both replacement routes
+produced the original workbench report for the public example.
+
+The launcher points all 18 verified replacements at active owners.
+Nineteen of the original 37 archived Pages routes still use their old URLs.

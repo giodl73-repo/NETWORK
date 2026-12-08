@@ -5,14 +5,14 @@ export const portfolios = {
       "label": "Freight corridors",
       "path": "projects/route",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/route",
-      "workbench": "https://giodl73-repo.github.io/ROUTE/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/route/"
     },
     {
       "id": "GAUGE",
       "label": "Passenger rail frequency",
       "path": "projects/gauge",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/gauge",
-      "workbench": "https://giodl73-repo.github.io/GAUGE/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/gauge/"
     },
     {
       "id": "HARBOR",
@@ -33,7 +33,7 @@ export const portfolios = {
       "label": "Communications",
       "path": "projects/packet",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/packet",
-      "workbench": "https://giodl73-repo.github.io/PACKET/",
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/packet/",
       "build": "https://github.com/giodl73-repo/NETWORK/blob/main/projects/packet/BUILD.md"
     },
     {
@@ -41,7 +41,7 @@ export const portfolios = {
       "label": "Electricity",
       "path": "projects/pylon",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/pylon",
-      "workbench": "https://giodl73-repo.github.io/PYLON/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/pylon/"
     },
     {
       "id": "BASIN",
@@ -62,7 +62,7 @@ export const portfolios = {
       "label": "Time-zone boundaries",
       "path": "projects/zones",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/zones",
-      "workbench": "https://giodl73-repo.github.io/ZONES/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/zones/"
     },
     {
       "id": "SHIELD",
@@ -83,7 +83,7 @@ export const portfolios = {
       "label": "Retail coverage",
       "path": "projects/turf",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/turf",
-      "workbench": "https://giodl73-repo.github.io/TURF/",
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/turf/",
       "build": "https://github.com/giodl73-repo/NETWORK/blob/main/projects/turf/browser/market/BUILD.md"
     },
     {
@@ -99,6 +99,7 @@ export const portfolios = {
       "path": "projects/terrain",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/terrain",
       "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/terrain/",
+      "engineStatus": true,
       "build": "https://giodl73-repo.github.io/NETWORK/workbenches/terrain/build.html"
     }
   ],
@@ -404,7 +405,7 @@ export const portfolios = {
       "label": "Human Chronicle",
       "path": "projects/lucia",
       "source": "https://github.com/giodl73-repo/ANNALS/tree/main/projects/lucia",
-      "workbench": "https://giodl73-repo.github.io/LUCIA/",
+      "workbench": "https://giodl73-repo.github.io/ANNALS/",
       "build": "https://github.com/giodl73-repo/ANNALS/blob/main/projects/lucia/browser/inspector/BUILD.md"
     },
     {
@@ -488,7 +489,7 @@ export const portfolios = {
       "label": "Harness event capture and replay",
       "path": "projects/witness",
       "source": "https://github.com/giodl73-repo/LATTICE/tree/main/projects/witness",
-      "workbench": "https://giodl73-repo.github.io/WITNESS/"
+      "workbench": "https://giodl73-repo.github.io/LATTICE/witness/"
     }
   ],
   "canon": [

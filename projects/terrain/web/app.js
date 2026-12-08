@@ -22,7 +22,16 @@ function clearResult() {
   $('#verdict').textContent = 'No current plan';
 }
 
+let firstPlanComplete = false;
+
+function notifyLauncher(state) {
+  if (window.parent !== window) {
+    window.parent.postMessage({type:'portfolio.workbench.status.v1', project:'TERRAIN', state}, location.origin);
+  }
+}
+
 function error(message) {
+  if (!firstPlanComplete) notifyLauncher('error');
   clearResult();
   $('#verdict').textContent = 'Check input or retry';
   $('#status').textContent = message;
@@ -61,6 +70,10 @@ const session = new PlannerSession({
       $('#territories').append(row);
     }
     $('#export').disabled = false;
+    if (!firstPlanComplete) {
+      firstPlanComplete = true;
+      notifyLauncher('ready');
+    }
   }
 });
 

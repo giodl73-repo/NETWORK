@@ -31,17 +31,17 @@ TERRAIN passed all 46 Rust workspace tests. The shared launcher opens the existi
 
 | Project | Scope | Entry point |
 | --- | --- | --- |
-| [ROUTE](../projects/route/) | Freight corridors | [Workbench](https://giodl73-repo.github.io/ROUTE/) |
-| [GAUGE](../projects/gauge/) | Passenger rail frequency | [Workbench](https://giodl73-repo.github.io/GAUGE/) |
+| [ROUTE](../projects/route/) | Freight corridors | [Workbench](https://giodl73-repo.github.io/NETWORK/workbenches/route/) |
+| [GAUGE](../projects/gauge/) | Passenger rail frequency | [Workbench](https://giodl73-repo.github.io/NETWORK/workbenches/gauge/) |
 | [HARBOR](../projects/harbor/) | Ports | [Workbench](https://giodl73-repo.github.io/NETWORK/workbenches/harbor/) |
 | [TARMAC](../projects/tarmac/) | Aviation | [Workbench](https://giodl73-repo.github.io/NETWORK/workbenches/tarmac/) |
-| [PACKET](../projects/packet/) | Communications | [Workbench](https://giodl73-repo.github.io/PACKET/) |
-| [PYLON](../projects/pylon/) | Electricity | [Workbench](https://giodl73-repo.github.io/PYLON/) |
+| [PACKET](../projects/packet/) | Communications | [Workbench](https://giodl73-repo.github.io/NETWORK/workbenches/packet/) |
+| [PYLON](../projects/pylon/) | Electricity | [Workbench](https://giodl73-repo.github.io/NETWORK/workbenches/pylon/) |
 | [BASIN](../projects/basin/) | Water supply | [Workbench](https://giodl73-repo.github.io/NETWORK/workbenches/basin/) |
 | [DRAIN](../projects/drain/) | Drainage | [Workbench](https://giodl73-repo.github.io/NETWORK/workbenches/drain/) |
-| [ZONES](../projects/zones/) | Time-zone boundaries | [Workbench](https://giodl73-repo.github.io/ZONES/) |
+| [ZONES](../projects/zones/) | Time-zone boundaries | [Workbench](https://giodl73-repo.github.io/NETWORK/workbenches/zones/) |
 | [SHIELD](../projects/shield/) | Healthcare access | [Workbench](https://giodl73-repo.github.io/NETWORK/workbenches/shield/) |
 | [SLATE](../projects/slate/) | Education access | [Workbench](https://giodl73-repo.github.io/NETWORK/workbenches/slate/) |
-| [TURF](../projects/turf/) | Retail coverage | [Workbench](https://giodl73-repo.github.io/TURF/) |
+| [TURF](../projects/turf/) | Retail coverage | [Workbench](https://giodl73-repo.github.io/NETWORK/workbenches/turf/) |
 | [SWITCHYARD](../projects/switchyard/) | Schedule feasibility and disruption repair | Source |
 | [TERRAIN](../projects/terrain/) | Balanced sales and service territories | [Workbench](https://giodl73-repo.github.io/NETWORK/workbenches/terrain/) |

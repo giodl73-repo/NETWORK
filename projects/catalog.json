@@ -7,14 +7,14 @@
       "label": "Freight corridors",
       "path": "projects/route",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/route",
-      "workbench": "https://giodl73-repo.github.io/ROUTE/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/route/"
     },
     {
       "id": "GAUGE",
       "label": "Passenger rail frequency",
       "path": "projects/gauge",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/gauge",
-      "workbench": "https://giodl73-repo.github.io/GAUGE/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/gauge/"
     },
     {
       "id": "HARBOR",
@@ -35,14 +35,14 @@
       "label": "Communications",
       "path": "projects/packet",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/packet",
-      "workbench": "https://giodl73-repo.github.io/PACKET/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/packet/"
     },
     {
       "id": "PYLON",
       "label": "Electricity",
       "path": "projects/pylon",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/pylon",
-      "workbench": "https://giodl73-repo.github.io/PYLON/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/pylon/"
     },
     {
       "id": "BASIN",
@@ -63,7 +63,7 @@
       "label": "Time-zone boundaries",
       "path": "projects/zones",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/zones",
-      "workbench": "https://giodl73-repo.github.io/ZONES/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/zones/"
     },
     {
       "id": "SHIELD",
@@ -84,7 +84,7 @@
       "label": "Retail coverage",
       "path": "projects/turf",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/turf",
-      "workbench": "https://giodl73-repo.github.io/TURF/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/turf/"
     },
     {
       "id": "SWITCHYARD",

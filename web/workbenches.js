@@ -13,6 +13,7 @@ const journeyPortfolios = new Set(["mdview", "lattice", "reel"]);
 const portfolioSelector = document.querySelector("#portfolio");
 let currentPortfolio;
 let currentProject;
+let activeWorkbench;
 let loadingTimeout;
 
 function render() {
@@ -22,6 +23,7 @@ function render() {
   const projects = portfolios[currentPortfolio];
   const project = projects.find(item => item.id === query.get("project")) || projects[0];
   currentProject = project.id;
+  activeWorkbench = project;
   portfolioSelector.replaceChildren(...Object.keys(portfolios).map(name =>
     new Option(name.toUpperCase(), name, false, name === currentPortfolio)
   ));
@@ -40,8 +42,11 @@ function render() {
   source.href = project.source;
   journey.hidden = !journeyPortfolios.has(currentPortfolio);
   if (!journey.hidden) journey.href = "journeys.html#" + currentPortfolio;
-  build.hidden = !project.build;
-  if (project.build) build.href = project.build;
+  build.hidden = !project.workbench;
+  if (!build.hidden) {
+    build.href = project.build ?? project.source + "#readme";
+    build.textContent = project.build ? "Build guide" : "Project guide";
+  }
   guides.hidden = build.hidden && journey.hidden;
   standalone.hidden = !project.workbench;
   if (!project.workbench) {
@@ -89,7 +94,26 @@ application.addEventListener("load", () => {
       link.target = "_top";
     }
   }
+  if (activeWorkbench?.engineStatus) {
+    if (!status.dataset.engine) status.textContent = "Starting " + currentProject + "\u2026";
+    return;
+  }
   clearTimeout(loadingTimeout);
   status.textContent = "";
+});
+window.addEventListener("message", event => {
+  if (!activeWorkbench?.engineStatus ||
+      event.source !== application.contentWindow ||
+      event.origin !== new URL(activeWorkbench.workbench).origin ||
+      event.data?.type !== "portfolio.workbench.status.v1" ||
+      event.data.project !== currentProject) return;
+  const messages = {
+    ready: currentProject + " is ready.",
+    error: currentProject + " could not start. Retry in the workbench or open it standalone.",
+  };
+  if (!Object.hasOwn(messages, event.data.state)) return;
+  clearTimeout(loadingTimeout);
+  status.dataset.engine = event.data.state;
+  status.textContent = messages[event.data.state];
 });
 render();
