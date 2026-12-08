@@ -1,5 +1,9 @@
 # NETWORK
 
+**Project portfolio.** Infrastructure studies and territory planning. Projects include ROUTE, GAUGE, HARBOR, TARMAC, PACKET, PYLON, BASIN, DRAIN, ZONES, SHIELD, SLATE, TURF, SWITCHYARD, TERRAIN. Start with the [project catalog](projects/README.md) for source and workbenches.
+
+[Project integration](PROJECT_INTEGRATION.md) · [Review roles](.roles/ROLE.md) · [License and source rights](LICENSE.md)
+
 NETWORK is a workspace for network studies. It brings corridors, service areas, capacity, disruptions, and access into a common scenario record while each project keeps its own domain model.
 
 | Group | Project intake |

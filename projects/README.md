@@ -26,3 +26,22 @@ Each workspace preserves its own entry points, license, and evidence. Verify the
 Each workspace preserves its own entry points, license, and evidence. Verify the project's original build, deployment, and downstream consumers before retiring the original repository.
 
 TERRAIN passed all 46 Rust workspace tests. The shared launcher opens the existing TERRAIN WebAssembly workbench.
+
+## Current project entry points
+
+| Project | Scope | Entry point |
+| --- | --- | --- |
+| [ROUTE](../projects/route/) | Freight corridors | [Workbench](https://giodl73-repo.github.io/ROUTE/) |
+| [GAUGE](../projects/gauge/) | Passenger rail frequency | [Workbench](https://giodl73-repo.github.io/GAUGE/) |
+| [HARBOR](../projects/harbor/) | Ports | [Workbench](https://giodl73-repo.github.io/HARBOR/) |
+| [TARMAC](../projects/tarmac/) | Aviation | [Workbench](https://giodl73-repo.github.io/TARMAC/) |
+| [PACKET](../projects/packet/) | Communications | [Workbench](https://giodl73-repo.github.io/PACKET/) |
+| [PYLON](../projects/pylon/) | Electricity | [Workbench](https://giodl73-repo.github.io/PYLON/) |
+| [BASIN](../projects/basin/) | Water supply | [Workbench](https://giodl73-repo.github.io/BASIN/) |
+| [DRAIN](../projects/drain/) | Drainage | [Workbench](https://giodl73-repo.github.io/DRAIN/) |
+| [ZONES](../projects/zones/) | Time-zone boundaries | [Workbench](https://giodl73-repo.github.io/ZONES/) |
+| [SHIELD](../projects/shield/) | Healthcare access | [Workbench](https://giodl73-repo.github.io/SHIELD/) |
+| [SLATE](../projects/slate/) | Education access | [Workbench](https://giodl73-repo.github.io/SLATE/) |
+| [TURF](../projects/turf/) | Retail coverage | [Workbench](https://giodl73-repo.github.io/TURF/) |
+| [SWITCHYARD](../projects/switchyard/) | Schedule feasibility and disruption repair | Source |
+| [TERRAIN](../projects/terrain/) | Balanced sales and service territories | [Workbench](https://giodl73-repo.github.io/TERRAIN/) |

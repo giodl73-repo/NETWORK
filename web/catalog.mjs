@@ -164,6 +164,48 @@ export const portfolios = {
       "path": "projects/ceres",
       "source": "https://github.com/giodl73-repo/RULEYARD/tree/main/projects/ceres",
       "workbench": "https://giodl73-repo.github.io/CERES/"
+    },
+    {
+      "id": "AMAZE",
+      "label": "Escape rooms and clue design",
+      "path": "projects/amaze",
+      "source": "https://github.com/giodl73-repo/RULEYARD/tree/main/projects/amaze",
+      "workbench": null
+    },
+    {
+      "id": "BANISH",
+      "label": "Settlement and adventure simulations",
+      "path": "projects/banish",
+      "source": "https://github.com/giodl73-repo/RULEYARD/tree/main/projects/banish",
+      "workbench": null
+    },
+    {
+      "id": "HUNT",
+      "label": "Puzzle hunt production and validation",
+      "path": "projects/hunt",
+      "source": "https://github.com/giodl73-repo/RULEYARD/tree/main/projects/hunt",
+      "workbench": "https://giodl73-repo.github.io/HUNT/"
+    },
+    {
+      "id": "PARLOR",
+      "label": "Classic-game kernels",
+      "path": "projects/parlor",
+      "source": "https://github.com/giodl73-repo/RULEYARD/tree/main/projects/parlor",
+      "workbench": "https://giodl73-repo.github.io/PARLOR/"
+    },
+    {
+      "id": "QUEST",
+      "label": "Tabletop campaigns and encounters",
+      "path": "projects/quest",
+      "source": "https://github.com/giodl73-repo/RULEYARD/tree/main/projects/quest",
+      "workbench": null
+    },
+    {
+      "id": "TIGRIS",
+      "label": "Board-game scenarios and turns",
+      "path": "projects/tigris",
+      "source": "https://github.com/giodl73-repo/RULEYARD/tree/main/projects/tigris",
+      "workbench": "https://giodl73-repo.github.io/TIGRIS/"
     }
   ],
   "maxim": [

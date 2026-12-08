@@ -3,6 +3,62 @@
   "portfolio": "network",
   "projects": [
     {
+      "id": "ROUTE",
+      "label": "Freight corridors",
+      "path": "projects/route",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/route",
+      "workbench": "https://giodl73-repo.github.io/ROUTE/"
+    },
+    {
+      "id": "GAUGE",
+      "label": "Passenger rail frequency",
+      "path": "projects/gauge",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/gauge",
+      "workbench": "https://giodl73-repo.github.io/GAUGE/"
+    },
+    {
+      "id": "HARBOR",
+      "label": "Ports",
+      "path": "projects/harbor",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/harbor",
+      "workbench": "https://giodl73-repo.github.io/HARBOR/"
+    },
+    {
+      "id": "TARMAC",
+      "label": "Aviation",
+      "path": "projects/tarmac",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/tarmac",
+      "workbench": "https://giodl73-repo.github.io/TARMAC/"
+    },
+    {
+      "id": "PACKET",
+      "label": "Communications",
+      "path": "projects/packet",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/packet",
+      "workbench": "https://giodl73-repo.github.io/PACKET/"
+    },
+    {
+      "id": "PYLON",
+      "label": "Electricity",
+      "path": "projects/pylon",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/pylon",
+      "workbench": "https://giodl73-repo.github.io/PYLON/"
+    },
+    {
+      "id": "BASIN",
+      "label": "Water supply",
+      "path": "projects/basin",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/basin",
+      "workbench": "https://giodl73-repo.github.io/BASIN/"
+    },
+    {
+      "id": "DRAIN",
+      "label": "Drainage",
+      "path": "projects/drain",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/drain",
+      "workbench": "https://giodl73-repo.github.io/DRAIN/"
+    },
+    {
       "id": "ZONES",
       "label": "Time-zone boundaries",
       "path": "projects/zones",
