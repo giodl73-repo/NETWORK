@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - web/**
+      - projects/terrain/**
+      - tools/stage-terrain-pages.sh
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -26,6 +28,18 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and verify the NETWORK-owned TERRAIN workbench
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/stage-terrain-pages.sh
       - run: node --check web/workbenches.js
       - uses: actions/upload-pages-artifact@v3
         with:
