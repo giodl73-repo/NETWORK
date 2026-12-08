@@ -10,7 +10,18 @@ target="${RUNNER_TEMP}/terrain-target"
 archive=wasm-bindgen-0.2.127-x86_64-unknown-linux-musl.tar.gz
 bindgen="${RUNNER_TEMP}/terrain-bindgen"
 
-test "$(git -C "$root" rev-parse HEAD:projects/terrain)" = "$(git -C "$root" rev-parse "$revision^{tree}")"
+tree="$(git -C "$root" rev-parse HEAD:projects/terrain)"
+original_tree="$(git -C "$root" rev-parse "$revision^{tree}")"
+if [[ "$tree" != "$original_tree" ]]; then
+    network_revision="$(git -C "$root" rev-parse HEAD)"
+    date="$(git -C "$root" show -s --format=%cI "$network_revision")"
+    revision="$(printf 'TERRAIN source from NETWORK revision %s\n' "$network_revision" |
+        GIT_AUTHOR_NAME='NETWORK Pages' GIT_COMMITTER_NAME='NETWORK Pages' \
+        GIT_AUTHOR_EMAIL='network-pages@example.invalid' GIT_COMMITTER_EMAIL='network-pages@example.invalid' \
+        GIT_AUTHOR_DATE="$date" GIT_COMMITTER_DATE="$date" \
+        git -C "$root" commit-tree "$tree" -p "$revision")"
+fi
+test "$(git -C "$root" rev-parse "$revision^{tree}")" = "$tree"
 git -C "$root" worktree add --detach "$terrain" "$revision"
 cd "$terrain"
 

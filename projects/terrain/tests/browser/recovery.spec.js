@@ -240,3 +240,15 @@ test('WASM runtime trap retires the engine and retries with the same input',asyn
   await expect(page.locator('#export')).toBeEnabled();await expect(page.locator('#csv')).toHaveValue(csv);
   await expect(page.locator('#status')).toContainText('18 sites · 3 territories');await liveWorkerBound(page);
 });
+
+test('adjusting settings during initial sample loading keeps the sample',async({page})=>{
+  let release;
+  const held=new Promise(resolve=>release=resolve);
+  await page.route('**/sample.csv',async route=>{await held;await route.continue();});
+  await page.goto('/TERRAIN/');
+  await count(page,4);
+  release();
+  await expect(page.locator('#status')).toContainText('18 sites · 4 territories');
+  await expect(page.locator('#territories tr')).toHaveCount(4);
+  await expect(page.locator('#export')).toBeEnabled();
+});

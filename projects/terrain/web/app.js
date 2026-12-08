@@ -2,7 +2,7 @@ import {PlannerSession} from './planner-session.js';
 const $ = selector => document.querySelector(selector);
 const params = new URLSearchParams(location.search);
 const format = value => value === null ? '∞' : value.toLocaleString('en-US', {maximumFractionDigits:2});
-let generation = 0, timer, sample, sampleAbort, svgUrl, completed, engineFailure;
+let generation = 0, timer, sample, sampleAbort, sampleGeneration, svgUrl, completed, engineFailure;
 
 function controls() {
   $('#count-value').textContent = $('#count').value;
@@ -75,6 +75,7 @@ function invalidate(message) {
 
 function plan() {
   controls();
+  if (sampleAbort && sampleGeneration === generation) return;
   const current = invalidate('Planning…');
   timer = setTimeout(() => {
     if (current !== generation) return;
@@ -98,6 +99,7 @@ async function loadSample(automatic = false) {
   sampleAbort?.abort();
   const abort = new AbortController();
   sampleAbort = abort;
+  sampleGeneration = current;
   const deadline = setTimeout(() => abort.abort(), 10000);
   try {
     const response = await fetch(new URL('./sample.csv', import.meta.url), {signal:abort.signal});
@@ -121,6 +123,7 @@ async function loadSample(automatic = false) {
     if (sampleAbort !== abort) return;
     sample = new TextDecoder('utf-8', {fatal:true}).decode(content);
     if (current === generation) {
+      sampleGeneration = undefined;
       $('#csv').value = sample;
       if (!automatic || session.state !== 'failed') plan();
     }
