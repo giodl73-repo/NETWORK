@@ -146,7 +146,7 @@ export const portfolios = {
       "id": "RATIFY",
       "label": "Citizen lawmaking and program reauthorization",
       "path": "projects/ratify",
-      "source": "https://github.com/giodl73-repo/TAXLANE/tree/472d10cb866978d3fce01432f3d420496826275b/projects/ratify",
+      "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/ratify",
       "workbench": null
     }
   ],
@@ -170,31 +170,38 @@ export const portfolios = {
   ],
   "reel": [
     {
+      "id": "REEL",
+      "label": "Assembly and dependency workbench",
+      "path": null,
+      "source": "https://github.com/giodl73-repo/REEL",
+      "workbench": "https://giodl73-repo.github.io/REEL/assembly/"
+    },
+    {
       "id": "PROSE",
       "label": "Writing and review",
       "path": "projects/prose",
-      "source": "https://github.com/giodl73-repo/REEL/tree/5943d22b996f62aad5b0efa949aeee3b1597ca23/projects/prose",
+      "source": "https://github.com/giodl73-repo/REEL/tree/main/projects/prose",
       "workbench": null
     },
     {
       "id": "SCENE",
       "label": "Visualization",
       "path": "projects/scene",
-      "source": "https://github.com/giodl73-repo/REEL/tree/5943d22b996f62aad5b0efa949aeee3b1597ca23/projects/scene",
+      "source": "https://github.com/giodl73-repo/REEL/tree/main/projects/scene",
       "workbench": null
     },
     {
       "id": "SCORE",
       "label": "Music production",
       "path": "projects/score",
-      "source": "https://github.com/giodl73-repo/REEL/tree/5943d22b996f62aad5b0efa949aeee3b1597ca23/projects/score",
+      "source": "https://github.com/giodl73-repo/REEL/tree/main/projects/score",
       "workbench": null
     },
     {
       "id": "PERFORM",
       "label": "Singing performance and take review",
       "path": "projects/perform",
-      "source": "https://github.com/giodl73-repo/REEL/tree/5943d22b996f62aad5b0efa949aeee3b1597ca23/projects/perform",
+      "source": "https://github.com/giodl73-repo/REEL/tree/main/projects/perform",
       "workbench": null
     }
   ],
