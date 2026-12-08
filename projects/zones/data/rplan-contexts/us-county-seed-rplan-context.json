@@ -1,0 +1,40 @@
+{
+  "rctx_version": "0.1",
+  "context_hash": "sha256:814dc3702f1de719bac49967bba3ea40e34a77d1d118c606c07c369cd6c5b229",
+  "units": {
+    "unit_kind": "county",
+    "year": 2024,
+    "canonical_order": "sorted-geoid",
+    "unit_ids": [
+      "01001",
+      "01003",
+      "12001",
+      "12003"
+    ],
+    "unit_universe_hash": "sha256:35d96c9bc0eaa945a19057a1823814214cca1cbe8404e3d130c201d483e17e33",
+    "source_id": "census-tiger-counties-2024"
+  },
+  "graph": {
+    "edge_semantics": "undirected",
+    "adjacency": [
+      [],
+      [],
+      [],
+      []
+    ]
+  },
+  "populations": [
+    61464,
+    261608,
+    291782,
+    29325
+  ],
+  "geometry": {
+    "source_id": "census-tiger-counties-2024",
+    "crs": "EPSG:4269"
+  },
+  "source_hashes": {
+    "census-county-population-estimates-2024": "sha256:abcc8720d669e793bbfdcd440eeec37a78db3b452adbe4ccd1eadf7c72b522b9",
+    "census-tiger-counties-2024": "sha256:04e668d3502757c837c13444730547cd967f28a2c49aeffb873d1792ab2cb97b"
+  }
+}

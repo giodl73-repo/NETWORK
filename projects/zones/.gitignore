@@ -1,0 +1,10 @@
+target/
+*.log
+.cargo/config.toml
+
+/dist/
+/node_modules/
+/test-results/
+
+# Checksum-verified local/CI binding-generator downloads
+/.cache/
