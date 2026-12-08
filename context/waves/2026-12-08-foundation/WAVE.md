@@ -28,3 +28,13 @@ owning NETWORK revision. The stage checks the packaged tree against that revisio
 The sample-loading regression holds the sample response while the user changes a
 setting. The sample still loads into the editor, uses the newer setting, and
 produces a current export. Manual CSV edits and stopped state retain precedence.
+
+## Workbench release cutover
+
+NETWORK owns the releases for HARBOR, TARMAC, BASIN, DRAIN, SHIELD, and SLATE.
+GRAPH owns RCOUNT, RLINE, and RPLAN. Each active URL ran WASM and exported
+example JSON matching its original deployment before the launcher switched.
+The original URLs remain available for existing links.
+
+Ten of the 37 original archived Pages routes now have active owner releases.
+Twenty-seven still use their original routes.

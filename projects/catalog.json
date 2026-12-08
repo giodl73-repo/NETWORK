@@ -21,14 +21,14 @@
       "label": "Ports",
       "path": "projects/harbor",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/harbor",
-      "workbench": "https://giodl73-repo.github.io/HARBOR/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/harbor/"
     },
     {
       "id": "TARMAC",
       "label": "Aviation",
       "path": "projects/tarmac",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/tarmac",
-      "workbench": "https://giodl73-repo.github.io/TARMAC/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/tarmac/"
     },
     {
       "id": "PACKET",
@@ -49,14 +49,14 @@
       "label": "Water supply",
       "path": "projects/basin",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/basin",
-      "workbench": "https://giodl73-repo.github.io/BASIN/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/basin/"
     },
     {
       "id": "DRAIN",
       "label": "Drainage",
       "path": "projects/drain",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/drain",
-      "workbench": "https://giodl73-repo.github.io/DRAIN/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/drain/"
     },
     {
       "id": "ZONES",
@@ -70,14 +70,14 @@
       "label": "Healthcare access",
       "path": "projects/shield",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/shield",
-      "workbench": "https://giodl73-repo.github.io/SHIELD/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/shield/"
     },
     {
       "id": "SLATE",
       "label": "Education access",
       "path": "projects/slate",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/slate",
-      "workbench": "https://giodl73-repo.github.io/SLATE/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/slate/"
     },
     {
       "id": "TURF",

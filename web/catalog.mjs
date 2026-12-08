@@ -19,14 +19,14 @@ export const portfolios = {
       "label": "Ports",
       "path": "projects/harbor",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/harbor",
-      "workbench": "https://giodl73-repo.github.io/HARBOR/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/harbor/"
     },
     {
       "id": "TARMAC",
       "label": "Aviation",
       "path": "projects/tarmac",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/tarmac",
-      "workbench": "https://giodl73-repo.github.io/TARMAC/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/tarmac/"
     },
     {
       "id": "PACKET",
@@ -48,14 +48,14 @@ export const portfolios = {
       "label": "Water supply",
       "path": "projects/basin",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/basin",
-      "workbench": "https://giodl73-repo.github.io/BASIN/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/basin/"
     },
     {
       "id": "DRAIN",
       "label": "Drainage",
       "path": "projects/drain",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/drain",
-      "workbench": "https://giodl73-repo.github.io/DRAIN/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/drain/"
     },
     {
       "id": "ZONES",
@@ -69,14 +69,14 @@ export const portfolios = {
       "label": "Healthcare access",
       "path": "projects/shield",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/shield",
-      "workbench": "https://giodl73-repo.github.io/SHIELD/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/shield/"
     },
     {
       "id": "SLATE",
       "label": "Education access",
       "path": "projects/slate",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/slate",
-      "workbench": "https://giodl73-repo.github.io/SLATE/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/slate/"
     },
     {
       "id": "TURF",
@@ -267,7 +267,7 @@ export const portfolios = {
       "label": "Graph and optimization kernels",
       "path": "projects/rline",
       "source": "https://github.com/giodl73-repo/GRAPH/tree/main/projects/rline",
-      "workbench": "https://giodl73-repo.github.io/RLINE/",
+      "workbench": "https://giodl73-repo.github.io/GRAPH/rline/",
       "build": "https://github.com/giodl73-repo/GRAPH/blob/main/projects/rline/BUILD.md"
     },
     {
@@ -275,7 +275,7 @@ export const portfolios = {
       "label": "District-plan packages",
       "path": "projects/rplan",
       "source": "https://github.com/giodl73-repo/GRAPH/tree/main/projects/rplan",
-      "workbench": "https://giodl73-repo.github.io/RPLAN/",
+      "workbench": "https://giodl73-repo.github.io/GRAPH/rplan/",
       "build": "https://github.com/giodl73-repo/GRAPH/blob/main/projects/rplan/browser/plan-workbench/BUILD.md"
     },
     {
@@ -283,7 +283,7 @@ export const portfolios = {
       "label": "Election-count verification",
       "path": "projects/rcount",
       "source": "https://github.com/giodl73-repo/GRAPH/tree/main/projects/rcount",
-      "workbench": "https://giodl73-repo.github.io/RCOUNT/",
+      "workbench": "https://giodl73-repo.github.io/GRAPH/rcount/",
       "build": "https://github.com/giodl73-repo/GRAPH/blob/main/projects/rcount/browser/package-workbench/BUILD.md"
     }
   ],
