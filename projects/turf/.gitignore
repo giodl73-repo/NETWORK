@@ -1,0 +1,11 @@
+/target/
+/tmp/
+/.claude/settings.local.json
+/.claude/scheduled_tasks.lock
+/.claude/agents_state/
+*.log
+*.tmp
+*.pyc
+__pycache__/
+/FIPS
+.cargo/config.toml

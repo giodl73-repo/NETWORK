@@ -1,0 +1,4 @@
+target_id,target_label,anchor_field,facility_type,gate_status,gate_reason,source,source_date
+lincoln-park-lakeview,Lincoln Park / Lakeview field,inner_neighborhood_service_field,post_office,source_gated,overpass_target_timeout,OSM Overpass,2026-08-13
+woodfield-schaumburg,Woodfield / Schaumburg field,northwest_edge_city_mall_field,post_office,source_gated,overpass_target_timeout,OSM Overpass,2026-08-13
+ford-city-cicero,Midway / Ford City field,southwest_airport_edge_field,post_office,source_gated,overpass_target_timeout,OSM Overpass,2026-08-13

@@ -1,0 +1,2 @@
+target_id,target_label,anchor_field,facility_type,gate_status,gate_reason,source,source_date
+decatur-emory,Decatur / Emory field,inner_service_village,gym,source_gated,overpass_target_timeout,OSM Overpass,2026-08-13

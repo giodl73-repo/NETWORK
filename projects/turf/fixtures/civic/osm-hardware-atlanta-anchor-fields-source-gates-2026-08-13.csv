@@ -1,0 +1,4 @@
+target_id,target_label,anchor_field,facility_type,gate_status,gate_reason,source,source_date
+cumberland-vinings,Cumberland / Vinings field,suburban_mall_edge,hardware,source_gated,overpass_target_timeout,OSM Overpass,2026-08-13
+perimeter-wide,Perimeter widened field,edge_city_mall_field,hardware,source_gated,overpass_target_timeout,OSM Overpass,2026-08-13
+north-point-wide,North Point / Alpharetta widened field,edge_city_mall_field,hardware,source_gated,overpass_target_timeout,OSM Overpass,2026-08-13
