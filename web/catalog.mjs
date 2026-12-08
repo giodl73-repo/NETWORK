@@ -472,5 +472,56 @@ export const portfolios = {
       "source": "https://github.com/giodl73-repo/LATTICE/tree/main/projects/witness",
       "workbench": "https://giodl73-repo.github.io/WITNESS/"
     }
+  ],
+  "canon": [
+    {
+      "id": "CANON",
+      "label": "Identity and continuity",
+      "path": ".",
+      "source": "https://github.com/giodl73-repo/CANON",
+      "workbench": "https://giodl73-repo.github.io/CANON/canon/"
+    },
+    {
+      "id": "FAUNA",
+      "label": "Animals and habitat records",
+      "path": "projects/fauna",
+      "source": "https://github.com/giodl73-repo/CANON/tree/main/projects/fauna",
+      "workbench": "https://giodl73-repo.github.io/CANON/fauna/"
+    },
+    {
+      "id": "FLORA",
+      "label": "Plants, crops, and landscape records",
+      "path": "projects/flora",
+      "source": "https://github.com/giodl73-repo/CANON/tree/main/projects/flora",
+      "workbench": "https://giodl73-repo.github.io/CANON/flora/"
+    },
+    {
+      "id": "GENES",
+      "label": "Kinship and succession records",
+      "path": "projects/genes",
+      "source": "https://github.com/giodl73-repo/CANON/tree/main/projects/genes",
+      "workbench": "https://giodl73-repo.github.io/CANON/genes/"
+    },
+    {
+      "id": "PORTO",
+      "label": "Places, routes, and travel records",
+      "path": "projects/porto",
+      "source": "https://github.com/giodl73-repo/CANON/tree/main/projects/porto",
+      "workbench": null
+    },
+    {
+      "id": "RITE",
+      "label": "Ritual, calendar, and obligation records",
+      "path": "projects/rite",
+      "source": "https://github.com/giodl73-repo/CANON/tree/main/projects/rite",
+      "workbench": "https://giodl73-repo.github.io/CANON/rite/"
+    },
+    {
+      "id": "STORM",
+      "label": "Weather and hazard scenario records",
+      "path": "projects/storm",
+      "source": "https://github.com/giodl73-repo/CANON/tree/main/projects/storm",
+      "workbench": "https://giodl73-repo.github.io/CANON/storm/"
+    }
   ]
 };
