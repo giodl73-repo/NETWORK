@@ -28,3 +28,14 @@ iframe { display: block; width: 100%; height: 78vh; height: max(32rem, 78dvh); b
 .journeys section { border-top: 1px solid #bdcdca; margin-top: 2rem; }
 .journeys li { margin-block: .5rem; }
 .journeys code { overflow-wrap: anywhere; }
+
+.guides { position: relative; }
+.guides summary { min-height: 2.5rem; padding: .32rem .55rem; border: 1px solid; border-radius: .35rem; cursor: pointer; }
+.guides summary:focus-visible { outline: 3px solid #b65e06; outline-offset: 3px; }
+.guide-links { position: absolute; z-index: 1; right: 0; top: calc(100% + .35rem); min-width: 9rem; background: #eff3ef; border: 1px solid #476063; border-radius: .35rem; padding: .3rem; }
+.guide-links a { border: 0; }
+
+@media (max-width: 600px) {
+  .actions { gap: .35rem; }
+  .actions a:not([hidden]), .guides summary { padding-inline: .4rem; }
+}

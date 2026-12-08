@@ -7,6 +7,7 @@ const status = document.querySelector("#status");
 const standalone = document.querySelector("#standalone");
 const source = document.querySelector("#source");
 const build = document.querySelector("#build");
+const guides = document.querySelector("#guides");
 const journey = document.querySelector("#journey");
 const journeyPortfolios = new Set(["mdview", "lattice", "reel"]);
 const portfolioSelector = document.querySelector("#portfolio");
@@ -41,6 +42,7 @@ function render() {
   if (!journey.hidden) journey.href = "journeys.html#" + currentPortfolio;
   build.hidden = !project.build;
   if (project.build) build.href = project.build;
+  guides.hidden = build.hidden && journey.hidden;
   standalone.hidden = !project.workbench;
   if (!project.workbench) {
     const guide = quickstarts[project.id];

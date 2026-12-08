@@ -6,7 +6,14 @@ on:
     paths:
       - web/**
       - projects/terrain/**
+      - projects/harbor/**
+      - projects/tarmac/**
+      - projects/basin/**
+      - projects/drain/**
+      - projects/shield/**
+      - projects/slate/**
       - tools/stage-terrain-pages.sh
+      - tools/stage-network-domain.sh
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -18,14 +25,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  terrain:
     runs-on: ubuntu-24.04
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,6 +41,55 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: bash tools/stage-terrain-pages.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: network-terrain
+          path: web/workbenches/terrain
+          if-no-files-found: error
+  domain:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        name: [harbor, tarmac, basin, drain, shield, slate]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and verify the NETWORK-owned workbench
+        run: bash tools/stage-network-domain.sh "${{ matrix.name }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: network-domain-${{ matrix.name }}
+          path: target/domain-pages/
+          if-no-files-found: error
+  deploy:
+    needs: [terrain, domain]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: network-terrain
+          path: web/workbenches/terrain
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: network-domain-*
+          path: web/workbenches
+          merge-multiple: true
       - run: node --check web/workbenches.js
       - uses: actions/upload-pages-artifact@v3
         with:
