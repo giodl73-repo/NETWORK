@@ -1,0 +1,11 @@
+# NETWORK
+
+NETWORK is a workspace for network studies. It brings corridors, service areas, capacity, disruptions, and access into a common scenario record while each project keeps its own domain model.
+
+| Group | Project intake |
+| --- | --- |
+| Transport | ROUTE and GAUGE are the pilots. HARBOR and TARMAC follow. |
+| Communications and utilities | PACKET, PYLON, BASIN, and DRAIN |
+| Possible consumers and dependencies | SHIELD and SLATE for service access. SWITCHYARD for scheduling. |
+
+Start with the [project requirements](contracts/project-requirements.md), [scenario receipt](contracts/scenario-receipt.md), [TAXLANE handoff](contracts/taxlane-handoff.md), and [review panel](.roles/ROLE.md). The [first wave](context/waves/2026-12-08-foundation/WAVE.md) records the pilot sequence.
