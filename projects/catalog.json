@@ -1,0 +1,34 @@
+{
+  "schema": "portfolio.project-catalog.v1",
+  "portfolio": "network",
+  "projects": [
+    {
+      "id": "ZONES",
+      "label": "Time-zone boundaries",
+      "path": "projects/zones",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/zones",
+      "workbench": "https://giodl73-repo.github.io/ZONES/"
+    },
+    {
+      "id": "SHIELD",
+      "label": "Healthcare access",
+      "path": "projects/shield",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/shield",
+      "workbench": "https://giodl73-repo.github.io/SHIELD/"
+    },
+    {
+      "id": "SLATE",
+      "label": "Education access",
+      "path": "projects/slate",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/slate",
+      "workbench": "https://giodl73-repo.github.io/SLATE/"
+    },
+    {
+      "id": "TURF",
+      "label": "Retail coverage",
+      "path": "projects/turf",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/turf",
+      "workbench": "https://giodl73-repo.github.io/TURF/"
+    }
+  ]
+}

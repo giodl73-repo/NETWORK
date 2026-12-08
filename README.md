@@ -13,3 +13,5 @@ Start with the [project requirements](contracts/project-requirements.md), [scena
 The [project index](context/waves/2026-12-08-foundation/imports.md) links the eight imported workspaces and records their source revisions.
 
 The [scenario workbenches](https://giodl73-repo.github.io/NETWORK/) provide one launcher for NETWORK and TAXLANE. Each entry runs its own Rust and WebAssembly workbench and links to its standalone page and source.
+
+[Consolidated project catalog](projects/README.md)

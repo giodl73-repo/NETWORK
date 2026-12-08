@@ -8,3 +8,5 @@
 | [TURF](../projects/turf/) | [e7ef4215a167](https://github.com/giodl73-repo/TURF/commit/e7ef4215a167037c9f896fcc67a35597c1743636) |
 
 Each workspace preserves its own entry points, license, and evidence. Verify the project's original build, deployment, and downstream consumers before retiring the original repository.
+
+[Open the portfolio workbenches](https://giodl73-repo.github.io/NETWORK/?portfolio=network) · [Project catalog data](catalog.json)

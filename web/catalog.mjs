@@ -1,0 +1,277 @@
+export const portfolios = {
+  "network": [
+    {
+      "id": "ROUTE",
+      "label": "Freight corridors",
+      "path": "projects/route",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/route",
+      "workbench": "https://giodl73-repo.github.io/ROUTE/"
+    },
+    {
+      "id": "GAUGE",
+      "label": "Passenger rail frequency",
+      "path": "projects/gauge",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/gauge",
+      "workbench": "https://giodl73-repo.github.io/GAUGE/"
+    },
+    {
+      "id": "HARBOR",
+      "label": "Ports",
+      "path": "projects/harbor",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/harbor",
+      "workbench": "https://giodl73-repo.github.io/HARBOR/"
+    },
+    {
+      "id": "TARMAC",
+      "label": "Aviation",
+      "path": "projects/tarmac",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/tarmac",
+      "workbench": "https://giodl73-repo.github.io/TARMAC/"
+    },
+    {
+      "id": "PACKET",
+      "label": "Communications",
+      "path": "projects/packet",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/packet",
+      "workbench": "https://giodl73-repo.github.io/PACKET/"
+    },
+    {
+      "id": "PYLON",
+      "label": "Electricity",
+      "path": "projects/pylon",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/pylon",
+      "workbench": "https://giodl73-repo.github.io/PYLON/"
+    },
+    {
+      "id": "BASIN",
+      "label": "Water supply",
+      "path": "projects/basin",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/basin",
+      "workbench": "https://giodl73-repo.github.io/BASIN/"
+    },
+    {
+      "id": "DRAIN",
+      "label": "Drainage",
+      "path": "projects/drain",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/drain",
+      "workbench": "https://giodl73-repo.github.io/DRAIN/"
+    },
+    {
+      "id": "ZONES",
+      "label": "Time-zone boundaries",
+      "path": "projects/zones",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/zones",
+      "workbench": "https://giodl73-repo.github.io/ZONES/"
+    },
+    {
+      "id": "SHIELD",
+      "label": "Healthcare access",
+      "path": "projects/shield",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/shield",
+      "workbench": "https://giodl73-repo.github.io/SHIELD/"
+    },
+    {
+      "id": "SLATE",
+      "label": "Education access",
+      "path": "projects/slate",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/slate",
+      "workbench": "https://giodl73-repo.github.io/SLATE/"
+    },
+    {
+      "id": "TURF",
+      "label": "Retail coverage",
+      "path": "projects/turf",
+      "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/turf",
+      "workbench": "https://giodl73-repo.github.io/TURF/"
+    }
+  ],
+  "taxlane": [
+    {
+      "id": "TAXLANE",
+      "label": "Budget explorer",
+      "path": null,
+      "source": "https://github.com/giodl73-repo/TAXLANE",
+      "workbench": "https://giodl73-repo.github.io/TAXLANE/"
+    },
+    {
+      "id": "ANCHOR",
+      "label": "Social Security",
+      "path": "projects/anchor",
+      "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/anchor",
+      "workbench": "https://giodl73-repo.github.io/ANCHOR/"
+    },
+    {
+      "id": "LIFELINE",
+      "label": "SNAP and household resources",
+      "path": "projects/lifeline",
+      "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/lifeline",
+      "workbench": "https://giodl73-repo.github.io/LIFELINE/"
+    },
+    {
+      "id": "COVENANT",
+      "label": "Veterans benefit obligations",
+      "path": "projects/covenant",
+      "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/covenant",
+      "workbench": "https://giodl73-repo.github.io/COVENANT/"
+    },
+    {
+      "id": "BASTION",
+      "label": "Defense",
+      "path": "projects/bastion",
+      "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/bastion",
+      "workbench": "https://giodl73-repo.github.io/BASTION/"
+    },
+    {
+      "id": "ENVOY",
+      "label": "Foreign assistance",
+      "path": "projects/envoy",
+      "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/envoy",
+      "workbench": "https://giodl73-repo.github.io/ENVOY/"
+    },
+    {
+      "id": "TRIBUNAL",
+      "label": "Federal court caseflow",
+      "path": "projects/tribunal",
+      "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/tribunal",
+      "workbench": "https://giodl73-repo.github.io/TRIBUNAL/"
+    }
+  ],
+  "ruleyard": [
+    {
+      "id": "CERES",
+      "label": "Local Production Atlas",
+      "path": "projects/ceres",
+      "source": "https://github.com/giodl73-repo/RULEYARD/tree/main/projects/ceres",
+      "workbench": "https://giodl73-repo.github.io/CERES/"
+    }
+  ],
+  "maxim": [
+    {
+      "id": "LUCIA",
+      "label": "Human Chronicle",
+      "path": "projects/lucia",
+      "source": "https://github.com/giodl73-repo/MAXIM/tree/master/projects/lucia",
+      "workbench": "https://giodl73-repo.github.io/LUCIA/"
+    }
+  ],
+  "reel": [
+    {
+      "id": "PROSE",
+      "label": "Writing and review",
+      "path": "projects/prose",
+      "source": "https://github.com/giodl73-repo/REEL/tree/main/projects/prose",
+      "workbench": null
+    },
+    {
+      "id": "SCENE",
+      "label": "Visualization",
+      "path": "projects/scene",
+      "source": "https://github.com/giodl73-repo/REEL/tree/main/projects/scene",
+      "workbench": null
+    },
+    {
+      "id": "SCORE",
+      "label": "Music production",
+      "path": "projects/score",
+      "source": "https://github.com/giodl73-repo/REEL/tree/main/projects/score",
+      "workbench": null
+    }
+  ],
+  "graph": [
+    {
+      "id": "RLINE",
+      "label": "Graph and optimization kernels",
+      "path": "projects/rline",
+      "source": "https://github.com/giodl73-repo/GRAPH/tree/main/projects/rline",
+      "workbench": "https://giodl73-repo.github.io/RLINE/"
+    },
+    {
+      "id": "RPLAN",
+      "label": "District-plan packages",
+      "path": "projects/rplan",
+      "source": "https://github.com/giodl73-repo/GRAPH/tree/main/projects/rplan",
+      "workbench": "https://giodl73-repo.github.io/RPLAN/"
+    },
+    {
+      "id": "RCOUNT",
+      "label": "Election-count verification",
+      "path": "projects/rcount",
+      "source": "https://github.com/giodl73-repo/GRAPH/tree/main/projects/rcount",
+      "workbench": "https://giodl73-repo.github.io/RCOUNT/"
+    }
+  ],
+  "mdview": [
+    {
+      "id": "PROOF",
+      "label": "Document validation and publishing",
+      "path": "projects/proof",
+      "source": "https://github.com/giodl73-repo/MDVIEW/tree/main/projects/proof",
+      "workbench": "https://giodl73-repo.github.io/PROOF/"
+    },
+    {
+      "id": "MDCROP",
+      "label": "Context selection",
+      "path": "projects/mdcrop",
+      "source": "https://github.com/giodl73-repo/MDVIEW/tree/main/projects/mdcrop",
+      "workbench": "https://giodl73-repo.github.io/MDCROP/"
+    },
+    {
+      "id": "MDPATH",
+      "label": "Document references",
+      "path": "projects/mdpath",
+      "source": "https://github.com/giodl73-repo/MDVIEW/tree/main/projects/mdpath",
+      "workbench": "https://giodl73-repo.github.io/MDPATH/"
+    },
+    {
+      "id": "MDPORT",
+      "label": "Portable context bundles",
+      "path": "projects/mdport",
+      "source": "https://github.com/giodl73-repo/MDVIEW/tree/main/projects/mdport",
+      "workbench": "https://giodl73-repo.github.io/MDPORT/"
+    },
+    {
+      "id": "SLICE",
+      "label": "Artifact queries",
+      "path": "projects/slice",
+      "source": "https://github.com/giodl73-repo/MDVIEW/tree/main/projects/slice",
+      "workbench": "https://giodl73-repo.github.io/SLICE/"
+    }
+  ],
+  "charter": [
+    {
+      "id": "PACT",
+      "label": "Work agreements",
+      "path": "projects/pact",
+      "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/pact",
+      "workbench": null
+    },
+    {
+      "id": "PITFALL",
+      "label": "Lessons and checks",
+      "path": "projects/pitfall",
+      "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/pitfall",
+      "workbench": null
+    },
+    {
+      "id": "ROLES",
+      "label": "Review panels",
+      "path": "projects/roles",
+      "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/roles",
+      "workbench": null
+    },
+    {
+      "id": "VTRACE",
+      "label": "Verification traceability",
+      "path": "projects/vtrace",
+      "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/vtrace",
+      "workbench": "https://giodl73-repo.github.io/VTRACE/"
+    },
+    {
+      "id": "SCENARIUM",
+      "label": "Scenario evidence",
+      "path": "projects/scenarium",
+      "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/scenarium",
+      "workbench": "https://giodl73-repo.github.io/SCENARIUM/"
+    }
+  ]
+};

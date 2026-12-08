@@ -1,33 +1,11 @@
-const portfolios = {
-  network: {
-    ROUTE: "Freight corridors",
-    GAUGE: "Passenger rail frequency",
-    HARBOR: "Ports",
-    TARMAC: "Aviation",
-    PACKET: "Communications",
-    PYLON: "Electricity",
-    BASIN: "Water supply",
-    DRAIN: "Drainage",
-  },
-  taxlane: {
-    TAXLANE: "Budget explorer",
-    ANCHOR: "Social Security",
-    LIFELINE: "SNAP and household resources",
-    COVENANT: "Veterans benefit obligations",
-    BASTION: "Defense",
-    ENVOY: "Foreign assistance",
-    TRIBUNAL: "Federal court caseflow",
-  },
-};
+import { portfolios } from "./catalog.mjs";
 
 const selector = document.querySelector("#project");
 const application = document.querySelector("#application");
 const status = document.querySelector("#status");
 const standalone = document.querySelector("#standalone");
 const source = document.querySelector("#source");
-const tabs = Array.from(document.querySelectorAll("[data-portfolio]"));
-const site = "https://giodl73-repo.github.io";
-const github = "https://github.com/giodl73-repo";
+const nav = document.querySelector("[aria-label=Portfolios]");
 let currentPortfolio;
 let currentProject;
 let loadingTimeout;
@@ -37,49 +15,43 @@ function render() {
   const requested = query.get("portfolio");
   currentPortfolio = Object.hasOwn(portfolios, requested) ? requested : "network";
   const projects = portfolios[currentPortfolio];
-  const chosen = query.get("project");
-  const project = Object.hasOwn(projects, chosen) ? chosen : Object.keys(projects)[0];
-  currentProject = project;
-  selector.replaceChildren(...Object.entries(projects).map(([id, label]) =>
-    new Option(id + " · " + label, id, false, id === project)
+  const project = projects.find(item => item.id === query.get("project")) || projects[0];
+  currentProject = project.id;
+  selector.replaceChildren(...projects.map(item =>
+    new Option(item.id + " · " + item.label, item.id, false, item.id === currentProject)
   ));
-  for (const tab of tabs) {
-    if (tab.dataset.portfolio === currentPortfolio) {
-      tab.setAttribute("aria-current", "page");
-    } else {
-      tab.removeAttribute("aria-current");
-    }
-  }
+  nav.replaceChildren(...Object.keys(portfolios).map(portfolio => {
+    const link = document.createElement("a");
+    link.href = "?" + new URLSearchParams({ portfolio });
+    link.textContent = portfolio.toUpperCase();
+    if (portfolio === currentPortfolio) link.setAttribute("aria-current", "page");
+    return link;
+  }));
 
-  const destination = site + "/" + project + "/";
-  const umbrella = currentPortfolio.toUpperCase();
-  standalone.href = destination;
-  source.href = project === umbrella
-    ? github + "/" + umbrella
-    : github + "/" + umbrella + "/tree/main/projects/" + project.toLowerCase();
-  application.title = project + " · " + projects[project];
-  status.textContent = "Opening " + project + "…";
-  clearTimeout(loadingTimeout);
+  source.href = project.source;
+  standalone.hidden = !project.workbench;
+  if (!project.workbench) {
+    status.textContent = project.id + " has project documentation and source available.";
+    return;
+  }
+  standalone.href = project.workbench;
+  application.title = project.id + " · " + project.label;
+  status.textContent = "Opening " + project.id + "…";
   loadingTimeout = setTimeout(() => {
     status.textContent = "Still loading. You can also open the standalone workbench.";
   }, 10000);
   application.hidden = false;
-  // Replace the initial frame entry so Back returns to the previous project.
-  application.contentWindow.location.replace(destination);
-}
-
-function navigate(portfolio, project) {
-  const query = new URLSearchParams({ portfolio });
-  if (project) query.set("project", project);
-  location.assign("?" + query);
+  // Replace the first iframe entry so Back returns to the previous project.
+  application.contentWindow.location.replace(project.workbench);
 }
 
 selector.addEventListener("change", () => {
   const project = selector.value;
   selector.value = currentProject;
-  navigate(currentPortfolio, project);
+  location.assign("?" + new URLSearchParams({ portfolio: currentPortfolio, project }));
 });
 application.addEventListener("load", () => {
+  if (application.hidden) return;
   for (const link of application.contentDocument?.links ?? []) {
     if (link.origin === location.origin && link.pathname === location.pathname) {
       link.target = "_top";
