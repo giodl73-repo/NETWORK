@@ -1,4 +1,5 @@
 import { portfolios } from "./catalog.mjs";
+import { quickstarts } from "./quickstarts.mjs";
 
 const selector = document.querySelector("#project");
 const application = document.querySelector("#application");
@@ -38,7 +39,20 @@ function render() {
   if (project.build) build.href = project.build;
   standalone.hidden = !project.workbench;
   if (!project.workbench) {
-    status.textContent = project.id + " has project documentation and source available.";
+    const guide = quickstarts[project.id];
+    if (guide) {
+      const [example, input, output, license = "LICENSE", directory = false] = guide;
+      const fileBase = project.source.replace("/tree/", "/blob/");
+      document.querySelector("#quickstart-title").textContent = project.id + " quickstart";
+      document.querySelector("#quickstart-input").textContent = input;
+      document.querySelector("#quickstart-output").textContent = "Expected result: " + output;
+      document.querySelector("#quickstart-readme").href = fileBase + "/README.md";
+      document.querySelector("#quickstart-example").href = (directory ? project.source : fileBase) + "/" + example;
+      document.querySelector("#quickstart-license").href = fileBase + "/" + license;
+      document.querySelector("#quickstart").hidden = false;
+    } else {
+      status.textContent = project.id + " has project documentation and source available.";
+    }
     return;
   }
   standalone.href = project.workbench;
