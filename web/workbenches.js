@@ -29,6 +29,7 @@ const tabs = Array.from(document.querySelectorAll("[data-portfolio]"));
 const site = "https://giodl73-repo.github.io";
 const github = "https://github.com/giodl73-repo";
 let currentPortfolio;
+let currentProject;
 let loadingTimeout;
 
 function render() {
@@ -38,6 +39,7 @@ function render() {
   const projects = portfolios[currentPortfolio];
   const chosen = query.get("project");
   const project = Object.hasOwn(projects, chosen) ? chosen : Object.keys(projects)[0];
+  currentProject = project;
   selector.replaceChildren(...Object.entries(projects).map(([id, label]) =>
     new Option(id + " · " + label, id, false, id === project)
   ));
@@ -74,7 +76,11 @@ function navigate(portfolio, project) {
   location.assign("?" + query);
 }
 
-selector.addEventListener("change", () => navigate(currentPortfolio, selector.value));
+selector.addEventListener("change", () => {
+  const project = selector.value;
+  selector.value = currentProject;
+  navigate(currentPortfolio, project);
+});
 application.addEventListener("load", () => {
   clearTimeout(loadingTimeout);
   status.textContent = "";
