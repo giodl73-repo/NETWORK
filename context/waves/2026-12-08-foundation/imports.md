@@ -14,3 +14,11 @@ Each project keeps its workspace, license where supplied, and original history. 
 | [DRAIN](../../../projects/drain/README.md) | abd7c2afcafbf70f50dbf88e360593aef0658bc9 | private | [Pages](https://giodl73-repo.github.io/DRAIN/) |
 
 Before archival, verify the hosted Git refs against the pins, run each original validation path, and verify the corresponding browser build and public routes. Review release artifacts and source access separately from the browser deployment.
+
+## Hosted cutover
+
+NETWORK contains the verified source commits for all eight projects and 14 tags under `migration/<project>/pr-<number>` preserving the open pull request heads at cutover. The original repositories are archived with their history, branches, and discussion records. Each original Pages URL returned HTTP 200 after archival.
+
+All eight Rust workspaces passed `cargo +1.95.0 test --locked --workspace` in a fresh NETWORK checkout. The public [shared launcher](https://giodl73-repo.github.io/NETWORK/) loaded the existing workbenches and their WASM binaries. Standalone URLs, project-specific scenarios, worker code, and evidence output stay with each workbench.
+
+The original workflows and browser tests are retained under each project. Future releases use the project workflow and verify the new runtime route, source access, and scenario links before changing the launcher target.
