@@ -1,0 +1,34 @@
+name: First public run proposal
+description: Propose a bounded PYLON source-backed transmission analysis run.
+title: "First public run: "
+labels: ["first-run", "evidence-needed"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this to scope one bounded PYLON run. Public reuse does not create model-of-record, stability, interconnection, compliance, procurement, endorsement, or validation claims.
+  - type: input
+    id: scope
+    attributes:
+      label: Bounded scope
+      placeholder: "Example: one ISO/RTO interface congestion pattern"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Grid promise question
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Source surfaces
+    validations:
+      required: true
+  - type: textarea
+    id: held
+    attributes:
+      label: Claims that must stay held
+    validations:
+      required: true

@@ -1,0 +1,100 @@
+{
+  "changes": [
+    {
+      "operation": "replace",
+      "sourceTarget": "Cargo.toml",
+      "matchText": "members = [\"crates/pylon-network\", \"crates/pylon-corpus\", \"crates/pylon-score\", \"crates/pylon-tier\", \"crates/pylon-gap\"]",
+      "replacement": "members = [\"crates/pylon-network\", \"crates/pylon-corpus\", \"crates/pylon-score\", \"crates/pylon-tier\", \"crates/pylon-gap\", \"crates/pylon-cli\"]"
+    },
+    {
+      "operation": "create",
+      "sourceTarget": "crates\\pylon-cli\\Cargo.toml",
+      "matchText": "",
+      "replacement": "[package]\r\nname = \"pylon-cli\"\r\nversion.workspace = true\r\nedition.workspace = true\r\nlicense.workspace = true\r\n\r\n[[bin]]\r\nname = \"pylon\"\r\npath = \"src/main.rs\"\r\n\r\n[dependencies]\r\nclap = { version = \"4\", features = [\"derive\"] }\r\npylon-corpus = { path = \"../pylon-corpus\" }\r\npylon-gap = { path = \"../pylon-gap\" }\r\npylon-score = { path = \"../pylon-score\" }\r\npylon-tier = { path = \"../pylon-tier\" }\r\nserde = { version = \"1\", features = [\"derive\"] }\r\nserde_json = \"1\"\r\nthiserror = \"1\""
+    },
+    {
+      "operation": "create",
+      "sourceTarget": "crates\\pylon-cli\\src\\main.rs",
+      "matchText": "",
+      "replacement": "use std::{\r\n    fs,\r\n    path::{Path, PathBuf},\r\n};\r\n\r\nuse clap::{Parser, Subcommand};\r\nuse pylon_corpus::{CorpusEntry, ValidationSeverity};\r\nuse pylon_gap::{GapRegion, NullResult, find_gaps, null_result};\r\nuse pylon_score::{Dimension, DimensionScorer, Rubric, Score, StoredScoreScorer};\r\nuse pylon_tier::{Gap as TierGap, Tier, classify, tier_sla_gap};\r\nuse serde::Serialize;\r\nuse thiserror::Error;\r\n\r\n#[derive(Debug, Parser)]\r\n#[command(name = \"pylon\")]\r\n#[command(about = \"PYLON product CLI: corpus, score, tier-sla, and gap artifacts\")]\r\nstruct Cli {\r\n    #[command(subcommand)]\r\n    command: Command,\r\n}\r\n\r\n#[derive(Debug, Subcommand)]\r\nenum Command {\r\n    /// Validate corpus markdown while preserving evidence labels.\r\n    Corpus(ArtifactArgs),\r\n    /// Emit DIM-01..13 score artifacts from corpus entries.\r\n    Score(ArtifactArgs),\r\n    /// Emit tier-SLA classification and shortfall artifacts.\r\n    TierSla(ArtifactArgs),\r\n    /// Emit gap analysis and null-result artifacts.\r\n    Gap(ArtifactArgs),\r\n}\r\n\r\n#[derive(Debug, Clone, Parser)]\r\nstruct ArtifactArgs {\r\n    /// Corpus markdown file or directory of .md files.\r\n    #[arg(long)]\r\n    input: PathBuf,\r\n    /// Optional JSON artifact target. When omitted, JSON is written to stdout.\r\n    #[arg(long)]\r\n    output: Option<PathBuf>,\r\n}\r\n\r\nfn main() {\r\n    if let Err(err) = run(Cli::parse()) {\r\n        eprintln!(\"error: {err}\");\r\n        std::process::exit(1);\r\n    }\r\n}\r\n\r\nfn run(cli: Cli) -> Result<(), CliError> {\r\n    match cli.command {\r\n        Command::Corpus(args) => write_artifact(&args, corpus_artifact(&load_entries(&args.input)?)),\r\n        Command::Score(args) => write_artifact(&args, score_artifact(&load_entries(&args.input)?)?),\r\n        Command::TierSla(args) => write_artifact(&args, tier_sla_artifact(&load_entries(&args.input)?)?),\r\n        Command::Gap(args) => write_artifact(&args, gap_artifact(&load_entries(&args.input)?)?),\r\n    }\r\n}\r\n\r\nfn load_entries(input: &Path) -> Result<Vec<CorpusEntry>, CliError> {\r\n    let mut paths = Vec::new();\r\n    if input.is_dir() {\r\n        for entry in fs::read_dir(input)? {\r\n            let path = entry?.path();\r\n            if path.extension().is_some_and(|ext| ext == \"md\") {\r\n                paths.push(path);\r\n            }\r\n        }\r\n        paths.sort();\r\n    } else {\r\n        paths.push(input.to_path_buf());\r\n    }\r\n\r\n    let mut entries = Vec::new();\r\n    for path in paths {\r\n        let body = fs::read_to_string(&path)?;\r\n        let mut entry = CorpusEntry::from_markdown(&body)?;\r\n        entry.scores.extend(parse_score_rows(&body)?);\r\n        entries.push(entry);\r\n    }\r\n    Ok(entries)\r\n}\r\n\r\nfn parse_score_rows(body: &str) -> Result<Vec<(String, f64)>, CliError> {\r\n    let mut scores = Vec::new();\r\n    for raw_line in body.lines() {\r\n        let line = raw_line.trim();\r\n        let Some(row) = line.strip_prefix(\"score:\") else {\r\n            continue;\r\n        };\r\n        let parts = row.split('|').map(str::trim).collect::<Vec<_>>();\r\n        if parts.len() != 2 {\r\n            return Err(CliError::MalformedScore(line.to_string()));\r\n        }\r\n        scores.push((\r\n            parts[0].to_string(),\r\n            parts[1]\r\n                .parse::<f64>()\r\n                .map_err(|_| CliError::MalformedScore(line.to_string()))?,\r\n        ));\r\n    }\r\n    Ok(scores)\r\n}\r\n\r\nfn write_artifact<T: Serialize>(args: &ArtifactArgs, artifact: T) -> Result<(), CliError> {\r\n    let body = serde_json::to_string_pretty(&artifact)?;\r\n    if let Some(output) = &args.output {\r\n        if let Some(parent) = output.parent() {\r\n            fs::create_dir_all(parent)?;\r\n        }\r\n        fs::write(output, format!(\"{body}\\n\"))?;\r\n    } else {\r\n        println!(\"{body}\");\r\n    }\r\n    Ok(())\r\n}\r\n\r\nfn corpus_artifact(entries: &[CorpusEntry]) -> CorpusArtifact {\r\n    let mut rows = Vec::new();\r\n    for entry in entries {\r\n        let report = entry.validate();\r\n        rows.push(CorpusValidationRow {\r\n            id: entry.id.clone(),\r\n            promotable: report.is_promotable(),\r\n            held: report\r\n                .issues\r\n                .iter()\r\n                .filter(|issue| issue.severity == ValidationSeverity::Held)\r\n                .map(|issue| issue.reason.clone())\r\n                .collect(),\r\n            rejected: report\r\n                .issues\r\n                .iter()\r\n                .filter(|issue| issue.severity == ValidationSeverity::Rejected)\r\n                .map(|issue| issue.reason.clone())\r\n                .collect(),\r\n        });\r\n    }\r\n    CorpusArtifact {\r\n        artifact: \"corpus-validation-v0\",\r\n        entries: rows,\r\n    }\r\n}\r\n\r\nfn score_artifact(entries: &[CorpusEntry]) -> Result<ScoreArtifact, CliError> {\r\n    let scorer = StoredScoreScorer::default();\r\n    let mut rows = Vec::new();\r\n    for entry in entries {\r\n        let mut scores = Vec::new();\r\n        for dimension in Dimension::ALL {\r\n            scores.push(DimensionScore {\r\n                dimension: dimension.key().to_string(),\r\n                score: scorer.score(entry, dimension)?.value(),\r\n            });\r\n        }\r\n        rows.push(ScoreRow {\r\n            id: entry.id.clone().ok_or(CliError::MissingEntryId)?,\r\n            scores,\r\n        });\r\n    }\r\n    Ok(ScoreArtifact {\r\n        artifact: \"score-v0\",\r\n        rubric_version: Rubric::default_v0().version,\r\n        entries: rows,\r\n    })\r\n}\r\n\r\nfn tier_sla_artifact(entries: &[CorpusEntry]) -> Result<TierSlaArtifact, CliError> {\r\n    let mut rows = Vec::new();\r\n    for entry in entries {\r\n        let id = entry.id.clone().ok_or(CliError::MissingEntryId)?;\r\n        let tier = classify(entry)?;\r\n        rows.push(TierSlaRow {\r\n            id,\r\n            tier,\r\n            gap: tier_sla_gap(entry)?,\r\n        });\r\n    }\r\n    Ok(TierSlaArtifact {\r\n        artifact: \"tier-sla-v0\",\r\n        entries: rows,\r\n    })\r\n}\r\n\r\nfn gap_artifact(entries: &[CorpusEntry]) -> Result<GapArtifact, CliError> {\r\n    let rubric = Rubric::default_v0();\r\n    let gaps = find_gaps(entries, &rubric)?;\r\n    let null = if gaps.is_empty() {\r\n        null_result(\"near-optimal-region\", entries, &rubric)?\r\n    } else {\r\n        None\r\n    };\r\n    Ok(GapArtifact {\r\n        artifact: \"gap-v0\",\r\n        gaps,\r\n        null_result: null,\r\n    })\r\n}\r\n\r\n#[derive(Debug, Serialize)]\r\nstruct CorpusArtifact {\r\n    artifact: &'static str,\r\n    entries: Vec<CorpusValidationRow>,\r\n}\r\n\r\n#[derive(Debug, Serialize)]\r\nstruct CorpusValidationRow {\r\n    id: Option<String>,\r\n    promotable: bool,\r\n    held: Vec<String>,\r\n    rejected: Vec<String>,\r\n}\r\n\r\n#[derive(Debug, Serialize)]\r\nstruct ScoreArtifact {\r\n    artifact: &'static str,\r\n    rubric_version: String,\r\n    entries: Vec<ScoreRow>,\r\n}\r\n\r\n#[derive(Debug, Serialize)]\r\nstruct ScoreRow {\r\n    id: String,\r\n    scores: Vec<DimensionScore>,\r\n}\r\n\r\n#[derive(Debug, Serialize)]\r\nstruct DimensionScore {\r\n    dimension: String,\r\n    score: f64,\r\n}\r\n\r\n#[derive(Debug, Serialize)]\r\nstruct TierSlaArtifact {\r\n    artifact: &'static str,\r\n    entries: Vec<TierSlaRow>,\r\n}\r\n\r\n#[derive(Debug, Serialize)]\r\nstruct TierSlaRow {\r\n    id: String,\r\n    tier: Tier,\r\n    gap: Option<TierGap>,\r\n}\r\n\r\n#[derive(Debug, Serialize)]\r\nstruct GapArtifact {\r\n    artifact: &'static str,\r\n    gaps: Vec<GapRegion>,\r\n    null_result: Option<NullResult>,\r\n}\r\n\r\n#[derive(Debug, Error)]\r\nenum CliError {\r\n    #[error(transparent)]\r\n    Io(#[from] std::io::Error),\r\n    #[error(transparent)]\r\n    Json(#[from] serde_json::Error),\r\n    #[error(transparent)]\r\n    Corpus(#[from] pylon_corpus::CorpusError),\r\n    #[error(transparent)]\r\n    Score(#[from] pylon_score::ScoreError),\r\n    #[error(transparent)]\r\n    Tier(#[from] pylon_tier::TierError),\r\n    #[error(transparent)]\r\n    Gap(#[from] pylon_gap::GapError),\r\n    #[error(\"score row is malformed: {0}\")]\r\n    MalformedScore(String),\r\n    #[error(\"entry requires stable id for CLI artifact\")]\r\n    MissingEntryId,\r\n}\r\n\r\n#[cfg(test)]\r\nmod tests {\r\n    use super::*;\r\n\r\n    fn seed_corpus() -> String {\r\n        let mut body = String::from(\r\n            \"---\\nid: seed-1\\ntype: corridor\\ntermini: [a]\\ntier: T1\\n---\\nquantity: 50 | MW | planned | -\\n\",\r\n        );\r\n        for dimension in Dimension::ALL {\r\n            body.push_str(&format!(\"score: {} | 10\\n\", dimension.key()));\r\n        }\r\n        body\r\n    }\r\n\r\n    fn temp_file(name: &str) -> PathBuf {\r\n        let root = std::env::temp_dir().join(\"pylon-cli-tests\");\r\n        fs::create_dir_all(&root).expect(\"test temp dir\");\r\n        root.join(name)\r\n    }\r\n\r\n    #[test]\r\n    fn corpus_score_tier_and_gap_artifacts_are_deterministic() {\r\n        let input = temp_file(\"seed.md\");\r\n        fs::write(&input, seed_corpus()).expect(\"seed corpus write\");\r\n        let entries = load_entries(&input).expect(\"entries load\");\r\n\r\n        let corpus = serde_json::to_string(&corpus_artifact(&entries)).expect(\"corpus json\");\r\n        let score = serde_json::to_string(&score_artifact(&entries).expect(\"score artifact\"))\r\n            .expect(\"score json\");\r\n        let tier = serde_json::to_string(&tier_sla_artifact(&entries).expect(\"tier artifact\"))\r\n            .expect(\"tier json\");\r\n        let gap = gap_artifact(&entries).expect(\"gap artifact\");\r\n\r\n        assert!(corpus.contains(\"corpus-validation-v0\"));\r\n        assert!(score.contains(\"\\\"DIM-13\\\"\"));\r\n        assert!(tier.contains(\"tier-sla-v0\"));\r\n        assert!(gap.gaps.is_empty());\r\n        assert_eq!(\r\n            gap.null_result.expect(\"null result\").region_id,\r\n            \"near-optimal-region\"\r\n        );\r\n    }\r\n\r\n    #[test]\r\n    fn help_surface_excludes_process_subcommands() {\r\n        use clap::CommandFactory;\r\n\r\n        let help = Cli::command().render_long_help().to_string();\r\n\r\n        assert!(help.contains(\"corpus\"));\r\n        assert!(help.contains(\"score\"));\r\n        assert!(help.contains(\"tier-sla\"));\r\n        assert!(help.contains(\"gap\"));\r\n        assert!(!help.contains(\"work-package\"));\r\n        assert!(!help.contains(\"prove\"));\r\n        assert!(!help.contains(\"evidence\"));\r\n    }\r\n}"
+    },
+    {
+      "operation": "create",
+      "sourceTarget": "corpus\\seed.md",
+      "matchText": "",
+      "replacement": "---\r\nid: seed-1\r\ntype: corridor\r\ntermini: [a]\r\ntier: T1\r\n---\r\nquantity: 50 | MW | planned | -\r\nscore: DIM-01 | 10\r\nscore: DIM-02 | 10\r\nscore: DIM-03 | 10\r\nscore: DIM-04 | 10\r\nscore: DIM-05 | 10\r\nscore: DIM-06 | 10\r\nscore: DIM-07 | 10\r\nscore: DIM-08 | 10\r\nscore: DIM-09 | 10\r\nscore: DIM-10 | 10\r\nscore: DIM-11 | 10\r\nscore: DIM-12 | 10\r\nscore: DIM-13 | 10"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\WAVE.md",
+      "matchText": "| 06 | WP-006 `pylon-cli` | pending | CLI orchestration + reproducible artifacts. |",
+      "replacement": "| 06 | WP-006 `pylon-cli` | done | CLI orchestration + reproducible artifacts. |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-06.md",
+      "matchText": "Status: pending (blocked by WP-005). Executes WP-006.",
+      "replacement": "Status: complete. Executes WP-006."
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-06.md",
+      "matchText": "Pending.",
+      "replacement": "Complete -- pylon CLI product subcommands corpus/score/tier-sla/gap, deterministic artifact writing, and seed-corpus end-to-end path implemented through Craft external-draft changeset apply."
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "matchText": "| WP-006 | `pylon` CLI: corpus/score/tier-sla/gap commands + reproducible artifacts | REQ-001, IF-006, PKG-006 | `crates/pylon-cli/**` | L0: `cargo run -p pylon-cli -- --help` / L1: workspace / L2: end-to-end demo | ready |",
+      "replacement": "| WP-006 | `pylon` CLI: corpus/score/tier-sla/gap commands + reproducible artifacts | REQ-001, IF-006, PKG-006 | `crates/pylon-cli/**` | L0: `cargo run -p pylon-cli -- --help` / L1: workspace / L2: end-to-end demo | done |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "matchText": "`wp-006-cli`. Status: ready.",
+      "replacement": "`wp-006-cli`. Status: done."
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\TRACE.md",
+      "matchText": "| REQ-001 | NEED-001 / CON-003 / OPS-001 | SPEC-002 / SPEC-NF-001 | corpus + data layer | WP-002 implemented | VER-001 / command review | OPS-001 | EVID-001 | implemented |",
+      "replacement": "| REQ-001 | NEED-001 / CON-003 / OPS-001 | SPEC-002 / SPEC-NF-001 | corpus + CLI data layer | WP-002 corpus + WP-006 CLI implemented | VER-001 / command review | OPS-001 | EVID-001 | implemented |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| REQ-001 | inspection / demonstration | `cargo test -p pylon-corpus`; inspect `CorpusEntry::from_markdown` | markdown/frontmatter load path preserves labels | passed | EVID-001 |",
+      "replacement": "| REQ-001 | inspection / demonstration | `cargo test -p pylon-corpus`; `cargo run -p pylon-cli -- corpus --input corpus/seed.md`; inspect `CorpusEntry::from_markdown` | markdown/frontmatter load path preserves labels through CLI artifact | passed | EVID-001 |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| L1 | Full repo confidence before push. | L0 + `cargo fmt --check`, `cargo clippy --workspace -- -D warnings`, `cargo test --workspace` | partial (WP-001/WP-002/WP-003/WP-004/WP-005 Rust gates pass; local `proof.exe` unavailable) |",
+      "replacement": "| L1 | Full repo confidence before push. | L0 + `cargo fmt --check`, `cargo clippy --workspace -- -D warnings`, `cargo test --workspace` | partial (WP-001/WP-002/WP-003/WP-004/WP-005/WP-006 Rust gates pass; local `proof.exe` unavailable) |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| L2 | Readiness proof before a public claim. | corpus regeneration + `tier-sla --gate` + role review | pending (greenfield) |",
+      "replacement": "| L2 | Readiness proof before a public claim. | seed corpus CLI artifact regeneration + role review | partial (seed CLI artifacts regenerate; role review remains risk-accepted) |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| CLI implementation does not exist yet. | Non-WP-001/WP-002/WP-003/WP-004/WP-005 `VER-*` checks cannot run; results are `pending`. | defer to WP-006 |",
+      "replacement": "| CLI implementation exists for product subcommands. | Process review gates remain risk-accepted until first promoted corpus claim. | closed by WP-006 |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "matchText": "| No CLI pipeline exists yet. | End-to-end command execution remains pending. | close in WP-006 |",
+      "replacement": "| No public-claim review exercise yet. | End-to-end CLI command execution exists; claim promotion remains unexercised. | accept risk until first corpus claim |"
+    },
+    {
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\CODE_RIGOR.md",
+      "matchText": "| EVID-CR-003 | CR-004 | `cargo test --workspace` | passed | WP-001/WP-002/WP-003/WP-004/WP-005 |",
+      "replacement": "| EVID-CR-003 | CR-004, CR-008 | `cargo test --workspace` | passed | WP-001/WP-002/WP-003/WP-004/WP-005/WP-006 |"
+    }
+  ]
+}

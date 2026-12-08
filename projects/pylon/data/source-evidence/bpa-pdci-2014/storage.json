@@ -1,0 +1,19 @@
+{
+  "schema": "pylon.publisher-byte-storage.v1",
+  "reconstructed_path": "data/source-evidence/bpa-pdci-2014/bpa-pdci-fonsi-2014.pdf",
+  "bytes": 520555,
+  "sha256": "a5cf652cb62c6745a7f743716d89069c0743146d2e9337ae85dcb539b7975e3c",
+  "method": "ordered byte concatenation; no PDF rewriting or recompression",
+  "parts": [
+    {
+      "repository_path": "data/source-evidence/bpa-pdci-2014/bpa-pdci-fonsi-2014.pdf.part01",
+      "bytes": 260278,
+      "sha256": "6410b92f6e32310ba92fa49d35302529d47381430d06ecac06ba4bff7963cd3d"
+    },
+    {
+      "repository_path": "data/source-evidence/bpa-pdci-2014/bpa-pdci-fonsi-2014.pdf.part02",
+      "bytes": 260277,
+      "sha256": "61f0abaf800cd3e507d1e8dbc241385392b66198589af921808afd7cdfe3d885"
+    }
+  ]
+}

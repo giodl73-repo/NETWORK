@@ -1,0 +1,24 @@
+{
+  "receiptTier": "dogfood-changeset-proposal-receipt-d1",
+  "changesetId": "dogfood-changeset-d1-741802f4693d",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "proposalTarget": ".craft\\dogfood\\patches\\pylon-wp-004-tier-repair.json",
+  "proposalArtifactHash": "sha256:00d9e4c6eee0eb35b9c8a2d0bacc4e31e7180d561a84510e67c710db4afb91d4",
+  "operationCount": 1,
+  "sourceTargets": [
+    "crates\\pylon-tier\\src\\lib.rs"
+  ],
+  "changedFiles": [
+    ".craft\\dogfood\\patches\\pylon-wp-004-tier-repair.json"
+  ],
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

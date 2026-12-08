@@ -1,0 +1,10 @@
+{
+  "changes": [
+    {
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-score\\src\\lib.rs",
+      "matchText": "        assert!(matches!(Score::new(f64::NAN), Err(ScoreError::OutOfRange(value)) if value.is_nan()));\r\n",
+      "replacement": "        assert!(\r\n            matches!(Score::new(f64::NAN), Err(ScoreError::OutOfRange(value)) if value.is_nan())\r\n        );\r\n"
+    }
+  ]
+}

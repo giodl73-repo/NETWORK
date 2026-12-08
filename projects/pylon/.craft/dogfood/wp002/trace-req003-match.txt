@@ -1,0 +1,1 @@
+| REQ-003 | NEED-001 / CON-003 / CON-004 / OPS-001 | SPEC-009 | `data/sources.md` registry | deferred → IMPL_PLAN | VER-003 / citation audit | OPS-001 | future EVID-003 | accepted |

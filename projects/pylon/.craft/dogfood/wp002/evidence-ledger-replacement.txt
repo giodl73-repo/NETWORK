@@ -1,0 +1,4 @@
+| EVID-001 | command + inspection | `cargo test -p pylon-corpus`; `CorpusEntry::from_markdown` label-preservation test | REQ-001 | passed |
+| EVID-002 | command + inspection | `cargo test -p pylon-corpus`; `EvidenceLabel` and quantity tests | REQ-002 | passed |
+| EVID-003 | command + inspection | `data/sources.md`; uncited/unlabelled quantity hold test | REQ-003 | passed |
+| EVID-006, 008, 014, 015 | (pending) | implementation-dependent | REQ-006/008/014/015 | pending |

@@ -1,0 +1,21 @@
+{
+  "intent": "Implement WP-005 pylon-gap from docs/vtrace/WORK_PACKAGES.md using the external AI draft provider lane.",
+  "workPackage": "WP-005",
+  "requiredSurfaces": [
+    "Cargo.toml",
+    "crates\\pylon-gap\\Cargo.toml",
+    "crates\\pylon-gap\\src\\lib.rs",
+    "context\\waves\\2026-06-25-pylon-implementation\\WAVE.md",
+    "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-05.md",
+    "docs\\vtrace\\WORK_PACKAGES.md",
+    "docs\\vtrace\\TRACE.md",
+    "docs\\vtrace\\VERIFICATION.md",
+    "docs\\vtrace\\CODE_RIGOR.md"
+  ],
+  "exitCriteria": [
+    "cargo test -p pylon-gap",
+    "found gap case",
+    "near-optimal null-result case with no manufactured gap",
+    "tier-SLA gaps from pylon-tier are integrated"
+  ]
+}

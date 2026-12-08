@@ -1,0 +1,37 @@
+{
+  "receiptTier": "dogfood-changeset-proposal-receipt-d1",
+  "changesetId": "dogfood-changeset-d1-541fd2fa5b82",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "proposalTarget": ".craft\\dogfood\\patches\\pylon-wp-003-score.json",
+  "proposalArtifactHash": "sha256:8fe29f358f3d7ba1614ce22f48674bceffde3c3d2cfca487bae30e79bd06e155",
+  "operationCount": 14,
+  "sourceTargets": [
+    "Cargo.toml",
+    "crates\\pylon-score\\Cargo.toml",
+    "crates\\pylon-score\\src\\lib.rs",
+    "context\\waves\\2026-06-25-pylon-implementation\\WAVE.md",
+    "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-03.md",
+    "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-03.md",
+    "docs\\vtrace\\WORK_PACKAGES.md",
+    "docs\\vtrace\\WORK_PACKAGES.md",
+    "docs\\vtrace\\TRACE.md",
+    "docs\\vtrace\\VERIFICATION.md",
+    "docs\\vtrace\\VERIFICATION.md",
+    "docs\\vtrace\\VERIFICATION.md",
+    "docs\\vtrace\\VERIFICATION.md",
+    "docs\\vtrace\\CODE_RIGOR.md"
+  ],
+  "changedFiles": [
+    ".craft\\dogfood\\patches\\pylon-wp-003-score.json"
+  ],
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

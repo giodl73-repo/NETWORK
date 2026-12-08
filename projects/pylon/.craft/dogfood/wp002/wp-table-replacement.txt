@@ -1,0 +1,1 @@
+| WP-002 | Corpus model + `corpus/SCHEMA.md` + `data/sources.md` + evidence labels + hold/reject | REQ-001/002/003/009, REQ-005 corpus gates, SPEC-002/003/009, IF-001/002, PKG-002 | `crates/pylon-corpus/**`, `corpus/SCHEMA.md`, `data/sources.md` | L0: `cargo test -p pylon-corpus` + `proof check .` / L1: workspace / L2: n/a | done |

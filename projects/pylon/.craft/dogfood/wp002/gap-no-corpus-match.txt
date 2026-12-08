@@ -1,0 +1,1 @@
+| No corpus exists yet. | REQ-005 is only partially verified by graph identity gates. | close remaining source-label hold/reject behavior in WP-002 |

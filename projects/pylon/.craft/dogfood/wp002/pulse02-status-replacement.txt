@@ -1,0 +1,1 @@
+Complete — pylon-corpus model, schema, source registry, and validation gates implemented through Craft changeset apply.

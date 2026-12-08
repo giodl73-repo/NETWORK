@@ -1,0 +1,1 @@
+| REQ-006 | calibration record | inspect rubric version + calibration rationale | rubric changes are versioned and justified | pending | future EVID-006 |

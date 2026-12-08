@@ -1,0 +1,83 @@
+{
+  "artifactTier": "dogfood-changeset-proposal-d1",
+  "changesetId": "dogfood-changeset-d1-83858fa72453",
+  "operationCount": 6,
+  "operations": [
+    {
+      "opId": "changeset-op-001",
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-cli\\src\\main.rs",
+      "baseHash": "sha256:21a3fdecf98da42f054fe52bd12191aa97c9c1f57cd88139b11f4f05d0c0abce",
+      "matchHash": "sha256:c99de1ec4387ba5310f60479a2360d110df3edfa92f41853e96855a864df09a4",
+      "replacementHash": "sha256:5daa61e0319b3827b4f95baa3b7eb20c9d221e19198392bbaba9f99d0dc76b01",
+      "matchText": "use pylon_score::{Dimension, DimensionScorer, Rubric, Score, StoredScoreScorer};",
+      "replacement": "use pylon_score::{Dimension, DimensionScorer, Rubric, StoredScoreScorer};",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-002",
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-cli\\src\\main.rs",
+      "baseHash": "sha256:21a3fdecf98da42f054fe52bd12191aa97c9c1f57cd88139b11f4f05d0c0abce",
+      "matchHash": "sha256:4f118dc7eaadeb82f02caa450d639a1cb981fcf4d338e191ef8c2b45e19001dd",
+      "replacementHash": "sha256:f79c63959c99c70c336340c95dea0941226d5bebff1a249aab784336ce8eaf3d",
+      "matchText": "        let body = fs::read_to_string(&path)?;",
+      "replacement": "        let body = fs::read_to_string(&path)?\r\n            .replace(\"\\r\\n\", \"\\n\")\r\n            .replace('\\r', \"\\n\");",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-003",
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-cli\\src\\main.rs",
+      "baseHash": "sha256:21a3fdecf98da42f054fe52bd12191aa97c9c1f57cd88139b11f4f05d0c0abce",
+      "matchHash": "sha256:a71b40d93dc682a311132a5136010c0ccebb7c9522b14ec99fec7da2e9cf125b",
+      "replacementHash": "sha256:0605756a3a96205b4856b470e2f62c232a63b39abf4a98709f5f3369e2c1c30e",
+      "matchText": "        let help = Cli::command().render_long_help().to_string();",
+      "replacement": "        let mut command = Cli::command();\r\n        let help = command.render_long_help().to_string();\r\n        let subcommands = command\r\n            .get_subcommands()\r\n            .map(|subcommand| subcommand.get_name().to_string())\r\n            .collect::<Vec<_>>();",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-004",
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-cli\\src\\main.rs",
+      "baseHash": "sha256:21a3fdecf98da42f054fe52bd12191aa97c9c1f57cd88139b11f4f05d0c0abce",
+      "matchHash": "sha256:09696a7c8aaa8c0582a0bb083654304f302356beae1abe756dcc9a49b94cb662",
+      "replacementHash": "sha256:2476168cb6177f773c0dadc1dcaef8ad25f3dd3b44787ef585cb96c7ea2b7c4c",
+      "matchText": "        assert!(!help.contains(\"work-package\"));",
+      "replacement": "        assert!(!subcommands.iter().any(|name| name == \"work-package\"));",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-005",
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-cli\\src\\main.rs",
+      "baseHash": "sha256:21a3fdecf98da42f054fe52bd12191aa97c9c1f57cd88139b11f4f05d0c0abce",
+      "matchHash": "sha256:554195c11cb3d62f25d9cd4c446e07e6c9b2d301c815253fdaa26c2d8d5909e2",
+      "replacementHash": "sha256:680714bf48fdda53be7dc34e17cc71de753a9c310b4c79dddc0bc4812bbb1f8b",
+      "matchText": "        assert!(!help.contains(\"prove\"));",
+      "replacement": "        assert!(!subcommands.iter().any(|name| name == \"prove\"));",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-006",
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-cli\\src\\main.rs",
+      "baseHash": "sha256:21a3fdecf98da42f054fe52bd12191aa97c9c1f57cd88139b11f4f05d0c0abce",
+      "matchHash": "sha256:e2b166fbe8af795e549ee82cb4d0f6dbe5bcefadbf208b382e212369c9797a96",
+      "replacementHash": "sha256:37e8e864e86a290b6a82ff77623e04db763ebe067efc48769d601eb3877c8b15",
+      "matchText": "        assert!(!help.contains(\"evidence\"));",
+      "replacement": "        assert!(!subcommands.iter().any(|name| name == \"evidence\"));",
+      "matchOccurrences": 1
+    }
+  ],
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

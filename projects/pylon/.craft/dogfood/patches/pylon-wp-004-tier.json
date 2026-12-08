@@ -1,0 +1,237 @@
+{
+  "artifactTier": "dogfood-changeset-proposal-d1",
+  "changesetId": "dogfood-changeset-d1-00173801c43c",
+  "operationCount": 20,
+  "operations": [
+    {
+      "opId": "changeset-op-001",
+      "operation": "replace",
+      "sourceTarget": "Cargo.toml",
+      "baseHash": "sha256:85f3aefccc4e54990b2df3c694f5e1016195bd9861953b50e1be76a72ddf102c",
+      "matchHash": "sha256:7106713e9c894746d0df5e70621e4f42dfabaad0876ea8f915a0c15e737cab2f",
+      "replacementHash": "sha256:6b0340f72dcd5ca1251de0666b7b767ac4ac2cc6d5f9b60e6fc7b831194d3507",
+      "matchText": "members = [\"crates/pylon-network\", \"crates/pylon-corpus\", \"crates/pylon-score\"]",
+      "replacement": "members = [\"crates/pylon-network\", \"crates/pylon-corpus\", \"crates/pylon-score\", \"crates/pylon-tier\"]",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-002",
+      "operation": "create",
+      "sourceTarget": "crates\\pylon-tier\\Cargo.toml",
+      "baseHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacementHash": "sha256:9c90854ae21650e038db0c748d1cb40f8a392d42b95c5ec43c217cea9f60893e",
+      "matchText": "",
+      "replacement": "[package]\r\nname = \"pylon-tier\"\r\nversion.workspace = true\r\nedition.workspace = true\r\nlicense.workspace = true\r\n\r\n[dependencies]\r\npylon-corpus = { path = \"../pylon-corpus\" }\r\npylon-network = { path = \"../pylon-network\" }\r\npylon-score = { path = \"../pylon-score\" }\r\nserde = { version = \"1\", features = [\"derive\"] }\r\nthiserror = \"1\"",
+      "matchOccurrences": 0
+    },
+    {
+      "opId": "changeset-op-003",
+      "operation": "create",
+      "sourceTarget": "crates\\pylon-tier\\src\\lib.rs",
+      "baseHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacementHash": "sha256:374170be26b67d342d69730f3d50f0f9aeab5a0ee1bd6ad90c26ea5120024294",
+      "matchText": "",
+      "replacement": "use pylon_corpus::{CorpusEntry, EvidenceLabel};\r\nuse pylon_network::{Grid, GridError};\r\nuse pylon_score::{Dimension, Score, ScoreError};\r\nuse serde::{Deserialize, Serialize};\r\nuse thiserror::Error;\r\n\r\n#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]\r\npub enum Tier {\r\n    T1,\r\n    T2,\r\n    T3,\r\n    T4,\r\n}\r\n\r\nimpl Tier {\r\n    pub const ALL: [Self; 4] = [Self::T1, Self::T2, Self::T3, Self::T4];\r\n\r\n    pub fn key(self) -> &'static str {\r\n        match self {\r\n            Self::T1 => \"T1\",\r\n            Self::T2 => \"T2\",\r\n            Self::T3 => \"T3\",\r\n            Self::T4 => \"T4\",\r\n        }\r\n    }\r\n\r\n    pub fn parse(value: &str) -> Result<Self, TierError> {\r\n        match value.trim().to_ascii_uppercase().as_str() {\r\n            \"T1\" => Ok(Self::T1),\r\n            \"T2\" => Ok(Self::T2),\r\n            \"T3\" => Ok(Self::T3),\r\n            \"T4\" => Ok(Self::T4),\r\n            other => Err(TierError::UnknownTier(other.to_string())),\r\n        }\r\n    }\r\n}\r\n\r\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\r\npub struct Sla {\r\n    pub tier: Tier,\r\n    pub capacity_firmness: String,\r\n    pub reliability: String,\r\n    pub deliverability: String,\r\n    pub restoration: String,\r\n    pub evidence_label: EvidenceLabel,\r\n    pub rationale: String,\r\n}\r\n\r\n#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]\r\npub struct Gap {\r\n    pub entry_id: String,\r\n    pub tier: Tier,\r\n    pub dimension: Dimension,\r\n    pub score: Score,\r\n    pub reason: String,\r\n    pub basis: String,\r\n}\r\n\r\npub fn classify(entry: &CorpusEntry) -> Result<Tier, TierError> {\r\n    let tier = entry.tier.as_deref().ok_or(TierError::MissingTier)?;\r\n    Tier::parse(tier)\r\n}\r\n\r\npub fn default_sla(tier: Tier) -> Sla {\r\n    let (capacity_firmness, reliability, deliverability, restoration) = match tier {\r\n        Tier::T1 => (\"firm\", \"highest\", \"network-backed\", \"priority restoration\"),\r\n        Tier::T2 => (\"firm\", \"high\", \"network-backed\", \"standard restoration\"),\r\n        Tier::T3 => (\"conditional\", \"moderate\", \"area-backed\", \"planned restoration\"),\r\n        Tier::T4 => (\"interruptible\", \"baseline\", \"local-backed\", \"best-effort restoration\"),\r\n    };\r\n    Sla {\r\n        tier,\r\n        capacity_firmness: capacity_firmness.to_string(),\r\n        reliability: reliability.to_string(),\r\n        deliverability: deliverability.to_string(),\r\n        restoration: restoration.to_string(),\r\n        evidence_label: EvidenceLabel::Planned,\r\n        rationale: \"Provisional tier-SLA record pending calibrated operational evidence.\"\r\n            .to_string(),\r\n    }\r\n}\r\n\r\npub fn conformance(entry: &CorpusEntry, grid: &Grid) -> Result<Score, TierError> {\r\n    classify(entry)?;\r\n    let required_mw = required_capacity_mw(entry).ok_or(TierError::MissingCapacityMw)?;\r\n    let mut observed = 0_usize;\r\n    let mut worst_score = 10.0_f64;\r\n\r\n    for terminus in entry.termini.iter().filter(|value| !value.trim().is_empty()) {\r\n        observed += 1;\r\n        let headroom_mw = grid.n_minus_1_headroom_mw(terminus)?;\r\n        let score = if required_mw <= 0.0 {\r\n            10.0\r\n        } else {\r\n            (headroom_mw / required_mw * 10.0).clamp(0.0, 10.0)\r\n        };\r\n        worst_score = worst_score.min(score);\r\n    }\r\n\r\n    if observed == 0 {\r\n        return Err(TierError::MissingTerminus);\r\n    }\r\n\r\n    Score::new(worst_score).map_err(TierError::Score)\r\n}\r\n\r\npub fn tier_sla_gap(entry: &CorpusEntry) -> Result<Option<Gap>, TierError> {\r\n    let tier = classify(entry)?;\r\n    let Some(raw_score) = entry.scores.get(Dimension::Dim13.key()).copied() else {\r\n        return Ok(None);\r\n    };\r\n    gap_from_score(entry, tier, Score::new(raw_score)?)\r\n}\r\n\r\npub fn tier_sla_gap_with_grid(\r\n    entry: &CorpusEntry,\r\n    grid: &Grid,\r\n) -> Result<Option<Gap>, TierError> {\r\n    let tier = classify(entry)?;\r\n    gap_from_score(entry, tier, conformance(entry, grid)?)\r\n}\r\n\r\nfn gap_from_score(\r\n    entry: &CorpusEntry,\r\n    tier: Tier,\r\n    score: Score,\r\n) -> Result<Option<Gap>, TierError> {\r\n    if score.value() >= 10.0 {\r\n        return Ok(None);\r\n    }\r\n\r\n    Ok(Some(Gap {\r\n        entry_id: entry\r\n            .id\r\n            .clone()\r\n            .ok_or(TierError::MissingEntryIdForGap)?,\r\n        tier,\r\n        dimension: Dimension::Dim13,\r\n        score,\r\n        reason: \"DIM-13 score below full tier-SLA conformance\".to_string(),\r\n        basis: \"tier SLA evaluated against N-1 headroom basis\".to_string(),\r\n    }))\r\n}\r\n\r\nfn required_capacity_mw(entry: &CorpusEntry) -> Option<f64> {\r\n    entry\r\n        .quantities\r\n        .iter()\r\n        .find(|quantity| quantity.unit.eq_ignore_ascii_case(\"MW\"))\r\n        .map(|quantity| quantity.value)\r\n}\r\n\r\n#[derive(Debug, Error, PartialEq)]\r\npub enum TierError {\r\n    #[error(\"missing tier\")]\r\n    MissingTier,\r\n    #[error(\"unknown tier: {0}\")]\r\n    UnknownTier(String),\r\n    #[error(\"missing MW capacity quantity\")]\r\n    MissingCapacityMw,\r\n    #[error(\"missing terminus for tier-SLA conformance\")]\r\n    MissingTerminus,\r\n    #[error(\"missing entry id for tier-SLA gap\")]\r\n    MissingEntryIdForGap,\r\n    #[error(transparent)]\r\n    Grid(#[from] GridError),\r\n    #[error(transparent)]\r\n    Score(#[from] ScoreError),\r\n}\r\n\r\n#[cfg(test)]\r\nmod tests {\r\n    use super::*;\r\n    use pylon_corpus::Quantity;\r\n    use pylon_network::{Bus, Line};\r\n\r\n    fn bus(id: &str) -> Bus {\r\n        Bus {\r\n            id: id.to_string(),\r\n            name: format!(\"{id} bus\"),\r\n            kv: 500.0,\r\n        }\r\n    }\r\n\r\n    fn line(id: &str, capacity_mw: f64) -> Line {\r\n        Line {\r\n            id: id.to_string(),\r\n            capacity_mw,\r\n        }\r\n    }\r\n\r\n    fn entry_with_tier(tier: &str) -> CorpusEntry {\r\n        CorpusEntry {\r\n            id: Some(\"entry-1\".to_string()),\r\n            tier: Some(tier.to_string()),\r\n            ..CorpusEntry::default()\r\n        }\r\n    }\r\n\r\n    fn meshed_grid() -> Grid {\r\n        let mut grid = Grid::new();\r\n        grid.add_bus(bus(\"a\")).expect(\"bus a accepted\");\r\n        grid.add_bus(bus(\"b\")).expect(\"bus b accepted\");\r\n        grid.add_bus(bus(\"c\")).expect(\"bus c accepted\");\r\n        grid.add_line(\"a\", \"b\", line(\"ab\", 80.0))\r\n            .expect(\"line ab accepted\");\r\n        grid.add_line(\"a\", \"c\", line(\"ac\", 60.0))\r\n            .expect(\"line ac accepted\");\r\n        grid\r\n    }\r\n\r\n    #[test]\r\n    fn classify_reads_declared_tier() {\r\n        let entry = entry_with_tier(\"T2\");\r\n\r\n        assert_eq!(classify(&entry), Ok(Tier::T2));\r\n    }\r\n\r\n    #[test]\r\n    fn default_sla_records_provisional_label() {\r\n        let sla = default_sla(Tier::T1);\r\n\r\n        assert_eq!(sla.evidence_label, EvidenceLabel::Planned);\r\n        assert!(sla.rationale.contains(\"Provisional\"));\r\n    }\r\n\r\n    #[test]\r\n    fn conformance_uses_n_minus_1_headroom_for_dim13() {\r\n        let mut entry = entry_with_tier(\"T1\");\r\n        entry.termini.push(\"a\".to_string());\r\n        entry.quantities.push(Quantity {\r\n            value: 50.0,\r\n            unit: \"MW\".to_string(),\r\n            label: Some(EvidenceLabel::Planned),\r\n            source_id: None,\r\n        });\r\n\r\n        let score = conformance(&entry, &meshed_grid()).expect(\"entry conforms\");\r\n\r\n        assert_eq!(score.value(), 10.0);\r\n    }\r\n\r\n    #[test]\r\n    fn tier_sla_gap_reports_dim13_shortfall() {\r\n        let mut entry = entry_with_tier(\"T3\");\r\n        entry.scores.insert(\"DIM-13\".to_string(), 6.5);\r\n\r\n        let gap = tier_sla_gap(&entry)\r\n            .expect(\"gap evaluation succeeds\")\r\n            .expect(\"shortfall produces gap\");\r\n\r\n        assert_eq!(gap.entry_id, \"entry-1\");\r\n        assert_eq!(gap.tier, Tier::T3);\r\n        assert_eq!(gap.dimension, Dimension::Dim13);\r\n        assert_eq!(gap.score.value(), 6.5);\r\n        assert!(gap.basis.contains(\"N-1\"));\r\n    }\r\n\r\n    #[test]\r\n    fn full_dim13_score_has_no_gap() {\r\n        let mut entry = entry_with_tier(\"T4\");\r\n        entry.scores.insert(\"DIM-13\".to_string(), 10.0);\r\n\r\n        assert_eq!(tier_sla_gap(&entry), Ok(None));\r\n    }\r\n}",
+      "matchOccurrences": 0
+    },
+    {
+      "opId": "changeset-op-004",
+      "operation": "create",
+      "sourceTarget": "crates\\pylon-tier\\tiers.toml",
+      "baseHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacementHash": "sha256:6cb28dad0ebd4b62e61eb7a0805f77f007d90ef54fc7712d2a446367a73abdf3",
+      "matchText": "",
+      "replacement": "version = \"v0\"\r\nrationale = \"Provisional tier-SLA record pending calibrated operational evidence.\"\r\nevidence_label = \"planned\"\r\n\r\n[tiers.T1]\r\ncapacity_firmness = \"firm\"\r\nreliability = \"highest\"\r\ndeliverability = \"network-backed\"\r\nrestoration = \"priority restoration\"\r\n\r\n[tiers.T2]\r\ncapacity_firmness = \"firm\"\r\nreliability = \"high\"\r\ndeliverability = \"network-backed\"\r\nrestoration = \"standard restoration\"\r\n\r\n[tiers.T3]\r\ncapacity_firmness = \"conditional\"\r\nreliability = \"moderate\"\r\ndeliverability = \"area-backed\"\r\nrestoration = \"planned restoration\"\r\n\r\n[tiers.T4]\r\ncapacity_firmness = \"interruptible\"\r\nreliability = \"baseline\"\r\ndeliverability = \"local-backed\"\r\nrestoration = \"best-effort restoration\"",
+      "matchOccurrences": 0
+    },
+    {
+      "opId": "changeset-op-005",
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\WAVE.md",
+      "baseHash": "sha256:0f8944ffa33a79ed3925d5dc50cf3387b9e8a6cd0d7bf0e35cd14184db50d81f",
+      "matchHash": "sha256:863cdb1ba6bd164064b2f6ecaac349997e9faa06190ad62c47813a39f3c7b7d3",
+      "replacementHash": "sha256:45711ad4f9e2243c561cf9c5e906b7c8d691d684ee639519b9ec49799144a060",
+      "matchText": "| 04 | WP-004 `pylon-tier` | pending | Tier T1–T4 + SLA conformance + tier-SLA gap. |",
+      "replacement": "| 04 | WP-004 `pylon-tier` | done | Tier T1–T4 + SLA conformance + tier-SLA gap. |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-006",
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-04.md",
+      "baseHash": "sha256:a9205a1018b2cec6c617550cbfbb8a1b4e8980a68b0dfe340524788d74e83739",
+      "matchHash": "sha256:80d1d31530fae6c42466c433cc37b5bdf040bcee85552abc7a794dd3d3a6d464",
+      "replacementHash": "sha256:dbe5735e00da3805a64440f5fb5c8b64a50bb2186f0a94f09fadf1c580f12eff",
+      "matchText": "Status: pending (blocked by WP-003). Executes WP-004.",
+      "replacement": "Status: complete. Executes WP-004.",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-007",
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-04.md",
+      "baseHash": "sha256:a9205a1018b2cec6c617550cbfbb8a1b4e8980a68b0dfe340524788d74e83739",
+      "matchHash": "sha256:8b64506b3de7e90b01133f5dac102164f99fe0edb3a4dd002261e2cfbde5d412",
+      "replacementHash": "sha256:c8fb5ed2a45e2b3ca72aa236b5ed385abfb5b5e4edefccd4f6f97bde9100f12f",
+      "matchText": "Pending.",
+      "replacement": "Complete -- pylon-tier classification, provisional SLA records, DIM-13 conformance, and tier-SLA gap detection implemented through Craft external-draft changeset apply.",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-008",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "baseHash": "sha256:ae65be977c1c84dee11eddc483e4e621ecec6a6584b2d4b9413d0fd83534f5f1",
+      "matchHash": "sha256:ab6d61763cdd007cfcce2e8102afc818b2928be034519bee2da14b31c0cbb353",
+      "replacementHash": "sha256:300e0a52f354d68883246258beef0382ea6e0e6179bfd95160116ff7980cdfea",
+      "matchText": "| WP-004 | Tier T1–T4 classification + SLA conformance (DIM-13) + tier-SLA gap | REQ-014/015, SPEC-011/012, IF-004, PKG-004 | `crates/pylon-tier/**` | L0: `cargo test -p pylon-tier` / L1: workspace / L2: n/a | ready |",
+      "replacement": "| WP-004 | Tier T1–T4 classification + SLA conformance (DIM-13) + tier-SLA gap | REQ-014/015, SPEC-011/012, IF-004, PKG-004 | `crates/pylon-tier/**` | L0: `cargo test -p pylon-tier` / L1: workspace / L2: n/a | done |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-009",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "baseHash": "sha256:ae65be977c1c84dee11eddc483e4e621ecec6a6584b2d4b9413d0fd83534f5f1",
+      "matchHash": "sha256:b7de3834896c3d3da8ef612eb909ea46bc611671416cf5e6b8bc6c0ca2b26456",
+      "replacementHash": "sha256:15e3aa36df0921bedee481c85ed0cef28dbab8367f250c26eeeb8562ef5c0fa2",
+      "matchText": "| WP-005 | Gap analysis: empty-region finder + null result | REQ-008, SPEC-006, PKG-005 | `crates/pylon-gap/**` | L0: `cargo test -p pylon-gap` / L1: workspace / L2: n/a | blocked by WP-004 |",
+      "replacement": "| WP-005 | Gap analysis: empty-region finder + null result | REQ-008, SPEC-006, PKG-005 | `crates/pylon-gap/**` | L0: `cargo test -p pylon-gap` / L1: workspace / L2: n/a | ready |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-010",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "baseHash": "sha256:ae65be977c1c84dee11eddc483e4e621ecec6a6584b2d4b9413d0fd83534f5f1",
+      "matchHash": "sha256:8f5a1ca33cbaafeb21d43cd9f0e15bdfe47379f510a26f16cf0fadd76fec7b59",
+      "replacementHash": "sha256:e9c628e12c7c652f9b04bdfcbb54452654c8107ab835f4f683b571f78920eae4",
+      "matchText": "Status: ready.",
+      "replacement": "Status: done.",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-011",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "baseHash": "sha256:ae65be977c1c84dee11eddc483e4e621ecec6a6584b2d4b9413d0fd83534f5f1",
+      "matchHash": "sha256:87ac8996325e2ee564ce86e97ab7132f4a1dc04f735042a7b6fc3c03f85f11f6",
+      "replacementHash": "sha256:79c236123c7c38491fd2c1b983d3e8a6eb94baa51a877d7374e6a523017cc8d1",
+      "matchText": "Git: `wp-005-gap`. Status: blocked by WP-004.",
+      "replacement": "Git: `wp-005-gap`. Status: ready.",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-012",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\TRACE.md",
+      "baseHash": "sha256:19a3d6dda8181de78d4ae014c272213cd3571becf839326976241b8d61d79c27",
+      "matchHash": "sha256:10a2661f488faa084de0b9fac1827a3b6b63e24900c11f330862eca6a623c044",
+      "replacementHash": "sha256:bdb691753546d202174e6c3c2f00ebef67040e1cfae923d9e66ad35df820f50e",
+      "matchText": "| REQ-014 | NEED-007 / CON-002 / OPS-006 | SPEC-011 / IF-004 | tier/SLA layer | deferred → IMPL_PLAN | VER-014 / schema check | OPS-006 | future EVID-014 | accepted |",
+      "replacement": "| REQ-014 | NEED-007 / CON-002 / OPS-006 | SPEC-011 / IF-004 | tier/SLA layer | WP-004 implemented | VER-014 / schema check | OPS-006 | EVID-014 | implemented |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-013",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\TRACE.md",
+      "baseHash": "sha256:19a3d6dda8181de78d4ae014c272213cd3571becf839326976241b8d61d79c27",
+      "matchHash": "sha256:fae833558298f636276707c47c9aa4bf73c24c4a78c8e9eb0aa375604ff1765b",
+      "replacementHash": "sha256:d06ba2610d25bcd9578fc7da42e4cdb233e5e2741865df060eff792852c2c771",
+      "matchText": "| REQ-015 | NEED-007 / NEED-002 / NEED-006 / OPS-003 / OPS-006 | SPEC-012 / DIM-13 | tier/SLA + gap layer | deferred → IMPL_PLAN | VER-015 / gate / gap inspection | OPS-003 / OPS-006 | future EVID-015 | accepted |",
+      "replacement": "| REQ-015 | NEED-007 / NEED-002 / NEED-006 / OPS-003 / OPS-006 | SPEC-012 / DIM-13 | tier/SLA + gap layer | WP-004 tier-SLA gap implemented | VER-015 / gate / gap inspection | OPS-003 / OPS-006 | EVID-015 | implemented |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-014",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:15a62f2d763154d78c0bc660f408d0756c91773897b25baa3f5df365704f2968",
+      "matchHash": "sha256:64a1816502275f40c3a56367ff75ab9824407405e65c3ae050c79f04f74f1c05",
+      "replacementHash": "sha256:d074402fcd21034cc4770d4a99e5ba8e2e4b389010c1dbef43e821cfc31e80fd",
+      "matchText": "| REQ-014 | schema check / inspection | validate `tier` + `sla` frontmatter and tier model | every element classified T1–T4 with declared SLA | pending | future EVID-014 |",
+      "replacement": "| REQ-014 | schema check / inspection | `cargo test -p pylon-tier`; inspect `default_sla` and `tiers.toml` | every element classified T1–T4 with declared provisional SLA | passed | EVID-014 |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-015",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:15a62f2d763154d78c0bc660f408d0756c91773897b25baa3f5df365704f2968",
+      "matchHash": "sha256:fa15151a64e81ad5f0f4c3b80cffd0b47e8124abc5bd6bac717db8ef7a389229",
+      "replacementHash": "sha256:193128e80ffc3880ebbbe652467e8a57f02c4897d0b101ec0f626791192c50f8",
+      "matchText": "| REQ-015 | gate / gap inspection | tier-SLA conformance (DIM-13) check on a region | tier-SLA shortfalls reported before adequacy claimed | pending | future EVID-015 |",
+      "replacement": "| REQ-015 | gate / gap inspection | `cargo test -p pylon-tier`; DIM-13 conformance and gap tests | tier-SLA shortfalls report a gap before adequacy is claimed | passed | EVID-015 |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-016",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:15a62f2d763154d78c0bc660f408d0756c91773897b25baa3f5df365704f2968",
+      "matchHash": "sha256:20c63a957f1d4019b5951ab8ef728b20e87c22f6af74664074eb9cad4cad3dde",
+      "replacementHash": "sha256:4c7e61688c1c4f5a25539c449f78ba5ee8402a31a3a70f6babcacea24ce9485c",
+      "matchText": "| L1 | Full repo confidence before push. | L0 + `cargo fmt --check`, `cargo clippy --workspace -- -D warnings`, `cargo test --workspace` | partial (WP-001/WP-002/WP-003 Rust gates pass; local `proof.exe` unavailable) |",
+      "replacement": "| L1 | Full repo confidence before push. | L0 + `cargo fmt --check`, `cargo clippy --workspace -- -D warnings`, `cargo test --workspace` | partial (WP-001/WP-002/WP-003/WP-004 Rust gates pass; local `proof.exe` unavailable) |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-017",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:15a62f2d763154d78c0bc660f408d0756c91773897b25baa3f5df365704f2968",
+      "matchHash": "sha256:8393b0eb36b0a9d7a150b708c3490d95989728039bf9e603c82459fb11da6fba",
+      "replacementHash": "sha256:08fcceaab9ef159a84606be04c5e4d809b0ff90f9e5f09a90b20d4e9b51f4b75",
+      "matchText": "| EVID-008, 014, 015 | (pending) | implementation-dependent | REQ-008/014/015 | pending |",
+      "replacement": "| EVID-014 | command + inspection | `cargo test -p pylon-tier`; tier classification and provisional SLA tests | REQ-014 | passed |\r\n| EVID-015 | command + inspection | `cargo test -p pylon-tier`; DIM-13 conformance and tier-SLA gap tests | REQ-015 | passed |\r\n| EVID-008 | (pending) | implementation-dependent | REQ-008 | pending |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-018",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:15a62f2d763154d78c0bc660f408d0756c91773897b25baa3f5df365704f2968",
+      "matchHash": "sha256:364bbbfed9d90057b01d158f91e9d3928733c31d8180c31e56985f3a5de3ca67",
+      "replacementHash": "sha256:044f4b4e45f5fbc75067290ca4921a8c8c568915544afdbc4e844526f74972c9",
+      "matchText": "| Tier/gap/CLI implementation does not exist yet. | Non-WP-001/WP-002/WP-003 `VER-*` checks cannot run; results are `pending`. | defer to remaining implementation work packages |",
+      "replacement": "| Gap/CLI implementation does not exist yet. | Non-WP-001/WP-002/WP-003/WP-004 `VER-*` checks cannot run; results are `pending`. | defer to remaining implementation work packages |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-019",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:15a62f2d763154d78c0bc660f408d0756c91773897b25baa3f5df365704f2968",
+      "matchHash": "sha256:55083eca921ef2223abc198c062adefe641f65c9604fdaa5138f698048b0662d",
+      "replacementHash": "sha256:4d8baacee5e6752ca42584f8985890827ca2f86f13833722372df15c760cb478",
+      "matchText": "| No tier/gap pipeline exists yet. | REQ-008/014/015 remain pending. | close in WP-004..006 |",
+      "replacement": "| No gap pipeline exists yet. | REQ-008 remains pending. | close in WP-005..006 |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-020",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\CODE_RIGOR.md",
+      "baseHash": "sha256:5f4c7eacd0de6abd00f9cdcd47fc778be0e20eb979115c87929923aa7e70e225",
+      "matchHash": "sha256:4ce2414fd830dc686d7d72b65439facec185ef5924b6c60e34dfe9ed8e7caadf",
+      "replacementHash": "sha256:7222d6b16053a4b3252716b0dcb5e47edc0ac9927b2680f89246bd1c57b6fd46",
+      "matchText": "| EVID-CR-003 | CR-004 | `cargo test --workspace` | passed | WP-001/WP-002/WP-003 |",
+      "replacement": "| EVID-CR-003 | CR-004 | `cargo test --workspace` | passed | WP-001/WP-002/WP-003/WP-004 |",
+      "matchOccurrences": 1
+    }
+  ],
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

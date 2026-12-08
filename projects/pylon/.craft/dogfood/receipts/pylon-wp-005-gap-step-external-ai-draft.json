@@ -1,0 +1,22 @@
+{
+  "receiptTier": "dogfood-chat-step-receipt-d1",
+  "workspaceRoot": "\\\\?\\C:\\src\\TRACKER\\repos\\applied-systems\\pylon",
+  "sessionId": "pylon-wp-005-gap",
+  "noteKind": "external-ai-draft",
+  "note": "Craft invoked an external draft provider to generate the WP-005 changeset spec.",
+  "evidence": [
+    "draft receipt: .craft\\dogfood\\receipts\\pylon-wp-005-gap-draft.json aiDraftPerformed=true providerCallPerformed=true",
+    "apply receipt: .craft\\dogfood\\receipts\\pylon-wp-005-gap-apply.json sourceEditPerformed=true"
+  ],
+  "recordedUnixMillis": 1782478052944,
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

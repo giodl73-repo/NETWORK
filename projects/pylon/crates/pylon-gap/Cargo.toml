@@ -1,0 +1,12 @@
+[package]
+name = "pylon-gap"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+pylon-corpus = { path = "../pylon-corpus" }
+pylon-score = { path = "../pylon-score" }
+pylon-tier = { path = "../pylon-tier" }
+serde = { version = "1", features = ["derive"] }
+thiserror = "1"

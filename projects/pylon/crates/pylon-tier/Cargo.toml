@@ -1,0 +1,12 @@
+[package]
+name = "pylon-tier"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+pylon-corpus = { path = "../pylon-corpus" }
+pylon-network = { path = "../pylon-network" }
+pylon-score = { path = "../pylon-score" }
+serde = { version = "1", features = ["derive"] }
+thiserror = "1"

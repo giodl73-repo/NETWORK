@@ -1,0 +1,27 @@
+# Build artifacts
+**/target/
+**/*.rs.bk
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local data (no raw datasets committed)
+/data/raw/
+/data/cache/
+
+# PROOF cache
+/.proof/
+
+/.craft/
+
+/dist/
+/node_modules/
+/test-results/
+/playwright-report/
+
+# Checksum-verified local/CI binding-generator downloads
+/.cache/
+
+# Offline reconstruction of unchanged publisher bytes from committed parts
+/data/source-evidence/bpa-pdci-2014/bpa-pdci-fonsi-2014.pdf

@@ -1,0 +1,204 @@
+{
+  "artifactTier": "dogfood-changeset-proposal-d1",
+  "changesetId": "dogfood-changeset-d1-d6ed4810d732",
+  "operationCount": 17,
+  "operations": [
+    {
+      "opId": "changeset-op-001",
+      "operation": "replace",
+      "sourceTarget": "Cargo.toml",
+      "baseHash": "sha256:42acfacd7eaf6bd3f11ca7449257d7a6dbe4e46490905a4721594c88e4a73467",
+      "matchHash": "sha256:6b0340f72dcd5ca1251de0666b7b767ac4ac2cc6d5f9b60e6fc7b831194d3507",
+      "replacementHash": "sha256:9c03211dcbaaa47931b83706d7f5f910c88857edc43a1d426b03ac4eca711bdd",
+      "matchText": "members = [\"crates/pylon-network\", \"crates/pylon-corpus\", \"crates/pylon-score\", \"crates/pylon-tier\"]",
+      "replacement": "members = [\"crates/pylon-network\", \"crates/pylon-corpus\", \"crates/pylon-score\", \"crates/pylon-tier\", \"crates/pylon-gap\"]",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-002",
+      "operation": "create",
+      "sourceTarget": "crates\\pylon-gap\\Cargo.toml",
+      "baseHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacementHash": "sha256:99b79435dd159f680c23845383cb9fe71263ff20fb497f46489a12a421fa3e78",
+      "matchText": "",
+      "replacement": "[package]\r\nname = \"pylon-gap\"\r\nversion.workspace = true\r\nedition.workspace = true\r\nlicense.workspace = true\r\n\r\n[dependencies]\r\npylon-corpus = { path = \"../pylon-corpus\" }\r\npylon-score = { path = \"../pylon-score\" }\r\npylon-tier = { path = \"../pylon-tier\" }\r\nserde = { version = \"1\", features = [\"derive\"] }\r\nthiserror = \"1\"",
+      "matchOccurrences": 0
+    },
+    {
+      "opId": "changeset-op-003",
+      "operation": "create",
+      "sourceTarget": "crates\\pylon-gap\\src\\lib.rs",
+      "baseHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "matchHash": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "replacementHash": "sha256:120eb976f11b42754ea6e8bb4e0f7e449bb2f444fb4c629dd7080337b1d78bfb",
+      "matchText": "",
+      "replacement": "use std::collections::BTreeSet;\r\n\r\nuse pylon_corpus::{CorpusEntry, EvidenceLabel};\r\nuse pylon_score::{Dimension, Rubric, Score, ScoreError};\r\nuse pylon_tier::{tier_sla_gap, TierError};\r\nuse serde::{Deserialize, Serialize};\r\nuse thiserror::Error;\r\n\r\nconst UNDER_SERVED_THRESHOLD: f64 = 7.0;\r\n\r\n#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]\r\npub struct GapRegion {\r\n    pub id: String,\r\n    pub dimension: Dimension,\r\n    pub threshold: Score,\r\n    pub observed: Option<Score>,\r\n    pub entry_ids: Vec<String>,\r\n    pub reason: String,\r\n    pub source: GapSource,\r\n}\r\n\r\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\r\npub enum GapSource {\r\n    EmptyRegion,\r\n    UnderServedRegion,\r\n    TierSla,\r\n}\r\n\r\n#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]\r\npub struct NullResult {\r\n    pub region_id: String,\r\n    pub rubric_version: String,\r\n    pub evidence_label: EvidenceLabel,\r\n    pub rationale: String,\r\n    pub inspected_entries: usize,\r\n}\r\n\r\npub fn find_gaps(corpus: &[CorpusEntry], rubric: &Rubric) -> Result<Vec<GapRegion>, GapError> {\r\n    let mut gaps = Vec::new();\r\n\r\n    for dimension in Dimension::ALL {\r\n        let threshold = threshold_for(rubric, dimension)?;\r\n        let scored = scored_entries(corpus, dimension)?;\r\n        if scored.is_empty() {\r\n            gaps.push(GapRegion {\r\n                id: format!(\"empty-{}\", dimension.key()),\r\n                dimension,\r\n                threshold,\r\n                observed: None,\r\n                entry_ids: Vec::new(),\r\n                reason: format!(\"no corpus entries scored for {}\", dimension.key()),\r\n                source: GapSource::EmptyRegion,\r\n            });\r\n            continue;\r\n        }\r\n\r\n        let lowest = scored\r\n            .iter()\r\n            .min_by(|left, right| left.1.value().total_cmp(&right.1.value()))\r\n            .expect(\"scored entries are not empty\");\r\n        if lowest.1.value() < threshold.value() {\r\n            gaps.push(GapRegion {\r\n                id: format!(\"under-served-{}\", dimension.key()),\r\n                dimension,\r\n                threshold,\r\n                observed: Some(lowest.1),\r\n                entry_ids: scored.iter().map(|(id, _)| id.clone()).collect(),\r\n                reason: format!(\"lowest {} score is below threshold\", dimension.key()),\r\n                source: GapSource::UnderServedRegion,\r\n            });\r\n        }\r\n    }\r\n\r\n    gaps.extend(tier_sla_gap_regions(corpus)?);\r\n    gaps.sort_by(|left, right| left.id.cmp(&right.id));\r\n    gaps.dedup_by(|left, right| left.id == right.id);\r\n    Ok(gaps)\r\n}\r\n\r\npub fn null_result(\r\n    region_id: impl Into<String>,\r\n    corpus: &[CorpusEntry],\r\n    rubric: &Rubric,\r\n) -> Result<Option<NullResult>, GapError> {\r\n    if !find_gaps(corpus, rubric)?.is_empty() {\r\n        return Ok(None);\r\n    }\r\n\r\n    Ok(Some(NullResult {\r\n        region_id: region_id.into(),\r\n        rubric_version: rubric.version.clone(),\r\n        evidence_label: EvidenceLabel::Implemented,\r\n        rationale: \"No gap manufactured: all rubric dimensions are scored at or above threshold and no tier-SLA shortfall is present.\".to_string(),\r\n        inspected_entries: corpus.len(),\r\n    }))\r\n}\r\n\r\nfn threshold_for(rubric: &Rubric, dimension: Dimension) -> Result<Score, GapError> {\r\n    let weight = rubric.weight(dimension).unwrap_or(1.0);\r\n    let threshold = (UNDER_SERVED_THRESHOLD * weight.max(0.0)).clamp(0.0, 10.0);\r\n    Ok(Score::new(threshold)?)\r\n}\r\n\r\nfn scored_entries(\r\n    corpus: &[CorpusEntry],\r\n    dimension: Dimension,\r\n) -> Result<Vec<(String, Score)>, GapError> {\r\n    let mut scored = Vec::new();\r\n    for entry in corpus {\r\n        let Some(raw_score) = entry.scores.get(dimension.key()).copied() else {\r\n            continue;\r\n        };\r\n        let id = entry.id.clone().ok_or(GapError::MissingEntryId)?;\r\n        scored.push((id, Score::new(raw_score)?));\r\n    }\r\n    Ok(scored)\r\n}\r\n\r\nfn tier_sla_gap_regions(corpus: &[CorpusEntry]) -> Result<Vec<GapRegion>, GapError> {\r\n    let mut regions = Vec::new();\r\n    let mut seen = BTreeSet::new();\r\n    for entry in corpus {\r\n        let Some(gap) = tier_sla_gap(entry)? else {\r\n            continue;\r\n        };\r\n        if !seen.insert(gap.entry_id.clone()) {\r\n            continue;\r\n        }\r\n        regions.push(GapRegion {\r\n            id: format!(\"tier-sla-{}\", gap.entry_id),\r\n            dimension: gap.dimension,\r\n            threshold: Score::new(10.0)?,\r\n            observed: Some(gap.score),\r\n            entry_ids: vec![gap.entry_id],\r\n            reason: gap.reason,\r\n            source: GapSource::TierSla,\r\n        });\r\n    }\r\n    Ok(regions)\r\n}\r\n\r\n#[derive(Debug, Error, PartialEq)]\r\npub enum GapError {\r\n    #[error(\"gap analysis requires scored entries to have stable ids\")]\r\n    MissingEntryId,\r\n    #[error(transparent)]\r\n    Score(#[from] ScoreError),\r\n    #[error(transparent)]\r\n    Tier(#[from] TierError),\r\n}\r\n\r\n#[cfg(test)]\r\nmod tests {\r\n    use super::*;\r\n\r\n    fn fully_scored_entry(id: &str, score: f64) -> CorpusEntry {\r\n        let mut entry = CorpusEntry {\r\n            id: Some(id.to_string()),\r\n            tier: Some(\"T1\".to_string()),\r\n            ..CorpusEntry::default()\r\n        };\r\n        for dimension in Dimension::ALL {\r\n            entry.scores.insert(dimension.key().to_string(), score);\r\n        }\r\n        entry\r\n    }\r\n\r\n    #[test]\r\n    fn find_gaps_reports_under_served_dimension() {\r\n        let mut entry = fully_scored_entry(\"entry-1\", 9.0);\r\n        entry.scores.insert(\"DIM-05\".to_string(), 4.5);\r\n\r\n        let gaps = find_gaps(&[entry], &Rubric::default_v0()).expect(\"gap analysis succeeds\");\r\n\r\n        assert!(gaps.iter().any(|gap| {\r\n            gap.id == \"under-served-DIM-05\"\r\n                && gap.dimension == Dimension::Dim05\r\n                && gap.observed.expect(\"observed score\").value() == 4.5\r\n                && gap.source == GapSource::UnderServedRegion\r\n        }));\r\n    }\r\n\r\n    #[test]\r\n    fn find_gaps_reports_empty_dimension_without_manufacturing_score() {\r\n        let mut entry = fully_scored_entry(\"entry-1\", 9.0);\r\n        entry.scores.remove(\"DIM-08\");\r\n\r\n        let gaps = find_gaps(&[entry], &Rubric::default_v0()).expect(\"gap analysis succeeds\");\r\n        let gap = gaps\r\n            .iter()\r\n            .find(|gap| gap.id == \"empty-DIM-08\")\r\n            .expect(\"empty dimension gap\");\r\n\r\n        assert_eq!(gap.observed, None);\r\n        assert_eq!(gap.source, GapSource::EmptyRegion);\r\n    }\r\n\r\n    #[test]\r\n    fn null_result_records_near_optimal_region_without_manufactured_gap() {\r\n        let entry = fully_scored_entry(\"entry-1\", 10.0);\r\n\r\n        let result = null_result(\"near-optimal-region\", &[entry], &Rubric::default_v0())\r\n            .expect(\"null-result evaluation succeeds\")\r\n            .expect(\"no gaps yields null result\");\r\n\r\n        assert_eq!(result.region_id, \"near-optimal-region\");\r\n        assert_eq!(result.evidence_label, EvidenceLabel::Implemented);\r\n        assert!(result.rationale.contains(\"No gap manufactured\"));\r\n    }\r\n\r\n    #[test]\r\n    fn null_result_is_absent_when_gap_exists() {\r\n        let mut entry = fully_scored_entry(\"entry-1\", 10.0);\r\n        entry.scores.insert(\"DIM-01\".to_string(), 3.0);\r\n\r\n        assert_eq!(\r\n            null_result(\"not-null\", &[entry], &Rubric::default_v0()),\r\n            Ok(None)\r\n        );\r\n    }\r\n\r\n    #[test]\r\n    fn tier_sla_gap_is_integrated_as_gap_region() {\r\n        let mut entry = fully_scored_entry(\"entry-1\", 10.0);\r\n        entry.scores.insert(\"DIM-13\".to_string(), 6.0);\r\n\r\n        let gaps = find_gaps(&[entry], &Rubric::default_v0()).expect(\"gap analysis succeeds\");\r\n\r\n        assert!(gaps.iter().any(|gap| {\r\n            gap.id == \"tier-sla-entry-1\"\r\n                && gap.dimension == Dimension::Dim13\r\n                && gap.source == GapSource::TierSla\r\n        }));\r\n    }\r\n}",
+      "matchOccurrences": 0
+    },
+    {
+      "opId": "changeset-op-004",
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\WAVE.md",
+      "baseHash": "sha256:cb6faf96c530eba97e1f46782b553bc4fe814a0d6a3f9cd20d55b062ba285126",
+      "matchHash": "sha256:37d5b46c1f548fc464eeb73394f471bf5140df03be3d1cf1e10b1e5a4f6bbede",
+      "replacementHash": "sha256:5206987d33f8fd34a2509bfb9a87a3acb0649aea1baf0b1e71b46602a37cbd29",
+      "matchText": "| 05 | WP-005 `pylon-gap` | pending | Gap analysis + null result. |",
+      "replacement": "| 05 | WP-005 `pylon-gap` | done | Gap analysis + null result. |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-005",
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-05.md",
+      "baseHash": "sha256:32ab68ca1365e016af6abb2a288396b56be827ecde486a15d3e7b9d92ab2d32c",
+      "matchHash": "sha256:e0f2e0808178c4a63064b2f0801d19534b1b59d49f4b236c53190dc31c58993d",
+      "replacementHash": "sha256:f1b74e945d750a0f61c7e93e2d8f6ffdd22f065f90b87fec76f485e772073c4d",
+      "matchText": "Status: pending (blocked by WP-004). Executes WP-005.",
+      "replacement": "Status: complete. Executes WP-005.",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-006",
+      "operation": "replace",
+      "sourceTarget": "context\\waves\\2026-06-25-pylon-implementation\\pulses\\pulse-05.md",
+      "baseHash": "sha256:32ab68ca1365e016af6abb2a288396b56be827ecde486a15d3e7b9d92ab2d32c",
+      "matchHash": "sha256:8b64506b3de7e90b01133f5dac102164f99fe0edb3a4dd002261e2cfbde5d412",
+      "replacementHash": "sha256:44cae2db26bfe5655e5071f92ce1510886383e5322f90d8605e49fadfe18d648",
+      "matchText": "Pending.",
+      "replacement": "Complete -- pylon-gap empty/under-served region detection, tier-SLA gap integration, and labelled null-result path implemented through Craft external-draft changeset apply.",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-007",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "baseHash": "sha256:7b7a05ea2ca6ced1a1c5f538c4e260cca03fedd9e6aa3a2b87e89553b871c25a",
+      "matchHash": "sha256:15e3aa36df0921bedee481c85ed0cef28dbab8367f250c26eeeb8562ef5c0fa2",
+      "replacementHash": "sha256:80c6cccffbca6f473a5d5fee36d104fd81ba78807e6952b2e73bf89605d5d925",
+      "matchText": "| WP-005 | Gap analysis: empty-region finder + null result | REQ-008, SPEC-006, PKG-005 | `crates/pylon-gap/**` | L0: `cargo test -p pylon-gap` / L1: workspace / L2: n/a | ready |",
+      "replacement": "| WP-005 | Gap analysis: empty-region finder + null result | REQ-008, SPEC-006, PKG-005 | `crates/pylon-gap/**` | L0: `cargo test -p pylon-gap` / L1: workspace / L2: n/a | done |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-008",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "baseHash": "sha256:7b7a05ea2ca6ced1a1c5f538c4e260cca03fedd9e6aa3a2b87e89553b871c25a",
+      "matchHash": "sha256:0c3c65707f1dfd122e53ef1ef9a85fe30cdfc7f085219ad2a3d841209e7e4516",
+      "replacementHash": "sha256:95901cb011a039a9b285e2914d60074fc5897aed10b518ff9f96021b87ef553b",
+      "matchText": "| WP-006 | `pylon` CLI: corpus/score/tier-sla/gap commands + reproducible artifacts | REQ-001, IF-006, PKG-006 | `crates/pylon-cli/**` | L0: `cargo run -p pylon-cli -- --help` / L1: workspace / L2: end-to-end demo | blocked by WP-005 |",
+      "replacement": "| WP-006 | `pylon` CLI: corpus/score/tier-sla/gap commands + reproducible artifacts | REQ-001, IF-006, PKG-006 | `crates/pylon-cli/**` | L0: `cargo run -p pylon-cli -- --help` / L1: workspace / L2: end-to-end demo | ready |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-009",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "baseHash": "sha256:7b7a05ea2ca6ced1a1c5f538c4e260cca03fedd9e6aa3a2b87e89553b871c25a",
+      "matchHash": "sha256:79c236123c7c38491fd2c1b983d3e8a6eb94baa51a877d7374e6a523017cc8d1",
+      "replacementHash": "sha256:7c23fb060e5ca6c1eb127d149d67849e7e35ebd924f8ca452e52ab14f57117b5",
+      "matchText": "Git: `wp-005-gap`. Status: ready.",
+      "replacement": "Git: `wp-005-gap`. Status: done.",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-010",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\WORK_PACKAGES.md",
+      "baseHash": "sha256:7b7a05ea2ca6ced1a1c5f538c4e260cca03fedd9e6aa3a2b87e89553b871c25a",
+      "matchHash": "sha256:2a1e73e9d644c89c543023f54a63845607a9c0ab7925637b9c2a548ede09d458",
+      "replacementHash": "sha256:8759cb4447610248610afc7ab76e7db4356b85688d13500c0b68ecb74534d4a6",
+      "matchText": "`wp-006-cli`. Status: blocked by WP-005.",
+      "replacement": "`wp-006-cli`. Status: ready.",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-011",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\TRACE.md",
+      "baseHash": "sha256:678481937cb3798667f3865f6e974d4c6dd795161a08254d19366ea65cfc8ee5",
+      "matchHash": "sha256:b33fb9ac6914ee61a611735110214fb57acdfa179485a7e75804360a080f0fbb",
+      "replacementHash": "sha256:588a39a6cce2c5cda5f46beecd9f329cf827fb03bc1838a71a35da7c11e71cea",
+      "matchText": "| REQ-008 | NEED-006 / CON-001 / OPS-003 | SPEC-006 | gap layer | deferred → IMPL_PLAN | VER-008 / gap inspection / review | OPS-003 | future EVID-008 | accepted |",
+      "replacement": "| REQ-008 | NEED-006 / CON-001 / OPS-003 | SPEC-006 | gap layer | WP-005 implemented | VER-008 / gap inspection / review | OPS-003 | EVID-008 | implemented |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-012",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:7b988f9700ff2e4380517c62329948a6e3d9cb6fa36d63633c251a46c2c3b53d",
+      "matchHash": "sha256:f45f22e951db8c902c49246308241e56a94faf3d7dac2e014dca063e60b65e6a",
+      "replacementHash": "sha256:f1ab0bd6c5ea3b872f29a4f5bd56b6b7a3f49488cdb7ef6746dfb266cc90814d",
+      "matchText": "| REQ-008 | gap inspection / review | inspect a near-optimal region's gap artifact | null result recorded, scope not expanded | pending | future EVID-008 |",
+      "replacement": "| REQ-008 | gap inspection / review | `cargo test -p pylon-gap`; inspect null-result path | null result recorded without manufacturing a gap | passed | EVID-008 |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-013",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:7b988f9700ff2e4380517c62329948a6e3d9cb6fa36d63633c251a46c2c3b53d",
+      "matchHash": "sha256:4c7e61688c1c4f5a25539c449f78ba5ee8402a31a3a70f6babcacea24ce9485c",
+      "replacementHash": "sha256:bfc7f153918e1adb13b860f2878b4cf0c5f53b097977cc3117fcc8890c79c4b9",
+      "matchText": "| L1 | Full repo confidence before push. | L0 + `cargo fmt --check`, `cargo clippy --workspace -- -D warnings`, `cargo test --workspace` | partial (WP-001/WP-002/WP-003/WP-004 Rust gates pass; local `proof.exe` unavailable) |",
+      "replacement": "| L1 | Full repo confidence before push. | L0 + `cargo fmt --check`, `cargo clippy --workspace -- -D warnings`, `cargo test --workspace` | partial (WP-001/WP-002/WP-003/WP-004/WP-005 Rust gates pass; local `proof.exe` unavailable) |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-014",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:7b988f9700ff2e4380517c62329948a6e3d9cb6fa36d63633c251a46c2c3b53d",
+      "matchHash": "sha256:892441f175a655a9dd8418faa875d063d8325fc2d38655ce5e7dad313a2fefb7",
+      "replacementHash": "sha256:ba495224cfbc7b9bb69bf161dba65f127b0665b1ae21dc8377ee02e85dc7c8dc",
+      "matchText": "| EVID-008 | (pending) | implementation-dependent | REQ-008 | pending |",
+      "replacement": "| EVID-008 | command + inspection | `cargo test -p pylon-gap`; found-gap and null-result tests | REQ-008 | passed |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-015",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:7b988f9700ff2e4380517c62329948a6e3d9cb6fa36d63633c251a46c2c3b53d",
+      "matchHash": "sha256:044f4b4e45f5fbc75067290ca4921a8c8c568915544afdbc4e844526f74972c9",
+      "replacementHash": "sha256:d1017605b25cec2c614917fb7aaa3819e6f69d6685b4c3db17048b6a67d6e0d6",
+      "matchText": "| Gap/CLI implementation does not exist yet. | Non-WP-001/WP-002/WP-003/WP-004 `VER-*` checks cannot run; results are `pending`. | defer to remaining implementation work packages |",
+      "replacement": "| CLI implementation does not exist yet. | Non-WP-001/WP-002/WP-003/WP-004/WP-005 `VER-*` checks cannot run; results are `pending`. | defer to WP-006 |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-016",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\VERIFICATION.md",
+      "baseHash": "sha256:7b988f9700ff2e4380517c62329948a6e3d9cb6fa36d63633c251a46c2c3b53d",
+      "matchHash": "sha256:4d8baacee5e6752ca42584f8985890827ca2f86f13833722372df15c760cb478",
+      "replacementHash": "sha256:01f19d6dd4f4368295564f5c80226aa7fe7a95bcfe02a70ef04402ff2c791dd4",
+      "matchText": "| No gap pipeline exists yet. | REQ-008 remains pending. | close in WP-005..006 |",
+      "replacement": "| No CLI pipeline exists yet. | End-to-end command execution remains pending. | close in WP-006 |",
+      "matchOccurrences": 1
+    },
+    {
+      "opId": "changeset-op-017",
+      "operation": "replace",
+      "sourceTarget": "docs\\vtrace\\CODE_RIGOR.md",
+      "baseHash": "sha256:6764c2d077510a02e83e6cd74dc09d86d2050f5f6d2dde705d8ca215fb174b84",
+      "matchHash": "sha256:7222d6b16053a4b3252716b0dcb5e47edc0ac9927b2680f89246bd1c57b6fd46",
+      "replacementHash": "sha256:a7bb6126f82bb1b0dfadc40410a2285a03c8002390cb14bd20c936b91b93176c",
+      "matchText": "| EVID-CR-003 | CR-004 | `cargo test --workspace` | passed | WP-001/WP-002/WP-003/WP-004 |",
+      "replacement": "| EVID-CR-003 | CR-004 | `cargo test --workspace` | passed | WP-001/WP-002/WP-003/WP-004/WP-005 |",
+      "matchOccurrences": 1
+    }
+  ],
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

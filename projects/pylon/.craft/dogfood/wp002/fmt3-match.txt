@@ -1,0 +1,4 @@
+        assert!(report
+            .issues
+            .iter()
+            .any(|issue| issue.reason.contains("lacks source id or evidence label")));

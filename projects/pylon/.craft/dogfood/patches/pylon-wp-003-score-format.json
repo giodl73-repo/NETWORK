@@ -1,0 +1,28 @@
+{
+  "artifactTier": "dogfood-changeset-proposal-d1",
+  "changesetId": "dogfood-changeset-d1-4256af31b2f7",
+  "operationCount": 1,
+  "operations": [
+    {
+      "opId": "changeset-op-001",
+      "operation": "replace",
+      "sourceTarget": "crates\\pylon-score\\src\\lib.rs",
+      "baseHash": "sha256:b99e321ab3a50b9d2c78baae88d20a9549068c552cdab7719de1680521cfc2e9",
+      "matchHash": "sha256:d4c3489e5ebc0e2d970a8445d88c78839e37dcbb032fbad1c1719953437855d5",
+      "replacementHash": "sha256:2cc481eeb4f3411c7ffa1246149a7b8063310fe9ae61ff8750b77be741c176a3",
+      "matchText": "        assert!(matches!(Score::new(f64::NAN), Err(ScoreError::OutOfRange(value)) if value.is_nan()));\r\n",
+      "replacement": "        assert!(\r\n            matches!(Score::new(f64::NAN), Err(ScoreError::OutOfRange(value)) if value.is_nan())\r\n        );\r\n",
+      "matchOccurrences": 1
+    }
+  ],
+  "unsupportedCapabilities": [
+    "provider-call",
+    "network-call",
+    "arbitrary-shell",
+    "git-commit-or-pr",
+    "autonomous-coding-claim",
+    "dogfood-verification-claim"
+  ],
+  "sourceEditPerformed": false,
+  "doesNotVerifyDogfood": true
+}

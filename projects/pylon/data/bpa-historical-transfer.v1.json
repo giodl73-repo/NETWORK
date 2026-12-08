@@ -1,0 +1,22 @@
+{
+  "schema": "pylon.bpa-historical-transfer.v1",
+  "source_id": "SRC-BPA-PDCI-FONSI-2014",
+  "publisher": "Bonneville Power Administration",
+  "document_title": "Pacific Direct Current Intertie Upgrade Project - Finding of No Significant Impact",
+  "document_id": "DOE/EA-1937",
+  "document_vintage": "2014-08",
+  "document_pages": 20,
+  "locator": "page 1 Proposed Action final paragraph, continuing page 2; page 1 title/date",
+  "original_pdf": "data/source-evidence/bpa-pdci-2014/bpa-pdci-fonsi-2014.pdf",
+  "pdf_sha256": "a5cf652cb62c6745a7f743716d89069c0743146d2e9337ae85dcb539b7975e3c",
+  "pdf_bytes": 520555,
+  "retrieved_at_utc": "2026-10-30T00:35:54.881597+00:00",
+  "source_url": "https://www.bpa.gov/-/media/Aep/efw/nepa/completed/pacific-direct-current-intertie/pacific-direct-intertie-fonsi-map.pdf",
+  "unit": "MW",
+  "direction": "north-to-south",
+  "before_mw": 3100,
+  "proposed_mw": 3220,
+  "source_label": "confidence-limited",
+  "proposal_label": "planned",
+  "interpretation": "historical document transcription, not current operating limits, completion, feasible served load or a measured time series"
+}
