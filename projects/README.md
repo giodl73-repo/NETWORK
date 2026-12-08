@@ -1,0 +1,10 @@
+# NETWORK project catalog
+
+| Imported project | Pinned source |
+| --- | --- |
+| [ZONES](../projects/zones/) | [2dd54aae84a2](https://github.com/giodl73-repo/ZONES/commit/2dd54aae84a2d67f4526380367d06b59ba1ad3d3) |
+| [SHIELD](../projects/shield/) | [3ce8f1137cd9](https://github.com/giodl73-repo/SHIELD/commit/3ce8f1137cd9c802f82f5b542713cb2b6aaf70d2) |
+| [SLATE](../projects/slate/) | [17b1aaed8494](https://github.com/giodl73-repo/SLATE/commit/17b1aaed84947a03f5cd9ea811c82cfcd9a4c9c4) |
+| [TURF](../projects/turf/) | [e7ef4215a167](https://github.com/giodl73-repo/TURF/commit/e7ef4215a167037c9f896fcc67a35597c1743636) |
+
+Each workspace preserves its own entry points, license, and evidence. Verify the project's original build, deployment, and downstream consumers before retiring the original repository.
