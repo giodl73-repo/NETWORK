@@ -56,9 +56,7 @@ function render() {
   standalone.href = destination;
   source.href = project === umbrella
     ? github + "/" + umbrella
-    : github + "/" + umbrella + "/tree/" +
-      (currentPortfolio === "taxlane" ? "integration/public-systems" : "main") +
-      "/projects/" + project.toLowerCase();
+    : github + "/" + umbrella + "/tree/main/projects/" + project.toLowerCase();
   application.title = project + " · " + projects[project];
   status.textContent = "Opening " + project + "…";
   clearTimeout(loadingTimeout);
