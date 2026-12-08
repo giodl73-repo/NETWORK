@@ -15,3 +15,7 @@ The [project index](context/waves/2026-12-08-foundation/imports.md) links the ei
 The [scenario workbenches](https://giodl73-repo.github.io/NETWORK/) provide one launcher for NETWORK and TAXLANE. Each entry runs its own Rust and WebAssembly workbench and links to its standalone page and source.
 
 [Consolidated project catalog](projects/README.md)
+
+## Licensing
+
+Destination-owned software is MIT. Original destination content uses CC BY-NC 4.0. Imported projects and data retain their own terms. See the [scoped license notice](LICENSE.md).
