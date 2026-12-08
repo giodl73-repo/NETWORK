@@ -9,10 +9,18 @@
 
 Each workspace preserves its own entry points, license, and evidence. Verify the project's original build, deployment, and downstream consumers before retiring the original repository.
 
-[Open the portfolio workbenches](https://giodl73-repo.github.io/NETWORK/?portfolio=network) · [Project catalog data](catalog.json)
+[Open the portfolio workbenches](https://giodl73-repo.github.io/NETWORK/?portfolio=network) Â· [Project catalog data](catalog.json)
 
 ## Additional imports
 
 | Project | Source |
 | --- | --- |
 | [SWITCHYARD](../projects/switchyard/) | [22441595418d](https://github.com/giodl73-repo/NETWORK/commit/22441595418dc8a553334d7c1a2b939c32f93218) |
+
+## Additional project imports
+
+| Imported project | Pinned source |
+| --- | --- |
+| [TERRAIN](../projects/terrain/) | [fe8cb674cd51](https://github.com/giodl73-repo/TERRAIN/commit/fe8cb674cd51fc364f2c0cb2ec93b0457fb52e08) |
+
+Each workspace preserves its own entry points, license, and evidence. Verify the project's original build, deployment, and downstream consumers before retiring the original repository.
