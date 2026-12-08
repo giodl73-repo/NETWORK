@@ -6,7 +6,7 @@ const status = document.querySelector("#status");
 const standalone = document.querySelector("#standalone");
 const source = document.querySelector("#source");
 const build = document.querySelector("#build");
-const nav = document.querySelector("[aria-label=Portfolios]");
+const portfolioSelector = document.querySelector("#portfolio");
 let currentPortfolio;
 let currentProject;
 let loadingTimeout;
@@ -18,16 +18,20 @@ function render() {
   const projects = portfolios[currentPortfolio];
   const project = projects.find(item => item.id === query.get("project")) || projects[0];
   currentProject = project.id;
-  selector.replaceChildren(...projects.map(item =>
-    new Option(item.id + " · " + item.label, item.id, false, item.id === currentProject)
+  portfolioSelector.replaceChildren(...Object.keys(portfolios).map(name =>
+    new Option(name.toUpperCase(), name, false, name === currentPortfolio)
   ));
-  nav.replaceChildren(...Object.keys(portfolios).map(portfolio => {
-    const link = document.createElement("a");
-    link.href = "?" + new URLSearchParams({ portfolio });
-    link.textContent = portfolio.toUpperCase();
-    if (portfolio === currentPortfolio) link.setAttribute("aria-current", "page");
-    return link;
-  }));
+  selector.replaceChildren();
+  for (const [label, isBrowser] of [["Workbenches", true], ["Source only", false]]) {
+    const entries = projects.filter(item => Boolean(item.workbench) === isBrowser);
+    if (!entries.length) continue;
+    const group = document.createElement("optgroup");
+    group.label = label;
+    group.append(...entries.map(item =>
+      new Option(item.id + " · " + item.label, item.id, false, item.id === currentProject)
+    ));
+    selector.append(group);
+  }
 
   source.href = project.source;
   build.hidden = !project.build;
@@ -48,6 +52,11 @@ function render() {
   application.contentWindow.location.replace(project.workbench);
 }
 
+portfolioSelector.addEventListener("change", () => {
+  const portfolio = portfolioSelector.value;
+  portfolioSelector.value = currentPortfolio;
+  location.assign("?" + new URLSearchParams({ portfolio }));
+});
 selector.addEventListener("change", () => {
   const project = selector.value;
   selector.value = currentProject;

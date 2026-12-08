@@ -1,13 +1,12 @@
 * { box-sizing: border-box; }
 :root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; color: #172f32; background: #eff3ef; }
 body { margin: 0; }
-header, .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; padding: .9rem clamp(1rem, 4vw, 3rem); }
+header, .toolbar { display: flex; align-items: end; justify-content: space-between; gap: .55rem 1rem; flex-wrap: wrap; padding: .55rem clamp(.75rem, 4vw, 3rem); }
 header { background: #173638; color: white; }
 header a { color: inherit; text-decoration: none; }
 .brand { font-size: 1.15rem; font-weight: 750; }
-nav, .actions { display: flex; align-items: center; gap: .65rem; flex-wrap: wrap; }
-nav a, .actions a { border: 1px solid currentColor; border-radius: .35rem; padding: .35rem .65rem; }
-nav a[aria-current] { color: #173638; background: #ddeddf; border-color: #ddeddf; }
+.actions { display: flex; gap: .45rem; flex-wrap: wrap; align-items: center; }
+.actions a { border: 1px solid currentColor; border-radius: .35rem; padding: .35rem .65rem; }
 label { display: block; font-weight: 650; }
 select { max-width: 100%; font: inherit; padding: .35rem; border: 1px solid #476063; border-radius: .35rem; }
 .actions a { color: #173638; }
@@ -17,3 +16,8 @@ iframe { display: block; width: 100%; height: 78vh; height: max(32rem, 78dvh); b
 #status, noscript { margin: 0 1rem .75rem; }
 .skip { position: fixed; top: .5rem; left: .5rem; transform: translateY(-200%); background: white; padding: .4rem; z-index: 1; }
 .skip:focus { transform: none; }
+
+.selectors { display: grid; grid-template-columns: minmax(7rem, auto) minmax(0, 1fr); gap: .55rem; flex: 1 1 22rem; min-width: 0; }
+.field { min-width: 0; }
+.field select { width: 100%; min-height: 2.5rem; }
+.actions a:not([hidden]) { display: flex; align-items: center; min-height: 2.5rem; }

@@ -10,17 +10,19 @@
 <body>
   <a class="skip" href="#workbench">Skip to workbench</a>
   <header>
-    <a class="brand" href="./">Scenario workbenches</a>
-    <nav aria-label="Portfolios">
-      <a href="?portfolio=network" data-portfolio="network">NETWORK</a>
-      <a href="?portfolio=taxlane" data-portfolio="taxlane">TAXLANE</a>
-    </nav>
+    <a class="brand" href="./">Portfolio workbenches</a>
   </header>
   <main id="workbench">
     <div class="toolbar">
-      <div>
-        <label for="project">Choose a project</label>
-        <select id="project"></select>
+      <div class="selectors">
+        <div class="field">
+          <label for="portfolio">Portfolio</label>
+          <select id="portfolio"></select>
+        </div>
+        <div class="field">
+          <label for="project">Project</label>
+          <select id="project"></select>
+        </div>
       </div>
       <div class="actions">
         <a id="standalone">Open standalone</a>
