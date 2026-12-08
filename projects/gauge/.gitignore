@@ -1,0 +1,27 @@
+# Build artifacts
+**/target/
+**/*.rs.bk
+/.craft/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# Local data (no raw datasets committed)
+/data/raw/
+/data/cache/
+
+# PROOF cache
+/.proof/
+
+node_modules/
+dist/
+test-results/
+playwright-report/
+
+# Checksum-verified local/CI binding-generator downloads
+/.cache/
+
+# Build-only timetable verifier bytecode.
+__pycache__/
