@@ -44,4 +44,4 @@ TERRAIN passed all 46 Rust workspace tests. The shared launcher opens the existi
 | [SLATE](../projects/slate/) | Education access | [Workbench](https://giodl73-repo.github.io/SLATE/) |
 | [TURF](../projects/turf/) | Retail coverage | [Workbench](https://giodl73-repo.github.io/TURF/) |
 | [SWITCHYARD](../projects/switchyard/) | Schedule feasibility and disruption repair | Source |
-| [TERRAIN](../projects/terrain/) | Balanced sales and service territories | [Workbench](https://giodl73-repo.github.io/TERRAIN/) |
+| [TERRAIN](../projects/terrain/) | Balanced sales and service territories | [Workbench](https://giodl73-repo.github.io/NETWORK/workbenches/terrain/) |

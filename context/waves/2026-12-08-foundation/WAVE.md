@@ -14,3 +14,9 @@ Record the source revision, commands, observed results, and gaps for each pilot.
 The launcher uses adjacent native portfolio and project selectors. The project selector separates runnable workbenches from source-only projects. Existing portfolio/project URLs, standalone links, and browser Back retain their behavior.
 
 Verified locally with Chromium at 320, 390, and 1440 CSS pixels. At 390 pixels, the CANON frame starts at 176 pixels instead of 394. Keyboard-focusable native controls, source-only action visibility, direct links, and Back passed.
+
+## TERRAIN release ownership
+
+NETWORK Pages builds TERRAIN from its original source revision `fe8cb674cd51fc364f2c0cb2ec93b0457fb52e08` after verifying that its tree matches the imported project. The original dependency-custody, Rust validation, browser workflow, and outside-Git source replay checks run before publication.
+
+The old TERRAIN Pages URL and the new [NETWORK-owned workbench](https://giodl73-repo.github.io/NETWORK/workbenches/terrain/) both passed startup, keyboard input, links and a 22-feature GeoJSON export. The exported GeoJSON matched between URLs. Keep the original URL available for existing links.

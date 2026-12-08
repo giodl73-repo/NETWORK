@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio workflows</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><a class="brand" href="./">Portfolio workbenches</a></header>
+  <main class="journeys">
+    <h1>Project workflows</h1>
+    <nav aria-label="Workflows">
+      <ul>
+        <li><a href="#mdview">Inspect and package a document</a></li>
+        <li><a href="#lattice">Inspect context and replay evidence</a></li>
+        <li><a href="#reel">Inspect a production assembly</a></li>
+      </ul>
+    </nav>
+    <section id="mdview">
+      <h2>MDVIEW · Inspect and package a document</h2>
+      <p><a href="examples/field-notes.source.md" download>Download the synthetic field notes</a>.</p>
+      <ol>
+        <li>In <a href="./?portfolio=mdview&amp;project=MDPATH">MDPATH</a>, paste the Markdown, set the logical path to <code>field-notes.source.md</code>, and resolve <code>md://field-notes.source.md#observations</code>.</li>
+        <li>In <a href="./?portfolio=mdview&amp;project=PROOF">PROOF</a>, open the same file and inspect the findings. To create a transfer record, run <code>proof compile field-notes.source.md --target mdport -o field-notes.mdport.json</code>.</li>
+        <li>In <a href="./?portfolio=mdview&amp;project=MDPORT">MDPORT</a>, open the resulting JSON and inspect the ordered sections and source reference.</li>
+      </ol>
+      <p><a href="./?portfolio=mdview&amp;project=MDCROP">MDCROP</a> illustrates the collection-level selection step with its bundled corpus. Inspect the native pack before choosing a section set for transfer.</p>
+    </section>
+    <section id="lattice">
+      <h2>LATTICE · Inspect context and replay evidence</h2>
+      <ol>
+        <li>In <a href="./?portfolio=lattice&amp;project=LATTICE">LATTICE</a>, change the sample budget and inspect how retention and the receipt change.</li>
+        <li>In <a href="./?portfolio=lattice&amp;project=WITNESS">WITNESS</a>, advance the built-in synthetic replay from validation owed to validation attached, then export its exact frame.</li>
+      </ol>
+      <p>The fixed WITNESS example demonstrates how a replay cites evidence. The LATTICE workbench receipt remains a separate artifact.</p>
+    </section>
+    <section id="reel">
+      <h2>REEL · Inspect a production assembly</h2>
+      <ol>
+        <li>Open the <a href="./?portfolio=reel&amp;project=REEL">REEL assembly workbench</a> and load the authored example. Wait for the graph JSON to appear.</li>
+        <li>Inspect its dependency graph. Look for the selected assets, explicit silence, and unselected effects slots, then save the report as evidence of the assembly inspection.</li>
+      </ol>
+      <p>Use the <a href="./?portfolio=reel&amp;project=PROSE">PROSE</a>, <a href="./?portfolio=reel&amp;project=SCENE">SCENE</a>, <a href="./?portfolio=reel&amp;project=SCORE">SCORE</a>, and <a href="./?portfolio=reel&amp;project=PERFORM">PERFORM</a> quickstarts to see how each discipline prepares its own inputs.</p>
+    </section>
+  </main>
+</body>
+</html>

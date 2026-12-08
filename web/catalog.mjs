@@ -96,7 +96,7 @@ export const portfolios = {
       "label": "Balanced sales and service territories",
       "path": "projects/terrain",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/terrain",
-      "workbench": "https://giodl73-repo.github.io/TERRAIN/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/terrain/"
     }
   ],
   "taxlane": [
