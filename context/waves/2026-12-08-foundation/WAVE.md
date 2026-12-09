@@ -54,3 +54,12 @@ original workbench's sample download in a live browser.
 
 After this cutover, 26 of the 37 workbenches have active owner routes.
 The remaining 11 are the five MDVIEW and six TAXLANE workbenches.
+
+MDVIEW now publishes PROOF, MDCROP, MDPATH, MDPORT, and SLICE. All five
+produced matching live WASM downloads at the original and active routes.
+The launcher now has 31 active replacements. Six fiscal routes remain.
+
+The [workflow guide](https://giodl73-repo.github.io/NETWORK/journeys.html)
+shows the LATTICE algebra result attachment in WITNESS. A live export
+survived replay steps four and five with the original report and frame
+unchanged inside the combined download.

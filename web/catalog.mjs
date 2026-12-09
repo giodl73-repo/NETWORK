@@ -294,14 +294,14 @@ export const portfolios = {
       "label": "Document validation and publishing",
       "path": "projects/proof",
       "source": "https://github.com/giodl73-repo/MDVIEW/tree/main/projects/proof",
-      "workbench": "https://giodl73-repo.github.io/PROOF/"
+      "workbench": "https://giodl73-repo.github.io/MDVIEW/proof/"
     },
     {
       "id": "MDCROP",
       "label": "Context selection",
       "path": "projects/mdcrop",
       "source": "https://github.com/giodl73-repo/MDVIEW/tree/main/projects/mdcrop",
-      "workbench": "https://giodl73-repo.github.io/MDCROP/",
+      "workbench": "https://giodl73-repo.github.io/MDVIEW/mdcrop/",
       "build": "https://github.com/giodl73-repo/MDVIEW/blob/main/projects/mdcrop/BUILD.md"
     },
     {
@@ -309,7 +309,7 @@ export const portfolios = {
       "label": "Document references",
       "path": "projects/mdpath",
       "source": "https://github.com/giodl73-repo/MDVIEW/tree/main/projects/mdpath",
-      "workbench": "https://giodl73-repo.github.io/MDPATH/",
+      "workbench": "https://giodl73-repo.github.io/MDVIEW/mdpath/",
       "build": "https://github.com/giodl73-repo/MDVIEW/blob/main/projects/mdpath/BUILD.md"
     },
     {
@@ -317,7 +317,7 @@ export const portfolios = {
       "label": "Portable context bundles",
       "path": "projects/mdport",
       "source": "https://github.com/giodl73-repo/MDVIEW/tree/main/projects/mdport",
-      "workbench": "https://giodl73-repo.github.io/MDPORT/",
+      "workbench": "https://giodl73-repo.github.io/MDVIEW/mdport/",
       "build": "https://github.com/giodl73-repo/MDVIEW/blob/main/projects/mdport/BUILD.md"
     },
     {
@@ -325,7 +325,7 @@ export const portfolios = {
       "label": "Artifact queries",
       "path": "projects/slice",
       "source": "https://github.com/giodl73-repo/MDVIEW/tree/main/projects/slice",
-      "workbench": "https://giodl73-repo.github.io/SLICE/",
+      "workbench": "https://giodl73-repo.github.io/MDVIEW/slice/",
       "build": "https://github.com/giodl73-repo/MDVIEW/blob/main/projects/slice/BUILD.md"
     }
   ],
