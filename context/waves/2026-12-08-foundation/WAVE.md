@@ -106,3 +106,5 @@ to each package's detailed exit criteria. Traces list existing specification
 IDs explicitly and PYLON points SPEC-017 to the accepted WP-008 contract.
 The same check reports zero structural errors. Advisory and missing-record
 findings remain visible.
+
+Locked Rust 1.95.0 workspace tests passed for all nine affected projects.
