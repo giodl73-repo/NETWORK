@@ -13,14 +13,14 @@ CLI's product surface is corpus/score/tier/gap only.
 
 ## Work Package Table
 
-| ID | Objective | Parent IDs | Affected Surfaces | L0 / L1 / L2 | Status |
-|---|---|---|---|---|---|
-| WP-001 | Port/freight graph kernel: identity, connectivity, centrality, throughput/dwell helpers | REQ-004/005/007, SPEC-001/005, IF-005, PKG-001, CR-001..008 | `Cargo.toml`, `crates/harbor-network/**` | L0: `cargo test -p harbor-network` / L1: workspace fmt+clippy+test / L2: n/a | done |
-| WP-002 | Corpus model + scale/market tags + `corpus/SCHEMA.md` + `data/sources.md` + labels + hold/reject | REQ-001/002/003/005/016, SPEC-002/003/009/013, IF-001/002, PKG-002 | `crates/harbor-corpus/**`, `corpus/SCHEMA.md`, `data/sources.md` | L0: `cargo test -p harbor-corpus` + `proof check .` / L1: workspace / L2: n/a | done |
-| WP-003 | Dimension scoring DIM-01..13 (0–10) + rubric version record | REQ-006, SPEC-004, IF-003, PKG-003 | `crates/harbor-score/**` | L0: `cargo test -p harbor-score` / L1: workspace / L2: n/a | done |
-| WP-004 | Tier T1–T4 classification + SLA conformance (DIM-13) + tier-SLA gap | REQ-014/015, SPEC-011/012, IF-004, PKG-004 | `crates/harbor-tier/**` | L0: `cargo test -p harbor-tier` / L1: workspace / L2: n/a | done |
-| WP-005 | Gap analysis: under-served-region finder + scale filter + null result | REQ-008/016, SPEC-006/013, PKG-005 | `crates/harbor-gap/**` | L0: `cargo test -p harbor-gap` / L1: workspace / L2: n/a | done |
-| WP-006 | `harbor` CLI: corpus/score/tier-sla/gap commands (incl. `--scale`) + reproducible artifacts | REQ-001, IF-006, PKG-006 | `crates/harbor-cli/**` | L0: `cargo run -p harbor-cli -- --help` / L1: workspace / L2: end-to-end demo | done |
+| ID | Objective | Parent IDs | Affected Surfaces | Entry Criteria | Exit Criteria | L0 / L1 / L2 | Status |
+|---|---|---|---|---|---|---|---|
+| WP-001 | Port/freight graph kernel: identity, connectivity, centrality, throughput/dwell helpers | REQ-004/005/007, SPEC-001/005, IF-005, PKG-001, CR-001..008 | `Cargo.toml`, `crates/harbor-network/**` | Cargo available; greenfield workspace. | Meet the exit criteria listed under WP-001 below. | L0: `cargo test -p harbor-network` / L1: workspace fmt+clippy+test / L2: n/a | done |
+| WP-002 | Corpus model + scale/market tags + `corpus/SCHEMA.md` + `data/sources.md` + labels + hold/reject | REQ-001/002/003/005/016, SPEC-002/003/009/013, IF-001/002, PKG-002 | `crates/harbor-corpus/**`, `corpus/SCHEMA.md`, `data/sources.md` | PKG-001 types available. | Meet the exit criteria listed under WP-002 below. | L0: `cargo test -p harbor-corpus` + `proof check .` / L1: workspace / L2: n/a | done |
+| WP-003 | Dimension scoring DIM-01..13 (0–10) + rubric version record | REQ-006, SPEC-004, IF-003, PKG-003 | `crates/harbor-score/**` | PKG-001 and PKG-002 available. | Meet the exit criteria listed under WP-003 below. | L0: `cargo test -p harbor-score` / L1: workspace / L2: n/a | done |
+| WP-004 | Tier T1–T4 classification + SLA conformance (DIM-13) + tier-SLA gap | REQ-014/015, SPEC-011/012, IF-004, PKG-004 | `crates/harbor-tier/**` | PKG-001 and PKG-003 available. | Meet the exit criteria listed under WP-004 below. | L0: `cargo test -p harbor-tier` / L1: workspace / L2: n/a | done |
+| WP-005 | Gap analysis: under-served-region finder + scale filter + null result | REQ-008/016, SPEC-006/013, PKG-005 | `crates/harbor-gap/**` | PKG-003 and PKG-004 available. | Meet the exit criteria listed under WP-005 below. | L0: `cargo test -p harbor-gap` / L1: workspace / L2: n/a | done |
+| WP-006 | `harbor` CLI: corpus/score/tier-sla/gap commands (incl. `--scale`) + reproducible artifacts | REQ-001, IF-006, PKG-006 | `crates/harbor-cli/**` | PKG-001 through PKG-005 available. | Meet the exit criteria listed under WP-006 below. | L0: `cargo run -p harbor-cli -- --help` / L1: workspace / L2: end-to-end demo | done |
 
 ## Work Package Details
 
