@@ -1,4 +1,6 @@
 export const quickstarts = {
+  FRAMES: ["README.md", "Run the coordination example from the CHARTER root.", "Four-way stop ranks first and the example prints its evidence boundary."],
+  TICKET: ["README.md", "Run the synthetic support-ticket example from the LATTICE root.", "Three references meet the threshold and two unique IDs appear in the final pack."],
   SWITCHYARD: ["README.md", "Start with the job-shop control fixture and the locked Rust test command.", "The fixture checks the schedule against its declared constraints."],
   RATIFY: ["review-packets/v1/README.md", "Open the retained review packet and follow its baseline and challenger.", "A complete ballot identifies the policy choice and how it is funded."],
   AMAZE: ["README.md", "Follow the MUDDLE seed scenario and CLI commands in the README.", "The sample produces a playable escape-room session."],

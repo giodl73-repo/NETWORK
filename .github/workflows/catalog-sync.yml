@@ -1,0 +1,26 @@
+name: Launcher catalog sync
+
+on:
+  pull_request:
+    paths:
+      - web/catalog.mjs
+      - web/quickstarts.mjs
+      - projects/catalog.json
+      - tools/check-launcher-catalog.mjs
+      - .github/workflows/catalog-sync.yml
+  schedule:
+    - cron: '23 10 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  catalog:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tools/check-launcher-catalog.mjs

@@ -397,6 +397,13 @@ export const portfolios = {
       "path": "projects/stack-and-track",
       "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/stack-and-track",
       "workbench": null
+    },
+    {
+      "id": "FRAMES",
+      "label": "Analogy selection and evidence boundaries",
+      "path": "projects/frames",
+      "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/frames",
+      "workbench": null
     }
   ],
   "annals": [
@@ -490,6 +497,13 @@ export const portfolios = {
       "path": "projects/witness",
       "source": "https://github.com/giodl73-repo/LATTICE/tree/main/projects/witness",
       "workbench": "https://giodl73-repo.github.io/LATTICE/witness/"
+    },
+    {
+      "id": "TICKET",
+      "label": "Synthetic support-ticket context selection",
+      "path": "projects/ticket",
+      "source": "https://github.com/giodl73-repo/LATTICE/tree/main/projects/ticket",
+      "workbench": null
     }
   ],
   "canon": [
