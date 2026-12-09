@@ -36,6 +36,8 @@
         <li>In <a href="./?portfolio=mdview&amp;project=MDPORT">MDPORT</a>, open the resulting JSON and inspect the ordered sections and source reference.</li>
       </ol>
       <p>The MDCROP browser workbench also offers a bundled corpus for exploring how selection changes when the budget or starting note changes.</p>
+      <h3>Recover from a stale address</h3>
+      <p>In MDPATH, open <strong>Stale numeric address</strong> and run <strong>Resolve in Rust</strong>. Inspect the <code>NumericUriStale</code> diagnostic. Select <strong>Named figure</strong> and resolve again. Confirm the results panel shows source lines and the previous error clears.</p>
     </section>
     <section id="lattice">
       <h2>LATTICE · Inspect context and replay evidence</h2>
@@ -44,6 +46,8 @@
         <li>In <a href="./?portfolio=lattice&amp;project=WITNESS">WITNESS</a>, advance to step four. Expand <strong>Attach a LATTICE algebra result</strong>, choose the downloaded JSON, and save <strong>Download replay with LATTICE result</strong>.</li>
       </ol>
       <p>The combined download carries the exact algebra result alongside the selected frame. At step four, the replay still shows validation owed. Advance to step five to inspect the fixture's own attached validation.</p>
+      <h3>Recover from a required-budget failure</h3>
+      <p>Lower <strong>Grain budget</strong> to two. Expect <strong>Cannot close context</strong> and check that the download controls are disabled. Raise the budget to eight, confirm the retained result returns, and download the new raw result.</p>
     </section>
     <section id="reel">
       <h2>REEL · Inspect a production assembly</h2>
@@ -89,6 +93,8 @@
         <li>Choose <strong>Complete report JSON</strong>. The reachable node indices are <code>[0,1,2]</code> and the distance for node 3 is <code>null</code>. Save <strong>Submitted input</strong> if you want to reproduce the result.</li>
       </ol>
       <p>The costs have the units assigned in the input. Interpret the result as connectivity in the stated graph. Try <a href="./?portfolio=graph&amp;project=RPLAN">RPLAN</a> and <a href="./?portfolio=graph&amp;project=RCOUNT">RCOUNT</a> for their own plan and count examples.</p>
+      <h3>Recover from an unknown node</h3>
+      <p>In the <strong>Weighted graph</strong> example, set <code>source</code> in the graph JSON to 999 and run <strong>Inspect graph</strong>. Expect an input error. Reload <strong>Weighted graph</strong>, run it again, and check that the report uses the restored source.</p>
     </section>
     <section id="charter">
       <h2>CHARTER · Compare two runs without losing the evidence</h2>
@@ -98,6 +104,8 @@
         <li>Download the comparison. In a change review, cite the metric outcome and the evidence warning together. Use the <a href="./?portfolio=charter&amp;project=PACT">PACT quickstart</a> to see where acceptance criteria and evidence belong in a work agreement.</li>
       </ol>
       <p>An improved metric can coexist with an unresolved review finding. Use the full report to decide what still needs review.</p>
+      <h3>Recover from a bad schema</h3>
+      <p>Change the schema in the candidate JSON and rerun the comparison. Expect validation to reject the input. Reload <strong>Improved metrics</strong> and rerun it. Check that the successful comparison belongs to the restored candidate.</p>
     </section>
     <section id="annals">
       <h2>ANNALS · Review a synthetic history against its profile</h2>
