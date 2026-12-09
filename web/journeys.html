@@ -15,6 +15,15 @@
         <li><a href="#mdview">Inspect and package a document</a></li>
         <li><a href="#lattice">Inspect context and replay evidence</a></li>
         <li><a href="#reel">Inspect a production assembly</a></li>
+        <li><a href="#network">Compare territory plans</a></li>
+        <li><a href="#taxlane">Trace a budget change</a></li>
+        <li><a href="#ruleyard">Test a co-op assumption</a></li>
+        <li><a href="#graph">Inspect graph reachability</a></li>
+        <li><a href="#charter">Compare runs and evidence</a></li>
+        <li><a href="#annals">Review a history against its profile</a></li>
+        <li><a href="#radix">Compare representations on a fixture</a></li>
+        <li><a href="#canon">Trace a validation finding</a></li>
+        <li><a href="#maxim">Trace a reference entry</a></li>
       </ul>
     </nav>
     <section id="mdview">
@@ -44,6 +53,87 @@
       </ol>
       <p>Use the same report as the review handoff. PROSE reviews the narration and its intended reader. SCENE reviews the picture's aim, clarity, and truth. SCORE reviews where the plan calls for music or deliberate silence. The synthetic graph contains asset declarations. A production review also needs the actual media and applicable rights.</p>
       <p>Open the <a href="./?portfolio=reel&amp;project=PROSE">PROSE</a>, <a href="./?portfolio=reel&amp;project=SCENE">SCENE</a>, <a href="./?portfolio=reel&amp;project=SCORE">SCORE</a>, and <a href="./?portfolio=reel&amp;project=PERFORM">PERFORM</a> quickstarts for their source and review procedures.</p>
+    </section>
+    <section id="network">
+      <h2>NETWORK · Compare two territory plans</h2>
+      <ol>
+        <li>Open <a href="./?portfolio=network&amp;project=TERRAIN">TERRAIN</a> and wait for the public sample to load. Keep <strong>Demand balance · greedy</strong> selected. Record the demand and revenue ratios with three territories.</li>
+        <li>Increase <strong>Territories</strong> to four. Compare both ratios and the distribution of sites in the territory totals table.</li>
+        <li>Choose <strong>Download GeoJSON</strong>. The four-territory result contains 22 features: 18 sites and four centroids. Save the settings with <strong>Share settings</strong> if someone needs to repeat the sample.</li>
+      </ol>
+      <p>The coordinate radius is a geographic proxy. Use a separate transport model for travel-time analysis. The shared <a href="https://github.com/giodl73-repo/NETWORK/blob/main/contracts/taxlane-handoff.md">TAXLANE handoff</a> explains what evidence a fiscal reviewer needs.</p>
+    </section>
+    <section id="taxlane">
+      <h2>TAXLANE · Trace a budget change to a transit cost equivalent</h2>
+      <ol>
+        <li>Open the <a href="./?portfolio=taxlane&amp;project=TAXLANE">budget explorer</a>. Note the baseline financing gap before changing any inputs.</li>
+        <li>Under <strong>What could a transportation increment cost?</strong>, choose <strong>Try +10% transportation, 10% for transit</strong>. Check that the reference is <strong>All other urbanized areas</strong> at $160.84 per hour in 2024 dollars.</li>
+        <li>Compare the new financing gap with the baseline. Choose <strong>Download comparison</strong> to save the 17 budget lanes and the transit calculation. Use <strong>Download scenario</strong> to retain the assumptions alongside it.</li>
+      </ol>
+      <p>The transit share comes out of the transportation increment. The hours express a historical cost equivalent. Keep the reference geography and price year with the result.</p>
+    </section>
+    <section id="ruleyard">
+      <h2>RULEYARD · Test participation in a draft co-op</h2>
+      <ol>
+        <li>Open <a href="./?portfolio=ruleyard&amp;project=CERES">CERES</a>. Select <strong>Induction · small repair</strong>, set the settlement to <strong>Village</strong>, and set co-op participation to 0.1%.</li>
+        <li>Check that the co-op lens shows <strong>fail</strong>. Increase participation to 20% while keeping the design, wage, and settlement fixed. Inspect how the co-op verdict changes.</li>
+        <li>Choose <strong>Download evaluation JSON</strong>. Keep both participation assumptions with the comparison so a reviewer can rerun the same case.</li>
+      </ol>
+      <p>The output tests draft economic assumptions. For a game-design review, use it as an input to the discussion about membership and access. Keep measured demand and actual procurement evidence separate. <a href="https://github.com/giodl73-repo/RULEYARD/blob/main/contracts/play-evidence.md">RULEYARD play evidence</a></p>
+    </section>
+    <section id="graph">
+      <h2>GRAPH · See how one blocked edge changes reachability</h2>
+      <ol>
+        <li>Open <a href="./?portfolio=graph&amp;project=RLINE">RLINE</a>. Select <strong>Weighted graph</strong>, choose <strong>Inspect graph</strong>, and note the distances from the sample source.</li>
+        <li>Choose <strong>Blocked edge</strong> and inspect again. The second run has three components and node 3 becomes unreachable from the source.</li>
+        <li>Choose <strong>Complete report JSON</strong>. The reachable node indices are <code>[0,1,2]</code> and the distance for node 3 is <code>null</code>. Save <strong>Submitted input</strong> if you want to reproduce the result.</li>
+      </ol>
+      <p>The costs have the units assigned in the input. Interpret the result as connectivity in the stated graph. Try <a href="./?portfolio=graph&amp;project=RPLAN">RPLAN</a> and <a href="./?portfolio=graph&amp;project=RCOUNT">RCOUNT</a> for their own plan and count examples.</p>
+    </section>
+    <section id="charter">
+      <h2>CHARTER · Compare two runs without losing the evidence</h2>
+      <ol>
+        <li>Open <a href="./?portfolio=charter&amp;project=SCENARIUM">SCENARIUM</a> and select the <strong>Improved metrics</strong> example. Run the comparison and check for <strong>Metric outcome: improved</strong>.</li>
+        <li>Run the <strong>Error findings</strong> example. Its metric outcome is also improved. Inspect the candidate evidence warning and locate <code>example-error</code>.</li>
+        <li>Download the comparison. In a change review, cite the metric outcome and the evidence warning together. Use the <a href="./?portfolio=charter&amp;project=PACT">PACT quickstart</a> to see where acceptance criteria and evidence belong in a work agreement.</li>
+      </ol>
+      <p>An improved metric can coexist with an unresolved review finding. Use the full report to decide what still needs review.</p>
+    </section>
+    <section id="annals">
+      <h2>ANNALS · Review a synthetic history against its profile</h2>
+      <ol>
+        <li>Open <a href="./?portfolio=annals&amp;project=LUCIA">LUCIA</a>, load the synthetic examples, and compare the history to the supplied profile. Look for <strong>comparison: pass</strong>.</li>
+        <li>In the history JSON, change the first event's <code>actors</code> array to <code>["unknown"]</code>. Compare again. Find <code>event_unknown_actor</code> in the native findings even though the comparison still passes.</li>
+        <li>Choose <strong>Download exact report</strong>. Retain the finding when you cite the comparison. See the <a href="./?portfolio=annals&amp;project=FONTES">FONTES quickstart</a> for how ANNALS records rights and custody for actual source material.</li>
+      </ol>
+      <p>The example demonstrates profile coverage and declared references. Historical claims need their own source and review evidence.</p>
+    </section>
+    <section id="radix">
+      <h2>RADIX · Compare two representations on the same fixture</h2>
+      <ol>
+        <li>Open the <a href="./?portfolio=radix&amp;project=SQUAREBIT">SQUAREBIT quickstart</a> and get the source. In <code>projects/squarebit</code>, with Rust and Cargo available, run <code>cargo test --locked --test state_bakeoff retained_fixtures_show_row_and_plane_access_tradeoff</code>.</li>
+        <li>Expect one passing test. Open <a href="https://github.com/giodl73-repo/RADIX/blob/main/projects/squarebit/tests/state_bakeoff.rs">the fixture</a>. Packed rows and bit planes return the same state on the first workflow while the counters record one row read and four plane-word reads respectively.</li>
+        <li>Read the trace assertions for the second workload before generalizing. Refer to the fixture name, both access patterns, and the exact source revision when sharing the result.</li>
+      </ol>
+      <p>These counters describe the modeled access pattern. They do not measure elapsed time on your hardware.</p>
+    </section>
+    <section id="canon">
+      <h2>CANON · Trace a validation finding to its source record</h2>
+      <ol>
+        <li>Open <a href="./?portfolio=canon&amp;project=CANON">CANON</a>. Load <strong>Synthetic ledger</strong> and choose <strong>Check current JSON</strong>. The sample reports zero native errors and warnings.</li>
+        <li>Load <strong>Unknown participant</strong> and check again. Find <code>unknown_event_participant</code>. Use <strong>Find first matching location</strong> to locate the event record in the editor.</li>
+        <li>Choose <strong>Download complete report</strong>. Keep the exact report alongside the input when passing the finding to its owner.</li>
+      </ol>
+      <p>Repeat the review pattern in <a href="./?portfolio=canon&amp;project=FAUNA">FAUNA</a> or <a href="./?portfolio=canon&amp;project=GENES">GENES</a> using that workbench's own sample and rules.</p>
+    </section>
+    <section id="maxim">
+      <h2>MAXIM · Take a search result back to its source</h2>
+      <ol>
+        <li>Open <a href="https://giodl73-repo.github.io/MAXIM/explore/">Explore MAXIM</a>. Allow the search index to load, then choose the suggested search <strong>Entropy</strong>.</li>
+        <li>Open a matching result. Read its surrounding section and follow its source references where supplied.</li>
+        <li>Keep the entry URL, relevant heading, and any primary citation for your notes. Use browser Back to continue comparing entries.</li>
+      </ol>
+      <p>Search identifies promising entries. Confirm any factual claim against the underlying sources.</p>
     </section>
   </main>
 </body>

@@ -9,7 +9,6 @@ const source = document.querySelector("#source");
 const build = document.querySelector("#build");
 const guides = document.querySelector("#guides");
 const journey = document.querySelector("#journey");
-const journeyPortfolios = new Set(["mdview", "lattice", "reel"]);
 const portfolioSelector = document.querySelector("#portfolio");
 let currentPortfolio;
 let currentProject;
@@ -40,14 +39,14 @@ function render() {
   }
 
   source.href = project.source;
-  journey.hidden = !journeyPortfolios.has(currentPortfolio);
-  if (!journey.hidden) journey.href = "journeys.html#" + currentPortfolio;
+  journey.href = "journeys.html#" + currentPortfolio;
   build.hidden = !project.workbench;
   if (!build.hidden) {
     build.href = project.build ?? project.source + "#readme";
     build.textContent = project.build ? "Build guide" : "Project guide";
   }
-  guides.hidden = build.hidden && journey.hidden;
+  guides.hidden = false;
+  journey.hidden = false;
   standalone.hidden = !project.workbench;
   if (!project.workbench) {
     const guide = quickstarts[project.id];
