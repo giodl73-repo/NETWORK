@@ -88,3 +88,11 @@ checks, Clippy, standard tests, doctest invocation, and locked package
 verification. The standard test run passed 52 tests with three retained
 extended campaigns ignored. Rust 1.85.0 installation failed during
 extraction, so the minimum-version lane remains unverified here.
+
+On base `37bb5cf5bfc88b20d113eb6529199ee215666f51`, the follow-up lists
+the four existing specification IDs explicitly in the trace and links the
+retained eight-role WP-004 entry decision in the review table.
+`charter-repo check . --json` reports zero SWITCHYARD structural errors
+and 118 for NETWORK overall. Rust 1.95.0 formatting, locked check,
+Clippy, standard tests, doctest invocation, and package verification
+passed. Three extended campaigns were ignored by the standard suite.

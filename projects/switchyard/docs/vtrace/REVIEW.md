@@ -616,3 +616,7 @@ adopter gate, WP-008, or a separately reviewed later package.
 merges, limited to the test/support and evidence surface above. It preclaims no
 GAUGE adoption, real validation, rail correctness, granted path, timetable
 usefulness, safety, compliance, publication, allocation, or operational action.
+
+| Lane | Required | Decision | Evidence |
+|---|---|---|---|
+| WP-004 implementation entry | Yes | Pass with risk, limited to the synthetic canary | [Eight-role entry review](../../signals/roles/check/switchyard-wp004-rail-canary-entry-roles-check-2026-08-29.md) |
