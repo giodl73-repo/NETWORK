@@ -63,3 +63,12 @@ The [workflow guide](https://giodl73-repo.github.io/NETWORK/journeys.html)
 shows the LATTICE algebra result attachment in WITNESS. A live export
 survived replay steps four and five with the original report and frame
 unchanged inside the combined download.
+
+TAXLANE now publishes ANCHOR, LIFELINE, COVENANT, BASTION, ENVOY, and TRIBUNAL.
+Each new URL loaded WASM and produced the original sample download in a live
+browser. The public paths for ANCHOR, LIFELINE, and BASTION exposed their
+runtime manifests and returned 404 for the separate source packages and
+receivers.
+
+The launcher now points all 37 replaced routes at active repos. Original
+URLs remain usable for existing links.
