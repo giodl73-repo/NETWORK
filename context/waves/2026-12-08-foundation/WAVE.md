@@ -96,3 +96,13 @@ retained eight-role WP-004 entry decision in the review table.
 and 118 for NETWORK overall. Rust 1.95.0 formatting, locked check,
 Clippy, standard tests, doctest invocation, and package verification
 passed. Three extended campaigns were ignored by the standard suite.
+
+## NETWORK work-package and trace audit corrections
+
+On base a17b1b620e956da98b95c0887c104689ef82f343, the Rust CHARTER check reported 118 structural errors
+across BASIN, DRAIN, GAUGE, HARBOR, PACKET, PYLON, SHIELD, SLATE, and TARMAC.
+The package tables now expose the documented entry dependencies and refer
+to each package's detailed exit criteria. Traces list existing specification
+IDs explicitly and PYLON points SPEC-017 to the accepted WP-008 contract.
+The same check reports zero structural errors. Advisory and missing-record
+findings remain visible.

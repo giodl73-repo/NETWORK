@@ -42,7 +42,7 @@ surfaces exist.
 | Mission needs | NEED-001..008 | REQ-001..016 | covered | Every need drives one or more requirements; NEED-007 → REQ-014/015; NEED-008 → REQ-005/016. |
 | Mission constraints | CON-001..007 | REQ-001..016 | covered | Constraints attached where they affect evidence, identity, scope, repo ops, or scale. |
 | CONOPS scenarios | OPS-001..007 | REQ-001..016 | covered | Every scenario drives at least one accepted requirement. |
-| Requirements | REQ-001..016 | SPEC-001..013 / SPEC-NF-001..003 / IF-001..004 | covered | Specification cost barriers accepted in `SPECIFICATION_BASELINE.md`. |
+| Requirements | REQ-001..016 | SPEC-001..013 / SPEC-NF-001 / SPEC-NF-002 / SPEC-NF-003 / IF-001..004 | covered | Specification cost barriers accepted in `SPECIFICATION_BASELINE.md`. |
 | Specifications | SPEC-001..013 | `VER-*` / `EVID-*` | planned | Verification IDs defined in `VERIFICATION.md`; evidence is greenfield-pending. |
 | Requirements / specs | REQ-* / SPEC-* | `WP-*` | deferred | Work packages are defined in `WORK_PACKAGES.md`; execution remains pending. |
 
