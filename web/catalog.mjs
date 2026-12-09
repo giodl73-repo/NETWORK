@@ -167,7 +167,7 @@ export const portfolios = {
       "label": "Local Production Atlas",
       "path": "projects/ceres",
       "source": "https://github.com/giodl73-repo/RULEYARD/tree/main/projects/ceres",
-      "workbench": "https://giodl73-repo.github.io/CERES/"
+      "workbench": "https://giodl73-repo.github.io/RULEYARD/ceres/"
     },
     {
       "id": "AMAZE",
@@ -188,7 +188,7 @@ export const portfolios = {
       "label": "Puzzle hunt production and validation",
       "path": "projects/hunt",
       "source": "https://github.com/giodl73-repo/RULEYARD/tree/main/projects/hunt",
-      "workbench": "https://giodl73-repo.github.io/HUNT/",
+      "workbench": "https://giodl73-repo.github.io/RULEYARD/hunt/",
       "build": "https://github.com/giodl73-repo/RULEYARD/blob/main/projects/hunt/browser/planner/BUILD.md"
     },
     {
@@ -196,7 +196,7 @@ export const portfolios = {
       "label": "Classic-game kernels",
       "path": "projects/parlor",
       "source": "https://github.com/giodl73-repo/RULEYARD/tree/main/projects/parlor",
-      "workbench": "https://giodl73-repo.github.io/PARLOR/",
+      "workbench": "https://giodl73-repo.github.io/RULEYARD/parlor/",
       "build": "https://github.com/giodl73-repo/RULEYARD/blob/main/projects/parlor/browser/workbench/BUILD.md"
     },
     {
@@ -211,7 +211,7 @@ export const portfolios = {
       "label": "Board-game scenarios and turns",
       "path": "projects/tigris",
       "source": "https://github.com/giodl73-repo/RULEYARD/tree/main/projects/tigris",
-      "workbench": "https://giodl73-repo.github.io/TIGRIS/",
+      "workbench": "https://giodl73-repo.github.io/RULEYARD/tigris/",
       "build": "https://github.com/giodl73-repo/RULEYARD/blob/main/projects/tigris/browser/parliament/BUILD.md"
     }
   ],
@@ -357,7 +357,7 @@ export const portfolios = {
       "label": "Verification traceability",
       "path": "projects/vtrace",
       "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/vtrace",
-      "workbench": "https://giodl73-repo.github.io/VTRACE/",
+      "workbench": "https://giodl73-repo.github.io/CHARTER/vtrace/",
       "build": "https://github.com/giodl73-repo/CHARTER/blob/main/projects/vtrace/browser/package-inspector/BUILD.md"
     },
     {
@@ -365,7 +365,7 @@ export const portfolios = {
       "label": "Scenario evidence",
       "path": "projects/scenarium",
       "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/scenarium",
-      "workbench": "https://giodl73-repo.github.io/SCENARIUM/",
+      "workbench": "https://giodl73-repo.github.io/CHARTER/scenarium/",
       "build": "https://github.com/giodl73-repo/CHARTER/blob/main/projects/scenarium/BUILD.md"
     },
     {
@@ -373,7 +373,7 @@ export const portfolios = {
       "label": "Rust contract derivation and inspection",
       "path": "projects/rune",
       "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/rune",
-      "workbench": "https://giodl73-repo.github.io/RUNE/",
+      "workbench": "https://giodl73-repo.github.io/CHARTER/rune/",
       "build": "https://github.com/giodl73-repo/CHARTER/blob/main/projects/rune/BUILD.md"
     },
     {
@@ -381,7 +381,7 @@ export const portfolios = {
       "label": "Structured reference and factor tables",
       "path": "projects/lexicon",
       "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/lexicon",
-      "workbench": "https://giodl73-repo.github.io/LEXICON/inspector/",
+      "workbench": "https://giodl73-repo.github.io/CHARTER/lexicon/inspector/",
       "build": "https://github.com/giodl73-repo/CHARTER/blob/main/projects/lexicon/browser/inspector/BUILD.md"
     },
     {

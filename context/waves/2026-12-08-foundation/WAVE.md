@@ -47,3 +47,10 @@ produced the original workbench report for the public example.
 
 The launcher points all 18 verified replacements at active owners.
 Nineteen of the original 37 archived Pages routes still use their old URLs.
+
+RULEYARD now publishes CERES, HUNT, PARLOR, and TIGRIS. CHARTER publishes
+VTRACE, SCENARIUM, RUNE, and LEXICON. Each replacement matched the
+original workbench's sample download in a live browser.
+
+After this cutover, 26 of the 37 workbenches have active owner routes.
+The remaining 11 are the five MDVIEW and six TAXLANE workbenches.
