@@ -192,7 +192,7 @@ settles.
 | SPEC-UNK-009 | No public compatibility contract exists. | WP-008 entry, migration, Verification, Validation, and Review. |
 | SPEC-UNK-010 | Rust 2024, MSRV 1.85.0, unsafe/dependency/feature and L0/L1/L2 posture selected. | WP-001 entry fixes manifest/tool configuration; future changes require review. |
 | SPEC-UNK-011 | Profile applicability and separate evaluation fixed; civil/calendar transformation consumer-owned. | WP-001/003 plus adopter receipts; no core time-zone/recurrence policy. |
-| SPEC-UNK-012..015 | Neutral preservation/comparison boundaries fixed; measures, thresholds, eligibility, values, and acceptance consumer-owned. | WP-004..007 plus VAL-SCN-006/007; no universal service policy. |
+| SPEC-UNK-012, SPEC-UNK-013, SPEC-UNK-014, SPEC-UNK-015 | Neutral preservation/comparison boundaries fixed; measures, thresholds, eligibility, values, and acceptance consumer-owned. | WP-004..007 plus VAL-SCN-006/007; no universal service policy. |
 | SPEC-UNK-016 | Authorization/derivation/disclosure semantics fixed; concrete persistent/security mechanics unopened. | Source Plan and later gated package; first slice has no restricted payload/storage/network. |
 | DARCH-001 | Semantic surfaces resolved by IF-001..012; physical Rust surface not opened. | WP-001 and later package entry decisions. |
 | DARCH-002 | Mapping/loss/compatibility responsibilities resolved. | IF-011, WP-004/005 and adopter gates. |
