@@ -72,3 +72,19 @@ receivers.
 
 The launcher now points all 37 replaced routes at active repos. Original
 URLs remain usable for existing links.
+
+## SWITCHYARD work-package audit correction
+
+On base `8dcb665fdd938d68ff043790f36e302b20635426`, the Rust
+`charter-repo check . --json` found 70 structural errors for SWITCHYARD.
+Using the common VTRACE work-package headings and the existing shared
+validation levels reduced that count to four. All 11 original package
+rows retain their entry, exit, and status text. Three findings refer to
+IDs already represented by a range in the trace. The review lane record
+is a separate deliverable.
+
+In the isolated checkout, Rust 1.95.0 passed formatting, locked build
+checks, Clippy, standard tests, doctest invocation, and locked package
+verification. The standard test run passed 52 tests with three retained
+extended campaigns ignored. Rust 1.85.0 installation failed during
+extraction, so the minimum-version lane remains unverified here.
