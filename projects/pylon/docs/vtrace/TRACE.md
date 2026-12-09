@@ -37,7 +37,7 @@ exposes those gaps honestly rather than implying built surfaces exist.
 | Mission needs | NEED-001..007 | REQ-001..015 | covered | Every need drives one or more requirements; NEED-007 → REQ-014/015. |
 | Mission constraints | CON-001..006 | REQ-001..015 | covered | Constraints attached where they affect evidence, identity, scope, or repo ops. |
 | CONOPS scenarios | OPS-001..006 | REQ-001..015 | covered | Every scenario drives at least one accepted requirement. |
-| Requirements | REQ-001..015 | SPEC-001..012 / SPEC-NF-001..003 / IF-001..004 | covered | Specification coverage accepted in `SPECIFICATION_BASELINE.md`. |
+| Requirements | REQ-001..015 | SPEC-001..012 / SPEC-NF-001 / SPEC-NF-002 / SPEC-NF-003 / IF-001..004 | covered | Specification coverage accepted in `SPECIFICATION_BASELINE.md`. |
 | Specifications | SPEC-001..012 | `VER-*` / `EVID-*` | partial | Product implementation evidence exists for WP-001..WP-006; promoted-claim review evidence remains future. |
 | Requirements / specs | REQ-* / SPEC-* | `WP-*` | implemented | WP-001..WP-006 completed in the implementation wave. |
 
@@ -81,3 +81,9 @@ exposing the greenfield gaps (no `WP-*`/`EVID-*` yet), which are recorded as
 ## Browser adapter extension
 
 REQ-001/003/007/010 → SPEC-016 → PKG-007/IF-007 → WP-007 → VER-016. Product adapter implementation does not satisfy first-public-run engineering/research promotion. WP-007 role acceptance and source labels apply throughout.
+
+## Historical source inspection
+
+SPEC-017 is allocated to [WP-008](WP-008.md), which defines the source capture,
+typed historical comparison, query boundaries, and verification. Its scope is
+source inspection and does not promote a corpus claim or first public run.

@@ -39,7 +39,7 @@ and public-claim limits explicit.
 | Mission needs | NEED-001..007 | REQ-001..015 | covered | Every need drives one or more requirements; NEED-007 → REQ-014/015. |
 | Mission constraints | CON-001..006 | REQ-001..015 | covered | Constraints attached where they affect evidence, identity, scope, or repo ops. |
 | CONOPS scenarios | OPS-001..006 | REQ-001..015 | covered | Every scenario drives at least one accepted requirement. |
-| Requirements | REQ-001..015 | SPEC-001..012 / SPEC-NF-001..003 / IF-001..004 | covered | Specification coverage accepted in `SPECIFICATION_BASELINE.md`. |
+| Requirements | REQ-001..015 | SPEC-001..012 / SPEC-NF-001 / SPEC-NF-002 / SPEC-NF-003 / IF-001..004 | covered | Specification coverage accepted in `SPECIFICATION_BASELINE.md`. |
 | Specifications | SPEC-001..012 | `VER-*` / `EVID-*` | covered_with_risk | Verification IDs defined in `VERIFICATION.md`; command evidence exists for the implemented workspace, with narrow-corpus limits. |
 | Requirements / specs | REQ-* / SPEC-* | `WP-*` | covered | WP-001..006 are done in `context/waves/2026-06-25-gauge-implementation/WAVE.md`. |
 
