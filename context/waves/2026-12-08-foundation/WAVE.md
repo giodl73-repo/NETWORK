@@ -108,3 +108,10 @@ The same check reports zero structural errors. Advisory and missing-record
 findings remain visible.
 
 Locked Rust 1.95.0 workspace tests passed for all nine affected projects.
+
+## Catalog membership validation
+
+On base 2479febff67661dd137dad521b90ccb7ced84bc6, the Rust CHARTER CLI passed structural membership
+for all 14 projects. The host-owned acceptance records
+name the representative task and its expected recovery outcome.
+The new records retain runtime replay as pending.
