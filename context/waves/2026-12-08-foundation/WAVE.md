@@ -115,3 +115,13 @@ On base 2479febff67661dd137dad521b90ccb7ced84bc6, the Rust CHARTER CLI passed st
 for all 14 projects. The host-owned acceptance records
 name the representative task and its expected recovery outcome.
 The new records retain runtime replay as pending.
+
+## Hosted membership check and GUIDE registration
+
+On base a39f14b27b6168334b8973a26fc1a6d006a073ab, the launcher catalog workflow gained a membership check
+using CHARTER revision a6d019694d8c7fced17c5fe73ae93d9f1f36cf58 and locked
+Cargo dependencies. The equivalent local command passed all 14 NETWORK
+members. The existing catalog audit exposed the absent GUIDE launcher
+entry. Adding its source quickstart brought the launcher back into sync
+with all 11 host catalogs. Workflow YAML, JavaScript syntax, and
+whitespace checks passed locally.

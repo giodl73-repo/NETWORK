@@ -1,4 +1,5 @@
 export const quickstarts = {
+  GUIDE: ["README.md", "Choose a task and use the linked template to write its first walkthrough.", "The walkthrough names the input, the expected result, and a recovery step."],
   FRAMES: ["README.md", "Run the coordination example from the CHARTER root.", "Four-way stop ranks first and the example prints its evidence boundary."],
   TICKET: ["README.md", "Run the synthetic support-ticket example from the LATTICE root.", "Three references meet the threshold and two unique IDs appear in the final pack."],
   SWITCHYARD: ["README.md", "Start with the job-shop control fixture and the locked Rust test command.", "The fixture checks the schedule against its declared constraints."],

@@ -399,6 +399,13 @@ export const portfolios = {
       "workbench": null
     },
     {
+      "id": "GUIDE",
+      "label": "Task guide design and review",
+      "path": "projects/guide",
+      "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/guide",
+      "workbench": null
+    },
+    {
       "id": "FRAMES",
       "label": "Analogy selection and evidence boundaries",
       "path": "projects/frames",
