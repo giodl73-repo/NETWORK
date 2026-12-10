@@ -14,7 +14,22 @@ case "$name" in
     *) echo "Unknown NETWORK workbench: $name" >&2; exit 1 ;;
 esac
 source_dir="${RUNNER_TEMP:?}/network-$name-source"
-test "$(git -C "$root" rev-parse "HEAD:projects/$name")" = "$(git -C "$root" rev-parse "$revision^{tree}")"
+tree="$(git -C "$root" rev-parse "HEAD:projects/$name")"
+original_tree="$(git -C "$root" rev-parse "$revision^{tree}")"
+if [[ "$tree" != "$original_tree" ]]; then
+    # The governance correction changes only these existing project records.
+    expected=$'docs/vtrace/TRACE.md\ndocs/vtrace/WORK_PACKAGES.md'
+    test "$(git -C "$root" diff --name-only "$original_tree" "$tree")" = "$expected"
+    test "$(git -C "$root" diff --diff-filter=M --name-only "$original_tree" "$tree")" = "$expected"
+    owner_revision="$(git -C "$root" rev-parse HEAD)"
+    date="$(git -C "$root" show -s --format=%cI "$owner_revision")"
+    revision="$(printf '%s source from NETWORK revision %s\n' "${name^^}" "$owner_revision" |
+        GIT_AUTHOR_NAME='NETWORK Pages' GIT_COMMITTER_NAME='NETWORK Pages' \
+        GIT_AUTHOR_EMAIL='network-pages@example.invalid' GIT_COMMITTER_EMAIL='network-pages@example.invalid' \
+        GIT_AUTHOR_DATE="$date" GIT_COMMITTER_DATE="$date" \
+        git -C "$root" commit-tree "$tree" -p "$revision")"
+fi
+test "$(git -C "$root" rev-parse "$revision^{tree}")" = "$tree"
 git -C "$root" worktree add --detach "$source_dir" "$revision"
 cd "$source_dir"
 export CARGO_TARGET_DIR="$RUNNER_TEMP/$name-target"
