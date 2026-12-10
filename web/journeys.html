@@ -29,8 +29,7 @@
     <section id="mdview">
       <h2>MDKIT · Inspect and package a document</h2>
       <p><a href="examples/field-notes.source.md" download>Download the synthetic field notes</a> into a folder by themselves. For the command-line steps, use Rust 1.95.0 and a <a href="https://github.com/giodl73-repo/MDKIT">checkout of MDKIT</a>. Run these commands from that checkout to install the tools.</p>
-      <pre><code>cargo +1.95.0 install --locked --path projects/mdcrop/crates/mdcrop-cli
-cargo +1.95.0 install --locked --path projects/proof</code></pre>
+      <p><code>cargo +1.95.0 install --locked --path projects/mdcrop/crates/mdcrop-cli</code><br><code>cargo +1.95.0 install --locked --path projects/proof</code></p>
       <ol>
         <li>In <a href="./?portfolio=mdview&amp;project=MDPATH">MDPATH</a>, paste the Markdown, set the logical path to <code>field-notes.source.md</code>, and resolve <code>md://field-notes.source.md#observations</code>.</li>
         <li>Put the sample in its own folder and run <code>mdcrop pack --root path/to/sample --task "water level observations" --budget 1200</code>. The pack selects the field notes. <a href="./?portfolio=mdview&amp;project=MDCROP">Open MDCROP</a> to explore selection on its bundled corpus.</li>
