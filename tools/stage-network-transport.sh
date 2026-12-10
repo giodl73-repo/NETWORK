@@ -16,14 +16,17 @@ esac
 source_dir="${RUNNER_TEMP:?}/network-$name-source"
 tree="$(git -C "$root" rev-parse "HEAD:projects/$name")"
 original_tree="$(git -C "$root" rev-parse "$revision^{tree}")"
-if [[ "$name" == zones && "$tree" != "$original_tree" ]]; then
-    # NETWORK tracks the same dependency revisions at their new GRAPH owner.
-    test "$(git -C "$root" diff --name-only "$original_tree" "$tree")" = $'Cargo.lock
-Cargo.toml'
+if [[ "$tree" != "$original_tree" ]]; then
+    case "$name" in
+        zones) expected=$'Cargo.lock\nCargo.toml' ;;
+        gauge | packet | pylon) expected=$'docs/vtrace/TRACE.md\ndocs/vtrace/WORK_PACKAGES.md' ;;
+        *) echo "Unexpected source changes for $name" >&2; exit 1 ;;
+    esac
+    test "$(git -C "$root" diff --name-only "$original_tree" "$tree")" = "$expected"
+    test "$(git -C "$root" diff --diff-filter=M --name-only "$original_tree" "$tree")" = "$expected"
     owner_revision="$(git -C "$root" rev-parse HEAD)"
     date="$(git -C "$root" show -s --format=%cI "$owner_revision")"
-    revision="$(printf 'ZONES source from NETWORK revision %s
-' "$owner_revision" |
+    revision="$(printf '%s source from NETWORK revision %s\n' "${name^^}" "$owner_revision" |
         GIT_AUTHOR_NAME='NETWORK Pages' GIT_COMMITTER_NAME='NETWORK Pages' \
         GIT_AUTHOR_EMAIL='network-pages@example.invalid' GIT_COMMITTER_EMAIL='network-pages@example.invalid' \
         GIT_AUTHOR_DATE="$date" GIT_COMMITTER_DATE="$date" \

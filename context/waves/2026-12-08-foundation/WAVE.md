@@ -131,3 +131,11 @@ whitespace checks passed locally.
 The launcher now points the five document-tool entries to MDKIT source and
 workbenches. It displays MDKIT and retains the existing `mdview` portfolio
 key and journey anchor for saved links.
+
+The launcher deployment on 2f49ee9b23deff8f2610f5e8cacab64ffeef2277 exposed stale source-tree checks
+after the project VTRACE corrections. Pages staging now binds the exact
+current tree to its pinned source parent when the only difference is the
+reviewed modification of TRACE.md and WORK_PACKAGES.md. The existing
+ZONES dependency-owner exception retains its exact two-file boundary.
+Bash syntax and source-tree preflight passed for all twelve staged
+domain, transport, and utility sources.
