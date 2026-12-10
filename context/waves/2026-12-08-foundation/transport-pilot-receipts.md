@@ -12,3 +12,18 @@ ROUTE needs current corridor observations and validated station availability bef
 GAUGE marks all twelve historical frequency inputs as needing a primary source. Verify dated service frequencies and operating days, then assess departure spacing, track capacity, reliability, reach, and equity before drawing a service conclusion.
 
 Both outcomes are contextual under the [TAXLANE handoff](../../../contracts/taxlane-handoff.md). No fiscal effect is admitted. A fiscal request needs its own evidenced intervention costs, funding and timing basis, and separate TAXLANE review.
+
+## Public workbench replay on December 10
+
+Chromium exercised the standalone ROUTE and GAUGE workbenches and the
+ROUTE workbench in the shared launcher. In ROUTE, change demand from
+100% to 150% and download the JSON. Both entry points produced a changed
+scenario and recorded the input as `demand_pct: 150`. In GAUGE, change
+daily round trips from 1 to 15 and download the JSON. The exported input
+recorded 15 round trips and its modeled scenario changed.
+
+A clean checkout of `5248da54` passed the project catalog and launcher
+audit for all 14 projects. CHARTER `a84dbd4d` reported all 14 memberships
+passing. These observations verify the public interactions and local
+structural checks. The Pages deployment still needs to be tied to the
+tested source revision for the portfolio release scorecard.
