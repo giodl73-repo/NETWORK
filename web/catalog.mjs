@@ -293,40 +293,40 @@ export const portfolios = {
       "id": "PROOF",
       "label": "Document validation and publishing",
       "path": "projects/proof",
-      "source": "https://github.com/giodl73-repo/MDVIEW/tree/main/projects/proof",
-      "workbench": "https://giodl73-repo.github.io/MDVIEW/proof/"
+      "source": "https://github.com/giodl73-repo/MDKIT/tree/main/projects/proof",
+      "workbench": "https://giodl73-repo.github.io/MDKIT/proof/"
     },
     {
       "id": "MDCROP",
       "label": "Context selection",
       "path": "projects/mdcrop",
-      "source": "https://github.com/giodl73-repo/MDVIEW/tree/main/projects/mdcrop",
-      "workbench": "https://giodl73-repo.github.io/MDVIEW/mdcrop/",
-      "build": "https://github.com/giodl73-repo/MDVIEW/blob/main/projects/mdcrop/BUILD.md"
+      "source": "https://github.com/giodl73-repo/MDKIT/tree/main/projects/mdcrop",
+      "workbench": "https://giodl73-repo.github.io/MDKIT/mdcrop/",
+      "build": "https://github.com/giodl73-repo/MDKIT/blob/main/projects/mdcrop/BUILD.md"
     },
     {
       "id": "MDPATH",
       "label": "Document references",
       "path": "projects/mdpath",
-      "source": "https://github.com/giodl73-repo/MDVIEW/tree/main/projects/mdpath",
-      "workbench": "https://giodl73-repo.github.io/MDVIEW/mdpath/",
-      "build": "https://github.com/giodl73-repo/MDVIEW/blob/main/projects/mdpath/BUILD.md"
+      "source": "https://github.com/giodl73-repo/MDKIT/tree/main/projects/mdpath",
+      "workbench": "https://giodl73-repo.github.io/MDKIT/mdpath/",
+      "build": "https://github.com/giodl73-repo/MDKIT/blob/main/projects/mdpath/BUILD.md"
     },
     {
       "id": "MDPORT",
       "label": "Portable context bundles",
       "path": "projects/mdport",
-      "source": "https://github.com/giodl73-repo/MDVIEW/tree/main/projects/mdport",
-      "workbench": "https://giodl73-repo.github.io/MDVIEW/mdport/",
-      "build": "https://github.com/giodl73-repo/MDVIEW/blob/main/projects/mdport/BUILD.md"
+      "source": "https://github.com/giodl73-repo/MDKIT/tree/main/projects/mdport",
+      "workbench": "https://giodl73-repo.github.io/MDKIT/mdport/",
+      "build": "https://github.com/giodl73-repo/MDKIT/blob/main/projects/mdport/BUILD.md"
     },
     {
       "id": "SLICE",
       "label": "Artifact queries",
       "path": "projects/slice",
-      "source": "https://github.com/giodl73-repo/MDVIEW/tree/main/projects/slice",
-      "workbench": "https://giodl73-repo.github.io/MDVIEW/slice/",
-      "build": "https://github.com/giodl73-repo/MDVIEW/blob/main/projects/slice/BUILD.md"
+      "source": "https://github.com/giodl73-repo/MDKIT/tree/main/projects/slice",
+      "workbench": "https://giodl73-repo.github.io/MDKIT/slice/",
+      "build": "https://github.com/giodl73-repo/MDKIT/blob/main/projects/slice/BUILD.md"
     }
   ],
   "charter": [

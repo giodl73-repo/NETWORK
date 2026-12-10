@@ -8,7 +8,7 @@ const owners = {
   ruleyard: "RULEYARD",
   reel: "REEL",
   graph: "GRAPH",
-  mdview: "MDVIEW",
+  mdview: "MDKIT",
   charter: "CHARTER",
   annals: "ANNALS",
   radix: "RADIX",

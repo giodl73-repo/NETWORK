@@ -125,3 +125,9 @@ members. The existing catalog audit exposed the absent GUIDE launcher
 entry. Adding its source quickstart brought the launcher back into sync
 with all 11 host catalogs. Workflow YAML, JavaScript syntax, and
 whitespace checks passed locally.
+
+## MDKIT launcher cutover
+
+The launcher now points the five document-tool entries to MDKIT source and
+workbenches. It displays MDKIT and retains the existing `mdview` portfolio
+key and journey anchor for saved links.

@@ -24,7 +24,7 @@ function render() {
   currentProject = project.id;
   activeWorkbench = project;
   portfolioSelector.replaceChildren(...Object.keys(portfolios).map(name =>
-    new Option(name.toUpperCase(), name, false, name === currentPortfolio)
+    new Option(name === "mdview" ? "MDKIT" : name.toUpperCase(), name, false, name === currentPortfolio)
   ));
   selector.replaceChildren();
   for (const [label, isBrowser] of [["Workbenches", true], ["Source only", false]]) {
