@@ -537,6 +537,7 @@ export const portfolios = {
       "path": "projects/flora",
       "source": "https://github.com/giodl73-repo/CANON/tree/main/projects/flora",
       "workbench": "https://giodl73-repo.github.io/CANON/flora/",
+      "engineStatus": true,
       "build": "https://github.com/giodl73-repo/CANON/blob/main/PROJECT_INTEGRATION.md"
     },
     {
