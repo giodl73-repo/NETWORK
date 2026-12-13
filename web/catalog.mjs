@@ -496,7 +496,8 @@ export const portfolios = {
       "label": "Context composition and receipts",
       "path": null,
       "source": "https://github.com/giodl73-repo/LATTICE",
-      "workbench": "https://giodl73-repo.github.io/LATTICE/"
+      "workbench": "https://giodl73-repo.github.io/LATTICE/",
+      "engineStatus": true
     },
     {
       "id": "WITNESS",
