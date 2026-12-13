@@ -139,3 +139,13 @@ reviewed modification of TRACE.md and WORK_PACKAGES.md. The existing
 ZONES dependency-owner exception retains its exact two-file boundary.
 Bash syntax and source-tree preflight passed for all twelve staged
 domain, transport, and utility sources.
+
+## CHARTER workbench acceptance pilot
+
+On NETWORK base `0b3a700c`, the
+[workbench acceptance requirements](../../../contracts/project-requirements.md#workbench-acceptance)
+now apply CHARTER's contract to NETWORK releases. The
+[TERRAIN record](../../../projects/acceptance/terrain.md) records the locked CLI
+audit, failure and recovery, and a public mobile browser run against the
+same TERRAIN source tree as the deployed release. The launcher signaled
+readiness and the recovered browser export matched the original bytes.
