@@ -80,7 +80,8 @@ export const portfolios = {
       "label": "Education access",
       "path": "projects/slate",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/slate",
-      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/slate/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/slate/",
+      "engineStatus": true
     },
     {
       "id": "TURF",

@@ -188,3 +188,12 @@ The latter reports readiness when the comparison renders and can be
 downloaded. The launcher surfaces startup errors and the comparison
 supports keyboard retry. Invalid input disables export, and reset restores
 the original bytes. Pages stages the reviewed tree against its pinned parent.
+
+## SLATE launcher readiness
+
+The [SLATE acceptance record](../../../projects/acceptance/slate.md)
+records the national NCES replay and synthetic Cedar handoff workflow.
+The first downloadable graph comparison signals readiness. A fatal
+engine failure reaches the launcher and can be retried by keyboard.
+The handoff-loss fixture disconnects the destination. Invalid input
+blocks stale downloads and reset restores the original JSON bytes.
