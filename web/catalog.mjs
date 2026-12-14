@@ -94,7 +94,8 @@ export const portfolios = {
       "label": "Retail coverage",
       "path": "projects/turf",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/turf",
-      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/turf/",
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/turf/market/",
+      "engineStatus": true,
       "build": "https://github.com/giodl73-repo/NETWORK/blob/main/projects/turf/browser/market/BUILD.md"
     },
     {

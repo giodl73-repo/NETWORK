@@ -20,6 +20,13 @@ def copy(source,destination):
 if run('git','status','--porcelain').strip():
     raise SystemExit('Release staging requires a clean checkout. Commit source first.')
 head=run('git','rev-parse','HEAD').decode().strip()
+network_owner=os.environ.get('TURF_NETWORK_OWNER_REVISION')
+repository='https://github.com/giodl73-repo/TURF'
+full_source=f'{repository}/archive/{head}.zip'
+if network_owner:
+    repository=f'https://github.com/giodl73-repo/NETWORK/tree/{network_owner}/projects/turf'
+    full_source=f'https://github.com/giodl73-repo/NETWORK/archive/{network_owner}.zip'
+
 run('git','diff','--exit-code','447bd2d38db377ee5883761ae72c74ae8655724d','--','turf-core','turf-cli','Cargo.toml','Cargo.lock')
 assert SITE.resolve()==(ROOT.resolve()/'target/turf-release/TURF/market')
 if SITE.exists(): shutil.rmtree(SITE)
@@ -44,7 +51,7 @@ with zipfile.ZipFile(SITE/'source.zip','w',zipfile.ZIP_DEFLATED,compresslevel=9)
         # The exact Git source is independent of checkout line-ending settings.
         archive.writestr('TURF-software-source/'+name,data)
         source_pins.append({'path':name,'sha256':digest(data),'bytes':len(data)})
-write_json(SITE/'source-scope.json',{'scope':'Complete Rust workspace and browser software, all original inline Rust tests, full docs/roles and exact PITFALL policy fixtures. Research/data corpus excluded except the named policy-boundary prose. README research/data commands require full Git source.', 'included_paths':sorted(paths),'omitted_paths':sorted(set(all_paths)-set(paths)),'exact_full_repository':'https://github.com/giodl73-repo/TURF/archive/'+head+'.zip'})
+write_json(SITE/'source-scope.json',{'scope':'Complete Rust workspace and browser software, all original inline Rust tests, full docs/roles and exact PITFALL policy fixtures. Research/data corpus excluded except the named policy-boundary prose. README research/data commands require full Git source.', 'included_paths':sorted(paths),'omitted_paths':sorted(set(all_paths)-set(paths)),'exact_full_repository':full_source})
 (SITE/'source-files.json').write_text(json.dumps(source_pins,separators=(',',':'))+'\n',encoding='utf-8')
 metadata=json.loads(run('cargo','+1.95.0','metadata','--manifest-path','browser/market/Cargo.toml','--locked','--format-version','1','--filter-platform','wasm32-unknown-unknown'))
 assert all(p.get('source') is None for p in metadata['packages'] if p['name'] in ['turf-core','turf-market-workbench'])
@@ -84,7 +91,7 @@ for package in packages:
         links.append('<p><a href="'+html.escape(path)+'">'+html.escape(path)+'</a></p>')
 (SITE/'licenses/index.html').write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>TURF licenses</title><body>'+''.join(links)+'</body></html>',encoding='utf-8')
 copy(P/'BUILD.md',SITE/'BUILD.md')
-provenance={'schema':'turf-market-workbench-release-v1','commit':head,'foundation_source':'447bd2d38db377ee5883761ae72c74ae8655724d','foundation_scope':'turf-core','repository':'https://github.com/giodl73-repo/TURF','software_source_scope':'source-scope.json','exact_full_source':'https://github.com/giodl73-repo/TURF/archive/'+head+'.zip','rustc':run('rustc','+1.95.0','-vV').decode().strip(),'wasm_bindgen':'0.2.127','wasm_debug_name_section':'removed with wasm-bindgen --remove-name-section','source_zip_sha256':digest((SITE/'source.zip').read_bytes()),'wasm_sha256':digest((SITE/'pkg/turf_market_workbench_bg.wasm').read_bytes()),'legal_packages':len(packages),'rust_notice_files':len(rust_notices),'landing_index_sha256':digest(landing),'cross_directory_binary_identity':'Not established. Verify native/WASM response parity instead.','budgets':{'runtime_bytes':RUNTIME_BUDGET_BYTES,'complete_site_bytes':SITE_BUDGET_BYTES},'scope':'Original TURF market packet over submitted rows. Local reports contain caller identities and unverified source/vintage/coverage. No actual market share, source completeness, service absence, road travel, customer behavior or official corporate territory is established.'}
+provenance={'schema':'turf-market-workbench-release-v1','commit':head,'foundation_source':'447bd2d38db377ee5883761ae72c74ae8655724d','foundation_scope':'turf-core','repository':repository,'software_source_scope':'source-scope.json','exact_full_source':full_source,'rustc':run('rustc','+1.95.0','-vV').decode().strip(),'wasm_bindgen':'0.2.127','wasm_debug_name_section':'removed with wasm-bindgen --remove-name-section','source_zip_sha256':digest((SITE/'source.zip').read_bytes()),'wasm_sha256':digest((SITE/'pkg/turf_market_workbench_bg.wasm').read_bytes()),'legal_packages':len(packages),'rust_notice_files':len(rust_notices),'landing_index_sha256':digest(landing),'cross_directory_binary_identity':'Not established. Verify native/WASM response parity instead.','budgets':{'runtime_bytes':RUNTIME_BUDGET_BYTES,'complete_site_bytes':SITE_BUDGET_BYTES},'scope':'Original TURF market packet over submitted rows. Local reports contain caller identities and unverified source/vintage/coverage. No actual market share, source completeness, service absence, road travel, customer behavior or official corporate territory is established.'}
 write_json(SITE/'provenance.json',provenance)
 files=[]
 for f in sorted(SITE.rglob('*')):

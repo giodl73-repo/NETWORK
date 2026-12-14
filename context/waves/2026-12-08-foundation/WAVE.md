@@ -247,3 +247,13 @@ after rendering the first downloadable report. Fatal engine errors reach
 the launcher and can be retried using the existing keyboard control.
 Malformed corpus input clears stale results and produces a diagnostic.
 Restoring the example recovers the first report byte for byte.
+
+## TURF launcher readiness
+
+The [TURF acceptance record](../../../projects/acceptance/turf.md)
+documents the direct market workbench route and the authored synthetic
+CSV inspection. In the launcher, the first exportable report signals readiness.
+Startup failure and keyboard restart exercise the engine recovery path.
+An invalid CSV produces a current diagnostic, and the example recovers
+the original report bytes. The exact software archive is staged against
+the pinned TURF parent and links to the merged NETWORK source.
