@@ -29,8 +29,10 @@ test('embedded graph reports failure and readiness and restores the reset export
  await frame.locator('#retry').press('Enter');
  await expect(engine).toHaveText('ready');
  const download=async()=>{
+  const button=frame.locator('#download');
+  await expect(button).toBeEnabled();
   const pending=page.waitForEvent('download');
-  await frame.locator('#download').press('Enter');
+  await button.press('Enter');
   return readFile(await (await pending).path(),'utf8');
  };
  const original=await download();
