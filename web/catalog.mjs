@@ -26,7 +26,8 @@ export const portfolios = {
       "label": "Aviation",
       "path": "projects/tarmac",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/tarmac",
-      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/tarmac/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/tarmac/",
+      "engineStatus": true
     },
     {
       "id": "PACKET",
