@@ -45,7 +45,8 @@ export const portfolios = {
       "label": "Electricity",
       "path": "projects/pylon",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/pylon",
-      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/pylon/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/pylon/",
+      "engineStatus": true
     },
     {
       "id": "BASIN",

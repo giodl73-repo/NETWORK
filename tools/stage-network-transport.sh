@@ -21,7 +21,8 @@ if [[ "$tree" != "$original_tree" ]]; then
         zones) expected=$'M\tCargo.lock\nM\tCargo.toml\nA\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js\nM\tweb/index.html' ;;
         route) expected=$'A\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js\nM\tweb/index.html' ;;
         gauge) expected=$'M\tdocs/vtrace/TRACE.md\nM\tdocs/vtrace/WORK_PACKAGES.md\nA\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js\nM\tweb/index.html' ;;
-        packet | pylon) expected=$'M\tdocs/vtrace/TRACE.md\nM\tdocs/vtrace/WORK_PACKAGES.md' ;;
+        pylon) expected=$'M\tdocs/vtrace/TRACE.md\nM\tdocs/vtrace/WORK_PACKAGES.md\nA\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js\nM\tweb/index.html' ;;
+        packet) expected=$'M\tdocs/vtrace/TRACE.md\nM\tdocs/vtrace/WORK_PACKAGES.md' ;;
         *) echo "Unexpected source changes for $name" >&2; exit 1 ;;
     esac
     test "$(git -C "$root" diff --no-renames --name-status "$original_tree" "$tree")" = "$expected"
