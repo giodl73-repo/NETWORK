@@ -68,7 +68,8 @@ export const portfolios = {
       "label": "Time-zone boundaries",
       "path": "projects/zones",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/zones",
-      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/zones/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/zones/",
+      "engineStatus": true
     },
     {
       "id": "SHIELD",

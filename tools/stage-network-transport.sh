@@ -18,7 +18,7 @@ tree="$(git -C "$root" rev-parse "HEAD:projects/$name")"
 original_tree="$(git -C "$root" rev-parse "$revision^{tree}")"
 if [[ "$tree" != "$original_tree" ]]; then
     case "$name" in
-        zones) expected=$'M\tCargo.lock\nM\tCargo.toml' ;;
+        zones) expected=$'M\tCargo.lock\nM\tCargo.toml\nA\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js\nM\tweb/index.html' ;;
         route) expected=$'A\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js\nM\tweb/index.html' ;;
         gauge) expected=$'M\tdocs/vtrace/TRACE.md\nM\tdocs/vtrace/WORK_PACKAGES.md\nA\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js\nM\tweb/index.html' ;;
         packet | pylon) expected=$'M\tdocs/vtrace/TRACE.md\nM\tdocs/vtrace/WORK_PACKAGES.md' ;;
