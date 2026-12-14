@@ -159,3 +159,13 @@ rendered and downloadable. The graph supports keyboard retry after a fatal
 engine failure. Invalid graph input clears the previous export, and reset
 recovers the original bytes. The Pages build stages the exact reviewed
 BASIN source tree against its pinned original parent.
+
+## TARMAC launcher readiness
+
+The [TARMAC acceptance record](../../../projects/acceptance/tarmac.md)
+records the frozen BTS query replay and the synthetic Cedar graph workflow.
+The graph reports readiness after rendering a downloadable comparison.
+The launcher surfaces fatal engine errors and the graph offers keyboard
+retry. The community-route outage removes the synthetic path to the hub.
+Invalid graph JSON clears the export and reset restores the original bytes.
+Pages stages the reviewed TARMAC tree against its pinned source parent.
