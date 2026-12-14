@@ -286,6 +286,7 @@ export const portfolios = {
       "path": "projects/rcount",
       "source": "https://github.com/giodl73-repo/GRAPH/tree/main/projects/rcount",
       "workbench": "https://giodl73-repo.github.io/GRAPH/rcount/",
+      "engineStatus": true,
       "build": "https://github.com/giodl73-repo/GRAPH/blob/main/projects/rcount/browser/package-workbench/BUILD.md"
     }
   ],
