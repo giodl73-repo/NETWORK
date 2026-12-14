@@ -149,3 +149,13 @@ now apply CHARTER's contract to NETWORK releases. The
 audit, failure and recovery, and a public mobile browser run against the
 same TERRAIN source tree as the deployed release. The launcher signaled
 readiness and the recovered browser export matched the original bytes.
+
+## BASIN launcher readiness
+
+The [BASIN acceptance record](../../../projects/acceptance/basin.md)
+documents the native annual replay and the synthetic Cedar graph workflow.
+The launcher reports readiness after the graph's reset comparison is
+rendered and downloadable. The graph supports keyboard retry after a fatal
+engine failure. Invalid graph input clears the previous export, and reset
+recovers the original bytes. The Pages build stages the exact reviewed
+BASIN source tree against its pinned original parent.
