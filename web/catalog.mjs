@@ -152,7 +152,8 @@ export const portfolios = {
       "label": "Federal court caseflow",
       "path": "projects/tribunal",
       "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/tribunal",
-      "workbench": "https://giodl73-repo.github.io/TAXLANE/workbenches/tribunal/"
+      "workbench": "https://giodl73-repo.github.io/TAXLANE/workbenches/tribunal/",
+      "engineStatus": true
     },
     {
       "id": "RATIFY",
