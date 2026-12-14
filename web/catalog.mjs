@@ -189,6 +189,7 @@ export const portfolios = {
       "path": "projects/hunt",
       "source": "https://github.com/giodl73-repo/RULEYARD/tree/main/projects/hunt",
       "workbench": "https://giodl73-repo.github.io/RULEYARD/hunt/",
+      "engineStatus": true,
       "build": "https://github.com/giodl73-repo/RULEYARD/blob/main/projects/hunt/browser/planner/BUILD.md"
     },
     {
