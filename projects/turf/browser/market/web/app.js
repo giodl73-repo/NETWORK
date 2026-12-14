@@ -4,6 +4,12 @@ const texts=Object.fromEntries(fields.map(field=>[field,''])), originals={};
 let worker,generation=0,revision=0,ready=false,pending=null,timer,report=null,reportText=null;
 let readToken=0,readController=null,reading=false,engineMessage='Starting Rust engine…';
 const status=message=>{$('status').textContent=message;};
+let launcherState;
+function notifyLauncher(state){
+  if(window.parent===window||launcherState===state)return;
+  launcherState=state;
+  window.parent.postMessage({type:'portfolio.workbench.status.v1',project:'TURF',state},location.origin);
+}
 function element(tag,text){const node=document.createElement(tag);node.textContent=text;return node;}
 function download(data,name,type='application/octet-stream'){
   const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');
@@ -42,7 +48,7 @@ function render(result){
 }
 function fail(message){
   clearTimeout(timer);generation++;worker?.terminate();worker=null;ready=false;pending=null;clear();update();
-  engineMessage=`${message} Restart engine to retry. Inputs and originals are retained.`;status(engineMessage);
+  engineMessage=`${message} Restart engine to retry. Inputs and originals are retained.`;status(engineMessage);notifyLauncher('error');
 }
 function start(){
   worker?.terminate();clearTimeout(timer);generation++;ready=false;pending=null;clear();update();engineMessage='Starting Rust engine…';status(engineMessage);
@@ -53,7 +59,9 @@ function start(){
   active.onerror=active.onmessageerror=()=>{if(own===generation&&active===worker)fail('Rust engine failed.');};
   active.onmessage=({data})=>{
     if(own!==generation||active!==worker)return;
-    if(data.type==='ready'&&!ready){clearTimeout(timer);ready=true;update();$('status').dataset.startupMs=String(performance.now()-started);if(Number.isFinite(data.initialization_ms))$('status').dataset.workerInitializationMs=String(data.initialization_ms);status('Ready. Load the synthetic example or open your CSVs.');return;}
+    if(data.type==='ready'&&!ready){clearTimeout(timer);ready=true;update();$('status').dataset.startupMs=String(performance.now()-started);if(Number.isFinite(data.initialization_ms))$('status').dataset.workerInitializationMs=String(data.initialization_ms);status('Ready. Load the synthetic example or open your CSVs.');
+      if(window.parent!==window&&revision===0&&!reading)void loadExample(true);
+      return;}
     if(!pending||data.id!==pending.id)return;
     clearTimeout(timer);const job=pending;pending=null;update();if(job.revision!==revision)return;
     if(data.type==='error'){fail(data.message);return;}
@@ -63,6 +71,7 @@ function start(){
       $('status').dataset.queryRoundtripMs=String(performance.now()-job.started);$('status').dataset.inputBytes=String(job.bytes);
       if(Number.isFinite(data.computation_ms))$('status').dataset.workerComputationMs=String(data.computation_ms);
       render(result);status(result.ok?'Packet calculated from submitted rows.':'Input rejected; see the native or workbench error.');
+      if(result.ok)notifyLauncher('ready');
     }catch{fail('Rust engine returned an unreadable report.');}
   };
 }
@@ -108,7 +117,7 @@ for(const field of fields){
   $(`${field}-lf`).onclick=()=>{cancelRead();texts[field]=texts[field].replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n');input.value=texts[field];changed('Explicit LF copy created; opened original bytes remain downloadable.');};
 }
 for(const id of ['category','geography'])$(id).oninput=()=>{cancelRead();changed('Request changed; previous report cleared.');};
-$('example').onclick=async()=>{
+async function loadExample(inspectAfterLoad=false){
   cancelRead();const token=readToken,ownRevision=revision,controller=new AbortController();readController=controller;reading=true;
   $('file-status').textContent='Reading authored example…';const readTimer=setTimeout(()=>controller.abort(),5000);
   try{
@@ -117,16 +126,19 @@ $('example').onclick=async()=>{
     for(const [field,text] of loaded){texts[field]=text;$(field).value=text;}
     $('category').value='Fictional shops';$('geography').value='Synthetic only';changed('Synthetic example loaded. Calculate with Rust.');
     $('file-status').textContent='All three authored example CSVs loaded atomically. Opened originals remain separately downloadable.';
+    if(inspectAfterLoad&&ready)inspect();
   }catch(error){if(token===readToken&&ownRevision===revision)$('file-status').textContent=`Example could not load (${error.message}). Current inputs retained.`;}
   finally{clearTimeout(readTimer);if(readController===controller)readController=null;if(token===readToken)reading=false;}
-};
-$('inspect').onclick=()=>{
+}
+$('example').onclick=()=>loadExample();
+function inspect(){
   if(!ready||pending)return;clear();
   if(fields.some(field=>bytes(texts[field])>131072)||bytes($('category').value)>256||bytes($('geography').value)>256){status('Input rejected: CSV/category/geography byte limit exceeded; nothing was truncated.');return;}
   const text=JSON.stringify(request()),id=crypto.randomUUID(),own=generation;
   pending={id,revision,started:performance.now(),bytes:bytes(text)};update();status('Calculating with Rust…');
   timer=setTimeout(()=>{if(own===generation)fail('Calculation exceeded 10 seconds.');},10000);worker.postMessage({id,text});
-};
+}
+$('inspect').onclick=inspect;
 $('restart').onclick=start;
 $('request').onclick=()=>download(JSON.stringify(request(),null,2),'turf-local-request.json','application/json');
 $('report-download').onclick=()=>{if(reportText)download(reportText,'turf-local-working-report.json','application/json');};

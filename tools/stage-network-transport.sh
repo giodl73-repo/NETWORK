@@ -16,17 +16,18 @@ esac
 source_dir="${RUNNER_TEMP:?}/network-$name-source"
 tree="$(git -C "$root" rev-parse "HEAD:projects/$name")"
 original_tree="$(git -C "$root" rev-parse "$revision^{tree}")"
+owner_revision="$(git -C "$root" rev-parse HEAD)"
 if [[ "$tree" != "$original_tree" ]]; then
     case "$name" in
         zones) expected=$'M\tCargo.lock\nM\tCargo.toml\nA\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js\nM\tweb/index.html' ;;
         route) expected=$'A\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js\nM\tweb/index.html' ;;
         gauge) expected=$'M\tdocs/vtrace/TRACE.md\nM\tdocs/vtrace/WORK_PACKAGES.md\nA\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js\nM\tweb/index.html' ;;
         pylon) expected=$'M\tdocs/vtrace/TRACE.md\nM\tdocs/vtrace/WORK_PACKAGES.md\nA\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js\nM\tweb/index.html' ;;
+        turf) expected=$'M\tbrowser/market/package-site.py\nA\tbrowser/market/tests/launcher-readiness.spec.js\nM\tbrowser/market/web/app.js' ;;
         packet) expected=$'M\tdocs/vtrace/TRACE.md\nM\tdocs/vtrace/WORK_PACKAGES.md\nA\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js' ;;
         *) echo "Unexpected source changes for $name" >&2; exit 1 ;;
     esac
     test "$(git -C "$root" diff --no-renames --name-status "$original_tree" "$tree")" = "$expected"
-    owner_revision="$(git -C "$root" rev-parse HEAD)"
     date="$(git -C "$root" show -s --format=%cI "$owner_revision")"
     revision="$(printf '%s source from NETWORK revision %s\n' "${name^^}" "$owner_revision" |
         GIT_AUTHOR_NAME='NETWORK Pages' GIT_COMMITTER_NAME='NETWORK Pages' \
@@ -149,7 +150,7 @@ case "$name" in
             npx playwright install --with-deps chromium
         )
         python -B browser/market/build-prototype.py --bindgen "$(command -v wasm-bindgen)"
-        python -B browser/market/package-site.py
+        TURF_NETWORK_OWNER_REVISION="$owner_revision" python -B browser/market/package-site.py
         python -B browser/market/verify-site.py target/turf-release/TURF/market --commit "$(git rev-parse HEAD)"
         (cd browser/market
             npm run test:pages
