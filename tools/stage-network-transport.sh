@@ -18,12 +18,12 @@ tree="$(git -C "$root" rev-parse "HEAD:projects/$name")"
 original_tree="$(git -C "$root" rev-parse "$revision^{tree}")"
 if [[ "$tree" != "$original_tree" ]]; then
     case "$name" in
-        zones) expected=$'Cargo.lock\nCargo.toml' ;;
-        gauge | packet | pylon) expected=$'docs/vtrace/TRACE.md\ndocs/vtrace/WORK_PACKAGES.md' ;;
+        zones) expected=$'M\tCargo.lock\nM\tCargo.toml' ;;
+        gauge) expected=$'M\tdocs/vtrace/TRACE.md\nM\tdocs/vtrace/WORK_PACKAGES.md\nA\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js\nM\tweb/index.html' ;;
+        packet | pylon) expected=$'M\tdocs/vtrace/TRACE.md\nM\tdocs/vtrace/WORK_PACKAGES.md' ;;
         *) echo "Unexpected source changes for $name" >&2; exit 1 ;;
     esac
-    test "$(git -C "$root" diff --name-only "$original_tree" "$tree")" = "$expected"
-    test "$(git -C "$root" diff --diff-filter=M --name-only "$original_tree" "$tree")" = "$expected"
+    test "$(git -C "$root" diff --no-renames --name-status "$original_tree" "$tree")" = "$expected"
     owner_revision="$(git -C "$root" rev-parse HEAD)"
     date="$(git -C "$root" show -s --format=%cI "$owner_revision")"
     revision="$(printf '%s source from NETWORK revision %s\n' "${name^^}" "$owner_revision" |
