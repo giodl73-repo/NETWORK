@@ -179,3 +179,12 @@ comparison and supports keyboard retry after fatal errors. The fixture
 loses its path to the outfall after the outfall-link outage. Invalid
 graph input clears the previous export, and reset recovers its bytes.
 Pages stages the reviewed DRAIN source tree against the pinned parent.
+
+## HARBOR launcher readiness
+
+The [HARBOR acceptance record](../../../projects/acceptance/harbor.md)
+records the cargo fixture replay and hypothetical distribution comparison.
+The latter reports readiness when the comparison renders and can be
+downloaded. The launcher surfaces startup errors and the comparison
+supports keyboard retry. Invalid input disables export, and reset restores
+the original bytes. Pages stages the reviewed tree against its pinned parent.

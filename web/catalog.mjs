@@ -19,7 +19,8 @@ export const portfolios = {
       "label": "Ports",
       "path": "projects/harbor",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/harbor",
-      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/harbor/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/harbor/",
+      "engineStatus": true
     },
     {
       "id": "TARMAC",
