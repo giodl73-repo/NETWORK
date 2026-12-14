@@ -422,6 +422,7 @@ export const portfolios = {
       "path": "projects/lucia",
       "source": "https://github.com/giodl73-repo/ANNALS/tree/main/projects/lucia",
       "workbench": "https://giodl73-repo.github.io/ANNALS/",
+      "engineStatus": true,
       "build": "https://github.com/giodl73-repo/ANNALS/blob/main/projects/lucia/browser/inspector/BUILD.md"
     },
     {
