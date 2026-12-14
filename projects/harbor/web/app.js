@@ -4,7 +4,22 @@ const titles={'concentrated-tail':'Concentrated tail','systemic':'Systemic patte
 let worker,ready=false,timer,revision=0,examples,result;
 function status(text){$('status').textContent=text;}
 function invalidate(text){revision++;clearTimeout(timer);result=null;$('results').hidden=true;$('download').disabled=true;if(text)status(text);}
-function fatal(text){ready=false;worker?.terminate();invalidate(text);for(const id of ['compare','reset','systemic','clear'])$(id).disabled=true;}
+let launcherState;
+function notifyLauncher(state) {
+ if(window.parent===window || launcherState===state)return;
+ launcherState=state;
+ window.parent.postMessage({type:'portfolio.workbench.status.v1',project:'HARBOR',state},location.origin);
+}
+
+function fatal(text) {
+ ready=false;
+ worker?.terminate();
+ worker=null;
+ invalidate(text);
+ for(const id of ['compare','reset','systemic','clear'])$(id).disabled=true;
+ $('retry').hidden=false;
+ notifyLauncher('error');
+}
 function render(current,baseline){
  const measures=[['Native distribution',titles[baseline.classification],titles[current.classification]],['Scored gateways',baseline.scored_entries,current.scored_entries],['Unobserved gateways',baseline.missing_entry_ids.length,current.missing_entry_ids.length],['Unassessed dimensions',baseline.unassessed_dimensions.length,current.unassessed_dimensions.length]];
  $('metric-rows').replaceChildren(...measures.map(([label,before,after])=>{const row=node('tr'),th=node('th',label);th.scope='row';row.append(th,node('td',String(before)),node('td',String(after)));return row;}));
@@ -17,9 +32,57 @@ function render(current,baseline){
  $('score-controls').replaceChildren(...current.entries.map(entry=>{const group=node('div',undefined,'score-row');const label=node('label',entry.name);const input=node('input');input.type='number';input.min='0';input.max='10';input.step='0.1';input.value=entry.score===null?'':String(entry.score);input.id=`score-${entry.id.replaceAll(':','-')}`;label.htmlFor=input.id;label.append(input);const bar=node('div',undefined,'score-track');if(current.threshold!==null){const marker=node('div',undefined,'score-marker');marker.style.left=`${current.threshold*10}%`;bar.append(marker);}if(entry.score!==null){const fill=node('div',undefined,'score-fill');fill.style.width=`${entry.score*10}%`;bar.append(fill);}else bar.append(node('span','Not observed'));const before=baseline.entries.find(row=>row.id===entry.id);group.append(label,node('p',`Reset score: ${before?.score==null?'not observed':number(before.score)} · current: ${entry.score===null?'not observed':number(entry.score)}`),bar);input.addEventListener('change',()=>{const data=JSON.parse($('input').value);data.entries.find(row=>row.id===entry.id).score=input.value.trim()===''?null:Number(input.value);$('input').value=JSON.stringify(data,null,2);compare();});return group;}));
  $('results').hidden=false;$('download').disabled=false;
 }
-function compare(){if(!ready)return;invalidate('Comparing locally in Rust WebAssembly…');const input=$('input').value;if(new TextEncoder().encode(input).length>65536){status('Input exceeds 64 KiB. Shorten the gateway scenario.');return;}const id=revision;timer=setTimeout(()=>fatal('Calculation timed out. Reload to restart the worker.'),10000);worker.postMessage({type:'evaluate',id,input,baseline:examples[0]});}
+function compare(){if(!ready)return;invalidate('Comparing locally in Rust WebAssembly…');const input=$('input').value;if(new TextEncoder().encode(input).length>65536){status('Input exceeds 64 KiB. Shorten the gateway scenario.');return;}const id=revision;timer=setTimeout(()=>fatal('Calculation timed out. Retry the comparison engine.'),10000);worker.postMessage({type:'evaluate',id,input,baseline:examples[0]});}
 $('input').addEventListener('input',()=>invalidate('Inputs changed. Compare again to refresh results.'));$('compare').addEventListener('click',compare);$('reset').addEventListener('click',()=>{$('input').value=examples[0];compare();});$('systemic').addEventListener('click',()=>{$('input').value=examples[1];compare();});$('clear').addEventListener('click',()=>{const data=JSON.parse(examples[0]);for(const entry of data.entries)entry.score=8;$('input').value=JSON.stringify(data,null,2);compare();});
 $('download').addEventListener('click',()=>{if(!result)return;const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));const a=node('a');a.href=url;a.download='harbor-hypothetical-distribution.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
-try{
- examples=await Promise.all(['example.json','systemic.json'].map(async path=>{const response=await fetch(path,{signal:AbortSignal.timeout(10000)});if(!response.ok)throw Error(`Fixture download failed (${response.status})`);return response.text();}));$('input').value=examples[0];worker=new Worker(new URL('worker.js',import.meta.url),{type:'module'});timer=setTimeout(()=>fatal('Rust WebAssembly loading timed out. Reload to retry.'),15000);worker.onerror=()=>fatal('Unable to start Rust WebAssembly. Reload to retry.');worker.onmessage=({data})=>{if(data.type==='ready'){clearTimeout(timer);ready=true;for(const id of ['compare','reset','systemic','clear'])$(id).disabled=false;compare();return;}if(data.type==='error'&&data.id===undefined){fatal(`Unable to load Rust WebAssembly: ${data.error}`);return;}if(data.id!==revision)return;clearTimeout(timer);if(data.type==='error'||!data.ok){invalidate(`Cannot compare: ${data.error}`);return;}result={hypothetical:true,current:data.result,baseline:data.baseline};render(data.result,data.baseline);status('Comparison ready · computed locally in Rust WebAssembly.');};worker.postMessage({type:'init'});
-}catch(error){fatal(`Unable to load examples: ${error.message}`);}
+async function startComparison() {
+ $('retry').hidden=true;
+ status('Loading Rust WebAssembly…');
+ try {
+  if(!examples){
+   examples=await Promise.all(['example.json','systemic.json'].map(async path=>{
+    const response=await fetch(path,{signal:AbortSignal.timeout(10000)});
+    if(!response.ok)throw Error(`Fixture download failed (${response.status})`);
+    return response.text();
+   }));
+   $('input').value=examples[0];
+  }
+
+  const activeWorker=new Worker(new URL('worker.js',import.meta.url),{type:'module'});
+  worker=activeWorker;
+  timer=setTimeout(()=>fatal('Rust WebAssembly loading timed out. Retry the comparison engine.'),15000);
+  activeWorker.onerror=()=>{
+   if(worker===activeWorker)fatal('Unable to start Rust WebAssembly. Retry the comparison engine.');
+  };
+  activeWorker.onmessage=({data})=>{
+   if(worker!==activeWorker)return;
+   if(data.type==='ready'){
+    clearTimeout(timer);
+    ready=true;
+    for(const id of ['compare','reset','systemic','clear'])$(id).disabled=false;
+    compare();
+    return;
+   }
+   if(data.type==='error'&&data.id===undefined){
+    fatal(`Unable to load Rust WebAssembly: ${data.error}`);
+    return;
+   }
+   if(data.id!==revision)return;
+   clearTimeout(timer);
+   if(data.type==='error'||!data.ok){
+    invalidate(`Cannot compare: ${data.error}`);
+    return;
+   }
+   result={hypothetical:true,current:data.result,baseline:data.baseline};
+   render(data.result,data.baseline);
+   status('Comparison ready · computed locally in Rust WebAssembly.');
+   notifyLauncher('ready');
+  };
+  activeWorker.postMessage({type:'init'});
+ }catch(error){
+  fatal(`Unable to start the comparison: ${error.message}`);
+ }
+}
+
+$('retry').addEventListener('click',startComparison);
+await startComparison();
