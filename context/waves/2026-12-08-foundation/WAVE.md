@@ -222,3 +222,11 @@ covers the synthetic freight explorer. The first downloadable
 comparison reports readiness. Fatal engine failures surface in the
 launcher and support keyboard retry. An invalid travel target disables
 the export, and reset restores the original comparison bytes.
+
+## ZONES launcher readiness
+
+The [ZONES acceptance record](../../../projects/acceptance/zones.md)
+covers the synthetic clock comparison. The evaluator reports readiness
+once the first result is downloadable and supports keyboard retry after
+a fatal startup failure. The reassignment and reset checks verify the
+connectivity change and reproduce the original comparison bytes.
