@@ -197,3 +197,12 @@ The first downloadable graph comparison signals readiness. A fatal
 engine failure reaches the launcher and can be retried by keyboard.
 The handoff-loss fixture disconnects the destination. Invalid input
 blocks stale downloads and reset restores the original JSON bytes.
+
+## SHIELD launcher readiness
+
+The [SHIELD acceptance record](../../../projects/acceptance/shield.md)
+records native source replay and the workbench recovery check.
+The frozen aggregate explorer signals readiness after rendering the
+downloadable national query. A fatal engine failure propagates to the
+launcher and can be retried by keyboard. Unsupported queries clear the
+previous export, and reset recovers the original bytes.

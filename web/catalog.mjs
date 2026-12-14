@@ -73,7 +73,8 @@ export const portfolios = {
       "label": "Healthcare access",
       "path": "projects/shield",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/shield",
-      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/shield/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/shield/",
+      "engineStatus": true
     },
     {
       "id": "SLATE",

@@ -4,7 +4,22 @@ let worker,ready=false,timer,revision=0,result;
 const reset={view:'footprint',jurisdiction:null};
 function status(text){$('status').textContent=text;}
 function invalidate(text){revision++;clearTimeout(timer);result=null;$('results').hidden=true;$('download').disabled=true;if(text)status(text);}
-function fatal(text){ready=false;worker?.terminate();invalidate(text);for(const id of ['compare','reset','view','jurisdiction','registry-status','geography-cohort','capacity-cohort'])$(id).disabled=true;}
+let launcherState;
+function notifyLauncher(state) {
+ if(window.parent===window || launcherState===state)return;
+ launcherState=state;
+ window.parent.postMessage({type:'portfolio.workbench.status.v1',project:'SHIELD',state},location.origin);
+}
+
+function fatal(text) {
+ ready=false;
+ worker?.terminate();
+ worker=null;
+ invalidate(text);
+ for(const id of ['compare','reset','view','jurisdiction','registry-status','geography-cohort','capacity-cohort'])$(id).disabled=true;
+ $('retry').hidden=false;
+ notifyLauncher('error');
+}
 function sourceCard(source,title){const box=node('div');box.append(node('h4',title),node('p',`${source.publisher} · ${source.dataset_title}`));const date=source.released||source.last_updated;box.append(node('p',`Source release/update: ${date} · captured: ${source.captured}`));const link=node('a','Original source landing page');link.href=source.landing_page;box.append(link,node('p',`Captured CSV SHA-256: ${source.csv_sha256}`,'checksum'));return box;}
 function tableRow(label,values){const row=node('tr'),th=node('th',label);th.scope='row';row.append(th,...values.map(value=>node('td',number(value))));return row;}
 function registrySourceCard(source,quarterly=false){
@@ -80,8 +95,50 @@ function render(data){
  $('service-floors').replaceChildren(...Object.entries(data.held_pack.service_floors).map(([key,value])=>node('li',`${key.replaceAll('_',' ')}: ${value===null?'held / not established (null)':String(value)}`)));
  $('results').hidden=false;$('download').disabled=false;
 }
-function compare(){if(!ready)return;invalidate('Querying the frozen source in Rust WebAssembly…');const input=$('input').value;if(new TextEncoder().encode(input).length>65536){status('Input exceeds 64 KiB. Shorten the source query.');return;}const id=revision;timer=setTimeout(()=>fatal('Query timed out. Reload to restart the worker.'),10000);worker.postMessage({type:'evaluate',id,input});}
+function compare(){if(!ready)return;invalidate('Querying the frozen source in Rust WebAssembly…');const input=$('input').value;if(new TextEncoder().encode(input).length>65536){status('Input exceeds 64 KiB. Shorten the source query.');return;}const id=revision;timer=setTimeout(()=>fatal('Query timed out. Retry the source engine.'),10000);worker.postMessage({type:'evaluate',id,input});}
 function controls(){const view=$('view').value;const query={view,jurisdiction:view==='footprint'?$('jurisdiction').value||null:null};if(view==='registry')query.status=$('registry-status').value||null;if(view==='geography')query.geography_cohort=$('geography-cohort').value||null;if(view==='capacity')query.capacity_cohort=$('capacity-cohort').value||null;$('input').value=JSON.stringify(query,null,2);compare();}
-$('capacity-cohort').addEventListener('change',controls);$('geography-cohort').addEventListener('change',controls);$('registry-status').addEventListener('change',controls);$('view').addEventListener('change',controls);$('jurisdiction').addEventListener('change',controls);$('compare').addEventListener('click',compare);$('reset').addEventListener('click',()=>{$('input').value=JSON.stringify(reset,null,2);compare();});$('input').addEventListener('input',()=>invalidate('Query changed. Run it again to refresh results.'));
+$('capacity-cohort').addEventListener('change',controls);$('geography-cohort').addEventListener('change',controls);$('registry-status').addEventListener('change',controls);$('view').addEventListener('change',controls);$('jurisdiction').addEventListener('change',controls);$('compare').addEventListener('click',compare);$('reset').addEventListener('click',()=>{$('input').value=JSON.stringify(reset,null,2);compare();});$('input').addEventListener('input',()=>{if(ready)invalidate('Query changed. Run it again to refresh results.');});
 $('download').addEventListener('click',()=>{if(!result)return;const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)],{type:'application/json'}));const a=node('a');a.href=url;a.download='shield-frozen-source-evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
-try{$('input').value=JSON.stringify(reset,null,2);worker=new Worker(new URL('worker.js',import.meta.url),{type:'module'});timer=setTimeout(()=>fatal('Rust WebAssembly loading timed out. Reload to retry.'),15000);worker.onerror=()=>fatal('Unable to start Rust WebAssembly. Reload to retry.');worker.onmessage=({data})=>{if(data.type==='ready'){clearTimeout(timer);ready=true;for(const id of ['compare','reset','view','jurisdiction'])$(id).disabled=false;compare();return;}if(data.type==='error'&&data.id===undefined){fatal(`Unable to load Rust WebAssembly: ${data.error}`);return;}if(data.id!==revision)return;clearTimeout(timer);if(data.type==='error'||!data.ok){invalidate(`Cannot query: ${data.error}`);return;}result=data.result;render(data.result);status('Source ready · computed locally in Rust WebAssembly.');};worker.postMessage({type:'init'});}catch(error){fatal(`Unable to load source explorer: ${error.message}`);}
+async function startExplorer() {
+ $('retry').hidden=true;
+ status('Loading Rust WebAssembly…');
+ try {
+  const activeWorker=new Worker(new URL('worker.js',import.meta.url),{type:'module'});
+  worker=activeWorker;
+  timer=setTimeout(()=>fatal('Rust WebAssembly loading timed out. Retry the source engine.'),15000);
+  activeWorker.onerror=()=>{
+   if(worker===activeWorker)fatal('Unable to start Rust WebAssembly. Retry the source engine.');
+  };
+  activeWorker.onmessage=({data})=>{
+   if(worker!==activeWorker)return;
+   if(data.type==='ready'){
+    clearTimeout(timer);
+    ready=true;
+    for(const id of ['compare','reset','view','jurisdiction'])$(id).disabled=false;
+    compare();
+    return;
+   }
+   if(data.type==='error'&&data.id===undefined){
+    fatal(`Unable to load Rust WebAssembly: ${data.error}`);
+    return;
+   }
+   if(data.id!==revision)return;
+   clearTimeout(timer);
+   if(data.type==='error'||!data.ok){
+    invalidate(`Cannot query: ${data.error}`);
+    return;
+   }
+   result=data.result;
+   render(data.result);
+   status('Source ready · computed locally in Rust WebAssembly.');
+   notifyLauncher('ready');
+  };
+  activeWorker.postMessage({type:'init'});
+ }catch(error){
+  fatal(`Unable to start the source explorer: ${error.message}`);
+ }
+}
+
+$('input').value=JSON.stringify(reset,null,2);
+$('retry').addEventListener('click',startExplorer);
+await startExplorer();
