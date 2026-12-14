@@ -109,7 +109,8 @@ export const portfolios = {
       "label": "Budget explorer",
       "path": null,
       "source": "https://github.com/giodl73-repo/TAXLANE",
-      "workbench": "https://giodl73-repo.github.io/TAXLANE/"
+      "workbench": "https://giodl73-repo.github.io/TAXLANE/",
+      "engineStatus": true
     },
     {
       "id": "ANCHOR",
