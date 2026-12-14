@@ -504,7 +504,8 @@ export const portfolios = {
       "label": "Harness event capture and replay",
       "path": "projects/witness",
       "source": "https://github.com/giodl73-repo/LATTICE/tree/main/projects/witness",
-      "workbench": "https://giodl73-repo.github.io/LATTICE/witness/"
+      "workbench": "https://giodl73-repo.github.io/LATTICE/witness/",
+      "engineStatus": true
     },
     {
       "id": "TICKET",
