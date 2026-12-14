@@ -230,3 +230,11 @@ covers the synthetic clock comparison. The evaluator reports readiness
 once the first result is downloadable and supports keyboard retry after
 a fatal startup failure. The reassignment and reset checks verify the
 connectivity change and reproduce the original comparison bytes.
+
+## PYLON launcher readiness
+
+The [PYLON acceptance record](../../../projects/acceptance/pylon.md)
+covers the synthetic capacity comparison. It reports readiness after
+rendering the first downloadable result and supports keyboard retry
+after a fatal engine error. The preset and reset checks exercise the
+established synthetic scenario and confirm byte-identical recovery.
