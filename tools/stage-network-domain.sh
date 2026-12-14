@@ -17,10 +17,12 @@ source_dir="${RUNNER_TEMP:?}/network-$name-source"
 tree="$(git -C "$root" rev-parse "HEAD:projects/$name")"
 original_tree="$(git -C "$root" rev-parse "$revision^{tree}")"
 if [[ "$tree" != "$original_tree" ]]; then
-    # The governance correction changes only these existing project records.
-    expected=$'docs/vtrace/TRACE.md\ndocs/vtrace/WORK_PACKAGES.md'
-    test "$(git -C "$root" diff --name-only "$original_tree" "$tree")" = "$expected"
-    test "$(git -C "$root" diff --diff-filter=M --name-only "$original_tree" "$tree")" = "$expected"
+    # Accept only the reviewed governance files and BASIN launcher integration.
+    expected=$'M\tdocs/vtrace/TRACE.md\nM\tdocs/vtrace/WORK_PACKAGES.md'
+    if [[ "$name" == basin ]]; then
+        expected+=$'\nA\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js\nM\tweb/index.html'
+    fi
+    test "$(git -C "$root" diff --no-renames --name-status "$original_tree" "$tree")" = "$expected"
     owner_revision="$(git -C "$root" rev-parse HEAD)"
     date="$(git -C "$root" show -s --format=%cI "$owner_revision")"
     revision="$(printf '%s source from NETWORK revision %s\n' "${name^^}" "$owner_revision" |

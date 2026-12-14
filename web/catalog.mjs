@@ -48,7 +48,8 @@ export const portfolios = {
       "label": "Water supply",
       "path": "projects/basin",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/basin",
-      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/basin/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/basin/",
+      "engineStatus": true
     },
     {
       "id": "DRAIN",
