@@ -233,6 +233,7 @@ export const portfolios = {
       "path": null,
       "source": "https://github.com/giodl73-repo/REEL",
       "workbench": "https://giodl73-repo.github.io/REEL/assembly/",
+      "engineStatus": true,
       "build": "https://github.com/giodl73-repo/REEL/blob/main/browser/assembly/BUILD.md"
     },
     {
