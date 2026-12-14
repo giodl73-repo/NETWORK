@@ -371,6 +371,7 @@ export const portfolios = {
       "path": "projects/scenarium",
       "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/scenarium",
       "workbench": "https://giodl73-repo.github.io/CHARTER/scenarium/",
+      "engineStatus": true,
       "build": "https://github.com/giodl73-repo/CHARTER/blob/main/projects/scenarium/BUILD.md"
     },
     {
