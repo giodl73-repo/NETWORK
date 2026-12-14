@@ -319,6 +319,7 @@ export const portfolios = {
       "path": "projects/mdcrop",
       "source": "https://github.com/giodl73-repo/MDKIT/tree/main/projects/mdcrop",
       "workbench": "https://giodl73-repo.github.io/MDKIT/mdcrop/",
+      "engineStatus": true,
       "build": "https://github.com/giodl73-repo/MDKIT/blob/main/projects/mdcrop/BUILD.md"
     },
     {
