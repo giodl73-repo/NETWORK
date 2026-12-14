@@ -214,3 +214,11 @@ covers the hypothetical frequency explorer. The first downloadable
 scenario reports readiness, and engine startup failures can be retried
 by keyboard. The keyboard frequency change and byte-identical reset
 use the established twelve-corridor fixture.
+
+## ROUTE launcher readiness
+
+The [ROUTE acceptance record](../../../projects/acceptance/route.md)
+covers the synthetic freight explorer. The first downloadable
+comparison reports readiness. Fatal engine failures surface in the
+launcher and support keyboard retry. An invalid travel target disables
+the export, and reset restores the original comparison bytes.

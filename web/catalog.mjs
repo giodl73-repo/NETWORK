@@ -5,7 +5,8 @@ export const portfolios = {
       "label": "Freight corridors",
       "path": "projects/route",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/route",
-      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/route/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/route/",
+      "engineStatus": true
     },
     {
       "id": "GAUGE",

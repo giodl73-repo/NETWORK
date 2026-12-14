@@ -2,9 +2,27 @@ const $=id=>document.getElementById(id);
 const fields={corridor:'corridor',demand_pct:'demand',capacity_pct:'capacity',outage_hours:'outage',reserve_pct:'reserve',adjacent_pct:'adjacent',target_hours:'target'};
 const defaults={corridor:0,demand_pct:100,capacity_pct:100,outage_hours:0,reserve_pct:15,adjacent_pct:35,target_hours:8};
 let latest=0,ready=false,result=null,timer;
-const worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
+let worker,startupTimer,launcherState;
 const number=(value,digits=1)=>value.toLocaleString(undefined,{maximumFractionDigits:digits});
 function status(text,error=false){$('status').textContent=text;$('status').classList.toggle('error',error);}
+function notifyLauncher(state) {
+ if(window.parent===window || launcherState===state)return;
+ launcherState=state;
+ window.parent.postMessage({type:'portfolio.workbench.status.v1',project:'ROUTE',state},location.origin);
+}
+
+function failEngine(message) {
+ clearTimeout(startupTimer);
+ ready=false;
+ worker?.terminate();
+ worker=null;
+ disable();
+ $('freight-results').hidden=true;
+ $('retry').hidden=false;
+ status(message,true);
+ notifyLauncher('error');
+}
+
 function disable(){result=null;$('share').disabled=true;$('download').disabled=true;}
 function input(){return Object.fromEntries(Object.entries(fields).map(([key,id])=>[key,Number($(id).value)]));}
 function labels(){for(const [key,id] of Object.entries(fields)){const output=$(id+'-value');if(output)output.textContent=$(id).value+(key==='outage_hours'?' h':'%');}}
@@ -27,10 +45,40 @@ function render(data,ms){result=data;const b=data.baseline,s=data.scenario;
  $('timelines').replaceChildren(...s.trips.map(trip=>{const block=document.createElement('div');block.className='timeline';const title=document.createElement('p');title.textContent=trip.mode;block.append(title);const bar=document.createElement('div');bar.className='timebar';for(const [key,label] of [['driving_hours','Driving'],['rest_swap_hours','Rest / swaps'],['delay_hours','Incidents'],['fixed_overhead_hours','Other stops']]){if(trip.typical[key]===0)continue;const part=document.createElement('span');part.dataset.hours=trip.typical[key];part.style.flex=trip.typical[key]+' 1 0';part.title=label+': '+number(trip.typical[key])+' h';part.textContent=label;bar.append(part);}block.append(bar);return block;}));
  $('trip-note').textContent='Invented incident assumptions; simplified rest and staffing rules. Relay assumes fresh drivers at both hubs. Hub outage is separate and does not change these arrival times. Each timeline shows one median trip, not a chronological stop schedule.';
  $('staffing').textContent='Relay A staffing proxy: '+number(b.freight_drivers,0)+' baseline → '+number(s.freight_drivers,0)+' scenario freight drivers. Staffing depends on swaps, not road capacity.';
- $('share').disabled=false;$('download').disabled=false;status('Ready · Rust calculation '+number(ms,2)+' ms');
+ $('share').disabled=false;$('download').disabled=false;
+ $('freight-results').hidden=false;
+ status('Ready · Rust calculation '+number(ms,2)+' ms');
+ notifyLauncher('ready');
 }
-worker.onmessage=({data})=>{if(data.type==='ready'){ready=true;compute();}else if(data.type==='error'&&data.id===undefined){ready=false;disable();status('The Rust engine could not load: '+data.message,true);}else if(data.id===latest){if(data.type==='result')render(data.result,data.ms);else status(data.message,true);}};
-worker.onerror=()=>{ready=false;disable();status('The Rust engine could not load. Reload to try again.',true);};
+function startEngine() {
+ $('retry').hidden=true;
+ if(launcherState==='error')status('Loading Rust engine…');
+ try {
+  const activeWorker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
+  worker=activeWorker;
+  startupTimer=setTimeout(()=>failEngine('The Rust engine could not load in time. Retry the freight engine.'),15000);
+  activeWorker.onmessage=({data})=>{
+   if(worker!==activeWorker)return;
+   if(data.type==='ready'){
+    clearTimeout(startupTimer);
+    ready=true;
+    compute();
+   }else if(data.type==='error'&&data.id===undefined){
+    failEngine('The Rust engine could not load: '+data.message);
+   }else if(data.id===latest){
+    if(data.type==='result')render(data.result,data.ms);
+    else status(data.message,true);
+   }
+  };
+  activeWorker.onerror=()=>{
+   if(worker===activeWorker)failEngine('The Rust engine could not load. Retry the freight engine.');
+  };
+  activeWorker.postMessage({type:'init'});
+ }catch(error){
+  failEngine('The Rust engine could not load: '+error.message);
+ }
+}
+
 $('controls').addEventListener('submit',e=>e.preventDefault());
 $('controls').addEventListener('input',()=>{disable();latest++;labels();clearTimeout(timer);timer=setTimeout(compute,100);});
 $('controls').addEventListener('reset',()=>{setTimeout(()=>{for(const[key,id]of Object.entries(fields))$(id).value=defaults[key];history.replaceState(null,'',location.pathname);compute();},0);});
@@ -40,4 +88,6 @@ const params=new URLSearchParams(location.search);
 let invalidLink=false;
 for(const[key,id]of Object.entries(fields)){if(params.has(key)){const raw=params.get(key);const value=Number(raw);const el=$(id);const min=Number(el.min||0),max=Number(el.max||(id==='corridor'?2:Infinity));if(!raw.trim()||!Number.isFinite(value)||value<min||value>max||(id==='corridor'&&!Number.isInteger(value))){invalidLink=true;break;}el.value=value;}}
 if(invalidLink){for(const[key,id]of Object.entries(fields))$(id).value=defaults[key];status('Invalid scenario link. Loading the default scenario.',true);}
-labels();worker.postMessage({type:'init'});
+$('retry').addEventListener('click',startEngine);
+labels();
+startEngine();
