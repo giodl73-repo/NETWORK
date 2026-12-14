@@ -1,13 +1,18 @@
 # ROUTE membership and acceptance
 
-This host-owned record points to the [project entry point](../route/README.md).
-The project panel owns its verification and readiness decisions.
+Open the [shared launcher](https://giodl73-repo.github.io/NETWORK/?portfolio=network&project=ROUTE)
+or the [standalone workbench](https://giodl73-repo.github.io/NETWORK/workbenches/route/).
+See the [project README](../route/README.md) for scenario and source scope.
 
-| Requirement | Fixture and steps | Expected outcome | Observed outcome and evidence |
-|---|---|---|---|
-| One useful task | Open a retained corridor review fixture and inspect the comparison output. | The report identifies its synthetic or candidate scope. | Pending replay. |
-| One failure and recovery | Compare the portability fixture and then return to the original corridor. | The report tracks the selected fixture and retains its evidence limits. | Pending replay. |
+| Check | Fixture and observable result |
+|---|---|
+| Start | The synthetic freight comparison reports readiness once the first result is downloadable. |
+| Keyboard scenario | Decrease capacity by one step. The export records 95 percent under `route-fixed-corridor-v1`. |
+| Engine failure and retry | Force WASM startup failure. The launcher reports it, the export is disabled, and keyboard retry restores the comparison. |
+| Input recovery | Set the travel target to zero. Validation rejects it and disables the stale download. Reset restores the original export byte for byte. |
 
-Tested revision: Pending.
-Reviewer and review date: Pending.
-Decision and open evidence: Initial membership record. Runtime acceptance remains pending.
+The [embedded browser check](../route/tests/browser/launcher-readiness.spec.js)
+reproduces the scenario. The [published provenance](https://giodl73-repo.github.io/NETWORK/workbenches/route/provenance.json)
+identifies the staged source. The hosted build runs the original native,
+browser, and source-checklist gates. The readiness signal covers the
+synthetic freight comparison.
