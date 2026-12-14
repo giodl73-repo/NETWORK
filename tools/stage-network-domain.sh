@@ -19,7 +19,7 @@ original_tree="$(git -C "$root" rev-parse "$revision^{tree}")"
 if [[ "$tree" != "$original_tree" ]]; then
     # Accept only the reviewed governance files and domain launcher integrations.
     expected=$'M\tdocs/vtrace/TRACE.md\nM\tdocs/vtrace/WORK_PACKAGES.md'
-    if [[ "$name" == basin || "$name" == tarmac ]]; then
+    if [[ "$name" == basin || "$name" == tarmac || "$name" == drain ]]; then
         expected+=$'\nA\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js\nM\tweb/index.html'
     fi
     test "$(git -C "$root" diff --no-renames --name-status "$original_tree" "$tree")" = "$expected"

@@ -169,3 +169,13 @@ The launcher surfaces fatal engine errors and the graph offers keyboard
 retry. The community-route outage removes the synthetic path to the hub.
 Invalid graph JSON clears the export and reset restores the original bytes.
 Pages stages the reviewed TARMAC tree against its pinned source parent.
+
+## DRAIN launcher readiness
+
+The [DRAIN acceptance record](../../../projects/acceptance/drain.md)
+covers the retained survey query and the synthetic Cedar graph.
+The graph reports launcher readiness after rendering an exportable
+comparison and supports keyboard retry after fatal errors. The fixture
+loses its path to the outfall after the outfall-link outage. Invalid
+graph input clears the previous export, and reset recovers its bytes.
+Pages stages the reviewed DRAIN source tree against the pinned parent.
