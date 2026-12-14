@@ -57,7 +57,8 @@ export const portfolios = {
       "label": "Drainage",
       "path": "projects/drain",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/drain",
-      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/drain/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/drain/",
+      "engineStatus": true
     },
     {
       "id": "ZONES",
