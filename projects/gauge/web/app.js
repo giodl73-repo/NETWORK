@@ -1,5 +1,5 @@
 const $=id=>document.getElementById(id);
-const worker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
+let worker,startupTimer,launcherState;
 let ready=false,latest=0,result=null,timer,loaded=false,historical=[],portfolio={};
 const defaults={corridor:0,round_trips:1,bar:7};
 const params=new URLSearchParams(location.search);
@@ -8,6 +8,25 @@ for(const [key,min,max] of [['corridor',0,11],['round_trips',0,32],['bar',0,10]]
 try {if(params.has('portfolio')) {const raw=params.get('portfolio');if(raw.length>4096)throw Error();const value=JSON.parse(raw);if(!value||Array.isArray(value)||typeof value!=='object'||Object.keys(value).length>12||Object.entries(value).some(([k,v])=>!/^us-[a-z-]+$/.test(k)||!Number.isFinite(v)||v<0||v>32||Math.abs(v*10-Math.round(v*10))>1e-8))throw Error();portfolio=value;}}catch{portfolio={};initial={...defaults};}
 $('trips').value=initial.round_trips;$('bar').value=initial.bar;
 function status(text,error=false){$('status').textContent=text;$('status').classList.toggle('error',error);}
+function notifyLauncher(state) {
+ if(window.parent===window || launcherState===state)return;
+ launcherState=state;
+ window.parent.postMessage({type:'portfolio.workbench.status.v1',project:'GAUGE',state},location.origin);
+}
+
+function failEngine(message) {
+ clearTimeout(startupTimer);
+ ready=false;
+ worker?.terminate();
+ worker=null;
+ disable();
+ for(const id of ['corridor','trips','minimum'])$(id).disabled=true;
+ $('frequency-results').hidden=true;
+ $('retry').hidden=false;
+ status(message,true);
+ notifyLauncher('error');
+}
+
 function disable(){result=null;$('share').disabled=true;$('download').disabled=true;}
 function input(){return {corridor:loaded?Number($('corridor').value):initial.corridor,round_trips:Number($('trips').value),bar:Number($('bar').value),portfolio:{...portfolio}};}
 function labels(){$('trips-value').textContent=$('trips').value;$('bar-value').textContent=$('bar').value;}
@@ -21,10 +40,41 @@ function render(data,ms){result=data;historical=data.baseline.corridors;$('edite
  const c=s.corridors[idx];const link=document.createElement('a');link.href='https://github.com/giodl73-repo/GAUGE/blob/master/corpus/'+c.slug+'.md';link.textContent='Historical corpus entry';$('source').replaceChildren(link,document.createTextNode(' · '+c.historical_source_id+' · '+c.historical_evidence_label+' original quantity; primary source not verified. 2023/2024 is broad model context. Scenario frequency is hypothetical; span and operating days remain unobserved.'));
  $('evidence-holds').textContent='Unobserved for every retained entry: '+Object.entries(data.evidence.observations).filter(([,value])=>value===null).map(([key])=>key.replaceAll('_',' ')).join(', ')+'. '+data.evidence.unassessed_dimensions.length+' other dimensions remain unassessed.';
  $('evidence-authority').textContent='No authority follows for: '+Object.entries(data.evidence.authority).filter(([,value])=>value===false).map(([key])=>key.replaceAll('_',' ')).join(', ')+'.';
- $('share').disabled=false;$('download').disabled=false;status('Ready · Rust calculation '+ms.toFixed(2)+' ms');
+ for(const id of ['corridor','trips','minimum','share','download'])$(id).disabled=false;
+ $('frequency-results').hidden=false;
+ status('Ready · Rust calculation '+ms.toFixed(2)+' ms');
+ notifyLauncher('ready');
 }
-worker.onmessage=({data})=>{if(data.type==='ready'){ready=true;compute();}else if(data.type==='error'&&data.id===undefined){ready=false;disable();status('Rust engine could not load: '+data.message,true);}else if(data.id===latest){if(data.type==='result')render(data.result,data.ms);else status(data.message,true);}};
-worker.onerror=()=>{ready=false;disable();status('Rust engine could not load. Reload to try again.',true);};
+
+function startEngine() {
+ $('retry').hidden=true;
+ status('Loading Rust engine…');
+ try {
+  const activeWorker=new Worker(new URL('./worker.js',import.meta.url),{type:'module'});
+  worker=activeWorker;
+  startupTimer=setTimeout(()=>failEngine('Rust engine could not load in time. Retry the frequency engine.'),15000);
+  activeWorker.onmessage=({data})=>{
+   if(worker!==activeWorker)return;
+   if(data.type==='ready'){
+    clearTimeout(startupTimer);
+    ready=true;
+    compute();
+   }else if(data.type==='error'&&data.id===undefined){
+    failEngine('Rust engine could not load: '+data.message);
+   }else if(data.id===latest){
+    if(data.type==='result')render(data.result,data.ms);
+    else status(data.message,true);
+   }
+  };
+  activeWorker.onerror=()=>{
+   if(worker===activeWorker)failEngine('Rust engine could not load. Retry the frequency engine.');
+  };
+  activeWorker.postMessage({type:'init'});
+ }catch(error){
+  failEngine('Rust engine could not load: '+error.message);
+ }
+}
+
 $('controls').addEventListener('submit',e=>e.preventDefault());
 $('corridor').addEventListener('change',()=>{const c=historical[Number($('corridor').value)];if(c)$('trips').value=portfolio[c.slug]??c.historical_trips;compute();});
 for(const id of ['trips','bar'])$(id).addEventListener('input',()=>{if(id==='trips'&&loaded)portfolio[historical[Number($('corridor').value)].slug]=Number($('trips').value);disable();latest++;labels();clearTimeout(timer);timer=setTimeout(compute,100);});
@@ -32,4 +82,6 @@ $('controls').addEventListener('reset',()=>{setTimeout(()=>{portfolio={};initial
 $('minimum').addEventListener('click',()=>{if(!loaded)return;portfolio=Object.fromEntries(historical.map(c=>[c.slug,Math.max(12,c.historical_trips)]));$('trips').value=portfolio[historical[Number($('corridor').value)].slug];compute();});
 $('share').addEventListener('click',async()=>{if(!result)return;const url=new URL(location.href);url.search='';url.hash='';for(const[key,value]of Object.entries(result.input))url.searchParams.set(key,key==='portfolio'?JSON.stringify(value):value);history.replaceState(null,'',url);try{await navigator.clipboard.writeText(url.href);status('Scenario link copied.');}catch{status('Scenario link is in the address bar.');}});
 $('download').addEventListener('click',()=>{if(!result)return;const url=URL.createObjectURL(new Blob([JSON.stringify(result,null,2)+'\n'],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='gauge-scenario.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
-labels();worker.postMessage({type:'init'});
+$('retry').addEventListener('click',startEngine);
+labels();
+startEngine();

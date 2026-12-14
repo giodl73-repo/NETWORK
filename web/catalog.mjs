@@ -12,7 +12,8 @@ export const portfolios = {
       "label": "Passenger rail frequency",
       "path": "projects/gauge",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/gauge",
-      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/gauge/"
+      "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/gauge/",
+      "engineStatus": true
     },
     {
       "id": "HARBOR",

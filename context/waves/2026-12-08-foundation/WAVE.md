@@ -206,3 +206,11 @@ The frozen aggregate explorer signals readiness after rendering the
 downloadable national query. A fatal engine failure propagates to the
 launcher and can be retried by keyboard. Unsupported queries clear the
 previous export, and reset recovers the original bytes.
+
+## GAUGE launcher readiness
+
+The [GAUGE acceptance record](../../../projects/acceptance/gauge.md)
+covers the hypothetical frequency explorer. The first downloadable
+scenario reports readiness, and engine startup failures can be retried
+by keyboard. The keyboard frequency change and byte-identical reset
+use the established twelve-corridor fixture.
