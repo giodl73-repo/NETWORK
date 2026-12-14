@@ -38,6 +38,7 @@ export const portfolios = {
       "path": "projects/packet",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/packet",
       "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/packet/",
+      "engineStatus": true,
       "build": "https://github.com/giodl73-repo/NETWORK/blob/main/projects/packet/BUILD.md"
     },
     {

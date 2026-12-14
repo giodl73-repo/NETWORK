@@ -238,3 +238,12 @@ covers the synthetic capacity comparison. It reports readiness after
 rendering the first downloadable result and supports keyboard retry
 after a fatal engine error. The preset and reset checks exercise the
 established synthetic scenario and confirm byte-identical recovery.
+
+## PACKET launcher readiness
+
+The [PACKET acceptance record](../../../projects/acceptance/packet.md)
+covers the built-in synthetic corpus. The inspector reports readiness
+after rendering the first downloadable report. Fatal engine errors reach
+the launcher and can be retried using the existing keyboard control.
+Malformed corpus input clears stale results and produces a diagnostic.
+Restoring the example recovers the first report byte for byte.

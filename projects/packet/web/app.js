@@ -1,12 +1,18 @@
 const $=id=>document.getElementById(id),examples=JSON.parse($('examples-data').textContent);$('static-help').hidden=true;
 let worker,epoch=0,revision=0,serial=0,active=null,ready=false,busy=false,reading=false,startupTimer,computeTimer,fileTimer,fileToken=0,original=null,result=null,canonical=null;
+let launcherState;
+function notifyLauncher(state) {
+ if(window.parent===window || launcherState===state)return;
+ launcherState=state;
+ window.parent.postMessage({type:'portfolio.workbench.status.v1',project:'PACKET',state},location.origin);
+}
 function controls(){$('run').disabled=!ready||busy||reading;$('report-download').disabled=!canonical;$('native-download').disabled=!result?.analysis_json;$('original-download').disabled=!$('corpus').value&&original===null;}
 function clear(){canonical=result=null;$('results').hidden=true;$('error').hidden=true;$('coverage').replaceChildren();controls();}
 function invalidate(){revision++;clear();if(ready)$('status').textContent=busy?'Inputs changed; waiting for previous work.':'Inputs changed. Inspect again.';}
 function cancelFile(){fileToken++;reading=false;clearTimeout(fileTimer);}
 function edited(id){cancelFile();if(id==='corpus')original=null;invalidate();}
 function diagnostic(detail){$('error').hidden=false;$('error-message').textContent=detail.message;$('diagnostic').textContent=JSON.stringify(detail,null,2);}
-function engineError(message){epoch++;worker?.terminate();worker=null;ready=busy=false;active=null;clearTimeout(startupTimer);clearTimeout(computeTimer);clear();diagnostic({message});$('retry').hidden=false;$('status').textContent='Engine unavailable. Inputs and independent downloads are retained.';controls();}
+function engineError(message){epoch++;worker?.terminate();worker=null;ready=busy=false;active=null;clearTimeout(startupTimer);clearTimeout(computeTimer);clear();diagnostic({message});$('retry').hidden=false;$('status').textContent='Engine unavailable. Inputs and independent downloads are retained.';controls();notifyLauncher('error');}
 function request(){return JSON.stringify({scale:$('scale').value,corpus_json:$('corpus').value});}
 function inspect(){
  if(!ready||busy||reading)return;clear();const text=request();if(new TextEncoder().encode(text).length>1048576){diagnostic({message:'Current request exceeds 1 MiB UTF-8.'});return;}
@@ -31,7 +37,7 @@ function start(){
   if(!active||data.id!==active.id)return;clearTimeout(computeTimer);const submitted=active.revision;busy=false;active=null;
   if(data.type==='compute-error'){engineError('The worker could not complete inspection.');return;}if(submitted!==revision){$('status').textContent='Inputs changed. Inspect again.';controls();return;}
   try{result=JSON.parse(data.canonical);}catch{engineError('The worker returned an unreadable report.');return;}canonical=data.canonical;
-  if(!result.ok){diagnostic(result.diagnostic);$('status').textContent='Fix the input and inspect again.';controls();return;}render();$('status').textContent='Inspection complete. Results remain provisional research tooling.';controls();
+  if(!result.ok){diagnostic(result.diagnostic);$('status').textContent='Fix the input and inspect again.';controls();return;}render();$('status').textContent='Inspection complete. Results remain provisional research tooling.';controls();notifyLauncher('ready');
  };
 }
 function download(name,text){const url=URL.createObjectURL(new Blob([text],{type:'application/json;charset=utf-8'}));const link=document.createElement('a');link.href=url;link.download=name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
