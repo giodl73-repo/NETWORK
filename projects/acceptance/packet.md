@@ -1,13 +1,17 @@
 # PACKET membership and acceptance
 
-This host-owned record points to the [project entry point](../packet/README.md).
-The project panel owns its verification and readiness decisions.
+Open the [shared launcher](https://giodl73-repo.github.io/NETWORK/?portfolio=network&project=PACKET)
+or the [standalone workbench](https://giodl73-repo.github.io/NETWORK/workbenches/packet/).
+The [project README](../packet/README.md) defines the scope of the corpus
+inspector and its provisional model outputs.
 
-| Requirement | Fixture and steps | Expected outcome | Observed outcome and evidence |
-|---|---|---|---|
-| One useful task | Open the authored tail and mean examples and inspect how the selected measure changes the result. | The workbench identifies the example and the selected measure. | Pending replay. |
-| One failure and recovery | Switch to the missing-score case, then return to the original example. | The missing-score state stays visible and the restored result uses the original data. | Pending replay. |
+| Check | Fixture and observed outcome |
+|---|---|
+| Startup | The default synthetic corpus returns provisional signals and a downloadable report. The launcher reports readiness after that report is rendered. |
+| Engine recovery | Force a WASM startup error. The launcher reports failure, the derived report is unavailable, and keyboard retry restores the inspection. |
+| Input recovery | Enter malformed corpus JSON. The previous export is invalidated and inspection yields a current diagnostic. Restore the example and inspect again to recover the original report bytes. |
 
-Tested revision: Pending.
-Reviewer and review date: Pending.
-Decision and open evidence: Initial membership record. Runtime acceptance remains pending.
+The [embedded test](../packet/tests/browser/launcher-readiness.spec.js)
+covers these behaviors. The [published provenance](https://giodl73-repo.github.io/NETWORK/workbenches/packet/provenance.json)
+identifies the staged source. The Pages build checks that native and browser
+inspections agree and verifies the portable source artifacts.
