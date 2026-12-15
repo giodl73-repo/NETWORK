@@ -285,6 +285,7 @@ export const portfolios = {
       "path": "projects/rline",
       "source": "https://github.com/giodl73-repo/GRAPH/tree/main/projects/rline",
       "workbench": "https://giodl73-repo.github.io/GRAPH/rline/",
+      "engineStatus": true,
       "build": "https://github.com/giodl73-repo/GRAPH/blob/main/projects/rline/BUILD.md"
     },
     {
