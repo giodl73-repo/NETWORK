@@ -294,6 +294,7 @@ export const portfolios = {
       "path": "projects/rplan",
       "source": "https://github.com/giodl73-repo/GRAPH/tree/main/projects/rplan",
       "workbench": "https://giodl73-repo.github.io/GRAPH/rplan/",
+      "engineStatus": true,
       "build": "https://github.com/giodl73-repo/GRAPH/blob/main/projects/rplan/browser/plan-workbench/BUILD.md"
     },
     {
