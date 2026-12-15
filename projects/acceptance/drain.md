@@ -22,3 +22,13 @@ Automated and AI-assisted review on 2026-12-14 verified the proposed
 launcher and graph client against the published WASM. The Cedar graph
 reports launcher readiness. The separate survey comparison has its own
 source custody and native to WASM parity checks.
+
+## Live replay on the current host
+
+At NETWORK `fb23ecb0649e6dbc0dac31d7bb1db58dbc48b1f1`, Chromium at 390 CSS pixels replayed the deployed
+workbench in a same-origin test frame. An injected WASM download failure
+reported an engine error and disabled export. Keyboard Retry restored the
+ready signal and the downloadable comparison. The browser rejected invalid graph JSON and restored the exact 3,738-byte synthetic report. The native survey command rejected a missing path with exit 2 and reproduced its original output after correction.
+
+The release staging command reconstructs provenance commit `741813198af7695771bb6b855bc89d8c1f2ea90b`
+from the current project tree `a1d0c9340d9734aaeb76197fc9c22a0ce625e776`.

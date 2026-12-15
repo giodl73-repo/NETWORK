@@ -257,3 +257,10 @@ Startup failure and keyboard restart exercise the engine recovery path.
 An invalid CSV produces a current diagnostic, and the example recovers
 the original report bytes. The exact software archive is staged against
 the pinned TURF parent and links to the merged NETWORK source.
+
+## DRAIN and PYLON deployed recovery
+
+The [DRAIN](../../../projects/acceptance/drain.md) and
+[PYLON](../../../projects/acceptance/pylon.md) records bind the live
+mobile keyboard and exact-export recovery checks to the staged commits
+for the current NETWORK project trees.
