@@ -311,7 +311,8 @@ export const portfolios = {
       "label": "Document validation and publishing",
       "path": "projects/proof",
       "source": "https://github.com/giodl73-repo/MDKIT/tree/main/projects/proof",
-      "workbench": "https://giodl73-repo.github.io/MDKIT/proof/"
+      "workbench": "https://giodl73-repo.github.io/MDKIT/proof/",
+      "engineStatus": true
     },
     {
       "id": "MDCROP",
