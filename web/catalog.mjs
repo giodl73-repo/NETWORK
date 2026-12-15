@@ -337,6 +337,7 @@ export const portfolios = {
       "path": "projects/mdport",
       "source": "https://github.com/giodl73-repo/MDKIT/tree/main/projects/mdport",
       "workbench": "https://giodl73-repo.github.io/MDKIT/mdport/",
+      "engineStatus": true,
       "build": "https://github.com/giodl73-repo/MDKIT/blob/main/projects/mdport/BUILD.md"
     },
     {
