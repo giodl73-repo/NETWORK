@@ -346,6 +346,7 @@ export const portfolios = {
       "path": "projects/slice",
       "source": "https://github.com/giodl73-repo/MDKIT/tree/main/projects/slice",
       "workbench": "https://giodl73-repo.github.io/MDKIT/slice/",
+      "engineStatus": true,
       "build": "https://github.com/giodl73-repo/MDKIT/blob/main/projects/slice/BUILD.md"
     }
   ],
