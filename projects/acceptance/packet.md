@@ -24,5 +24,5 @@ inspections agree and verifies the portable source artifacts.
 | One failure and recovery | Run malformed corpus JSON and then reload and run the example. | The malformed input yields a rejection report, and the example restores the original. | The workbench hid the previous results, exported a report with `ok: false`, and restored the baseline bytes on rerun. |
 
 Tested revision: NETWORK `e0e6248cd4bf46ba3427c5d404fb68ebc0052d0a`, identified by the [runtime receipt](https://giodl73-repo.github.io/NETWORK/workbenches/packet-runtime.json).
-Reviewer and review date: Automated Playwright Chromium replay, December 16, 2026.
+Reviewer and review date: Automated Playwright Chromium replay, December 16, 2026 UTC.
 Decision and open evidence: The public fixture passed at 390 × 844 and 1280 × 900 CSS pixels. Forcing a WASM startup failure through the launcher disabled export. Keyboard retry restored the exact standalone download. The public entry page and WASM matched the receipt. Reproduce with TRACKER's `scripts/check-workbench-ux.cjs`. This replay covers the documented fixture. The project panel owns model validation and downstream use.

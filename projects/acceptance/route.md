@@ -25,5 +25,5 @@ synthetic freight comparison.
 | One failure and recovery | Set the travel target to zero, then reset. | The target error disables the previous report. | The workbench displayed the valid target range. Reset restored the initial report bytes. |
 
 Tested revision: NETWORK `e0e6248cd4bf46ba3427c5d404fb68ebc0052d0a`, identified by the [runtime receipt](https://giodl73-repo.github.io/NETWORK/workbenches/route-runtime.json).
-Reviewer and review date: Automated Playwright Chromium replay, December 16, 2026.
+Reviewer and review date: Automated Playwright Chromium replay, December 16, 2026 UTC.
 Decision and open evidence: The public fixture passed at 390 × 844 and 1280 × 900 CSS pixels. Forcing a WASM startup failure through the launcher disabled export. Keyboard retry restored the exact standalone download. The public entry page and WASM matched the receipt. Reproduce with TRACKER's `scripts/check-workbench-ux.cjs`. This replay covers the documented fixture. The project panel owns model validation and downstream use.

@@ -34,5 +34,5 @@ from the current project tree `313e808a267ce0d674d32ba283738d2dbf5aa819`.
 | One failure and recovery | Reset to the original scenario. | The original comparison and report return. | The result returned to 2,000 MW and the report matched the baseline bytes. |
 
 Tested revision: NETWORK `e0e6248cd4bf46ba3427c5d404fb68ebc0052d0a`, identified by the [runtime receipt](https://giodl73-repo.github.io/NETWORK/workbenches/pylon-runtime.json).
-Reviewer and review date: Automated Playwright Chromium replay, December 16, 2026.
+Reviewer and review date: Automated Playwright Chromium replay, December 16, 2026 UTC.
 Decision and open evidence: The public fixture passed at 390 × 844 and 1280 × 900 CSS pixels. Forcing a WASM startup failure through the launcher disabled export. Keyboard retry restored the exact standalone download. The public entry page and WASM matched the receipt. Reproduce with TRACKER's `scripts/check-workbench-ux.cjs`. This replay covers the documented fixture. The project panel owns model validation and downstream use.
