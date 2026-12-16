@@ -1,7 +1,7 @@
 ---
 name: Longshore Worker
 slug: longshore-worker
-tier: stakeholder
+tier: stakeholders
 primary_concern: jobs, safety, automation, working conditions
 ---
 

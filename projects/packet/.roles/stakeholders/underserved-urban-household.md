@@ -1,7 +1,7 @@
 ---
 name: Underserved Urban Household
 slug: underserved-urban-household
-tier: stakeholder
+tier: stakeholders
 primary_concern: affordability, adoption, adequate speed for school/telehealth
 ---
 

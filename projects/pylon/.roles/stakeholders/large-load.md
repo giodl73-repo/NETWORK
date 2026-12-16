@@ -1,7 +1,7 @@
 ---
 name: Large Industrial / Data-Center Load
 slug: large-load
-tier: stakeholder
+tier: stakeholders
 primary_concern: firm high-capacity delivery, deliverability speed, reliability SLA
 ---
 

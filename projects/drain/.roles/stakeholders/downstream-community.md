@@ -1,7 +1,7 @@
 ---
 name: Downstream / Receiving-Water Community
 slug: downstream-community
-tier: stakeholder
+tier: stakeholders
 primary_concern: clean water, no overflows on their shore
 ---
 

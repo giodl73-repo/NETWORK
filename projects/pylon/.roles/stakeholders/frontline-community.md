@@ -1,7 +1,7 @@
 ---
 name: Frontline / Host Community
 slug: frontline-community
-tier: stakeholder
+tier: stakeholders
 primary_concern: siting burden, land use, local benefit, outage exposure
 ---
 

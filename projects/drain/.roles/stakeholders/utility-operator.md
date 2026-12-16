@@ -1,7 +1,7 @@
 ---
 name: Utility Operator
 slug: utility-operator
-tier: stakeholder
+tier: stakeholders
 primary_concern: operability, asset condition, compliance
 ---
 

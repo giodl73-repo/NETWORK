@@ -1,7 +1,7 @@
 ---
 name: Rural Household
 slug: rural-household
-tier: stakeholder
+tier: stakeholders
 primary_concern: any adequate service, affordability, reliability
 ---
 

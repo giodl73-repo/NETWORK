@@ -1,7 +1,7 @@
 ---
 name: Workforce / Economy
 slug: workforce-economy
-tier: stakeholder
+tier: stakeholders
 primary_concern: pipeline of skills, attainment, mobility
 ---
 

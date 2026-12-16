@@ -1,7 +1,7 @@
 ---
 name: Public-Health Officer
 slug: public-health-officer
-tier: stakeholder
+tier: stakeholders
 primary_concern: disease prevention, safe sanitation, backups
 ---
 

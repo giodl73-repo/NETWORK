@@ -1,7 +1,7 @@
 ---
 name: Residential Ratepayer
 slug: residential-ratepayer
-tier: stakeholder
+tier: stakeholders
 primary_concern: bill impact, reliability of service, who pays for upgrades
 ---
 

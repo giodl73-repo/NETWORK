@@ -1,7 +1,7 @@
 ---
 name: Content / Cloud Provider
 slug: content-cloud-provider
-tier: stakeholder
+tier: stakeholders
 primary_concern: peering quality, latency, interconnection capacity
 ---
 
