@@ -1,7 +1,7 @@
 ---
 name: Regional Shipper
 slug: regional-shipper
-tier: stakeholder
+tier: stakeholders
 primary_concern: reliability, cost, port and intermodal access
 relevant_dimensions: [A1, A2, B3, D2, A3]
 relevant_features: [managed-freight-lanes, intermodal-hubs, ev-charging-corridor]

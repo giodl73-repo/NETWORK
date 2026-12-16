@@ -2,6 +2,7 @@
 id: R-T1
 name: Susan Hanson
 slug: susan-hanson
+tier: panel-reviewer
 category: transport-geography
 affiliation: Clark University (emerita)
 expertise: [spatial-access, mobility, transport-geography, coverage-analysis, feminist-geography]

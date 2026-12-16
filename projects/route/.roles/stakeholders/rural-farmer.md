@@ -1,7 +1,7 @@
 ---
 name: Rural Farmer
 slug: rural-farmer
-tier: stakeholder
+tier: stakeholders
 primary_concern: harvest transport, weight limits, distance to corridor
 relevant_dimensions: [C2, C3, B1, B3]
 relevant_features: [rural-connectivity-spurs, managed-freight-lanes]

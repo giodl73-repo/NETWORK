@@ -2,6 +2,7 @@
 id: R-T5
 name: Angie Schmitt
 slug: angie-schmitt
+tier: panel-reviewer
 category: transport-equity
 affiliation: Independent (author, "Right of Way")
 expertise: [transport-equity, pedestrian-safety, community-impact, environmental-justice, highway-history]

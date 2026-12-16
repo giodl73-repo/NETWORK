@@ -1,7 +1,7 @@
 ---
 name: State DOT Rail Office
 slug: state-dot-rail
-tier: stakeholder
+tier: stakeholders
 primary_concern: funding match, operating subsidy, political feasibility
 ---
 

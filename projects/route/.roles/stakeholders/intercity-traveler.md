@@ -1,7 +1,7 @@
 ---
 name: Intercity Traveler
 slug: intercity-traveler
-tier: stakeholder
+tier: stakeholders
 primary_concern: predictability, services, safety
 relevant_dimensions: [A1, A3, D3, C1]
 relevant_features: [enhanced-rest-areas, ev-charging-corridor, resilience-hardening]

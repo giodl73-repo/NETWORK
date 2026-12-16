@@ -1,7 +1,7 @@
 ---
 name: Host Freight Railroad
 slug: host-freight-railroad
-tier: stakeholder
+tier: stakeholders
 primary_concern: freight capacity, dispatch priority, liability, access price
 ---
 

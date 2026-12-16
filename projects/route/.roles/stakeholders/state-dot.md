@@ -1,7 +1,7 @@
 ---
 name: State DOT Planner
 slug: state-dot
-tier: stakeholder
+tier: stakeholders
 primary_concern: federal funding, maintenance burden, political feasibility
 relevant_dimensions: [A1, D3, B1, A2]
 relevant_features: [managed-freight-lanes, resilience-hardening, ev-charging-corridor]

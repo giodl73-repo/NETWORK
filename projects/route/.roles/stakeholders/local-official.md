@@ -1,7 +1,7 @@
 ---
 name: Local Official
 slug: local-official
-tier: stakeholder
+tier: stakeholders
 primary_concern: economic development, community impact, funding
 relevant_dimensions: [C1, C2, C3, A1]
 relevant_features: [shared-transit-facilities, rural-connectivity-spurs, intermodal-hubs]

@@ -1,7 +1,7 @@
 ---
 name: Transit-Dependent Traveler
 slug: transit-dependent
-tier: stakeholder
+tier: stakeholders
 primary_concern: bus access, park-and-ride, intercity coach, first/last mile
 relevant_dimensions: [D2, C3, C1, B1]
 relevant_features: [shared-transit-facilities, rural-connectivity-spurs]

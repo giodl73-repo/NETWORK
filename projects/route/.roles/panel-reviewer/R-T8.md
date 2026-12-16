@@ -2,6 +2,7 @@
 id: R-T8
 name: Mikhail Chester
 slug: mikhail-chester
+tier: panel-reviewer
 category: transport-resilience
 affiliation: Arizona State University
 expertise: [infrastructure-resilience, climate-adaptation, lifecycle-analysis, urban-systems, vulnerability]

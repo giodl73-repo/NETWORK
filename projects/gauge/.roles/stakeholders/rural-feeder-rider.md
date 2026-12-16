@@ -1,7 +1,7 @@
 ---
 name: Rural / Feeder Rider
 slug: rural-feeder-rider
-tier: stakeholder
+tier: stakeholders
 primary_concern: minimum daily connectivity, access, thruway connections
 ---
 

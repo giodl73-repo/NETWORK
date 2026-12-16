@@ -1,7 +1,7 @@
 ---
 name: Freight Industry (ATA/TCA)
 slug: freight-industry
-tier: stakeholder
+tier: stakeholders
 primary_concern: regulatory environment, weight limits, clearances, hours of service
 relevant_dimensions: [A2, A1, A3, D3, B3]
 relevant_features: [managed-freight-lanes, autonomous-vehicle-lanes, intermodal-hubs]
