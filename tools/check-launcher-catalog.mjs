@@ -68,9 +68,6 @@ const findings = await Promise.allSettled(
       if (entry.source !== project.source || entry.path !== project.path || entry.workbench !== project.workbench) {
         issues.push(`${portfolio}/${project.id}: source, path, or workbench differs from host catalog`);
       }
-      if (project.workbench === null && !Object.hasOwn(quickstarts, project.id)) {
-        issues.push(`${portfolio}/${project.id}: missing source quickstart`);
-      }
     }
     return issues;
   }),
@@ -96,9 +93,22 @@ for (const [portfolio, entries] of Object.entries(portfolios)) {
   }
 }
 const quickstartChecks = Object.values(portfolios).flat().flatMap((entry) => {
+  if (entry.workbench) return [];
   const guide = quickstarts[entry.id];
-  if (entry.workbench || !guide) return [];
-  const [example, , , license = "LICENSE", directory = false] = guide;
+  if (!Object.hasOwn(quickstarts, entry.id) || !Array.isArray(guide)) {
+    issues.push(`${entry.id}: missing source quickstart`);
+    return [];
+  }
+  const [example, instructions, expectedResult, license = "LICENSE", directory = false] = guide;
+  const requiredText = { example, instructions, expectedResult, license };
+  const invalidFields = Object.entries(requiredText)
+    .filter(([, value]) => typeof value !== "string" || !value.trim())
+    .map(([field]) => field);
+  if (typeof directory !== "boolean") invalidFields.push("directory");
+  if (invalidFields.length) {
+    issues.push(`${entry.id}: invalid source quickstart fields: ${invalidFields.join(", ")}`);
+    return [];
+  }
   const fileBase = entry.source.replace("/tree/", "/blob/");
   return [
     [`${fileBase}/README.md`, false],
