@@ -125,9 +125,29 @@ for (let offset = 0; offset < quickstartChecks.length; offset += 10) {
     }
   }));
 }
+const browserEntries = Object.values(portfolios).flat().filter(entry => entry.workbench);
+for (let offset = 0; offset < browserEntries.length; offset += 10) {
+  await Promise.all(browserEntries.slice(offset, offset + 10).map(async (entry) => {
+    try {
+      const url = new URL(entry.receipt);
+      if (url.protocol !== "https:" || url.origin !== new URL(entry.workbench).origin ||
+          !url.pathname.endsWith(".json")) {
+        throw new Error("expected a JSON receipt on the workbench's HTTPS origin");
+      }
+      const response = await fetch(url, { signal: AbortSignal.timeout(20_000) });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const receipt = await response.json();
+      if (typeof receipt?.schema !== "string" || !receipt.schema.trim()) {
+        throw new Error("missing release receipt schema");
+      }
+    } catch (error) {
+      issues.push(`${entry.id}: release receipt ${entry.receipt ?? "(missing)"}: ${error.message}`);
+    }
+  }));
+}
 if (issues.length) {
   console.error(issues.join("\n"));
   process.exitCode = 1;
 } else {
-  console.log(`Launcher matches all ${Object.keys(owners).length} project host catalogs and ${quickstartChecks.length} quickstart targets.`);
+  console.log(`Launcher matches all ${Object.keys(owners).length} project host catalogs, ${quickstartChecks.length} quickstart targets, and ${browserEntries.length} release receipts.`);
 }

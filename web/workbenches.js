@@ -7,6 +7,7 @@ const status = document.querySelector("#status");
 const standalone = document.querySelector("#standalone");
 const source = document.querySelector("#source");
 const build = document.querySelector("#build");
+const releaseReceipt = document.querySelector("#release-receipt");
 const guides = document.querySelector("#guides");
 const journey = document.querySelector("#journey");
 const portfolioSelector = document.querySelector("#portfolio");
@@ -41,6 +42,9 @@ function render() {
   source.href = project.source;
   journey.href = "journeys.html#" + currentPortfolio;
   build.hidden = !project.workbench;
+  releaseReceipt.hidden = !project.receipt;
+  if (project.receipt) releaseReceipt.href = project.receipt;
+  else releaseReceipt.removeAttribute("href");
   if (!build.hidden) {
     build.href = project.build ?? project.source + "#readme";
     build.textContent = project.build ? "Build guide" : "Project guide";
