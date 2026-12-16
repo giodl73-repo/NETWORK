@@ -264,3 +264,12 @@ The [DRAIN](../../../projects/acceptance/drain.md) and
 [PYLON](../../../projects/acceptance/pylon.md) records bind the live
 mobile keyboard and exact-export recovery checks to the staged commits
 for the current NETWORK project trees.
+
+## Launcher readiness registration check
+
+At base `5ccf738e`, the catalog workflow now validates the optional
+`engineStatus` field in every launcher entry, including standalone entries.
+The flag must be boolean and an opt-in must have an HTTPS workbench URL.
+The existing checker matched all 11 host catalogs. Four fixture cases
+confirmed rejection of a string flag, missing URL and malformed HTTPS URL,
+and acceptance of a disabled flag on a source-only entry.
