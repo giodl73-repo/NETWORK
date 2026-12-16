@@ -43,3 +43,9 @@ Use [TERRAIN's acceptance record](../projects/acceptance/terrain.md) as the
 NETWORK example. For a project without a browser release, record the same
 task and recovery evidence through the public CLI, API, or documented
 artifact inspection.
+
+NETWORK's Pages build publishes a host receipt at
+`workbenches/<project>-runtime.json` for each hosted workbench. It names the
+NETWORK revision, project tree, entry URL, and SHA-256 hashes of the staged
+public files. Project-specific source and build evidence remains in each
+workbench's existing release records.
