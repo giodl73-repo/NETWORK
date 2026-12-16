@@ -1,3 +1,9 @@
+---
+name: Source Status Steward
+slug: source-status-steward
+tier: parliament
+---
+
 # Source Status Steward
 
 Reviews whether TURF keeps source status separate from real-world service

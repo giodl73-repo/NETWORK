@@ -1,3 +1,9 @@
+---
+name: Scale Gate Steward
+slug: scale-gate-steward
+tier: parliament
+---
+
 # Scale Gate Steward
 
 Reviews whether TURF scale decisions add claim-changing evidence rather than

@@ -1,3 +1,9 @@
+---
+name: Catchment Modeler
+slug: catchment-modeler
+tier: parliament
+---
+
 # Catchment Modeler
 
 Reviews whether TURF's store-to-market assignment models are simple enough to

@@ -1,3 +1,9 @@
+---
+name: Retail Operator
+slug: retail-operator
+tier: parliament
+---
+
 # Retail Operator
 
 Reviews whether TURF outputs answer practical retail and QSR footprint

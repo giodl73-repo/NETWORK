@@ -1,3 +1,9 @@
+---
+name: README Product Editor
+slug: readme-product-editor
+tier: editorial
+---
+
 # README Product Editor
 
 Keeps the public-facing product story accurate.

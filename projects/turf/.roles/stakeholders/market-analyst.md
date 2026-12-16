@@ -1,3 +1,9 @@
+---
+name: Market Analyst
+slug: market-analyst
+tier: stakeholders
+---
+
 # Market Analyst
 
 Reviews whether a market analyst can use TURF without writing custom analysis

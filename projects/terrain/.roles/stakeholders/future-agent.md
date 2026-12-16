@@ -1,3 +1,9 @@
+---
+name: Future Agent
+slug: future-agent
+tier: stakeholders
+---
+
 # Future Agent
 
 Reviews whether another agent can resume TERRAIN work cleanly.

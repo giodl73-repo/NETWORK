@@ -299,3 +299,11 @@ PACKET, PYLON, SHIELD, SLATE, and TARMAC now use the tier shown by
 their stakeholder directory. The release staging guards list these
 exact role paths. CHARTER cleared all findings for these eight
 projects. All fourteen entries passed the catalog check.
+
+## TERRAIN, TURF, and ZONES review role metadata
+
+Against `bc52bda8`, twenty-nine role cards received names from their
+headings and slugs and tiers from their existing paths. CHARTER reports
+zero findings across all fourteen projects. The TURF and ZONES staging
+guards list the exact modified role paths. TERRAIN continues to stage
+and verify its complete project tree.

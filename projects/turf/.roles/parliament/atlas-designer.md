@@ -1,3 +1,9 @@
+---
+name: Atlas Designer
+slug: atlas-designer
+tier: parliament
+---
+
 # Atlas Designer
 
 Reviews whether TURF outputs can become inspectable national and regional

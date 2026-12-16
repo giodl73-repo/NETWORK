@@ -1,3 +1,9 @@
+---
+name: Source Policy Auditor
+slug: source-policy-auditor
+tier: parliament
+---
+
 # Source Policy Auditor
 
 Reviews whether TURF keeps source rights, cache policy, and terms boundaries

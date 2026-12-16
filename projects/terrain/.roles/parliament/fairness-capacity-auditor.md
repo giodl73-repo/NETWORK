@@ -1,3 +1,9 @@
+---
+name: Fairness & Capacity Auditor
+slug: fairness-capacity-auditor
+tier: parliament
+---
+
 # Fairness & Capacity Auditor
 
 Reviews people assignment, workload balance, and hidden overload.
