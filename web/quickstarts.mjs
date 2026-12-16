@@ -1,5 +1,5 @@
 export const quickstarts = {
-  GUIDE: ["README.md", "Choose a task and use the linked template to write its first walkthrough.", "The walkthrough names the input, the expected result, and a recovery step."],
+  GUIDE: ["README.md", "Choose a task and use the linked template to write its first walkthrough.", "The walkthrough names the input, the expected result, and a recovery step.", "../../LICENSE.md"],
   FRAMES: ["README.md", "Run the coordination example from the CHARTER root.", "Four-way stop ranks first and the example prints its evidence boundary."],
   TICKET: ["README.md", "Run the synthetic support-ticket example from the LATTICE root.", "Three references meet the threshold and two unique IDs appear in the final pack."],
   SWITCHYARD: ["README.md", "Start with the job-shop control fixture and the locked Rust test command.", "The fixture checks the schedule against its declared constraints."],
@@ -14,7 +14,7 @@ export const quickstarts = {
   PACT: ["examples/settings-view.md", "Read the settings-view example alongside the specification.", "The example records behavior, acceptance criteria, and evidence for a reviewable change."],
   PITFALL: ["README.md", "Run the documented checker against a repository with a PITFALL declaration.", "Inspect the structured findings and the checks that produced them."],
   ROLES: ["examples/minimal/.roles/ROLE.md", "Inspect the minimal panel and run the README's proof script.", "The minimal example is accepted and the invalid fixture produces a structured failure."],
-  SIGNALS: ["signals/signal-check.md", "Read the supplied signal-check method with the README open.", "Inspect the decision and evidence format. The generated installer bundle is outside this source preview."],
+  SIGNALS: ["docs/decision-replay.md", "Replay the documented decision from a Git checkout.", "Keep the decision open when evidence is missing, then verify the corrected lookup."],
   "STACK-AND-TRACK": ["models/example-performance.json", "Run the portable-model checker on the performance example.", "The example is accepted. The proof script also exercises an invalid model."],
   DUCHY: ["fixtures/first-real.facts", "Inspect the first source-backed facts, then run the status command documented in the README.", "Status reports the loaded corpus and its custody boundaries."],
   LEXIS: ["fixtures/README.md", "Start with the fixture index and its Latin–English examples.", "Inspect the distinction between candidate records and reviewed lineage claims."],

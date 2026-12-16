@@ -1,4 +1,4 @@
-import { readFile } from "node:fs/promises";
+import { readFile, stat } from "node:fs/promises";
 import { portfolios } from "../web/catalog.mjs";
 import { quickstarts } from "../web/quickstarts.mjs";
 
@@ -26,6 +26,28 @@ async function readCatalog(portfolio, repository) {
     throw new Error(`${repository} catalog returned HTTP ${response.status}`);
   }
   return response.json();
+}
+
+async function checkQuickstartTarget(target, directory) {
+  const [owner, repo, view, ref, ...parts] = target.pathname.split("/").slice(1);
+  if (target.origin !== "https://github.com" || !ref || !parts.length ||
+      view !== (directory ? "tree" : "blob")) {
+    throw new Error("expected a GitHub file or directory URL");
+  }
+  const path = parts.join("/");
+  if (owner === "giodl73-repo" && repo === "NETWORK" && ref === "main") {
+    const info = await stat(new URL(`../${path}`, import.meta.url));
+    if (directory ? !info.isDirectory() : !info.isFile()) {
+      throw new Error(directory ? "expected a directory" : "expected a file");
+    }
+    return;
+  }
+  const url = directory ? target : `https://raw.githubusercontent.com/${owner}/${repo}/${ref}/${path}`;
+  const response = await fetch(url, {
+    method: "HEAD",
+    signal: AbortSignal.timeout(20_000),
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
 }
 
 const findings = await Promise.allSettled(
@@ -73,9 +95,29 @@ for (const [portfolio, entries] of Object.entries(portfolios)) {
     }
   }
 }
+const quickstartChecks = Object.values(portfolios).flat().flatMap((entry) => {
+  const guide = quickstarts[entry.id];
+  if (entry.workbench || !guide) return [];
+  const [example, , , license = "LICENSE", directory = false] = guide;
+  const fileBase = entry.source.replace("/tree/", "/blob/");
+  return [
+    [`${fileBase}/README.md`, false],
+    [`${directory ? entry.source : fileBase}/${example}`, directory],
+    [`${fileBase}/${license}`, false],
+  ].map(([url, isDirectory]) => ({ id: entry.id, url, isDirectory }));
+});
+for (let offset = 0; offset < quickstartChecks.length; offset += 10) {
+  await Promise.all(quickstartChecks.slice(offset, offset + 10).map(async ({ id, url, isDirectory }) => {
+    try {
+      await checkQuickstartTarget(new URL(url), isDirectory);
+    } catch (error) {
+      issues.push(`${id}: quickstart target ${url}: ${error.message}`);
+    }
+  }));
+}
 if (issues.length) {
   console.error(issues.join("\n"));
   process.exitCode = 1;
 } else {
-  console.log(`Launcher matches all ${Object.keys(owners).length} project host catalogs.`);
+  console.log(`Launcher matches all ${Object.keys(owners).length} project host catalogs and ${quickstartChecks.length} quickstart targets.`);
 }
