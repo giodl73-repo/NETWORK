@@ -28,7 +28,7 @@ async function readCatalog(portfolio, repository) {
   return response.json();
 }
 
-async function checkQuickstartTarget(target, directory) {
+async function checkGitHubTarget(target, directory) {
   const [owner, repo, view, ref, ...parts] = target.pathname.split("/").slice(1);
   if (target.origin !== "https://github.com" || !ref || !parts.length ||
       view !== (directory ? "tree" : "blob")) {
@@ -119,9 +119,29 @@ const quickstartChecks = Object.values(portfolios).flat().flatMap((entry) => {
 for (let offset = 0; offset < quickstartChecks.length; offset += 10) {
   await Promise.all(quickstartChecks.slice(offset, offset + 10).map(async ({ id, url, isDirectory }) => {
     try {
-      await checkQuickstartTarget(new URL(url), isDirectory);
+      await checkGitHubTarget(new URL(url), isDirectory);
     } catch (error) {
       issues.push(`${id}: quickstart target ${url}: ${error.message}`);
+    }
+  }));
+}
+const buildGuides = Object.values(portfolios).flat().filter(entry => Object.hasOwn(entry, "build"));
+for (let offset = 0; offset < buildGuides.length; offset += 10) {
+  await Promise.all(buildGuides.slice(offset, offset + 10).map(async (entry) => {
+    try {
+      const target = new URL(entry.build);
+      if (target.origin === "https://github.com") {
+        await checkGitHubTarget(target, false);
+      } else {
+        if (target.protocol !== "https:" || !entry.workbench ||
+            target.origin !== new URL(entry.workbench).origin) {
+          throw new Error("expected a GitHub file or a guide on the workbench's HTTPS origin");
+        }
+        const response = await fetch(target, { method: "HEAD", signal: AbortSignal.timeout(20_000) });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      }
+    } catch (error) {
+      issues.push(`${entry.id}: build guide ${entry.build}: ${error.message}`);
     }
   }));
 }
@@ -149,5 +169,5 @@ if (issues.length) {
   console.error(issues.join("\n"));
   process.exitCode = 1;
 } else {
-  console.log(`Launcher matches all ${Object.keys(owners).length} project host catalogs, ${quickstartChecks.length} quickstart targets, and ${browserEntries.length} release receipts.`);
+  console.log(`Launcher matches all ${Object.keys(owners).length} project host catalogs, ${quickstartChecks.length} quickstart targets, ${buildGuides.length} build guides, and ${browserEntries.length} release receipts.`);
 }

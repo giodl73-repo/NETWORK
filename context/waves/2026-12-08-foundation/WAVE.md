@@ -307,3 +307,11 @@ headings and slugs and tiers from their existing paths. CHARTER reports
 zero findings across all fourteen projects. The TURF and ZONES staging
 guards list the exact modified role paths. TERRAIN continues to stage
 and verify its complete project tree.
+
+## Launcher build guide validation
+
+At base `f65a1d38`, the catalog check now verifies explicit build
+guide URLs alongside quickstart targets and release receipts. It
+accepts GitHub files and guides hosted on the workbench HTTPS origin.
+All 28 registered guide links passed. A negative replay returned HTTP
+404 for the SCENARIUM guide and received the expected catalog error.
