@@ -21,6 +21,8 @@ on:
       - tools/stage-network-transport.sh
       - tools/stage-terrain-pages.sh
       - tools/stage-network-domain.sh
+      - tools/write-workbench-runtime-receipts.py
+      - projects/catalog.json
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -122,6 +124,8 @@ jobs:
           path: web/workbenches
           merge-multiple: true
       - run: node --check web/workbenches.js
+      - name: Record checksums for the assembled workbench runtimes
+        run: python3 -B tools/write-workbench-runtime-receipts.py
       - uses: actions/upload-pages-artifact@v4
         with:
           name: github-pages-${{ github.run_attempt }}
