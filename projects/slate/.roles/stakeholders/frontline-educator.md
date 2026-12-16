@@ -1,7 +1,7 @@
 ---
 name: Frontline Educator
 slug: frontline-educator
-tier: stakeholder
+tier: stakeholders
 primary_concern: workload, class size, ability to teach well
 ---
 

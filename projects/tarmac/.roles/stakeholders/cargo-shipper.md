@@ -1,7 +1,7 @@
 ---
 name: Air-Cargo / Logistics Shipper
 slug: cargo-shipper
-tier: stakeholder
+tier: stakeholders
 primary_concern: freighter access, reliability, intermodal connection
 ---
 

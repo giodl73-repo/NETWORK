@@ -1,7 +1,7 @@
 ---
 name: Patient / Household
 slug: patient-household
-tier: stakeholder
+tier: stakeholders
 primary_concern: timely, affordable, nearby care
 ---
 

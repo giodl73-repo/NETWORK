@@ -1,7 +1,7 @@
 ---
 name: Ocean Carrier / Alliance
 slug: ocean-carrier
-tier: stakeholder
+tier: stakeholders
 primary_concern: berth windows, draft, network routing economics
 ---
 

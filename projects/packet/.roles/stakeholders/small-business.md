@@ -1,7 +1,7 @@
 ---
 name: Small Business
 slug: small-business
-tier: stakeholder
+tier: stakeholders
 primary_concern: reliable symmetric service, uptime, support
 ---
 

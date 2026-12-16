@@ -1,7 +1,7 @@
 ---
 name: Public-Health Agency
 slug: public-health-agency
-tier: stakeholder
+tier: stakeholders
 primary_concern: population outcomes, prevention, surge readiness
 ---
 

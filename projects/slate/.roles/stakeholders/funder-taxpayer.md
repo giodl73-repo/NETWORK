@@ -1,7 +1,7 @@
 ---
 name: Funder / Taxpayer
 slug: funder-taxpayer
-tier: stakeholder
+tier: stakeholders
 primary_concern: per-pupil cost, value of spend, equity of funding
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: Student / Family
 slug: student-family
-tier: stakeholder
+tier: stakeholders
 primary_concern: timely, affordable, nearby quality schooling
 ---
 

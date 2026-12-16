@@ -1,7 +1,7 @@
 ---
 name: Rural / Underserved Community
 slug: rural-underserved-community
-tier: stakeholder
+tier: stakeholders
 primary_concern: having any access at all; closures
 ---
 

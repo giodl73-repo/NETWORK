@@ -1,7 +1,7 @@
 ---
 name: Grid Operator (ISO/RTO Dispatcher)
 slug: grid-operator
-tier: stakeholder
+tier: stakeholders
 primary_concern: real-time security, contingency margins, redispatch cost
 ---
 

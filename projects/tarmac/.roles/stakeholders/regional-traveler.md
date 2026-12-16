@@ -1,7 +1,7 @@
 ---
 name: Regional Traveler
 slug: regional-traveler
-tier: stakeholder
+tier: stakeholders
 primary_concern: nonstop access, fare, reliable connections
 ---
 

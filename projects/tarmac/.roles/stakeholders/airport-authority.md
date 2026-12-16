@@ -1,7 +1,7 @@
 ---
 name: Airport Authority
 slug: airport-authority
-tier: stakeholder
+tier: stakeholders
 primary_concern: capacity, capital funding, community relations
 ---
 

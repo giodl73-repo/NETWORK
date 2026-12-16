@@ -1,7 +1,7 @@
 ---
 name: Household Ratepayer
 slug: household-ratepayer
-tier: stakeholder
+tier: stakeholders
 primary_concern: safe affordable water, continuity of service, bill impact
 ---
 

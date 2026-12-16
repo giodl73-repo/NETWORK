@@ -1,7 +1,7 @@
 ---
 name: Agricultural Irrigator
 slug: agricultural-irrigator
-tier: stakeholder
+tier: stakeholders
 primary_concern: allocation reliability, delivery timing, cost, rights
 ---
 

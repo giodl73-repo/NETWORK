@@ -1,7 +1,7 @@
 ---
 name: Airline
 slug: airline
-tier: stakeholder
+tier: stakeholders
 primary_concern: slot/gate access, route profitability, operational reliability
 ---
 

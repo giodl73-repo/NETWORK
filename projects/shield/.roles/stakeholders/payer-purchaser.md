@@ -1,7 +1,7 @@
 ---
 name: Payer / Purchaser
 slug: payer-purchaser
-tier: stakeholder
+tier: stakeholders
 primary_concern: cost, coverage, value of spend
 ---
 

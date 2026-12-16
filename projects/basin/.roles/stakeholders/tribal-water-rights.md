@@ -1,7 +1,7 @@
 ---
 name: Tribal / Indigenous Water-Right Holder
 slug: tribal-water-rights
-tier: stakeholder
+tier: stakeholders
 primary_concern: reserved rights, safe access, cultural/ecological flows
 ---
 

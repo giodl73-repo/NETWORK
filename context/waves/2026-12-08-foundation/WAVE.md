@@ -291,3 +291,11 @@ the tiers used by their review panels and directories. CHARTER cleared
 all findings for both projects. All fourteen NETWORK catalog entries
 passed. The transport release guard lists the exact changed role paths
 so both workbenches can stage source from the reviewed trees.
+
+## Stakeholder tier metadata
+
+Against `44614ea4`, forty role cards across BASIN, DRAIN, HARBOR,
+PACKET, PYLON, SHIELD, SLATE, and TARMAC now use the tier shown by
+their stakeholder directory. The release staging guards list these
+exact role paths. CHARTER cleared all findings for these eight
+projects. All fourteen entries passed the catalog check.

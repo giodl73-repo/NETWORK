@@ -1,7 +1,7 @@
 ---
 name: Ratepayer / Household
 slug: ratepayer-household
-tier: stakeholder
+tier: stakeholders
 primary_concern: affordable, reliable sewer service
 ---
 

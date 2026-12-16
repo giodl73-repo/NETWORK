@@ -1,7 +1,7 @@
 ---
 name: Industrial Discharger
 slug: industrial-discharger
-tier: stakeholder
+tier: stakeholders
 primary_concern: pretreatment, capacity, permit limits
 ---
 

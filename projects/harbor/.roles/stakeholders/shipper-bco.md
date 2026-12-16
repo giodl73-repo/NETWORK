@@ -1,7 +1,7 @@
 ---
 name: Shipper / Beneficial Cargo Owner
 slug: shipper-bco
-tier: stakeholder
+tier: stakeholders
 primary_concern: reliable transit, dwell, total landed cost
 ---
 

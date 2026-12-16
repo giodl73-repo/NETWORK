@@ -1,7 +1,7 @@
 ---
 name: Rural Electric Cooperative
 slug: rural-coop
-tier: stakeholder
+tier: stakeholders
 primary_concern: long radial feeds, weak import paths, restoration, affordability
 ---
 

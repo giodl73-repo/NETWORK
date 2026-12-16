@@ -1,7 +1,7 @@
 ---
 name: Small-Community Resident
 slug: small-community-resident
-tier: stakeholder
+tier: stakeholders
 primary_concern: any scheduled air service, lifeline access, drive distance
 ---
 

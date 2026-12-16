@@ -1,7 +1,7 @@
 ---
 name: Downstream / Riparian User
 slug: downstream-user
-tier: stakeholder
+tier: stakeholders
 primary_concern: flows reaching downstream, quality, transboundary fairness
 ---
 

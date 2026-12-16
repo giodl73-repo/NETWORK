@@ -1,7 +1,7 @@
 ---
 name: Port-Adjacent Community
 slug: port-adjacent-community
-tier: stakeholder
+tier: stakeholders
 primary_concern: air quality, truck traffic, noise, local benefit
 ---
 

@@ -1,7 +1,7 @@
 ---
 name: Frontline Clinician
 slug: frontline-clinician
-tier: stakeholder
+tier: stakeholders
 primary_concern: workload, safety, ability to deliver care
 ---
 

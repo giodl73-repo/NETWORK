@@ -1,7 +1,7 @@
 ---
 name: Municipal Water Utility
 slug: municipal-utility
-tier: stakeholder
+tier: stakeholders
 primary_concern: supply reliability, water quality, leakage, rates
 ---
 

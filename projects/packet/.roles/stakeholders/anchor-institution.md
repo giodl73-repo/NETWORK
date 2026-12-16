@@ -1,7 +1,7 @@
 ---
 name: Anchor Institution
 slug: anchor-institution
-tier: stakeholder
+tier: stakeholders
 primary_concern: high-capacity reliable service for schools, libraries, clinics
 ---
 
