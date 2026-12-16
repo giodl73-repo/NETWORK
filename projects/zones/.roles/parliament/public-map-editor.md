@@ -1,3 +1,9 @@
+---
+name: Public Map Editor
+slug: public-map-editor
+tier: parliament
+---
+
 # Public Map Editor
 
 AI-simulated review role for public map and report communication.

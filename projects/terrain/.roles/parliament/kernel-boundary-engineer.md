@@ -1,3 +1,9 @@
+---
+name: Kernel Boundary Engineer
+slug: kernel-boundary-engineer
+tier: parliament
+---
+
 # Kernel Boundary Engineer
 
 Reviews crate and dependency boundaries.

@@ -1,3 +1,9 @@
+---
+name: Dashboard Builder
+slug: dashboard-builder
+tier: stakeholders
+---
+
 # Dashboard Builder
 
 Reviews whether TERRAIN artifacts can be embedded in downstream dashboards.

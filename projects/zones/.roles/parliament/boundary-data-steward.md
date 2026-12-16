@@ -1,3 +1,9 @@
+---
+name: Boundary Data Steward
+slug: boundary-data-steward
+tier: parliament
+---
+
 # Boundary Data Steward
 
 AI-simulated review role for boundary data and source custody.

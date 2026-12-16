@@ -1,3 +1,9 @@
+---
+name: Field Manager
+slug: field-manager
+tier: stakeholders
+---
+
 # Field Manager
 
 Reviews whether a field manager can use TERRAIN output in an operating meeting.

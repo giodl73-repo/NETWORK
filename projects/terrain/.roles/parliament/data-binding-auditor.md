@@ -1,3 +1,9 @@
+---
+name: Data Binding Auditor
+slug: data-binding-auditor
+tier: parliament
+---
+
 # Data Binding Auditor
 
 Reviews whether visual and report artifacts carry stable machine-readable

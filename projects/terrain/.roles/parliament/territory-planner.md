@@ -1,3 +1,9 @@
+---
+name: Territory Planner
+slug: territory-planner
+tier: parliament
+---
+
 # Territory Planner
 
 Reviews whether TERRAIN produces territory plans that make operational sense.

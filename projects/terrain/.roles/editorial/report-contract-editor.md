@@ -1,3 +1,9 @@
+---
+name: Report Contract Editor
+slug: report-contract-editor
+tier: editorial
+---
+
 # Report Contract Editor
 
 Keeps export/report schemas stable and dashboard-friendly.

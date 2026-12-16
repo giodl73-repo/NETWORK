@@ -1,3 +1,9 @@
+---
+name: README Product Editor
+slug: readme-product-editor
+tier: editorial
+---
+
 # README Product Editor
 
 Reviews whether the README stays current as TURF moves from scaffold to real

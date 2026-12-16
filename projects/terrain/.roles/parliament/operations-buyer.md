@@ -1,3 +1,9 @@
+---
+name: Operations Buyer
+slug: operations-buyer
+tier: parliament
+---
+
 # Operations Buyer
 
 Reviews TERRAIN from the perspective of a buyer who needs measurable operational

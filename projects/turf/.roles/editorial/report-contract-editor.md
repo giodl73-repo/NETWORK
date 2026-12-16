@@ -1,3 +1,9 @@
+---
+name: Report Contract Editor
+slug: report-contract-editor
+tier: editorial
+---
+
 # Report Contract Editor
 
 Reviews whether TURF report outputs are stable enough for downstream tools.

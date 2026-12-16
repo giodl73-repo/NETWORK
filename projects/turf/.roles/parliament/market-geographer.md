@@ -1,3 +1,9 @@
+---
+name: Market Geographer
+slug: market-geographer
+tier: parliament
+---
+
 # Market Geographer
 
 Reviews whether TURF defines market geography in a way that matches lived and

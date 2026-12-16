@@ -1,3 +1,9 @@
+---
+name: Visual Split Designer
+slug: visual-split-designer
+tier: parliament
+---
+
 # Visual Split Designer
 
 Reviews maps, SVGs, dashboards, and screenshots.

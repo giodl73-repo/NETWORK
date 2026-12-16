@@ -1,3 +1,9 @@
+---
+name: Civil Time Policy Reviewer
+slug: civil-time-policy-reviewer
+tier: parliament
+---
+
 # Civil Time Policy Reviewer
 
 AI-simulated review role for civil-time policy scope.

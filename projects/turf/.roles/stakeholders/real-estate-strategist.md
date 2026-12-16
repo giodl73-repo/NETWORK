@@ -1,3 +1,9 @@
+---
+name: Real Estate Strategist
+slug: real-estate-strategist
+tier: stakeholders
+---
+
 # Real Estate Strategist
 
 Reviews whether TURF produces practical evidence before site-selection or

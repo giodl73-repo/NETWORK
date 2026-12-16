@@ -1,3 +1,9 @@
+---
+name: Solar Time Methodologist
+slug: solar-time-methodologist
+tier: parliament
+---
+
 # Solar Time Methodologist
 
 AI-simulated review role for solar-time estimates and scoring.

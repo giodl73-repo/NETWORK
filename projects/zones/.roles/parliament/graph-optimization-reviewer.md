@@ -1,3 +1,9 @@
+---
+name: Graph Optimization Reviewer
+slug: graph-optimization-reviewer
+tier: parliament
+---
+
 # Graph Optimization Reviewer
 
 AI-simulated review role for graph and optimization method boundaries.
