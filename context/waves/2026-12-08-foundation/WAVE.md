@@ -1,5 +1,15 @@
 # Foundation and transport pilots
 
+## Acceptance records for deployed scenarios
+
+At `e0e6248c`, all 13 live entry pages and their WASM bytes matched
+the published runtime receipts and exact project trees. Twelve browser
+replays at mobile and desktop widths verified keyboard startup recovery
+and exact standalone downloads. TERRAIN retains its earlier acceptance
+record. SWITCHYARD passed 52 locked tests on both Rust 1.85.0 and 1.95.0.
+All three retained release-mode campaigns also passed on 1.85.0. The
+updated records cleared 64 missing CHARTER items. All 14 membership checks pass.
+
 | Pulse | Work | Status |
 | --- | --- | --- |
 | 01 | Establish cross-project requirements and review roles | [Foundation record](pulses/pulse-01.md) |
