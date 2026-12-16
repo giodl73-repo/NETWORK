@@ -1,7 +1,7 @@
 ---
 name: Long-Haul Trucker
 slug: long-haul-trucker
-tier: stakeholder
+tier: stakeholders
 primary_concern: operational reliability, rest, safety
 relevant_dimensions: [A1, A2, A3, C2, D3]
 relevant_features: [managed-freight-lanes, enhanced-rest-areas, resilience-hardening]

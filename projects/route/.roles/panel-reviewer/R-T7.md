@@ -2,6 +2,7 @@
 id: R-T7
 name: Alan McKinnon
 slug: alan-mckinnon
+tier: panel-reviewer
 category: freight-economics
 affiliation: Kuhne Logistics University
 expertise: [freight-transport, logistics, decarbonization, supply-chain, road-freight, ton-miles]

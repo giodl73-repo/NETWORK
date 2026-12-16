@@ -1,7 +1,7 @@
 ---
 name: Rural Resident
 slug: rural-resident
-tier: stakeholder
+tier: stakeholders
 primary_concern: access to healthcare, jobs, evacuation, daily needs
 relevant_dimensions: [C2, C3, C1, B1, D1]
 relevant_features: [rural-connectivity-spurs, shared-transit-facilities, resilience-hardening]

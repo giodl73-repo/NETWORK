@@ -2,6 +2,7 @@
 id: R-T3
 name: Robert Puentes
 slug: robert-puentes
+tier: panel-reviewer
 category: transport-policy
 affiliation: Eno Center for Transportation
 expertise: [federal-highway-policy, IIJA, infrastructure-investment, freight-policy, multimodal]

@@ -2,6 +2,7 @@
 id: R-T6
 name: Lily Elefteriadou
 slug: lily-elefteriadou
+tier: panel-reviewer
 category: traffic-engineering
 affiliation: University of Florida
 expertise: [highway-capacity, level-of-service, HCM, freeway-operations, traffic-flow-theory]

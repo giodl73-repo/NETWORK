@@ -1,7 +1,7 @@
 ---
 name: Daily Commuter
 slug: commuter
-tier: stakeholder
+tier: stakeholders
 primary_concern: peak frequency, reliability, last-mile connection
 ---
 

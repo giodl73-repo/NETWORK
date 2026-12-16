@@ -283,3 +283,11 @@ The flag must be boolean and an opt-in must have an HTTPS workbench URL.
 The existing checker matched all 11 host catalogs. Four fixture cases
 confirmed rejection of a string flag, missing URL and malformed HTTPS URL,
 and acceptance of a disabled flag on a source-only entry.
+
+## ROUTE and GAUGE review role metadata
+
+Against `7214535e`, twenty ROUTE and five GAUGE role cards now carry
+the tiers used by their review panels and directories. CHARTER cleared
+all findings for both projects. All fourteen NETWORK catalog entries
+passed. The transport release guard lists the exact changed role paths
+so both workbenches can stage source from the reviewed trees.

@@ -2,6 +2,7 @@
 id: R-T9
 name: Ron Eberts
 slug: ron-eberts
+tier: panel-reviewer
 category: rural-access
 affiliation: USDA Economic Research Service
 expertise: [rural-economics, agricultural-logistics, farm-to-market, rural-policy, RUCC-classification]

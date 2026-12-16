@@ -1,7 +1,7 @@
 ---
 name: Environmental Community
 slug: environmental-community
-tier: stakeholder
+tier: stakeholders
 primary_concern: noise, runoff, habitat fragmentation, air quality, community health
 relevant_dimensions: [D1, C3, D2]
 relevant_features: [resilience-hardening, shared-transit-facilities, ev-charging-corridor]

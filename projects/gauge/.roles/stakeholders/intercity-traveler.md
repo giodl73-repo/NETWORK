@@ -1,7 +1,7 @@
 ---
 name: Intercity Traveler
 slug: intercity-traveler
-tier: stakeholder
+tier: stakeholders
 primary_concern: door-to-door trip time, fare, frequency, reliability
 ---
 

@@ -2,6 +2,7 @@
 id: R-T2
 name: David Neumark
 slug: david-neumark
+tier: panel-reviewer
 category: rural-economics
 affiliation: UC Irvine
 expertise: [labor-economics, rural-development, place-based-policy, benefit-cost]

@@ -2,6 +2,7 @@
 id: R-T4
 name: Lada Adamic
 slug: lada-adamic
+tier: panel-reviewer
 category: network-science
 affiliation: Meta Research / University of Michigan
 expertise: [network-analysis, graph-algorithms, spatial-networks, community-detection]
