@@ -5,6 +5,7 @@ export const portfolios = {
       "label": "Freight corridors",
       "path": "projects/route",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/route",
+      "receipt": "https://giodl73-repo.github.io/NETWORK/workbenches/route-runtime.json",
       "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/route/",
       "engineStatus": true
     },
@@ -13,6 +14,7 @@ export const portfolios = {
       "label": "Passenger rail frequency",
       "path": "projects/gauge",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/gauge",
+      "receipt": "https://giodl73-repo.github.io/NETWORK/workbenches/gauge-runtime.json",
       "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/gauge/",
       "engineStatus": true
     },
@@ -21,6 +23,7 @@ export const portfolios = {
       "label": "Ports",
       "path": "projects/harbor",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/harbor",
+      "receipt": "https://giodl73-repo.github.io/NETWORK/workbenches/harbor-runtime.json",
       "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/harbor/",
       "engineStatus": true
     },
@@ -29,6 +32,7 @@ export const portfolios = {
       "label": "Aviation",
       "path": "projects/tarmac",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/tarmac",
+      "receipt": "https://giodl73-repo.github.io/NETWORK/workbenches/tarmac-runtime.json",
       "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/tarmac/",
       "engineStatus": true
     },
@@ -37,6 +41,7 @@ export const portfolios = {
       "label": "Communications",
       "path": "projects/packet",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/packet",
+      "receipt": "https://giodl73-repo.github.io/NETWORK/workbenches/packet-runtime.json",
       "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/packet/",
       "engineStatus": true,
       "build": "https://github.com/giodl73-repo/NETWORK/blob/main/projects/packet/BUILD.md"
@@ -46,6 +51,7 @@ export const portfolios = {
       "label": "Electricity",
       "path": "projects/pylon",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/pylon",
+      "receipt": "https://giodl73-repo.github.io/NETWORK/workbenches/pylon-runtime.json",
       "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/pylon/",
       "engineStatus": true
     },
@@ -54,6 +60,7 @@ export const portfolios = {
       "label": "Water supply",
       "path": "projects/basin",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/basin",
+      "receipt": "https://giodl73-repo.github.io/NETWORK/workbenches/basin-runtime.json",
       "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/basin/",
       "engineStatus": true
     },
@@ -62,6 +69,7 @@ export const portfolios = {
       "label": "Drainage",
       "path": "projects/drain",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/drain",
+      "receipt": "https://giodl73-repo.github.io/NETWORK/workbenches/drain-runtime.json",
       "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/drain/",
       "engineStatus": true
     },
@@ -70,6 +78,7 @@ export const portfolios = {
       "label": "Time-zone boundaries",
       "path": "projects/zones",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/zones",
+      "receipt": "https://giodl73-repo.github.io/NETWORK/workbenches/zones-runtime.json",
       "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/zones/",
       "engineStatus": true
     },
@@ -78,6 +87,7 @@ export const portfolios = {
       "label": "Healthcare access",
       "path": "projects/shield",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/shield",
+      "receipt": "https://giodl73-repo.github.io/NETWORK/workbenches/shield-runtime.json",
       "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/shield/",
       "engineStatus": true
     },
@@ -86,6 +96,7 @@ export const portfolios = {
       "label": "Education access",
       "path": "projects/slate",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/slate",
+      "receipt": "https://giodl73-repo.github.io/NETWORK/workbenches/slate-runtime.json",
       "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/slate/",
       "engineStatus": true
     },
@@ -94,6 +105,7 @@ export const portfolios = {
       "label": "Retail coverage",
       "path": "projects/turf",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/turf",
+      "receipt": "https://giodl73-repo.github.io/NETWORK/workbenches/turf-runtime.json",
       "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/turf/market/",
       "engineStatus": true,
       "build": "https://github.com/giodl73-repo/NETWORK/blob/main/projects/turf/browser/market/BUILD.md"
@@ -110,6 +122,7 @@ export const portfolios = {
       "label": "Balanced sales and service territories",
       "path": "projects/terrain",
       "source": "https://github.com/giodl73-repo/NETWORK/tree/main/projects/terrain",
+      "receipt": "https://giodl73-repo.github.io/NETWORK/workbenches/terrain-runtime.json",
       "workbench": "https://giodl73-repo.github.io/NETWORK/workbenches/terrain/",
       "engineStatus": true,
       "build": "https://giodl73-repo.github.io/NETWORK/workbenches/terrain/build.html"
@@ -121,6 +134,7 @@ export const portfolios = {
       "label": "Budget explorer",
       "path": null,
       "source": "https://github.com/giodl73-repo/TAXLANE",
+      "receipt": "https://giodl73-repo.github.io/TAXLANE/BUILD-MANIFEST.json",
       "workbench": "https://giodl73-repo.github.io/TAXLANE/",
       "engineStatus": true
     },
@@ -129,6 +143,7 @@ export const portfolios = {
       "label": "Social Security",
       "path": "projects/anchor",
       "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/anchor",
+      "receipt": "https://giodl73-repo.github.io/TAXLANE/workbenches/anchor-runtime.json",
       "workbench": "https://giodl73-repo.github.io/TAXLANE/workbenches/anchor/"
     },
     {
@@ -136,6 +151,7 @@ export const portfolios = {
       "label": "SNAP and household resources",
       "path": "projects/lifeline",
       "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/lifeline",
+      "receipt": "https://giodl73-repo.github.io/TAXLANE/workbenches/lifeline-runtime.json",
       "workbench": "https://giodl73-repo.github.io/TAXLANE/workbenches/lifeline/"
     },
     {
@@ -143,6 +159,7 @@ export const portfolios = {
       "label": "Veterans benefit obligations",
       "path": "projects/covenant",
       "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/covenant",
+      "receipt": "https://giodl73-repo.github.io/TAXLANE/workbenches/covenant-runtime.json",
       "workbench": "https://giodl73-repo.github.io/TAXLANE/workbenches/covenant/"
     },
     {
@@ -150,6 +167,7 @@ export const portfolios = {
       "label": "Defense",
       "path": "projects/bastion",
       "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/bastion",
+      "receipt": "https://giodl73-repo.github.io/TAXLANE/workbenches/bastion-runtime.json",
       "workbench": "https://giodl73-repo.github.io/TAXLANE/workbenches/bastion/"
     },
     {
@@ -157,6 +175,7 @@ export const portfolios = {
       "label": "Foreign assistance",
       "path": "projects/envoy",
       "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/envoy",
+      "receipt": "https://giodl73-repo.github.io/TAXLANE/workbenches/envoy-runtime.json",
       "workbench": "https://giodl73-repo.github.io/TAXLANE/workbenches/envoy/"
     },
     {
@@ -164,6 +183,7 @@ export const portfolios = {
       "label": "Federal court caseflow",
       "path": "projects/tribunal",
       "source": "https://github.com/giodl73-repo/TAXLANE/tree/main/projects/tribunal",
+      "receipt": "https://giodl73-repo.github.io/TAXLANE/workbenches/tribunal-runtime.json",
       "workbench": "https://giodl73-repo.github.io/TAXLANE/workbenches/tribunal/",
       "engineStatus": true
     },
@@ -181,6 +201,7 @@ export const portfolios = {
       "label": "Local Production Atlas",
       "path": "projects/ceres",
       "source": "https://github.com/giodl73-repo/RULEYARD/tree/main/projects/ceres",
+      "receipt": "https://giodl73-repo.github.io/RULEYARD/ceres/BUILD-MANIFEST.json",
       "workbench": "https://giodl73-repo.github.io/RULEYARD/ceres/"
     },
     {
@@ -202,6 +223,7 @@ export const portfolios = {
       "label": "Puzzle hunt production and validation",
       "path": "projects/hunt",
       "source": "https://github.com/giodl73-repo/RULEYARD/tree/main/projects/hunt",
+      "receipt": "https://giodl73-repo.github.io/RULEYARD/hunt/provenance.json",
       "workbench": "https://giodl73-repo.github.io/RULEYARD/hunt/",
       "engineStatus": true,
       "build": "https://github.com/giodl73-repo/RULEYARD/blob/main/projects/hunt/browser/planner/BUILD.md"
@@ -211,6 +233,7 @@ export const portfolios = {
       "label": "Classic-game kernels",
       "path": "projects/parlor",
       "source": "https://github.com/giodl73-repo/RULEYARD/tree/main/projects/parlor",
+      "receipt": "https://giodl73-repo.github.io/RULEYARD/parlor/provenance.json",
       "workbench": "https://giodl73-repo.github.io/RULEYARD/parlor/",
       "build": "https://github.com/giodl73-repo/RULEYARD/blob/main/projects/parlor/browser/workbench/BUILD.md"
     },
@@ -226,6 +249,7 @@ export const portfolios = {
       "label": "Board-game scenarios and turns",
       "path": "projects/tigris",
       "source": "https://github.com/giodl73-repo/RULEYARD/tree/main/projects/tigris",
+      "receipt": "https://giodl73-repo.github.io/RULEYARD/tigris/build.json",
       "workbench": "https://giodl73-repo.github.io/RULEYARD/tigris/",
       "build": "https://github.com/giodl73-repo/RULEYARD/blob/main/projects/tigris/browser/parliament/BUILD.md"
     }
@@ -236,6 +260,7 @@ export const portfolios = {
       "label": "Reference encyclopedia",
       "path": null,
       "source": "https://github.com/giodl73-repo/MAXIM",
+      "receipt": "https://giodl73-repo.github.io/MAXIM/explore/BUILD-MANIFEST.json",
       "workbench": "https://giodl73-repo.github.io/MAXIM/"
     }
   ],
@@ -245,6 +270,7 @@ export const portfolios = {
       "label": "Assembly and dependency workbench",
       "path": null,
       "source": "https://github.com/giodl73-repo/REEL",
+      "receipt": "https://giodl73-repo.github.io/REEL/assembly/provenance.json",
       "workbench": "https://giodl73-repo.github.io/REEL/assembly/",
       "engineStatus": true,
       "build": "https://github.com/giodl73-repo/REEL/blob/main/browser/assembly/BUILD.md"
@@ -284,6 +310,7 @@ export const portfolios = {
       "label": "Graph and optimization kernels",
       "path": "projects/rline",
       "source": "https://github.com/giodl73-repo/GRAPH/tree/main/projects/rline",
+      "receipt": "https://giodl73-repo.github.io/GRAPH/rline/provenance.json",
       "workbench": "https://giodl73-repo.github.io/GRAPH/rline/",
       "engineStatus": true,
       "build": "https://github.com/giodl73-repo/GRAPH/blob/main/projects/rline/BUILD.md"
@@ -293,6 +320,7 @@ export const portfolios = {
       "label": "District-plan packages",
       "path": "projects/rplan",
       "source": "https://github.com/giodl73-repo/GRAPH/tree/main/projects/rplan",
+      "receipt": "https://giodl73-repo.github.io/GRAPH/rplan/build.json",
       "workbench": "https://giodl73-repo.github.io/GRAPH/rplan/",
       "engineStatus": true,
       "build": "https://github.com/giodl73-repo/GRAPH/blob/main/projects/rplan/browser/plan-workbench/BUILD.md"
@@ -302,6 +330,7 @@ export const portfolios = {
       "label": "Election-count verification",
       "path": "projects/rcount",
       "source": "https://github.com/giodl73-repo/GRAPH/tree/main/projects/rcount",
+      "receipt": "https://giodl73-repo.github.io/GRAPH/rcount/build.json",
       "workbench": "https://giodl73-repo.github.io/GRAPH/rcount/",
       "engineStatus": true,
       "build": "https://github.com/giodl73-repo/GRAPH/blob/main/projects/rcount/browser/package-workbench/BUILD.md"
@@ -313,6 +342,7 @@ export const portfolios = {
       "label": "Document validation and publishing",
       "path": "projects/proof",
       "source": "https://github.com/giodl73-repo/MDKIT/tree/main/projects/proof",
+      "receipt": "https://giodl73-repo.github.io/MDKIT/proof/provenance.json",
       "workbench": "https://giodl73-repo.github.io/MDKIT/proof/",
       "engineStatus": true
     },
@@ -321,6 +351,7 @@ export const portfolios = {
       "label": "Context selection",
       "path": "projects/mdcrop",
       "source": "https://github.com/giodl73-repo/MDKIT/tree/main/projects/mdcrop",
+      "receipt": "https://giodl73-repo.github.io/MDKIT/mdcrop/provenance.json",
       "workbench": "https://giodl73-repo.github.io/MDKIT/mdcrop/",
       "engineStatus": true,
       "build": "https://github.com/giodl73-repo/MDKIT/blob/main/projects/mdcrop/BUILD.md"
@@ -330,6 +361,7 @@ export const portfolios = {
       "label": "Document references",
       "path": "projects/mdpath",
       "source": "https://github.com/giodl73-repo/MDKIT/tree/main/projects/mdpath",
+      "receipt": "https://giodl73-repo.github.io/MDKIT/mdpath/provenance.json",
       "workbench": "https://giodl73-repo.github.io/MDKIT/mdpath/",
       "engineStatus": true,
       "build": "https://github.com/giodl73-repo/MDKIT/blob/main/projects/mdpath/BUILD.md"
@@ -339,6 +371,7 @@ export const portfolios = {
       "label": "Portable context bundles",
       "path": "projects/mdport",
       "source": "https://github.com/giodl73-repo/MDKIT/tree/main/projects/mdport",
+      "receipt": "https://giodl73-repo.github.io/MDKIT/mdport/provenance.json",
       "workbench": "https://giodl73-repo.github.io/MDKIT/mdport/",
       "engineStatus": true,
       "build": "https://github.com/giodl73-repo/MDKIT/blob/main/projects/mdport/BUILD.md"
@@ -348,6 +381,7 @@ export const portfolios = {
       "label": "Artifact queries",
       "path": "projects/slice",
       "source": "https://github.com/giodl73-repo/MDKIT/tree/main/projects/slice",
+      "receipt": "https://giodl73-repo.github.io/MDKIT/slice/provenance.json",
       "workbench": "https://giodl73-repo.github.io/MDKIT/slice/",
       "engineStatus": true,
       "build": "https://github.com/giodl73-repo/MDKIT/blob/main/projects/slice/BUILD.md"
@@ -381,6 +415,7 @@ export const portfolios = {
       "label": "Verification traceability",
       "path": "projects/vtrace",
       "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/vtrace",
+      "receipt": "https://giodl73-repo.github.io/CHARTER/vtrace/build.json",
       "workbench": "https://giodl73-repo.github.io/CHARTER/vtrace/",
       "build": "https://github.com/giodl73-repo/CHARTER/blob/main/projects/vtrace/browser/package-inspector/BUILD.md"
     },
@@ -389,6 +424,7 @@ export const portfolios = {
       "label": "Scenario evidence",
       "path": "projects/scenarium",
       "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/scenarium",
+      "receipt": "https://giodl73-repo.github.io/CHARTER/scenarium/provenance.json",
       "workbench": "https://giodl73-repo.github.io/CHARTER/scenarium/",
       "engineStatus": true,
       "build": "https://github.com/giodl73-repo/CHARTER/blob/main/projects/scenarium/BUILD.md"
@@ -398,6 +434,7 @@ export const portfolios = {
       "label": "Rust contract derivation and inspection",
       "path": "projects/rune",
       "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/rune",
+      "receipt": "https://giodl73-repo.github.io/CHARTER/rune/provenance.json",
       "workbench": "https://giodl73-repo.github.io/CHARTER/rune/",
       "build": "https://github.com/giodl73-repo/CHARTER/blob/main/projects/rune/BUILD.md"
     },
@@ -406,6 +443,7 @@ export const portfolios = {
       "label": "Structured reference and factor tables",
       "path": "projects/lexicon",
       "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/lexicon",
+      "receipt": "https://giodl73-repo.github.io/CHARTER/lexicon/inspector/provenance.json",
       "workbench": "https://giodl73-repo.github.io/CHARTER/lexicon/inspector/",
       "build": "https://github.com/giodl73-repo/CHARTER/blob/main/projects/lexicon/browser/inspector/BUILD.md"
     },
@@ -444,6 +482,7 @@ export const portfolios = {
       "label": "Human Chronicle",
       "path": "projects/lucia",
       "source": "https://github.com/giodl73-repo/ANNALS/tree/main/projects/lucia",
+      "receipt": "https://giodl73-repo.github.io/ANNALS/provenance.json",
       "workbench": "https://giodl73-repo.github.io/ANNALS/",
       "engineStatus": true,
       "build": "https://github.com/giodl73-repo/ANNALS/blob/main/projects/lucia/browser/inspector/BUILD.md"
@@ -522,6 +561,7 @@ export const portfolios = {
       "label": "Context composition and receipts",
       "path": null,
       "source": "https://github.com/giodl73-repo/LATTICE",
+      "receipt": "https://giodl73-repo.github.io/LATTICE/BUILD-MANIFEST.json",
       "workbench": "https://giodl73-repo.github.io/LATTICE/",
       "engineStatus": true
     },
@@ -530,6 +570,7 @@ export const portfolios = {
       "label": "Harness event capture and replay",
       "path": "projects/witness",
       "source": "https://github.com/giodl73-repo/LATTICE/tree/main/projects/witness",
+      "receipt": "https://giodl73-repo.github.io/LATTICE/witness/BUILD-MANIFEST.json",
       "workbench": "https://giodl73-repo.github.io/LATTICE/witness/",
       "engineStatus": true
     },
@@ -547,6 +588,7 @@ export const portfolios = {
       "label": "Identity and continuity",
       "path": ".",
       "source": "https://github.com/giodl73-repo/CANON",
+      "receipt": "https://giodl73-repo.github.io/CANON/canon/build.json",
       "workbench": "https://giodl73-repo.github.io/CANON/canon/",
       "build": "https://github.com/giodl73-repo/CANON/blob/main/PROJECT_INTEGRATION.md"
     },
@@ -555,6 +597,7 @@ export const portfolios = {
       "label": "Animals and habitat records",
       "path": "projects/fauna",
       "source": "https://github.com/giodl73-repo/CANON/tree/main/projects/fauna",
+      "receipt": "https://giodl73-repo.github.io/CANON/fauna/build.json",
       "workbench": "https://giodl73-repo.github.io/CANON/fauna/",
       "build": "https://github.com/giodl73-repo/CANON/blob/main/PROJECT_INTEGRATION.md"
     },
@@ -563,6 +606,7 @@ export const portfolios = {
       "label": "Plants, crops, and landscape records",
       "path": "projects/flora",
       "source": "https://github.com/giodl73-repo/CANON/tree/main/projects/flora",
+      "receipt": "https://giodl73-repo.github.io/CANON/flora/build.json",
       "workbench": "https://giodl73-repo.github.io/CANON/flora/",
       "engineStatus": true,
       "build": "https://github.com/giodl73-repo/CANON/blob/main/PROJECT_INTEGRATION.md"
@@ -572,6 +616,7 @@ export const portfolios = {
       "label": "Kinship and succession records",
       "path": "projects/genes",
       "source": "https://github.com/giodl73-repo/CANON/tree/main/projects/genes",
+      "receipt": "https://giodl73-repo.github.io/CANON/genes/build.json",
       "workbench": "https://giodl73-repo.github.io/CANON/genes/",
       "build": "https://github.com/giodl73-repo/CANON/blob/main/PROJECT_INTEGRATION.md"
     },
@@ -587,6 +632,7 @@ export const portfolios = {
       "label": "Ritual, calendar, and obligation records",
       "path": "projects/rite",
       "source": "https://github.com/giodl73-repo/CANON/tree/main/projects/rite",
+      "receipt": "https://giodl73-repo.github.io/CANON/rite/build.json",
       "workbench": "https://giodl73-repo.github.io/CANON/rite/",
       "build": "https://github.com/giodl73-repo/CANON/blob/main/PROJECT_INTEGRATION.md"
     },
@@ -595,6 +641,7 @@ export const portfolios = {
       "label": "Weather and hazard scenario records",
       "path": "projects/storm",
       "source": "https://github.com/giodl73-repo/CANON/tree/main/projects/storm",
+      "receipt": "https://giodl73-repo.github.io/CANON/storm/build.json",
       "workbench": "https://giodl73-repo.github.io/CANON/storm/",
       "build": "https://github.com/giodl73-repo/CANON/blob/main/PROJECT_INTEGRATION.md"
     }
