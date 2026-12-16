@@ -57,6 +57,22 @@ const findings = await Promise.allSettled(
 const issues = findings.flatMap((result) =>
   result.status === "fulfilled" ? result.value : [result.reason.message],
 );
+for (const [portfolio, entries] of Object.entries(portfolios)) {
+  for (const entry of entries) {
+    if (!Object.hasOwn(entry, "engineStatus")) continue;
+    if (typeof entry.engineStatus !== "boolean") {
+      issues.push(`${portfolio}/${entry.id}: engineStatus must be a boolean`);
+    } else if (entry.engineStatus) {
+      const { workbench } = entry;
+      if (typeof workbench !== "string" ||
+          !/^https:\/\/[^/?#\s]+/i.test(workbench) ||
+          !URL.canParse(workbench) ||
+          !new URL(workbench).hostname) {
+        issues.push(`${portfolio}/${entry.id}: engineStatus requires an HTTPS workbench URL`);
+      }
+    }
+  }
+}
 if (issues.length) {
   console.error(issues.join("\n"));
   process.exitCode = 1;
