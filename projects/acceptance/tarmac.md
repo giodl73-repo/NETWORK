@@ -23,3 +23,14 @@ Automated and AI-assisted review on 2026-12-14 used the published WASM with
 the candidate launcher and graph client before release. The readiness signal
 covers the synthetic route graph. The separate BTS comparison has its own
 source custody and native to WASM parity checks.
+
+## Live acceptance replay
+
+| Requirement | Fixture and steps | Expected outcome | Observed outcome and evidence |
+|---|---|---|---|
+| One useful task | Compare the included airport scenario. | Current and baseline match on the synthetic fixture. | The downloaded comparison identified a synthetic fixture and its two results matched. |
+| One failure and recovery | Submit an empty comparison object, then reset. | Reject the invalid comparison and clear stale results. | The workbench hid the results, disabled download, and restored the baseline bytes on reset. |
+
+Tested revision: NETWORK `e0e6248cd4bf46ba3427c5d404fb68ebc0052d0a`, identified by the [runtime receipt](https://giodl73-repo.github.io/NETWORK/workbenches/tarmac-runtime.json).
+Reviewer and review date: Automated Playwright Chromium replay, December 16, 2026.
+Decision and open evidence: The public fixture passed at 390 × 844 and 1280 × 900 CSS pixels. Forcing a WASM startup failure through the launcher disabled export. Keyboard retry restored the exact standalone download. The public entry page and WASM matched the receipt. Reproduce with TRACKER's `scripts/check-workbench-ux.cjs`. This replay covers the documented fixture. The project panel owns model validation and downstream use.
