@@ -3,7 +3,11 @@ name = "drain-network"
 version = "0.1.0"
 edition = "2021"
 
+[package.metadata.bick]
+role = "implementation"
+
 [dependencies]
+drain-contract = { path = "../drain-contract" }
 petgraph = "0.6"
 serde = { version = "1", features = ["derive"] }
 thiserror = "1"

@@ -68,7 +68,7 @@ pub fn classify(entry: &drain_corpus::CorpusEntry) -> Tier {
 
 #[derive(Clone, Copy, Debug)]
 pub struct Dim13 {
-    pub score: drain_score::Score,
+    pub score: drain_contract::Score,
     pub basis: drain_corpus::DemandBasis,
     pub redundancy: bool,
 }
@@ -82,7 +82,10 @@ fn observed_mgd(entry: &drain_corpus::CorpusEntry) -> f64 {
         .unwrap_or(0.0)
 }
 
-pub fn conformance(entry: &drain_corpus::CorpusEntry, network: &drain_network::Network) -> Dim13 {
+pub fn conformance(
+    entry: &drain_corpus::CorpusEntry,
+    network: &(impl drain_contract::NodeDegree + ?Sized),
+) -> Dim13 {
     let required = provisional_sla(classify(entry));
     let observed = observed_mgd(entry);
     let redundancy = matches!(network.degree(&entry.id), Some(d) if d >= 2);
@@ -90,7 +93,7 @@ pub fn conformance(entry: &drain_corpus::CorpusEntry, network: &drain_network::N
     if !redundancy {
         result -= 2.0;
     }
-    let score = drain_score::Score::clamped(result);
+    let score = drain_contract::Score::clamped(result);
     Dim13 {
         score,
         basis: drain_corpus::DemandBasis::WetWeather,

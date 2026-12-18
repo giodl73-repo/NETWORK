@@ -1,5 +1,6 @@
 use std::collections::BTreeMap;
 
+pub use drain_contract::Score;
 use drain_corpus::CorpusEntry;
 use serde::{Deserialize, Serialize};
 
@@ -55,27 +56,6 @@ impl Dimension {
             Dimension::Dim12,
             Dimension::Dim13,
         ]
-    }
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Serialize, Deserialize)]
-pub struct Score(f64);
-
-impl Score {
-    pub fn new(value: f64) -> Option<Score> {
-        if (0.0..=10.0).contains(&value) {
-            Some(Score(value))
-        } else {
-            None
-        }
-    }
-
-    pub fn clamped(value: f64) -> Score {
-        Score(value.clamp(0.0, 10.0))
-    }
-
-    pub fn value(&self) -> f64 {
-        self.0
     }
 }
 
