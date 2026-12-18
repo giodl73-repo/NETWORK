@@ -12,3 +12,6 @@ shield-score = { path = "../shield-score" }
 shield-tier = { path = "../shield-tier" }
 shield-gap = { path = "../shield-gap" }
 shield-cms-access = { path = "../shield-cms-access" }
+
+[package.metadata.bick]
+role = "binary"

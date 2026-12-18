@@ -11,3 +11,6 @@ packet-corpus = { path = "../packet-corpus" }
 packet-score = { path = "../packet-score" }
 packet-tier = { path = "../packet-tier" }
 packet-gap = { path = "../packet-gap" }
+
+[package.metadata.bick]
+role = "binary"
