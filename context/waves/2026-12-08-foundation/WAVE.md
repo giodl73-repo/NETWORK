@@ -418,3 +418,14 @@ all-target Clippy for all three projects. Native browser responses
 matched the baseline byte for byte for SHIELD national and the SLATE
 and TARMAC reset fixtures. All three archive staging lists matched.
 Hosted Pages validation remains pending.
+
+## PACKET unused graph edges
+
+At 74960148, the PACKET corpus, score, and gap packages declared
+packet-network but had no Rust references to it. Remove those declarations
+and refresh the root and standalone browser locks. Tier retains its
+runtime graph dependency for capacity and path checks.
+
+BICK reports 12 internal normal edges after the three removals. All 30
+locked native workspace tests and eight locked browser adapter tests
+passed on Windows with Rust 1.95.0.

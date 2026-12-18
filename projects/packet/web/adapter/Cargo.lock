@@ -64,7 +64,6 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 name = "packet-corpus"
 version = "0.1.0"
 dependencies = [
- "packet-network",
  "serde",
  "thiserror",
 ]
@@ -74,7 +73,6 @@ name = "packet-gap"
 version = "0.1.0"
 dependencies = [
  "packet-corpus",
- "packet-network",
  "packet-score",
  "packet-tier",
  "serde",
@@ -95,7 +93,6 @@ name = "packet-score"
 version = "0.1.0"
 dependencies = [
  "packet-corpus",
- "packet-network",
  "serde",
  "thiserror",
 ]
