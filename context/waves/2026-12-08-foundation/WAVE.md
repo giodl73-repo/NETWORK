@@ -330,3 +330,15 @@ on installed Rust 1.95.0 because the toolchain drive lacked space to
 install its pinned 1.85.0 locally. Verified all six transport staging
 path lists against their archived imports, including the merged GAUGE
 scoring bakeoff proposal. Hosted workbench validation remains pending.
+
+
+## BASIN and HARBOR capacity basis contracts
+
+On NETWORK base 8db41450, BASIN moves HydroBasis and HARBOR moves
+DemandBasis into their project contracts. The corpus and network crates
+re-export the same types. Corpus loading now consumes the contract
+directly, without a production dependency on graph implementation.
+
+BICK confirmed the removed edges and the contract and implementation
+roles. Both workspaces passed locked offline Rust 1.95.0 tests (94
+tests total). All six domain staging lists matched.

@@ -1,7 +1,7 @@
 use std::collections::BTreeMap;
 use std::str::FromStr;
 
-pub use harbor_network::DemandBasis;
+pub use harbor_contract::DemandBasis;
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
