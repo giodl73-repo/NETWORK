@@ -1,0 +1,12 @@
+{
+  "schema": "charter.bick.roles.v1",
+  "roles": {
+    "route-data": "implementation",
+    "route-network": "implementation",
+    "route-score": "implementation",
+    "route-map": "implementation",
+    "route-report": "implementation",
+    "route-sim": "implementation",
+    "route-kernel": "kit"
+  }
+}

@@ -27,6 +27,12 @@ if [[ "$tree" != "$original_tree" ]]; then
         packet) expected=$'M\t.roles/stakeholders/anchor-institution.md\nM\t.roles/stakeholders/content-cloud-provider.md\nM\t.roles/stakeholders/rural-household.md\nM\t.roles/stakeholders/small-business.md\nM\t.roles/stakeholders/underserved-urban-household.md\nM\tCargo.lock\nM\tcrates/packet-cli/Cargo.toml\nM\tcrates/packet-corpus/Cargo.toml\nM\tcrates/packet-gap/Cargo.toml\nM\tcrates/packet-score/Cargo.toml\nM\tdocs/vtrace/TRACE.md\nM\tdocs/vtrace/WORK_PACKAGES.md\nA\ttests/browser/launcher-readiness.spec.js\nM\tweb/adapter/Cargo.lock\nM\tweb/adapter/Cargo.toml\nM\tweb/app.js' ;;
         *) echo "Unexpected source changes for $name" >&2; exit 1 ;;
     esac
+    case "$name" in
+        route|gauge|pylon|packet)
+            expected="$(printf '%s\n%s\n' "$expected" $'A\tbick-roles.json' |
+                LC_ALL=C sort -t $'\t' -k2,2)"
+            ;;
+    esac
     test "$(git -C "$root" diff --no-renames --name-status "$original_tree" "$tree")" = "$expected"
     date="$(git -C "$root" show -s --format=%cI "$owner_revision")"
     revision="$(printf '%s source from NETWORK revision %s\n' "${name^^}" "$owner_revision" |

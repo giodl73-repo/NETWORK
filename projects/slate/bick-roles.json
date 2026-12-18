@@ -1,0 +1,10 @@
+{
+  "schema": "charter.bick.roles.v1",
+  "roles": {
+    "slate-network": "implementation",
+    "slate-corpus": "implementation",
+    "slate-score": "implementation",
+    "slate-tier": "implementation",
+    "slate-gap": "implementation"
+  }
+}
