@@ -29,3 +29,42 @@ impl Score {
         self.0
     }
 }
+
+/// The provenance status of corpus and analysis evidence.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum EvidenceLabel {
+    Estimated,
+    Cited,
+    Validated,
+    Provisional,
+}
+
+/// The service tier used to select an SLA.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub enum Tier {
+    T1,
+    T2,
+    T3,
+    T4,
+}
+
+impl Tier {
+    pub fn label(&self) -> &'static str {
+        match self {
+            Tier::T1 => "T1",
+            Tier::T2 => "T2",
+            Tier::T3 => "T3",
+            Tier::T4 => "T4",
+        }
+    }
+}
+
+/// A recorded shortfall against the capacity required for a service tier.
+#[derive(Clone, Debug, Serialize, Deserialize)]
+pub struct TierSlaGap {
+    pub entry_id: String,
+    pub tier: Tier,
+    pub required_mgd: f64,
+    pub observed_mgd: f64,
+    pub label: EvidenceLabel,
+}

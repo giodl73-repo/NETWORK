@@ -1,23 +1,5 @@
+pub use drain_contract::{Tier, TierSlaGap};
 use serde::{Deserialize, Serialize};
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub enum Tier {
-    T1,
-    T2,
-    T3,
-    T4,
-}
-
-impl Tier {
-    pub fn label(&self) -> &'static str {
-        match self {
-            Tier::T1 => "T1",
-            Tier::T2 => "T2",
-            Tier::T3 => "T3",
-            Tier::T4 => "T4",
-        }
-    }
-}
 
 #[derive(Clone, Copy, Debug, Serialize, Deserialize)]
 pub struct Sla {
@@ -101,15 +83,6 @@ pub fn conformance(
     }
 }
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct TierSlaGap {
-    pub entry_id: String,
-    pub tier: Tier,
-    pub required_mgd: f64,
-    pub observed_mgd: f64,
-    pub label: drain_corpus::EvidenceLabel,
-}
-
 pub fn tier_sla_gap(entry: &drain_corpus::CorpusEntry) -> Option<TierSlaGap> {
     let tier = classify(entry);
     let required = provisional_sla(tier);
@@ -120,7 +93,7 @@ pub fn tier_sla_gap(entry: &drain_corpus::CorpusEntry) -> Option<TierSlaGap> {
             tier,
             required_mgd: required.capacity_mgd,
             observed_mgd: observed,
-            label: drain_corpus::EvidenceLabel::Provisional,
+            label: drain_contract::EvidenceLabel::Provisional,
         })
     } else {
         None

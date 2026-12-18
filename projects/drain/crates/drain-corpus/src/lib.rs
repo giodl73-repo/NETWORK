@@ -1,6 +1,7 @@
 use std::collections::BTreeMap;
 use std::fmt;
 
+pub use drain_contract::EvidenceLabel;
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
@@ -34,14 +35,6 @@ impl fmt::Display for Scale {
         };
         f.write_str(name)
     }
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub enum EvidenceLabel {
-    Estimated,
-    Cited,
-    Validated,
-    Provisional,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
