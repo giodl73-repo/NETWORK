@@ -115,7 +115,6 @@ dependencies = [
 name = "drain-corpus"
 version = "0.1.0"
 dependencies = [
- "drain-network",
  "serde",
  "thiserror",
 ]
@@ -125,7 +124,6 @@ name = "drain-gap"
 version = "0.1.0"
 dependencies = [
  "drain-corpus",
- "drain-network",
  "drain-score",
  "drain-tier",
  "serde",
@@ -146,7 +144,6 @@ name = "drain-score"
 version = "0.1.0"
 dependencies = [
  "drain-corpus",
- "drain-network",
  "serde",
  "thiserror",
 ]
