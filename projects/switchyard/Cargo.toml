@@ -23,3 +23,6 @@ name = "switchyard_core"
 path = "src/lib.rs"
 
 [dependencies]
+
+[package.metadata.bick]
+role = "implementation"

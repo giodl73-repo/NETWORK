@@ -7,3 +7,6 @@ repository.workspace = true
 
 [dependencies]
 turf-core = { path = "../turf-core" }
+
+[package.metadata.bick]
+role = "binary"
