@@ -3,7 +3,11 @@ name = "drain-score"
 version = "0.1.0"
 edition = "2021"
 
+[package.metadata.bick]
+role = "implementation"
+
 [dependencies]
+drain-contract = { path = "../drain-contract" }
 serde = { version = "1", features = ["derive"] }
 thiserror = "1"
 drain-corpus = { path = "../drain-corpus" }
