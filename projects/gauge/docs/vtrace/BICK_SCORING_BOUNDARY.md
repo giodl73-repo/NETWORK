@@ -72,5 +72,11 @@ checked-in browser requests.
 | exact-bar | f41d95794cf7af482944e7eb10b1b4a9c681787ddd3a6b1a60fe22f41ca7af4e |
 
 An oversized request using fixtures/pre-correction-results.json exited
-with status 2 and reported Scenario exceeds 8 KB. Candidate timing and
-browser WASM output comparison remain open.
+with status 2 and reported Scenario exceeds 8 KB. Build the browser adapter with:
+
+    cargo +1.95.0 build --locked --release --target wasm32-unknown-unknown -p gauge-web --lib --features wasm
+
+Using wasm-bindgen 0.2.127 web bindings in Node, all four fixtures
+returned byte-identical JSON to the native adapter. The oversized
+request also produced the expected error in WASM. Candidate timing and
+browser UI validation remain open.
