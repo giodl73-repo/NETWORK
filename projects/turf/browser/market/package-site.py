@@ -27,7 +27,7 @@ if network_owner:
     repository=f'https://github.com/giodl73-repo/NETWORK/tree/{network_owner}/projects/turf'
     full_source=f'https://github.com/giodl73-repo/NETWORK/archive/{network_owner}.zip'
 
-run('git','diff','--exit-code','447bd2d38db377ee5883761ae72c74ae8655724d','--','turf-core','turf-cli','Cargo.toml','Cargo.lock')
+run('python',P/'verify-native-foundation.py')
 assert SITE.resolve()==(ROOT.resolve()/'target/turf-release/TURF/market')
 if SITE.exists(): shutil.rmtree(SITE)
 SITE.mkdir(parents=True)
