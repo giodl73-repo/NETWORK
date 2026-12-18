@@ -27,3 +27,6 @@ reqwest       = { workspace = true }
 
 [dev-dependencies]
 geo-types = { workspace = true }
+
+[package.metadata.bick]
+role = "binary"

@@ -330,3 +330,17 @@ on installed Rust 1.95.0 because the toolchain drive lacked space to
 install its pinned 1.85.0 locally. Verified all six transport staging
 path lists against their archived imports, including the merged GAUGE
 scoring bakeoff proposal. Hosted workbench validation remains pending.
+
+
+## BICK roles for NETWORK command and browser entry points
+
+On NETWORK base 8db41450, declare 20 binary roles across the BASIN, DRAIN,
+GAUGE, HARBOR, PACKET, PYLON, ROUTE, SHIELD, SLATE, and TARMAC projects.
+Cargo metadata identifies each as a native or WASM entry point with no
+production dependents in its own workspace. BICK reported no disallowed
+normal dependencies to or from those packages. Implementation-to-
+implementation findings remain for review.
+
+Rust 1.95.0 locked offline all-target checks passed for all 20 packages
+across 11 workspaces. The transport and domain staging path lists include
+the reviewed manifest edits. Hosted Pages validation remains pending.
