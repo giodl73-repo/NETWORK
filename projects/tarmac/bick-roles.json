@@ -1,0 +1,10 @@
+{
+  "schema": "charter.bick.roles.v1",
+  "roles": {
+    "tarmac-network": "implementation",
+    "tarmac-corpus": "implementation",
+    "tarmac-score": "implementation",
+    "tarmac-tier": "implementation",
+    "tarmac-gap": "implementation"
+  }
+}

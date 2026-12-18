@@ -1,0 +1,8 @@
+{
+  "schema": "charter.bick.roles.v1",
+  "roles": {
+    "basin-score": "implementation",
+    "basin-tier": "implementation",
+    "basin-gap": "implementation"
+  }
+}

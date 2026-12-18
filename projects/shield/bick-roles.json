@@ -1,0 +1,11 @@
+{
+  "schema": "charter.bick.roles.v1",
+  "roles": {
+    "shield-network": "implementation",
+    "shield-corpus": "implementation",
+    "shield-score": "implementation",
+    "shield-tier": "implementation",
+    "shield-gap": "implementation",
+    "shield-cms-access": "implementation"
+  }
+}

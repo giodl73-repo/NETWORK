@@ -1,0 +1,10 @@
+{
+  "schema": "charter.bick.roles.v1",
+  "roles": {
+    "pylon-network": "implementation",
+    "pylon-corpus": "implementation",
+    "pylon-score": "implementation",
+    "pylon-tier": "implementation",
+    "pylon-gap": "implementation"
+  }
+}

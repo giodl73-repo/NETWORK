@@ -1,0 +1,10 @@
+{
+  "schema": "charter.bick.roles.v1",
+  "roles": {
+    "gauge-network": "implementation",
+    "gauge-corpus": "implementation",
+    "gauge-score": "implementation",
+    "gauge-tier": "implementation",
+    "gauge-gap": "implementation"
+  }
+}

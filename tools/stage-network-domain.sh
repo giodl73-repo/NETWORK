@@ -30,6 +30,12 @@ if [[ "$tree" != "$original_tree" ]]; then
     if [[ "$name" == basin || "$name" == tarmac || "$name" == drain || "$name" == harbor || "$name" == slate || "$name" == shield ]]; then
         expected+=$'\nA\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js\nM\tweb/index.html'
     fi
+    case "$name" in
+        basin|harbor|shield|slate|tarmac)
+            expected="$(printf '%s\n%s\n' "$expected" $'A\tbick-roles.json' |
+                LC_ALL=C sort -t $'\t' -k2,2)"
+            ;;
+    esac
     test "$(git -C "$root" diff --no-renames --name-status "$original_tree" "$tree")" = "$expected"
     owner_revision="$(git -C "$root" rev-parse HEAD)"
     date="$(git -C "$root" show -s --format=%cI "$owner_revision")"

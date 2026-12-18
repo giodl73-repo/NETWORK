@@ -494,3 +494,41 @@ aec1dfda68e10f0ade1b7cd70135688aaf1ba13b91fd76049e25f29cb19d8fb1
 as UTF-8 with LF and no terminal newline. Capture a dedicated non-empty gap
 control before comparing candidates. The normal CLI gap command currently
 passes an empty corpus, so its null result cannot verify scoring or selection.
+
+## Declared implementation roles across NETWORK
+
+On base c4939474, workspace discovery found 44 undeclared packages across
+nine NETWORK projects. The graph and source review classified model,
+corpus, scoring, tier, gap, report, and evidence adapters as implementations.
+ROUTE's shared calculation kernel is a kit with no internal dependencies.
+Sidecars retain the imported Cargo manifests and make these roles explicit.
+
+| Workspace | Confirmed blocking dependencies |
+| --- | ---: |
+| BASIN | 7 |
+| DRAIN | 4 |
+| GAUGE | 7 |
+| HARBOR | 7 |
+| PACKET native | 7 |
+| PYLON | 7 |
+| ROUTE | 8 |
+| SHIELD | 7 |
+| SLATE | 7 |
+| TARMAC | 7 |
+
+Discovery reports no undeclared roles and 68 blocking production
+dependencies across 16 workspaces. Before the sidecars, 44 missing-role
+findings and four dependency findings blocked enforcement; the checker
+already reported the other dependency findings from inferred roles.
+The six previously passing workspaces still pass. The declarations expose
+the exact edges the owning work packages need to address.
+
+The changed source provenance allowlists admit the exact sidecar additions.
+All twelve staged domain and transport source comparisons passed.
+
+All nine changed native workspaces passed 846 locked offline Rust 1.95.0
+tests. The HARBOR national gap JSON and browser-reset response matched
+the parent byte for byte. Their SHA-256 values were
+dd33fb5ba4e04bdfd3895ae18e42f6775100e0547611699094a6c996035001d6 and
+644f749dda81c1bd5a8aba6a49ce8e940f613d14aca0294f260c6dce2ddbdc5d.
+Hosted workbench verification is pending.

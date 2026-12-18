@@ -1,0 +1,8 @@
+{
+  "schema": "charter.bick.roles.v1",
+  "roles": {
+    "harbor-score": "implementation",
+    "harbor-tier": "implementation",
+    "harbor-gap": "implementation"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "charter.bick.roles.v1",
+  "roles": {
+    "packet-network": "implementation",
+    "packet-corpus": "implementation",
+    "packet-score": "implementation",
+    "packet-tier": "implementation",
+    "packet-gap": "implementation"
+  }
+}
