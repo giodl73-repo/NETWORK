@@ -245,7 +245,6 @@ name = "slate-corpus"
 version = "0.1.0"
 dependencies = [
  "serde",
- "slate-network",
  "thiserror",
 ]
 
@@ -255,7 +254,6 @@ version = "0.1.0"
 dependencies = [
  "serde",
  "slate-corpus",
- "slate-network",
  "slate-score",
  "slate-tier",
  "thiserror",
@@ -276,7 +274,6 @@ version = "0.1.0"
 dependencies = [
  "serde",
  "slate-corpus",
- "slate-network",
  "thiserror",
 ]
 

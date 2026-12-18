@@ -367,3 +367,15 @@ directly, without a production dependency on graph implementation.
 BICK confirmed the removed edges and the contract and implementation
 roles. Both workspaces passed locked offline Rust 1.95.0 tests (94
 tests total). All six domain staging lists matched.
+
+## SHIELD, SLATE, and TARMAC unused graph dependencies
+
+On NETWORK base e48e84f8, all three projects remove the unused graph
+dependency from their corpus, score, and gap packages. BICK reports
+three fewer normal edges and disallowed dependencies per project.
+
+The fresh worktree passed locked offline workspace tests and strict
+all-target Clippy for all three projects. Native browser responses
+matched the baseline byte for byte for SHIELD national and the SLATE
+and TARMAC reset fixtures. All three archive staging lists matched.
+Hosted Pages validation remains pending.

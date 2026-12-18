@@ -273,7 +273,6 @@ name = "tarmac-corpus"
 version = "0.1.0"
 dependencies = [
  "serde",
- "tarmac-network",
  "thiserror",
 ]
 
@@ -283,7 +282,6 @@ version = "0.1.0"
 dependencies = [
  "serde",
  "tarmac-corpus",
- "tarmac-network",
  "tarmac-score",
  "tarmac-tier",
  "thiserror",
@@ -304,7 +302,6 @@ version = "0.1.0"
 dependencies = [
  "serde",
  "tarmac-corpus",
- "tarmac-network",
  "thiserror",
 ]
 
