@@ -406,4 +406,15 @@ BICK confirms the removed gap-to-tier edge. The fresh worktree passed
 40 locked offline workspace tests, including the new shortfall
 selection test, and strict all-target Clippy. The native browser reset
 response matched the baseline. The archive staging paths match.
+
+## SHIELD, SLATE, and TARMAC unused graph dependencies
+
+On NETWORK base e48e84f8, all three projects remove the unused graph
+dependency from their corpus, score, and gap packages. BICK reports
+three fewer normal edges and disallowed dependencies per project.
+
+The fresh worktree passed locked offline workspace tests and strict
+all-target Clippy for all three projects. Native browser responses
+matched the baseline byte for byte for SHIELD national and the SLATE
+and TARMAC reset fixtures. All three archive staging lists matched.
 Hosted Pages validation remains pending.
