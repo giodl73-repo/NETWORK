@@ -11,3 +11,6 @@ tarmac-corpus = { path = "../tarmac-corpus" }
 tarmac-score = { path = "../tarmac-score" }
 tarmac-tier = { path = "../tarmac-tier" }
 tarmac-gap = { path = "../tarmac-gap" }
+
+[package.metadata.bick]
+role = "binary"

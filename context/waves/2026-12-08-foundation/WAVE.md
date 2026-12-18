@@ -344,6 +344,19 @@ The current TURF tree passed. Isolated Git index controls rejected a
 different role and an edit to native Rust source. All six transport
 staging path lists match. Hosted release qualification remains pending.
 
+## BICK roles for NETWORK command and browser entry points
+
+On NETWORK base 8db41450, declare 20 binary roles across the BASIN, DRAIN,
+GAUGE, HARBOR, PACKET, PYLON, ROUTE, SHIELD, SLATE, and TARMAC projects.
+Cargo metadata identifies each as a native or WASM entry point with no
+production dependents in its own workspace. BICK reported no disallowed
+normal dependencies to or from those packages. Implementation-to-
+implementation findings remain for review.
+
+Rust 1.95.0 locked offline all-target checks passed for all 20 packages
+across 11 workspaces. The transport and domain staging path lists include
+the reviewed manifest edits. Hosted Pages validation remains pending.
+
 ## BASIN and HARBOR capacity basis contracts
 
 On NETWORK base 8db41450, BASIN moves HydroBasis and HARBOR moves

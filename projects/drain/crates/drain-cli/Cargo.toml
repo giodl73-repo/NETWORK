@@ -11,3 +11,6 @@ drain-corpus = { path = "../drain-corpus" }
 drain-score = { path = "../drain-score" }
 drain-tier = { path = "../drain-tier" }
 drain-gap = { path = "../drain-gap" }
+
+[package.metadata.bick]
+role = "binary"
