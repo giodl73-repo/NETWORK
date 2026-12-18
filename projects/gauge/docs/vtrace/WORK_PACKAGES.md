@@ -264,3 +264,8 @@ source-needed; retain all numeric scenarios and source IDs. Expose derivative
 custody, preserve/correct the original finding and add explicit source/null/false
 metadata to native/WASM exports. No measured span, daily-pattern or national
 inference follows. Publication and exact live exit belong to the release snapshot.
+
+## Proposed BICK scoring boundary bakeoff
+
+[Review the scoring work package](BICK_SCORING_BOUNDARY.md) for the
+baseline, candidate designs, compatibility checks, and acceptance status.
