@@ -394,6 +394,19 @@ all-target Clippy. Native browser reset output matched the base, and
 the DRAIN archive staging list matched. Hosted Pages validation remains
 pending.
 
+## DRAIN tier shortfall record
+
+On NETWORK base eca4050e, drain-contract owns the shared Tier,
+TierSlaGap, and EvidenceLabel types. The original tier and corpus APIs
+re-export those types. Gap analysis reads the shortfall record without
+a dependency on the tier implementation. The corpus parser stays in
+drain-corpus.
+
+BICK confirms the removed gap-to-tier edge. The fresh worktree passed
+40 locked offline workspace tests, including the new shortfall
+selection test, and strict all-target Clippy. The native browser reset
+response matched the baseline. The archive staging paths match.
+
 ## SHIELD, SLATE, and TARMAC unused graph dependencies
 
 On NETWORK base e48e84f8, all three projects remove the unused graph
