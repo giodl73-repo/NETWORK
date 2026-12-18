@@ -464,3 +464,33 @@ separate graph and include map and report dependencies on network and score.
 
 This sweep covers Cargo architecture. Runtime verification and project
 work-package approvals are tracked by the owning projects.
+
+### DRAIN analysis boundary work package proposal
+
+Status is proposed for DRAIN role and owner review. Scope is the four blocking
+DRAIN dependencies in the sweep. The workspace and fixture controls were
+measured at 8726504e. No change to thresholds, evidence labels, scales, demand
+basis, parser rules, or the public output schema is in scope.
+
+| Dependency | Current reason | Candidate boundary |
+| --- | --- | --- |
+| score to corpus | The scoring trait receives a CorpusEntry, then reads one value from its scores map. | Take stored-score lookup as an input. Preserve zero for a missing value and the current clamping behavior. |
+| tier to corpus | Tier reads the entry ID, declared tier, and first MGD quantity. Its result exposes DemandBasis. | Share the declared tier, observed quantity, and demand basis as contract data. Preserve the default tier, first-match behavior, and NodeDegree contract. |
+| gap to corpus | Gap selects input rows by scale and uses their IDs in mean, tail, and tier-gap evidence. | Accept the stable ID and optional scale through a contract input. Preserve missing-scale and cross-scale semantics and the selected ID order. |
+| gap to score | Gap constructs ProvisionalScorer internally, accepts Rubric, and exposes Dimension in the output. | Put stable score vocabulary in the contract and supply scoring through a caller-wired contract or pre-scored input. Keep the score implementation outside gap. |
+
+Keep CorpusEntry parsing and validation with the corpus implementation. Verify
+existing Rust imports, method calls, and serialized shapes before promoting a
+candidate. A compatibility adapter that still requires an implementation crate
+must be identified explicitly and counts as a remaining BICK dependency. Review
+signature migrations with the owner before implementation.
+
+Acceptance evidence includes a locked workspace test and strict Clippy run, a
+default and cross-scale gap comparison with non-empty input, a tier shortfall
+and network-degree comparison, and exact native and browser output comparisons.
+The baseline passed 40 locked tests. The native browser adapter's
+fixtures/browser-outage.json response parsed as JSON and hashed to
+aec1dfda68e10f0ade1b7cd70135688aaf1ba13b91fd76049e25f29cb19d8fb1
+as UTF-8 with LF and no terminal newline. Capture a dedicated non-empty gap
+control before comparing candidates. The normal CLI gap command currently
+passes an empty corpus, so its null result cannot verify scoring or selection.
