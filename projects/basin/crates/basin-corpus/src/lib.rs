@@ -3,7 +3,7 @@ use std::collections::BTreeMap;
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
-pub use basin_network::HydroBasis;
+pub use basin_contract::HydroBasis;
 
 /// Analysis scale (NEED-008 / CON-007): every corpus element declares the scale
 /// it is interpreted within.

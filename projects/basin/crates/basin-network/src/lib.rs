@@ -6,14 +6,7 @@ use petgraph::Undirected;
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
-/// Typed hydrologic basis for a conveyance rating (REQ-007): is the capacity
-/// stated against firm yield (drought-of-record) or an average year?
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
-#[serde(rename_all = "kebab-case")]
-pub enum HydroBasis {
-    FirmYield,
-    AverageYear,
-}
+pub use basin_contract::HydroBasis;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Node {

@@ -356,3 +356,14 @@ implementation findings remain for review.
 Rust 1.95.0 locked offline all-target checks passed for all 20 packages
 across 11 workspaces. The transport and domain staging path lists include
 the reviewed manifest edits. Hosted Pages validation remains pending.
+
+## BASIN and HARBOR capacity basis contracts
+
+On NETWORK base 8db41450, BASIN moves HydroBasis and HARBOR moves
+DemandBasis into their project contracts. The corpus and network crates
+re-export the same types. Corpus loading now consumes the contract
+directly, without a production dependency on graph implementation.
+
+BICK confirmed the removed edges and the contract and implementation
+roles. Both workspaces passed locked offline Rust 1.95.0 tests (94
+tests total). All six domain staging lists matched.

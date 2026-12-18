@@ -67,10 +67,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "basin-contract"
+version = "0.1.0"
+dependencies = [
+ "serde",
+]
+
+[[package]]
 name = "basin-corpus"
 version = "0.1.0"
 dependencies = [
- "basin-network",
+ "basin-contract",
  "serde",
  "thiserror",
 ]
@@ -90,6 +97,7 @@ dependencies = [
 name = "basin-network"
 version = "0.1.0"
 dependencies = [
+ "basin-contract",
  "petgraph",
  "serde",
  "thiserror",
