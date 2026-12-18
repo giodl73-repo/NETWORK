@@ -7,3 +7,6 @@ repository.workspace = true
 
 [dependencies]
 terrain-core = { path = "../terrain-core" }
+
+[package.metadata.bick]
+role = "binary"

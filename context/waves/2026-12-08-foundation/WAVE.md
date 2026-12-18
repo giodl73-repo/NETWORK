@@ -315,3 +315,18 @@ guide URLs alongside quickstart targets and release receipts. It
 accepts GitHub files and guides hosted on the workbench HTTPS origin.
 All 28 registered guide links passed. A negative replay returned HTTP
 404 for the SCENARIUM guide and received the expected catalog error.
+
+
+## BICK roles for TERRAIN, TURF, ZONES and SWITCHYARD
+
+On NETWORK base b700b27, declare the model implementations and CLI and
+browser entry points. Local BICK enforcement passed for all five Cargo
+workspaces, including the separate TURF browser adapter. Its request
+type stays with its browser adapter. SWITCHYARD's request and probe
+interfaces remain part of the current checker API.
+
+Locked offline Rust tests passed for all five workspaces. SWITCHYARD ran
+on installed Rust 1.95.0 because the toolchain drive lacked space to
+install its pinned 1.85.0 locally. Verified all six transport staging
+path lists against their archived imports, including the merged GAUGE
+scoring bakeoff proposal. Hosted workbench validation remains pending.
