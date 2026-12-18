@@ -80,3 +80,30 @@ Using wasm-bindgen 0.2.127 web bindings in Node, all four fixtures
 returned byte-identical JSON to the native adapter. The oversized
 request also produced the expected error in WASM. Candidate timing and
 browser UI validation remain open.
+
+## Candidate review evidence
+
+The consumer inventory at NETWORK 8726504e found one production call to
+DimensionScorer::score, in the GAUGE CLI. GAUGE gap, tier, and web depend on
+gauge-score for score values, rubric data, dimensions, or the frequency
+transform. They do not call the corpus-shaped scoring trait. A tracked-source
+search found no GAUGE score imports elsewhere in NETWORK. Downstream Rust callers
+outside NETWORK have not been inventoried.
+
+For the source-compatible candidate, let the CLI select the optional stored
+value by dimension key and pass it to the scorer. Keep its existing fallback
+for an absent value and its validation for a present value. The existing
+DimensionScorer implementation can delegate to the same operation, preserving
+both the trait signature and the CorpusEntry parser and validator. This candidate
+changes the CLI call boundary. BICK still counts the gauge-score to gauge-corpus
+edge while the public trait mentions CorpusEntry.
+
+For the dependency-removing candidate, migrate the public scoring trait to the
+narrow input and relocate any full-entry adapter to a caller that already
+depends on both crates. Keep CorpusEntry::from_markdown and CorpusEntry::validate
+in gauge-corpus. Moving those methods across crates solely to retain the
+existing trait signature would also move their parser and evidence policy.
+
+The current evidence supports comparing the source-compatible candidate first.
+An owner decision is required before a public signature migration. The two
+candidate timings, hosted browser validation, and role dispositions remain open.
