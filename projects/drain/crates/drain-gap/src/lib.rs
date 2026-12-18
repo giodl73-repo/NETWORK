@@ -11,9 +11,9 @@
 
 use serde::{Deserialize, Serialize};
 
-use drain_corpus::{CorpusEntry, EvidenceLabel, Scale};
+use drain_contract::{EvidenceLabel, TierSlaGap};
+use drain_corpus::{CorpusEntry, Scale};
 use drain_score::{Dimension, DimensionScorer, ProvisionalScorer, Rubric};
-use drain_tier::TierSlaGap;
 
 /// A region of the corpus that is deficient on a single scoring dimension.
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -176,6 +176,41 @@ mod tests {
             scores,
             ..Default::default()
         }
+    }
+
+    #[test]
+    fn tier_shortfalls_follow_the_selected_corpus_scale() {
+        let corpus = [
+            make_entry("national", 8.0, Some(Scale::National)),
+            make_entry("regional", 8.0, Some(Scale::Regional)),
+        ];
+        let national_gap = TierSlaGap {
+            entry_id: "national".into(),
+            tier: drain_contract::Tier::T2,
+            required_mgd: 50.0,
+            observed_mgd: 30.0,
+            label: EvidenceLabel::Provisional,
+        };
+        let regional_gap = TierSlaGap {
+            entry_id: "regional".into(),
+            ..national_gap.clone()
+        };
+        let analysis = find_gaps(
+            &corpus,
+            &Rubric::v0(),
+            Scale::National,
+            &[national_gap, regional_gap],
+            false,
+        );
+
+        assert!(!analysis.null_result);
+        assert_eq!(analysis.tier_sla_gaps.len(), 1);
+        let gap = &analysis.tier_sla_gaps[0];
+        assert_eq!(gap.entry_id, "national");
+        assert_eq!(gap.tier, drain_contract::Tier::T2);
+        assert_eq!(gap.label, EvidenceLabel::Provisional);
+        assert_eq!(gap.required_mgd, 50.0);
+        assert_eq!(gap.observed_mgd, 30.0);
     }
 
     #[test]
