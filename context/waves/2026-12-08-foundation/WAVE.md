@@ -429,3 +429,38 @@ runtime graph dependency for capacity and path checks.
 BICK reports 12 internal normal edges after the three removals. All 30
 locked native workspace tests and eight locked browser adapter tests
 passed on Windows with Rust 1.95.0.
+
+## BICK workspace sweep
+
+The BICK checker built from CHARTER 9d1a4af4 audited each immediate project
+directory containing Cargo.toml in NETWORK 8726504e. The normal graph and
+enforcement totals are per workspace.
+
+| Project | Normal edges | Longest chain | Disallowed edges | Blocking dependencies | Missing roles |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| BASIN | 14 | 6 | 7 | 0 | 3 |
+| DRAIN | 15 | 5 | 4 | 4 | 0 |
+| GAUGE | 14 | 5 | 7 | 0 | 5 |
+| HARBOR | 16 | 6 | 7 | 0 | 3 |
+| PACKET | 12 | 5 | 7 | 0 | 5 |
+| PYLON | 12 | 5 | 7 | 0 | 5 |
+| ROUTE | 16 | 5 | 9 | 0 | 7 |
+| SHIELD | 14 | 5 | 7 | 0 | 6 |
+| SLATE | 13 | 5 | 7 | 0 | 5 |
+| SWITCHYARD | 0 | 1 | 0 | 0 | 0 |
+| TARMAC | 13 | 5 | 7 | 0 | 5 |
+| TERRAIN | 2 | 2 | 0 | 0 | 0 |
+| TURF | 1 | 2 | 0 | 0 | 0 |
+| ZONES | 2 | 2 | 0 | 0 | 0 |
+| **Total** | **144** | | **69** | **4** | **44** |
+
+DRAIN's blocking edges are score to corpus, tier to corpus, gap to corpus,
+and gap to score. Review the corpus-shaped inputs and the score call in gap
+before changing crate roles. BASIN, GAUGE, HARBOR, PACKET, PYLON, SHIELD, SLATE
+and TARMAC all have a score-to-corpus edge, but their public call sites and
+compatibility requirements need project-level review. GAUGE's consumer
+inventory is in its scoring boundary work package. ROUTE's nine edges are a
+separate graph and include map and report dependencies on network and score.
+
+This sweep covers Cargo architecture. Runtime verification and project
+work-package approvals are tracked by the owning projects.
