@@ -332,6 +332,18 @@ path lists against their archived imports, including the merged GAUGE
 scoring bakeoff proposal. Hosted workbench validation remains pending.
 
 
+## TURF native foundation after BICK declarations
+
+NETWORK run 50203841331 stopped TURF at the archived native foundation
+comparison. The staged source contains two reviewed Cargo role blocks.
+Both packaging entry points now use the same verifier. It compares Git
+trees against the archive pin and permits the exact appended role block
+in each reviewed manifest.
+
+The current TURF tree passed. Isolated Git index controls rejected a
+different role and an edit to native Rust source. All six transport
+staging path lists match. Hosted release qualification remains pending.
+
 ## BASIN and HARBOR capacity basis contracts
 
 On NETWORK base 8db41450, BASIN moves HydroBasis and HARBOR moves
