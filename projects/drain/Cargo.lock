@@ -112,6 +112,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "drain-contract"
+version = "0.1.0"
+dependencies = [
+ "serde",
+]
+
+[[package]]
 name = "drain-corpus"
 version = "0.1.0"
 dependencies = [
@@ -134,6 +141,7 @@ dependencies = [
 name = "drain-network"
 version = "0.1.0"
 dependencies = [
+ "drain-contract",
  "petgraph",
  "serde",
  "thiserror",
@@ -143,6 +151,7 @@ dependencies = [
 name = "drain-score"
 version = "0.1.0"
 dependencies = [
+ "drain-contract",
  "drain-corpus",
  "serde",
  "thiserror",
@@ -152,9 +161,9 @@ dependencies = [
 name = "drain-tier"
 version = "0.1.0"
 dependencies = [
+ "drain-contract",
  "drain-corpus",
  "drain-network",
- "drain-score",
  "serde",
  "thiserror",
 ]

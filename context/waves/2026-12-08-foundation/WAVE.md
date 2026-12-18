@@ -380,6 +380,20 @@ and strict all-target Clippy. The native browser reset response matched
 the base byte for byte. The DRAIN staging list matches the archived
 source delta. Hosted Pages validation remains pending.
 
+## DRAIN tier conformance contract
+
+On NETWORK base aa013c91, drain-contract owns the Score value and
+the node-degree query used by tier conformance. drain-score re-exports
+Score and drain-network implements the query through its existing
+degree method. BICK confirms the tier crate depends on neither
+implementation in production. Its graph fixtures retain a development
+dependency. The corpus edge remains.
+
+The fresh worktree passed 39 locked offline workspace tests and strict
+all-target Clippy. Native browser reset output matched the base, and
+the DRAIN archive staging list matched. Hosted Pages validation remains
+pending.
+
 ## SHIELD, SLATE, and TARMAC unused graph dependencies
 
 On NETWORK base e48e84f8, all three projects remove the unused graph

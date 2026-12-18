@@ -74,6 +74,12 @@ pub struct Network {
     index: HashMap<String, NodeIndex>,
 }
 
+impl drain_contract::NodeDegree for Network {
+    fn degree(&self, id: &str) -> Option<usize> {
+        Network::degree(self, id)
+    }
+}
+
 impl Network {
     /// Create a new, empty network.
     pub fn new() -> Self {
