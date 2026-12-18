@@ -367,3 +367,15 @@ directly, without a production dependency on graph implementation.
 BICK confirmed the removed edges and the contract and implementation
 roles. Both workspaces passed locked offline Rust 1.95.0 tests (94
 tests total). All six domain staging lists matched.
+
+## DRAIN unused graph dependencies
+
+On NETWORK base 7b838b71, DRAIN removes unused drain-network
+dependencies from the corpus, score, and gap packages. Tier retains its
+graph dependency for conformance. BICK reports exactly three fewer
+normal edges and three fewer disallowed dependencies.
+
+The fresh worktree passed locked offline Rust 1.95.0 workspace tests
+and strict all-target Clippy. The native browser reset response matched
+the base byte for byte. The DRAIN staging list matches the archived
+source delta. Hosted Pages validation remains pending.
