@@ -1,7 +1,7 @@
 use std::collections::BTreeSet;
 
+use basin_contract::scoring::{Dimension, Rubric, Score, ScoreError};
 use basin_corpus::{CorpusEntry, EvidenceLabel, Scale};
-use basin_score::{Dimension, Rubric, Score, ScoreError};
 use basin_tier::{tier_sla_gap, TierError};
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
