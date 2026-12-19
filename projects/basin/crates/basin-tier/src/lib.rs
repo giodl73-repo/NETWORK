@@ -1,6 +1,6 @@
 use basin_contract::capacity::{NetworkError, RedundantCapacity};
+use basin_contract::corpus::{CorpusEntry, EvidenceLabel};
 use basin_contract::scoring::{Dimension, Score, ScoreError};
-use basin_corpus::{CorpusEntry, EvidenceLabel};
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
@@ -191,7 +191,7 @@ pub enum TierError {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use basin_corpus::Quantity;
+    use basin_contract::corpus::Quantity;
     use basin_network::{Conveyance, HydroBasis, Network, Node};
 
     fn node(id: &str) -> Node {

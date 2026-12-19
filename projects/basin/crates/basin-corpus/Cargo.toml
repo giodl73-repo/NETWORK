@@ -9,5 +9,3 @@ role = "implementation"
 
 [dependencies]
 basin-contract = { path = "../basin-contract" }
-serde = { version = "1", features = ["derive"] }
-thiserror = "1"

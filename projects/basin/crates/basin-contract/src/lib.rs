@@ -1,6 +1,7 @@
 use serde::{Deserialize, Serialize};
 
 pub mod capacity;
+pub mod corpus;
 pub mod scoring;
 
 /// Typed hydrologic basis for a conveyance rating (REQ-007): is the capacity

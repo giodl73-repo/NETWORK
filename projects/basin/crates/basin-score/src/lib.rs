@@ -1,4 +1,4 @@
-use basin_corpus::CorpusEntry;
+use basin_contract::corpus::CorpusEntry;
 
 pub use basin_contract::scoring::{Dimension, Rubric, Score, ScoreError};
 
