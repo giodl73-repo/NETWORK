@@ -30,6 +30,9 @@ if [[ "$tree" != "$original_tree" ]]; then
     if [[ "$name" == pylon ]]; then
         expected+=$'\nM\tCargo.lock\nM\tCargo.toml\nM\tcrates/pylon-cli/src/main.rs\nA\tcrates/pylon-contract/Cargo.toml\nA\tcrates/pylon-contract/src/capacity.rs\nA\tcrates/pylon-contract/src/corpus.rs\nA\tcrates/pylon-contract/src/lib.rs\nA\tcrates/pylon-contract/src/scoring.rs\nA\tcrates/pylon-contract/src/tier.rs\nM\tcrates/pylon-corpus/Cargo.toml\nM\tcrates/pylon-corpus/src/lib.rs\nM\tcrates/pylon-gap/Cargo.toml\nM\tcrates/pylon-gap/src/lib.rs\nM\tcrates/pylon-network/Cargo.toml\nM\tcrates/pylon-network/src/lib.rs\nM\tcrates/pylon-score/Cargo.toml\nM\tcrates/pylon-score/src/lib.rs\nM\tcrates/pylon-tier/Cargo.toml\nM\tcrates/pylon-tier/src/lib.rs'
     fi
+    if [[ "$name" == packet ]]; then
+        expected+=$'\nM\tCargo.toml\nM\tcrates/packet-cli/src/main.rs\nA\tcrates/packet-contract/Cargo.toml\nA\tcrates/packet-contract/src/corpus.rs\nA\tcrates/packet-contract/src/lib.rs\nA\tcrates/packet-contract/src/scoring.rs\nA\tcrates/packet-contract/src/tier.rs\nM\tcrates/packet-corpus/src/lib.rs\nM\tcrates/packet-gap/src/lib.rs\nM\tcrates/packet-network/src/lib.rs\nM\tcrates/packet-score/src/lib.rs\nM\tcrates/packet-tier/src/lib.rs\nM\tcrates/packet-network/Cargo.toml\nM\tcrates/packet-tier/Cargo.toml\nM\tweb/adapter/src/lib.rs'
+    fi
     case "$name" in
         route|gauge|pylon|packet)
             expected="$(printf '%s\n%s\n' "$expected" $'A\tbick-roles.json' |

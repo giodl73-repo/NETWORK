@@ -1,27 +1,11 @@
+use packet_contract::{
+    corpus::{CorpusEntry, EvidenceLabel, LoadBasis},
+    scoring::Score,
+    NodeDegree,
+};
 use serde::{Deserialize, Serialize};
 
-use packet_corpus::{CorpusEntry, EvidenceLabel, LoadBasis};
-use packet_network::Network;
-use packet_score::Score;
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub enum Tier {
-    T1,
-    T2,
-    T3,
-    T4,
-}
-
-impl Tier {
-    pub fn label(&self) -> &'static str {
-        match self {
-            Tier::T1 => "T1",
-            Tier::T2 => "T2",
-            Tier::T3 => "T3",
-            Tier::T4 => "T4",
-        }
-    }
-}
+pub use packet_contract::tier::{Tier, TierSlaGap};
 
 #[derive(Clone, Copy, Debug, Serialize, Deserialize)]
 pub struct Sla {
@@ -86,7 +70,7 @@ fn observed_mbps(entry: &CorpusEntry) -> f64 {
         .unwrap_or(0.0)
 }
 
-pub fn conformance(entry: &CorpusEntry, network: &Network) -> Dim13 {
+pub fn conformance(entry: &CorpusEntry, network: &(impl NodeDegree + ?Sized)) -> Dim13 {
     let required = provisional_sla(classify(entry));
     let observed = observed_mbps(entry);
     let redundancy = matches!(network.degree(&entry.id), Some(d) if d >= 2);
@@ -99,15 +83,6 @@ pub fn conformance(entry: &CorpusEntry, network: &Network) -> Dim13 {
         load_basis: LoadBasis::Peak,
         redundancy,
     }
-}
-
-#[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct TierSlaGap {
-    pub entry_id: String,
-    pub tier: Tier,
-    pub required_mbps: f64,
-    pub observed_mbps: f64,
-    pub label: EvidenceLabel,
 }
 
 pub fn tier_sla_gap(entry: &CorpusEntry) -> Option<TierSlaGap> {
@@ -130,8 +105,8 @@ pub fn tier_sla_gap(entry: &CorpusEntry) -> Option<TierSlaGap> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use packet_corpus::Quantity;
-    use packet_network::{Link, Node, NodeKind};
+    use packet_contract::corpus::Quantity;
+    use packet_network::{Link, Network, Node, NodeKind};
 
     fn quantity(value: f64, unit: &str) -> Quantity {
         Quantity {

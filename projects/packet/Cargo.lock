@@ -149,7 +149,7 @@ name = "packet-cli"
 version = "0.1.0"
 dependencies = [
  "clap",
- "packet-corpus",
+ "packet-contract",
  "packet-gap",
  "packet-network",
  "packet-score",
@@ -158,7 +158,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "packet-corpus"
+name = "packet-contract"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -166,12 +166,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "packet-corpus"
+version = "0.1.0"
+dependencies = [
+ "packet-contract",
+]
+
+[[package]]
 name = "packet-gap"
 version = "0.1.0"
 dependencies = [
- "packet-corpus",
- "packet-score",
- "packet-tier",
+ "packet-contract",
  "serde",
  "thiserror",
 ]
@@ -180,6 +185,7 @@ dependencies = [
 name = "packet-network"
 version = "0.1.0"
 dependencies = [
+ "packet-contract",
  "petgraph",
  "serde",
  "thiserror",
@@ -189,20 +195,16 @@ dependencies = [
 name = "packet-score"
 version = "0.1.0"
 dependencies = [
- "packet-corpus",
- "serde",
- "thiserror",
+ "packet-contract",
 ]
 
 [[package]]
 name = "packet-tier"
 version = "0.1.0"
 dependencies = [
- "packet-corpus",
+ "packet-contract",
  "packet-network",
- "packet-score",
  "serde",
- "thiserror",
 ]
 
 [[package]]

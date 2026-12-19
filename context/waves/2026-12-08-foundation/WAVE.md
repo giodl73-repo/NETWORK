@@ -638,3 +638,19 @@ and the Pages source comparison passed. Seed-corpus gap JSON matched
 the parent byte for byte. PYLON passes BICK enforcement. NETWORK
 discovery reports 43 findings across six of 16 workspaces with no
 discovery errors.
+
+### PACKET analysis and browser contracts
+
+Input 14f81200. This maintenance preserves the existing native and
+WP-WEB-001 evidence boundaries under IF-001/003/004. The contract owns
+corpus records and decoding, the scoring interface and stored-score
+fallback, tier shortfall records, and the node-degree query. The tier
+implementation still selects provisional SLA thresholds and calculates
+live conformance. Legacy corpus, score, and tier imports remain available.
+
+All 30 native and eight browser-adapter tests, strict native and WASM
+Clippy, and the Pages source comparison passed. The regional gap output,
+all seven browser example requests, and their native adapter response
+JSON matched the parent byte for byte. Both PACKET workspaces pass BICK
+enforcement. NETWORK discovery reports 36 findings across five of 16
+workspaces and no discovery errors.

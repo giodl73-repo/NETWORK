@@ -32,7 +32,7 @@ enum Commands {
 
 fn load_corpus(
     dir: &std::path::Path,
-) -> Result<Vec<packet_corpus::CorpusEntry>, Box<dyn std::error::Error>> {
+) -> Result<Vec<packet_contract::corpus::CorpusEntry>, Box<dyn std::error::Error>> {
     let mut entries = Vec::new();
     for item in std::fs::read_dir(dir)? {
         let path = item?.path();
@@ -43,7 +43,7 @@ fn load_corpus(
             if !input.trim_start().starts_with("---") {
                 continue;
             }
-            entries.push(packet_corpus::CorpusEntry::from_markdown(&input)?);
+            entries.push(packet_contract::corpus::CorpusEntry::from_markdown(&input)?);
         }
     }
     entries.sort_by(|a, b| a.id.cmp(&b.id));
@@ -56,7 +56,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     match cli.command {
         Commands::Corpus { path } => {
             let input = std::fs::read_to_string(&path)?;
-            let entry = packet_corpus::CorpusEntry::from_markdown(&input)?;
+            let entry = packet_contract::corpus::CorpusEntry::from_markdown(&input)?;
             let result = match entry.validate() {
                 Ok(_) => "holds",
                 Err(_) => "reject",
@@ -65,22 +65,23 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         Commands::Score { path } => {
             let input = std::fs::read_to_string(&path)?;
-            let entry = packet_corpus::CorpusEntry::from_markdown(&input)?;
+            let entry = packet_contract::corpus::CorpusEntry::from_markdown(&input)?;
             let scorer = packet_score::ProvisionalScorer::default();
             for dimension in packet_score::Dimension::all() {
-                let score = packet_score::DimensionScorer::score(&scorer, &entry, dimension);
+                let score =
+                    packet_contract::scoring::DimensionScorer::score(&scorer, &entry, dimension);
                 println!("{} {}", dimension.code(), score.value());
             }
         }
         Commands::TierSla { path } => {
             let input = std::fs::read_to_string(&path)?;
-            let entry = packet_corpus::CorpusEntry::from_markdown(&input)?;
+            let entry = packet_contract::corpus::CorpusEntry::from_markdown(&input)?;
             let tier = packet_tier::classify(&entry);
             let has_gap = packet_tier::tier_sla_gap(&entry).is_some();
             println!("{:?} {}", tier, has_gap);
         }
         Commands::Gap { scale, corpus } => {
-            let scale = packet_corpus::Scale::parse(&scale)
+            let scale = packet_contract::corpus::Scale::parse(&scale)
                 .ok_or_else(|| format!("invalid scale: {scale}"))?;
             let entries = match &corpus {
                 Some(dir) => load_corpus(dir)?,
@@ -144,7 +145,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                     .map(|entry| {
                         (
                             entry.id.clone(),
-                            packet_score::DimensionScorer::score(&scorer, entry, dimension).value(),
+                            packet_contract::scoring::DimensionScorer::score(
+                                &scorer, entry, dimension,
+                            )
+                            .value(),
                         )
                     })
                     .collect();

@@ -4,8 +4,8 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+packet-contract = { path = "../packet-contract" }
 serde = { version = "1", features = ["derive"] }
-thiserror = "1"
+
+[dev-dependencies]
 packet-network = { path = "../packet-network" }
-packet-corpus = { path = "../packet-corpus" }
-packet-score = { path = "../packet-score" }

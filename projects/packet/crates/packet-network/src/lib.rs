@@ -40,6 +40,12 @@ pub struct Network {
     index: HashMap<String, NodeIndex>,
 }
 
+impl packet_contract::NodeDegree for Network {
+    fn degree(&self, id: &str) -> Option<usize> {
+        Network::degree(self, id)
+    }
+}
+
 impl Network {
     pub fn new() -> Self {
         Self {

@@ -6,21 +6,21 @@
 //!
 //! Cross-scale analysis requires `cross_scale` to be set to `true`. When it is
 //! `false`, [`find_gaps`] only considers entries whose scale matches the
-//! requested [`packet_corpus::Scale`].
+//! requested [`packet_contract::corpus::Scale`].
 
 use serde::{Deserialize, Serialize};
 
-use packet_score::DimensionScorer;
+use packet_contract::scoring::stored_provisional_score;
 
 /// A region of the evidence space where the mean score for a single dimension
 /// falls below the adequacy threshold for a given scale.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct GapRegion {
-    pub dimension: packet_score::Dimension,
-    pub scale: packet_corpus::Scale,
+    pub dimension: packet_contract::scoring::Dimension,
+    pub scale: packet_contract::corpus::Scale,
     pub mean_score: f64,
     pub member_ids: Vec<String>,
-    pub label: packet_corpus::EvidenceLabel,
+    pub label: packet_contract::corpus::EvidenceLabel,
 }
 
 /// A dimension whose *under-served tail* falls below the adequacy threshold even
@@ -29,8 +29,8 @@ pub struct GapRegion {
 /// under-served entries.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct TailGapRegion {
-    pub dimension: packet_score::Dimension,
-    pub scale: packet_corpus::Scale,
+    pub dimension: packet_contract::scoring::Dimension,
+    pub scale: packet_contract::corpus::Scale,
     /// Mean score of the bottom-quartile (worst-served) entries.
     pub tail_mean: f64,
     /// Ids of entries scoring below the adequacy threshold on this dimension.
@@ -41,16 +41,16 @@ pub struct TailGapRegion {
     /// True when the share crosses [`SYSTEMIC_SHARE`]: the deficit is the
     /// majority, so "tail" understates it and the whole class needs the upgrade.
     pub systemic: bool,
-    pub label: packet_corpus::EvidenceLabel,
+    pub label: packet_contract::corpus::EvidenceLabel,
 }
 
 /// The result of a gap analysis over a corpus at a particular scale.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct GapAnalysis {
-    pub scale: packet_corpus::Scale,
+    pub scale: packet_contract::corpus::Scale,
     pub regions: Vec<GapRegion>,
     pub tail_regions: Vec<TailGapRegion>,
-    pub tier_sla_gaps: Vec<packet_tier::TierSlaGap>,
+    pub tier_sla_gaps: Vec<packet_contract::tier::TierSlaGap>,
     pub null_result: bool,
 }
 
@@ -67,8 +67,8 @@ const SYSTEMIC_SHARE: f64 = 0.5;
 /// `Some(scale)` are analysed; cross-scale analysis (considering every entry
 /// regardless of its own scale) requires `cross_scale` to be `true`.
 ///
-/// Each selected entry is scored on every [`packet_score::Dimension`] using a
-/// [`packet_score::ProvisionalScorer`]. For each dimension whose mean score
+/// Each selected entry is scored on every [`packet_contract::scoring::Dimension`] using
+/// [`stored_provisional_score`]. For each dimension whose mean score
 /// across the selected entries is strictly below `5.0`, a [`GapRegion`] is
 /// emitted. Tier SLA gaps whose `entry_id` belongs to a selected entry are
 /// collected as well. The analysis is a null result when neither regions nor
@@ -76,17 +76,15 @@ const SYSTEMIC_SHARE: f64 = 0.5;
 ///
 /// The `rubric` parameter is retained for provenance.
 pub fn find_gaps(
-    corpus: &[packet_corpus::CorpusEntry],
-    rubric: &packet_score::Rubric,
-    scale: packet_corpus::Scale,
-    tier_gaps: &[packet_tier::TierSlaGap],
+    corpus: &[packet_contract::corpus::CorpusEntry],
+    rubric: &packet_contract::scoring::Rubric,
+    scale: packet_contract::corpus::Scale,
+    tier_gaps: &[packet_contract::tier::TierSlaGap],
     cross_scale: bool,
 ) -> GapAnalysis {
     let _ = rubric;
 
-    let scorer = packet_score::ProvisionalScorer::default();
-
-    let selected: Vec<&packet_corpus::CorpusEntry> = corpus
+    let selected: Vec<&packet_contract::corpus::CorpusEntry> = corpus
         .iter()
         .filter(|entry| cross_scale || entry.scale == Some(scale))
         .collect();
@@ -97,10 +95,15 @@ pub fn find_gaps(
     let mut tail_regions = Vec::new();
     if !selected.is_empty() {
         let count = selected.len() as f64;
-        for dimension in packet_score::Dimension::all() {
+        for dimension in packet_contract::scoring::Dimension::all() {
             let mut scored: Vec<(&str, f64)> = selected
                 .iter()
-                .map(|entry| (entry.id.as_str(), scorer.score(entry, dimension).value()))
+                .map(|entry| {
+                    (
+                        entry.id.as_str(),
+                        stored_provisional_score(entry, dimension).value(),
+                    )
+                })
                 .collect();
             let mean = scored.iter().map(|(_, value)| value).sum::<f64>() / count;
             if mean < ADEQUACY_THRESHOLD {
@@ -109,7 +112,7 @@ pub fn find_gaps(
                     scale,
                     mean_score: mean,
                     member_ids: selected_ids.clone(),
-                    label: packet_corpus::EvidenceLabel::Provisional,
+                    label: packet_contract::corpus::EvidenceLabel::Provisional,
                 });
             }
             // Tail (dispersion) gap: even when the mean clears the bar, flag the
@@ -137,14 +140,14 @@ pub fn find_gaps(
                         tail_member_ids: under,
                         share_below_threshold: share,
                         systemic: share >= SYSTEMIC_SHARE,
-                        label: packet_corpus::EvidenceLabel::Provisional,
+                        label: packet_contract::corpus::EvidenceLabel::Provisional,
                     });
                 }
             }
         }
     }
 
-    let tier_sla_gaps: Vec<packet_tier::TierSlaGap> = tier_gaps
+    let tier_sla_gaps: Vec<packet_contract::tier::TierSlaGap> = tier_gaps
         .iter()
         .filter(|gap| selected_ids.contains(&gap.entry_id))
         .cloned()
@@ -168,14 +171,14 @@ mod tests {
 
     fn entry_with_uniform_scores(
         id: &str,
-        scale: packet_corpus::Scale,
+        scale: packet_contract::corpus::Scale,
         value: f64,
-    ) -> packet_corpus::CorpusEntry {
+    ) -> packet_contract::corpus::CorpusEntry {
         let mut scores = BTreeMap::new();
-        for dimension in packet_score::Dimension::all() {
+        for dimension in packet_contract::scoring::Dimension::all() {
             scores.insert(dimension.code().to_string(), value);
         }
-        packet_corpus::CorpusEntry {
+        packet_contract::corpus::CorpusEntry {
             id: id.to_string(),
             scale: Some(scale),
             scores,
@@ -183,8 +186,11 @@ mod tests {
         }
     }
 
-    fn entry_empty_scores(id: &str, scale: packet_corpus::Scale) -> packet_corpus::CorpusEntry {
-        packet_corpus::CorpusEntry {
+    fn entry_empty_scores(
+        id: &str,
+        scale: packet_contract::corpus::Scale,
+    ) -> packet_contract::corpus::CorpusEntry {
+        packet_contract::corpus::CorpusEntry {
             id: id.to_string(),
             scale: Some(scale),
             ..Default::default()
@@ -194,17 +200,26 @@ mod tests {
     #[test]
     fn low_scores_yield_at_least_one_region() {
         let corpus = vec![
-            entry_empty_scores("e1", packet_corpus::Scale::Regional),
-            entry_with_uniform_scores("e2", packet_corpus::Scale::Regional, 1.0),
+            entry_empty_scores("e1", packet_contract::corpus::Scale::Regional),
+            entry_with_uniform_scores("e2", packet_contract::corpus::Scale::Regional, 1.0),
         ];
-        let rubric = packet_score::Rubric::v0();
+        let rubric = packet_contract::scoring::Rubric::v0();
 
-        let analysis = find_gaps(&corpus, &rubric, packet_corpus::Scale::Regional, &[], false);
+        let analysis = find_gaps(
+            &corpus,
+            &rubric,
+            packet_contract::corpus::Scale::Regional,
+            &[],
+            false,
+        );
 
         assert!(!analysis.regions.is_empty());
         assert!(!analysis.null_result);
         let region = analysis.regions.first().unwrap();
-        assert_eq!(region.label, packet_corpus::EvidenceLabel::Provisional);
+        assert_eq!(
+            region.label,
+            packet_contract::corpus::EvidenceLabel::Provisional
+        );
         assert!(region.member_ids.contains(&"e1".to_string()));
         assert!(region.member_ids.contains(&"e2".to_string()));
     }
@@ -212,12 +227,18 @@ mod tests {
     #[test]
     fn adequate_market_is_null_result() {
         let corpus = vec![
-            entry_with_uniform_scores("e1", packet_corpus::Scale::National, 7.0),
-            entry_with_uniform_scores("e2", packet_corpus::Scale::National, 5.0),
+            entry_with_uniform_scores("e1", packet_contract::corpus::Scale::National, 7.0),
+            entry_with_uniform_scores("e2", packet_contract::corpus::Scale::National, 5.0),
         ];
-        let rubric = packet_score::Rubric::v0();
+        let rubric = packet_contract::scoring::Rubric::v0();
 
-        let analysis = find_gaps(&corpus, &rubric, packet_corpus::Scale::National, &[], false);
+        let analysis = find_gaps(
+            &corpus,
+            &rubric,
+            packet_contract::corpus::Scale::National,
+            &[],
+            false,
+        );
 
         assert!(analysis.regions.is_empty());
         assert!(analysis.tier_sla_gaps.is_empty());
@@ -230,14 +251,20 @@ mod tests {
         // dimension mean is 5.0 (not < 5.0) so no mean-based GapRegion fires, but
         // the under-served tail must still be flagged.
         let corpus = vec![
-            entry_with_uniform_scores("low1", packet_corpus::Scale::Regional, 1.0),
-            entry_with_uniform_scores("low2", packet_corpus::Scale::Regional, 1.0),
-            entry_with_uniform_scores("high1", packet_corpus::Scale::Regional, 9.0),
-            entry_with_uniform_scores("high2", packet_corpus::Scale::Regional, 9.0),
+            entry_with_uniform_scores("low1", packet_contract::corpus::Scale::Regional, 1.0),
+            entry_with_uniform_scores("low2", packet_contract::corpus::Scale::Regional, 1.0),
+            entry_with_uniform_scores("high1", packet_contract::corpus::Scale::Regional, 9.0),
+            entry_with_uniform_scores("high2", packet_contract::corpus::Scale::Regional, 9.0),
         ];
-        let rubric = packet_score::Rubric::v0();
+        let rubric = packet_contract::scoring::Rubric::v0();
 
-        let analysis = find_gaps(&corpus, &rubric, packet_corpus::Scale::Regional, &[], false);
+        let analysis = find_gaps(
+            &corpus,
+            &rubric,
+            packet_contract::corpus::Scale::Regional,
+            &[],
+            false,
+        );
 
         assert!(
             analysis.regions.is_empty(),
@@ -254,12 +281,18 @@ mod tests {
     #[test]
     fn adequate_market_has_no_tail_gap() {
         let corpus = vec![
-            entry_with_uniform_scores("e1", packet_corpus::Scale::National, 7.0),
-            entry_with_uniform_scores("e2", packet_corpus::Scale::National, 5.0),
+            entry_with_uniform_scores("e1", packet_contract::corpus::Scale::National, 7.0),
+            entry_with_uniform_scores("e2", packet_contract::corpus::Scale::National, 5.0),
         ];
-        let rubric = packet_score::Rubric::v0();
+        let rubric = packet_contract::scoring::Rubric::v0();
 
-        let analysis = find_gaps(&corpus, &rubric, packet_corpus::Scale::National, &[], false);
+        let analysis = find_gaps(
+            &corpus,
+            &rubric,
+            packet_contract::corpus::Scale::National,
+            &[],
+            false,
+        );
 
         assert!(analysis.regions.is_empty());
         assert!(analysis.tail_regions.is_empty());
@@ -270,16 +303,16 @@ mod tests {
     fn tail_share_classifies_minority_vs_systemic() {
         // 1 under-served of 4 (25%) is a genuine tail; 3 of 4 (75%) is systemic.
         let minority = vec![
-            entry_with_uniform_scores("low1", packet_corpus::Scale::Regional, 1.0),
-            entry_with_uniform_scores("hi1", packet_corpus::Scale::Regional, 9.0),
-            entry_with_uniform_scores("hi2", packet_corpus::Scale::Regional, 9.0),
-            entry_with_uniform_scores("hi3", packet_corpus::Scale::Regional, 9.0),
+            entry_with_uniform_scores("low1", packet_contract::corpus::Scale::Regional, 1.0),
+            entry_with_uniform_scores("hi1", packet_contract::corpus::Scale::Regional, 9.0),
+            entry_with_uniform_scores("hi2", packet_contract::corpus::Scale::Regional, 9.0),
+            entry_with_uniform_scores("hi3", packet_contract::corpus::Scale::Regional, 9.0),
         ];
-        let rubric = packet_score::Rubric::v0();
+        let rubric = packet_contract::scoring::Rubric::v0();
         let a = find_gaps(
             &minority,
             &rubric,
-            packet_corpus::Scale::Regional,
+            packet_contract::corpus::Scale::Regional,
             &[],
             false,
         );
@@ -288,15 +321,15 @@ mod tests {
         assert!(!tail.systemic);
 
         let majority = vec![
-            entry_with_uniform_scores("low1", packet_corpus::Scale::Regional, 1.0),
-            entry_with_uniform_scores("low2", packet_corpus::Scale::Regional, 1.0),
-            entry_with_uniform_scores("low3", packet_corpus::Scale::Regional, 1.0),
-            entry_with_uniform_scores("hi1", packet_corpus::Scale::Regional, 9.0),
+            entry_with_uniform_scores("low1", packet_contract::corpus::Scale::Regional, 1.0),
+            entry_with_uniform_scores("low2", packet_contract::corpus::Scale::Regional, 1.0),
+            entry_with_uniform_scores("low3", packet_contract::corpus::Scale::Regional, 1.0),
+            entry_with_uniform_scores("hi1", packet_contract::corpus::Scale::Regional, 9.0),
         ];
         let b = find_gaps(
             &majority,
             &rubric,
-            packet_corpus::Scale::Regional,
+            packet_contract::corpus::Scale::Regional,
             &[],
             false,
         );

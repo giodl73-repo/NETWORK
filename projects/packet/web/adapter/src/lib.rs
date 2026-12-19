@@ -1,6 +1,6 @@
 //! WP-WEB-001: first-party provisional consumer, not finding authority.
-use packet_corpus::{CorpusEntry, Scale};
-use packet_score::{Dimension, Rubric};
+use packet_contract::corpus::{CorpusEntry, Scale};
+use packet_contract::scoring::{Dimension, Rubric};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::collections::BTreeSet;
@@ -430,7 +430,7 @@ mod tests {
         assert_eq!(row.warnings.len(), 2);
         assert_eq!(
             row.entry.unwrap().quantities[0].label,
-            packet_corpus::EvidenceLabel::Estimated
+            packet_contract::corpus::EvidenceLabel::Estimated
         );
     }
     #[test]
