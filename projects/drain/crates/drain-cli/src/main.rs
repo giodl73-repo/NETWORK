@@ -1,5 +1,5 @@
 use clap::{Parser, Subcommand};
-use drain_score::DimensionScorer;
+use drain_contract::scoring::DimensionScorer;
 
 #[derive(Parser)]
 #[command(name = "drain")]
@@ -31,13 +31,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     match cli.command {
         Commands::Corpus { path } => {
             let content = std::fs::read_to_string(&path)?;
-            let entry = drain_corpus::CorpusEntry::from_markdown(&content)?;
+            let entry = drain_contract::corpus::CorpusEntry::from_markdown(&content)?;
             println!("id: {}", entry.id);
             println!("validate: {:?}", entry.validate());
         }
         Commands::Score { path } => {
             let content = std::fs::read_to_string(&path)?;
-            let entry = drain_corpus::CorpusEntry::from_markdown(&content)?;
+            let entry = drain_contract::corpus::CorpusEntry::from_markdown(&content)?;
             let scorer = drain_score::ProvisionalScorer::default();
             for dim in drain_score::Dimension::all() {
                 println!("{} {}", dim.code(), scorer.score(&entry, dim).value());
@@ -45,12 +45,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         Commands::TierSla { path } => {
             let content = std::fs::read_to_string(&path)?;
-            let entry = drain_corpus::CorpusEntry::from_markdown(&content)?;
+            let entry = drain_contract::corpus::CorpusEntry::from_markdown(&content)?;
             println!("tier: {:?}", drain_tier::classify(&entry));
             println!("sla_gap: {}", drain_tier::tier_sla_gap(&entry).is_some());
         }
         Commands::Gap { scale } => {
-            let scale = drain_corpus::Scale::parse(&scale).ok_or("unknown scale")?;
+            let scale = drain_contract::corpus::Scale::parse(&scale).ok_or("unknown scale")?;
             let rubric = drain_score::Rubric::v0();
             let result = drain_gap::find_gaps(&[], &rubric, scale, &[], false);
             println!("null_result: {}", result.null_result);

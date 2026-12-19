@@ -2,6 +2,9 @@
 
 use serde::{Deserialize, Serialize};
 
+pub mod corpus;
+pub mod scoring;
+
 /// Read access to the number of connections at a wastewater network node.
 pub trait NodeDegree {
     /// Return the degree of the identified node, or None if it is absent.

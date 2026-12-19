@@ -9,3 +9,4 @@ role = "contract"
 
 [dependencies]
 serde = { version = "1", features = ["derive"] }
+thiserror = "1"

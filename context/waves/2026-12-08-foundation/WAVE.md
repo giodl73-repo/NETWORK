@@ -606,3 +606,20 @@ source comparison passed. The national gap JSON and browser-reset JSON
 matched the parent revision byte for byte. HARBOR passes BICK enforcement.
 NETWORK discovery reports 54 findings across eight of 16 workspaces and
 no discovery errors.
+
+### DRAIN corpus and provisional scoring contracts
+
+Input 6ca00f49. This maintenance preserves the existing DRAIN corpus and
+scoring behavior under IF-001 and IF-003. Corpus records, Markdown
+decoding and evidence holds now live in the contract. The scoring trait,
+rubric and stored score projection share the same boundary. The scorer
+and gap analyzer use the same zero fallback and clamping. Original
+corpus and score imports remain available.
+
+All 41 locked DRAIN tests and strict native and WASM Clippy passed,
+including a gap regression that checks missing-score fallback and
+clamping before aggregation. The browser-reset and national gap CLI
+outputs matched the parent. DRAIN passes BICK enforcement. NETWORK
+discovery reports 50 findings across seven of 16 workspaces, with no
+discovery errors. The Pages source comparison includes the moved records
+and CLI import change.

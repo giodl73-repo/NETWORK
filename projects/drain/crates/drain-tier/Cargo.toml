@@ -10,7 +10,6 @@ role = "implementation"
 drain-contract = { path = "../drain-contract" }
 serde = { version = "1", features = ["derive"] }
 thiserror = "1"
-drain-corpus = { path = "../drain-corpus" }
 
 [dev-dependencies]
 drain-network = { path = "../drain-network" }
