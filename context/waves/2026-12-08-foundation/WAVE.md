@@ -561,3 +561,17 @@ browser-reset smoke test passed. The locked normal dependency tree
 excludes basin-network from basin-tier. BICK reports four BASIN findings
 and 65 across 16 NETWORK workspaces. The Pages source comparison includes
 the added capacity contract file.
+
+### BASIN corpus contract
+
+Input c4384d70. This change follows BASIN WP-002 through WP-006 and
+IF-001. The contract owns the existing corpus records, decoding from
+supplied Markdown, and checks for stable IDs, scale tags and evidence
+labels. The CLI still owns filesystem reads. The original basin-corpus
+imports remain available and retain their five compatibility tests.
+
+All 47 locked offline BASIN tests and strict native and WASM Clippy
+passed. The locked CLI dependency tree excludes basin-corpus. BICK
+reports one BASIN dependency finding and 62 findings across 16 NETWORK
+workspaces. The Pages source comparison includes the contract module
+and CLI import change.

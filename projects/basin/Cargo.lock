@@ -56,7 +56,7 @@ dependencies = [
 name = "basin-cli"
 version = "0.1.0"
 dependencies = [
- "basin-corpus",
+ "basin-contract",
  "basin-gap",
  "basin-score",
  "basin-tier",
@@ -79,8 +79,6 @@ name = "basin-corpus"
 version = "0.1.0"
 dependencies = [
  "basin-contract",
- "serde",
- "thiserror",
 ]
 
 [[package]]
@@ -88,7 +86,6 @@ name = "basin-gap"
 version = "0.1.0"
 dependencies = [
  "basin-contract",
- "basin-corpus",
  "basin-tier",
  "serde",
  "thiserror",
@@ -108,7 +105,6 @@ name = "basin-score"
 version = "0.1.0"
 dependencies = [
  "basin-contract",
- "basin-corpus",
 ]
 
 [[package]]
@@ -116,7 +112,6 @@ name = "basin-tier"
 version = "0.1.0"
 dependencies = [
  "basin-contract",
- "basin-corpus",
  "basin-network",
  "serde",
  "thiserror",

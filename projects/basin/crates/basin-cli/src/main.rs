@@ -3,7 +3,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use basin_corpus::{CorpusEntry, Scale, ValidationSeverity};
+use basin_contract::corpus::{CorpusEntry, Scale, ValidationSeverity};
 use basin_gap::{find_gaps, null_result, GapRegion, NullResult};
 use basin_score::{Dimension, DimensionScorer, Rubric, StoredScoreScorer};
 use basin_tier::{classify, tier_sla_gap, Gap as TierGap, Tier};
@@ -306,7 +306,7 @@ enum CliError {
     #[error(transparent)]
     Json(#[from] serde_json::Error),
     #[error(transparent)]
-    Corpus(#[from] basin_corpus::CorpusError),
+    Corpus(#[from] basin_contract::corpus::CorpusError),
     #[error(transparent)]
     Score(#[from] basin_score::ScoreError),
     #[error(transparent)]

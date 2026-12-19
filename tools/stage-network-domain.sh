@@ -28,7 +28,7 @@ if [[ "$tree" != "$original_tree" ]]; then
     esac
     expected+=$'\nM\tdocs/vtrace/TRACE.md\nM\tdocs/vtrace/WORK_PACKAGES.md'
     if [[ "$name" == basin ]]; then
-        expected+=$'\nA\tcrates/basin-contract/src/capacity.rs\nA\tcrates/basin-contract/src/scoring.rs\nM\tcrates/basin-gap/Cargo.toml\nM\tcrates/basin-gap/src/lib.rs\nM\tcrates/basin-score/Cargo.toml\nM\tcrates/basin-score/src/lib.rs\nM\tcrates/basin-tier/Cargo.toml\nM\tcrates/basin-tier/src/lib.rs'
+        expected+=$'\nM\tcrates/basin-cli/src/main.rs\nA\tcrates/basin-contract/src/corpus.rs\nA\tcrates/basin-contract/src/capacity.rs\nA\tcrates/basin-contract/src/scoring.rs\nM\tcrates/basin-gap/Cargo.toml\nM\tcrates/basin-gap/src/lib.rs\nM\tcrates/basin-score/Cargo.toml\nM\tcrates/basin-score/src/lib.rs\nM\tcrates/basin-tier/Cargo.toml\nM\tcrates/basin-tier/src/lib.rs'
     fi
     if [[ "$name" == basin || "$name" == tarmac || "$name" == drain || "$name" == harbor || "$name" == slate || "$name" == shield ]]; then
         expected+=$'\nA\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js\nM\tweb/index.html'
