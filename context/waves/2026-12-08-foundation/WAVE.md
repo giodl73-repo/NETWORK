@@ -717,3 +717,8 @@ All 487 locked native workspace tests passed. The CLI bundle architecture
 gate emitted eight passing rows and reproduced the committed ledger.
 The I-80 flagship packet check, scoped strict native Clippy, and strict
 Clippy for the WASM browser library passed.
+
+The hosted Pages build exposed two vintage-audit inputs that pointed to
+live paths changed by this refactor. The audited HPMS reader and graph
+builder now resolve to frozen copies of their original Git blobs. The
+offline verifier passes against all nine original hashes and excerpts.

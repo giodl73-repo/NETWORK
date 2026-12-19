@@ -43,10 +43,10 @@ bytes and their unresolved status. Four checklist canonical responses and four
 pre-checklist published WASM canonical results remain unchanged.
 
 The independent JSON audit has nine line-located first-party code excerpts,
-complete source-blob hashes and separate excerpt hashes. Two complete original
-writer/scorer files are preserved in the repo for offline verification; all
-other evidence inputs remain unchanged. Build verification checks those copies
-or current committed Git blobs and each excerpt. It never reacquires or reads a
+complete source-blob hashes and separate excerpt hashes. The repository
+preserves the original writer and scorer files, along with the HPMS reader
+and graph builder versions examined by the audit. Build verification checks
+these copies, the other committed Git blobs, and every recorded excerpt. It never reacquires or reads a
 cache. The JSON's dated cache observation is recorded, not independently
 re-verified by browser/CI. All source code remains under the existing software
 license; publisher materials retain their own rights.
