@@ -7,12 +7,12 @@
 //! # Cross-scale analysis
 //!
 //! By default [`find_gaps`] only considers entries whose scale matches the
-//! requested [`slate_corpus::Scale`]. Cross-scale analysis, which considers
+//! requested [`slate_contract::corpus::Scale`]. Cross-scale analysis, which considers
 //! every entry in the corpus regardless of its scale, requires passing
 //! `cross_scale = true`.
 
 use serde::{Deserialize, Serialize};
-use slate_score::DimensionScorer;
+use slate_contract::scoring::stored_provisional_score;
 use thiserror::Error;
 
 /// Errors that may arise during gap analysis.
@@ -31,15 +31,15 @@ pub enum GapError {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct GapRegion {
     /// The dimension on which the selected entries are weak.
-    pub dimension: slate_score::Dimension,
+    pub dimension: slate_contract::scoring::Dimension,
     /// The scale this gap region pertains to.
-    pub scale: slate_corpus::Scale,
+    pub scale: slate_contract::corpus::Scale,
     /// The mean score across the selected entries for this dimension.
     pub mean_score: f64,
     /// The ids of the entries that contributed to this region.
     pub member_ids: Vec<String>,
     /// Evidence label describing the strength of this finding.
-    pub label: slate_corpus::EvidenceLabel,
+    pub label: slate_contract::corpus::EvidenceLabel,
 }
 
 /// A dimension whose under-served tail falls below the adequacy threshold even
@@ -47,9 +47,9 @@ pub struct GapRegion {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct TailGapRegion {
     /// The dimension on which the selected entries have an under-served tail.
-    pub dimension: slate_score::Dimension,
+    pub dimension: slate_contract::scoring::Dimension,
     /// The scale this tail gap region pertains to.
-    pub scale: slate_corpus::Scale,
+    pub scale: slate_contract::corpus::Scale,
     /// Mean score of the bottom-quartile entries for this dimension.
     pub tail_mean: f64,
     /// The ids of entries scoring below the adequacy threshold on this dimension.
@@ -61,20 +61,20 @@ pub struct TailGapRegion {
     /// majority, so "tail" understates it and the whole class needs the upgrade.
     pub systemic: bool,
     /// Evidence label describing the strength of this finding.
-    pub label: slate_corpus::EvidenceLabel,
+    pub label: slate_contract::corpus::EvidenceLabel,
 }
 
 /// The full result of a gap analysis run.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct GapAnalysis {
     /// The scale this analysis was requested for.
-    pub scale: slate_corpus::Scale,
+    pub scale: slate_contract::corpus::Scale,
     /// The gap regions discovered across all dimensions.
     pub regions: Vec<GapRegion>,
     /// Tail gap regions discovered across all dimensions.
     pub tail_regions: Vec<TailGapRegion>,
     /// Tier SLA gaps that pertain to the selected entries.
-    pub tier_sla_gaps: Vec<slate_tier::TierSlaGap>,
+    pub tier_sla_gaps: Vec<slate_contract::tier::TierSlaGap>,
     /// True when neither mean gap regions, tail gap regions, nor tier gaps were found.
     pub null_result: bool,
 }
@@ -93,11 +93,11 @@ const SYSTEMIC_SHARE: f64 = 0.5;
 /// whose scale equals `Some(scale)` are considered; when `true`, every entry in
 /// the corpus is considered (cross-scale analysis requires `cross_scale = true`).
 ///
-/// Each selected entry is scored on every [`slate_score::Dimension`] using
-/// [`slate_score::ProvisionalScorer::default`]. For each dimension the mean
-/// [`slate_score::Score`] value across the selected entries is computed; when it
+/// Each selected entry is scored on every [`slate_contract::scoring::Dimension`] using
+/// [`stored_provisional_score`]. For each dimension the mean
+/// [`slate_contract::scoring::Score`] value across the selected entries is computed; when it
 /// falls below the adequacy threshold a [`GapRegion`] is emitted for that
-/// dimension and scale, labelled [`slate_corpus::EvidenceLabel::Provisional`].
+/// dimension and scale, labelled [`slate_contract::corpus::EvidenceLabel::Provisional`].
 ///
 /// The subset of `tier_gaps` whose `entry_id` is among the selected entry ids is
 /// collected. The result's `null_result` is `true` when no regions and no tier
@@ -105,34 +105,37 @@ const SYSTEMIC_SHARE: f64 = 0.5;
 ///
 /// The `rubric` parameter is retained for provenance.
 pub fn find_gaps(
-    corpus: &[slate_corpus::CorpusEntry],
-    rubric: &slate_score::Rubric,
-    scale: slate_corpus::Scale,
-    tier_gaps: &[slate_tier::TierSlaGap],
+    corpus: &[slate_contract::corpus::CorpusEntry],
+    rubric: &slate_contract::scoring::Rubric,
+    scale: slate_contract::corpus::Scale,
+    tier_gaps: &[slate_contract::tier::TierSlaGap],
     cross_scale: bool,
 ) -> GapAnalysis {
     let _ = rubric;
 
-    let selected: Vec<&slate_corpus::CorpusEntry> = corpus
+    let selected: Vec<&slate_contract::corpus::CorpusEntry> = corpus
         .iter()
         .filter(|entry| cross_scale || entry.scale == Some(scale))
         .collect();
 
     let selected_ids: Vec<String> = selected.iter().map(|entry| entry.id.clone()).collect();
 
-    let scorer = slate_score::ProvisionalScorer::default();
-
     let mut regions = Vec::new();
     let mut tail_regions = Vec::new();
 
-    for dimension in slate_score::Dimension::all() {
+    for dimension in slate_contract::scoring::Dimension::all() {
         if selected.is_empty() {
             continue;
         }
 
         let mut scored: Vec<(&str, f64)> = selected
             .iter()
-            .map(|entry| (entry.id.as_str(), scorer.score(entry, dimension).value()))
+            .map(|entry| {
+                (
+                    entry.id.as_str(),
+                    stored_provisional_score(entry, dimension).value(),
+                )
+            })
             .collect();
         let mean_score = scored.iter().map(|(_, value)| value).sum::<f64>() / selected.len() as f64;
 
@@ -142,7 +145,7 @@ pub fn find_gaps(
                 scale,
                 mean_score,
                 member_ids: selected_ids.clone(),
-                label: slate_corpus::EvidenceLabel::Provisional,
+                label: slate_contract::corpus::EvidenceLabel::Provisional,
             });
         }
 
@@ -169,13 +172,13 @@ pub fn find_gaps(
                     tail_member_ids: under,
                     share_below_threshold: share,
                     systemic: share >= SYSTEMIC_SHARE,
-                    label: slate_corpus::EvidenceLabel::Provisional,
+                    label: slate_contract::corpus::EvidenceLabel::Provisional,
                 });
             }
         }
     }
 
-    let tier_sla_gaps: Vec<slate_tier::TierSlaGap> = tier_gaps
+    let tier_sla_gaps: Vec<slate_contract::tier::TierSlaGap> = tier_gaps
         .iter()
         .filter(|gap| selected_ids.iter().any(|id| id == &gap.entry_id))
         .cloned()
@@ -199,13 +202,13 @@ mod tests {
     fn entry_with(
         id: &str,
         score: f64,
-        scale: Option<slate_corpus::Scale>,
-    ) -> slate_corpus::CorpusEntry {
+        scale: Option<slate_contract::corpus::Scale>,
+    ) -> slate_contract::corpus::CorpusEntry {
         let mut scores = std::collections::BTreeMap::new();
-        for dim in slate_score::Dimension::all() {
+        for dim in slate_contract::scoring::Dimension::all() {
             scores.insert(String::from(dim.code()), score);
         }
-        slate_corpus::CorpusEntry {
+        slate_contract::corpus::CorpusEntry {
             id: String::from(id),
             scale,
             scores,
@@ -215,29 +218,45 @@ mod tests {
 
     #[test]
     fn low_scores_yield_gap_region() {
-        let corpus = vec![entry_with("A", 2.0, Some(slate_corpus::Scale::National))];
-        let rubric = slate_score::Rubric::v0();
-        let analysis = find_gaps(&corpus, &rubric, slate_corpus::Scale::National, &[], false);
+        let corpus = vec![entry_with(
+            "A",
+            2.0,
+            Some(slate_contract::corpus::Scale::National),
+        )];
+        let rubric = slate_contract::scoring::Rubric::v0();
+        let analysis = find_gaps(
+            &corpus,
+            &rubric,
+            slate_contract::corpus::Scale::National,
+            &[],
+            false,
+        );
 
         assert!(!analysis.regions.is_empty());
         assert!(!analysis.null_result);
         let region = analysis.regions.first().unwrap();
-        assert_eq!(region.scale, slate_corpus::Scale::National);
+        assert_eq!(region.scale, slate_contract::corpus::Scale::National);
         assert_eq!(region.member_ids, vec![String::from("A")]);
         assert!(matches!(
             region.label,
-            slate_corpus::EvidenceLabel::Provisional
+            slate_contract::corpus::EvidenceLabel::Provisional
         ));
     }
 
     #[test]
     fn adequate_market_yields_null_result() {
         let corpus = vec![
-            entry_with("A", 7.0, Some(slate_corpus::Scale::National)),
-            entry_with("B", 9.0, Some(slate_corpus::Scale::National)),
+            entry_with("A", 7.0, Some(slate_contract::corpus::Scale::National)),
+            entry_with("B", 9.0, Some(slate_contract::corpus::Scale::National)),
         ];
-        let rubric = slate_score::Rubric::v0();
-        let analysis = find_gaps(&corpus, &rubric, slate_corpus::Scale::National, &[], false);
+        let rubric = slate_contract::scoring::Rubric::v0();
+        let analysis = find_gaps(
+            &corpus,
+            &rubric,
+            slate_contract::corpus::Scale::National,
+            &[],
+            false,
+        );
 
         assert!(analysis.regions.is_empty());
         assert!(analysis.tail_regions.is_empty());
@@ -248,14 +267,20 @@ mod tests {
     #[test]
     fn split_corpus_flags_tail_gap_even_when_mean_clears_bar() {
         let corpus = vec![
-            entry_with("low1", 1.0, Some(slate_corpus::Scale::Regional)),
-            entry_with("low2", 1.0, Some(slate_corpus::Scale::Regional)),
-            entry_with("high1", 9.0, Some(slate_corpus::Scale::Regional)),
-            entry_with("high2", 9.0, Some(slate_corpus::Scale::Regional)),
+            entry_with("low1", 1.0, Some(slate_contract::corpus::Scale::Regional)),
+            entry_with("low2", 1.0, Some(slate_contract::corpus::Scale::Regional)),
+            entry_with("high1", 9.0, Some(slate_contract::corpus::Scale::Regional)),
+            entry_with("high2", 9.0, Some(slate_contract::corpus::Scale::Regional)),
         ];
-        let rubric = slate_score::Rubric::v0();
+        let rubric = slate_contract::scoring::Rubric::v0();
 
-        let analysis = find_gaps(&corpus, &rubric, slate_corpus::Scale::Regional, &[], false);
+        let analysis = find_gaps(
+            &corpus,
+            &rubric,
+            slate_contract::corpus::Scale::Regional,
+            &[],
+            false,
+        );
 
         assert!(
             analysis.regions.is_empty(),
@@ -272,12 +297,18 @@ mod tests {
     #[test]
     fn adequate_market_has_no_tail_gap() {
         let corpus = vec![
-            entry_with("A", 7.0, Some(slate_corpus::Scale::National)),
-            entry_with("B", 5.0, Some(slate_corpus::Scale::National)),
+            entry_with("A", 7.0, Some(slate_contract::corpus::Scale::National)),
+            entry_with("B", 5.0, Some(slate_contract::corpus::Scale::National)),
         ];
-        let rubric = slate_score::Rubric::v0();
+        let rubric = slate_contract::scoring::Rubric::v0();
 
-        let analysis = find_gaps(&corpus, &rubric, slate_corpus::Scale::National, &[], false);
+        let analysis = find_gaps(
+            &corpus,
+            &rubric,
+            slate_contract::corpus::Scale::National,
+            &[],
+            false,
+        );
 
         assert!(analysis.regions.is_empty());
         assert!(analysis.tail_regions.is_empty());
@@ -288,16 +319,16 @@ mod tests {
     fn tail_share_classifies_minority_vs_systemic() {
         // 1 under-served of 4 (25%) is a genuine tail; 3 of 4 (75%) is systemic.
         let minority = vec![
-            entry_with("low1", 1.0, Some(slate_corpus::Scale::Regional)),
-            entry_with("hi1", 9.0, Some(slate_corpus::Scale::Regional)),
-            entry_with("hi2", 9.0, Some(slate_corpus::Scale::Regional)),
-            entry_with("hi3", 9.0, Some(slate_corpus::Scale::Regional)),
+            entry_with("low1", 1.0, Some(slate_contract::corpus::Scale::Regional)),
+            entry_with("hi1", 9.0, Some(slate_contract::corpus::Scale::Regional)),
+            entry_with("hi2", 9.0, Some(slate_contract::corpus::Scale::Regional)),
+            entry_with("hi3", 9.0, Some(slate_contract::corpus::Scale::Regional)),
         ];
-        let rubric = slate_score::Rubric::v0();
+        let rubric = slate_contract::scoring::Rubric::v0();
         let a = find_gaps(
             &minority,
             &rubric,
-            slate_corpus::Scale::Regional,
+            slate_contract::corpus::Scale::Regional,
             &[],
             false,
         );
@@ -306,15 +337,15 @@ mod tests {
         assert!(!tail.systemic);
 
         let majority = vec![
-            entry_with("low1", 1.0, Some(slate_corpus::Scale::Regional)),
-            entry_with("low2", 1.0, Some(slate_corpus::Scale::Regional)),
-            entry_with("low3", 1.0, Some(slate_corpus::Scale::Regional)),
-            entry_with("hi1", 9.0, Some(slate_corpus::Scale::Regional)),
+            entry_with("low1", 1.0, Some(slate_contract::corpus::Scale::Regional)),
+            entry_with("low2", 1.0, Some(slate_contract::corpus::Scale::Regional)),
+            entry_with("low3", 1.0, Some(slate_contract::corpus::Scale::Regional)),
+            entry_with("hi1", 9.0, Some(slate_contract::corpus::Scale::Regional)),
         ];
         let b = find_gaps(
             &majority,
             &rubric,
-            slate_corpus::Scale::Regional,
+            slate_contract::corpus::Scale::Regional,
             &[],
             false,
         );
@@ -325,14 +356,30 @@ mod tests {
 
     #[test]
     fn other_scale_excluded_unless_cross_scale() {
-        let corpus = vec![entry_with("A", 2.0, Some(slate_corpus::Scale::Regional))];
-        let rubric = slate_score::Rubric::v0();
+        let corpus = vec![entry_with(
+            "A",
+            2.0,
+            Some(slate_contract::corpus::Scale::Regional),
+        )];
+        let rubric = slate_contract::scoring::Rubric::v0();
 
-        let excluded = find_gaps(&corpus, &rubric, slate_corpus::Scale::National, &[], false);
+        let excluded = find_gaps(
+            &corpus,
+            &rubric,
+            slate_contract::corpus::Scale::National,
+            &[],
+            false,
+        );
         assert!(excluded.regions.is_empty());
         assert!(excluded.null_result);
 
-        let included = find_gaps(&corpus, &rubric, slate_corpus::Scale::National, &[], true);
+        let included = find_gaps(
+            &corpus,
+            &rubric,
+            slate_contract::corpus::Scale::National,
+            &[],
+            true,
+        );
         assert!(!included.regions.is_empty());
         assert!(!included.null_result);
     }

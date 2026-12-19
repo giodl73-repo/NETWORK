@@ -233,7 +233,7 @@ version = "0.1.0"
 dependencies = [
  "clap",
  "serde",
- "slate-corpus",
+ "slate-contract",
  "slate-gap",
  "slate-network",
  "slate-score",
@@ -241,7 +241,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "slate-corpus"
+name = "slate-contract"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -249,13 +249,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "slate-corpus"
+version = "0.1.0"
+dependencies = [
+ "slate-contract",
+]
+
+[[package]]
 name = "slate-gap"
 version = "0.1.0"
 dependencies = [
  "serde",
- "slate-corpus",
- "slate-score",
- "slate-tier",
+ "slate-contract",
  "thiserror",
 ]
 
@@ -265,6 +270,7 @@ version = "0.1.0"
 dependencies = [
  "petgraph",
  "serde",
+ "slate-contract",
  "thiserror",
 ]
 
@@ -272,9 +278,7 @@ dependencies = [
 name = "slate-score"
 version = "0.1.0"
 dependencies = [
- "serde",
- "slate-corpus",
- "thiserror",
+ "slate-contract",
 ]
 
 [[package]]
@@ -282,10 +286,8 @@ name = "slate-tier"
 version = "0.1.0"
 dependencies = [
  "serde",
- "slate-corpus",
+ "slate-contract",
  "slate-network",
- "slate-score",
- "thiserror",
 ]
 
 [[package]]

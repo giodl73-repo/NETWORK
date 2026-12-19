@@ -1,5 +1,5 @@
 use clap::{Parser, Subcommand};
-use slate_score::DimensionScorer;
+use slate_contract::scoring::DimensionScorer;
 use std::path::PathBuf;
 
 #[derive(Parser)]
@@ -33,13 +33,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     match cli.command {
         Commands::Corpus { path } => {
             let text = std::fs::read_to_string(&path)?;
-            let entry = slate_corpus::CorpusEntry::from_markdown(&text)?;
+            let entry = slate_contract::corpus::CorpusEntry::from_markdown(&text)?;
             println!("id: {}", entry.id);
             println!("validate: {:?}", entry.validate());
         }
         Commands::Score { path } => {
             let text = std::fs::read_to_string(&path)?;
-            let entry = slate_corpus::CorpusEntry::from_markdown(&text)?;
+            let entry = slate_contract::corpus::CorpusEntry::from_markdown(&text)?;
             let scorer = slate_score::ProvisionalScorer::default();
             for dim in slate_score::Dimension::all() {
                 let score = scorer.score(&entry, dim);
@@ -48,7 +48,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         Commands::TierSla { path } => {
             let text = std::fs::read_to_string(&path)?;
-            let entry = slate_corpus::CorpusEntry::from_markdown(&text)?;
+            let entry = slate_contract::corpus::CorpusEntry::from_markdown(&text)?;
             println!("tier: {:?}", slate_tier::classify(&entry));
             println!(
                 "tier_sla_gap: {}",
@@ -56,7 +56,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             );
         }
         Commands::Gap { scale } => {
-            let scale_value = slate_corpus::Scale::parse(&scale)
+            let scale_value = slate_contract::corpus::Scale::parse(&scale)
                 .ok_or_else(|| format!("invalid scale: {}", scale))?;
             let rubric = slate_score::Rubric::v0();
             let result = slate_gap::find_gaps(&[], &rubric, scale_value, &[], false);

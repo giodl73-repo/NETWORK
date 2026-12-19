@@ -654,3 +654,19 @@ all seven browser example requests, and their native adapter response
 JSON matched the parent byte for byte. Both PACKET workspaces pass BICK
 enforcement. NETWORK discovery reports 36 findings across five of 16
 workspaces and no discovery errors.
+
+### SLATE analysis contracts
+
+Input 3f29bcab. This maintenance preserves SLATE's existing analysis
+surfaces under IF-001/003/004/005. The contract owns corpus records and
+decoding, provisional scoring records and lookup, recorded seat
+shortfalls, and the school-degree query. The network still owns the
+graph and the tier implementation still owns live conformance and
+provisional seat thresholds. Existing corpus, scoring, and tier import
+paths remain available.
+
+All 41 locked tests, strict native and WASM Clippy, and the Pages
+source comparison passed. The school-network browser fixture, frozen
+NCES national query, and national gap CLI output matched the parent byte
+for byte. SLATE passes BICK enforcement. NETWORK discovery reports 29
+blocking findings across four of 16 workspaces and no discovery errors.

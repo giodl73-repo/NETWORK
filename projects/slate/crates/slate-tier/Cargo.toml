@@ -4,8 +4,8 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+slate-contract = { path = "../slate-contract" }
 serde = { version = "1", features = ["derive"] }
-thiserror = "1"
+
+[dev-dependencies]
 slate-network = { path = "../slate-network" }
-slate-corpus = { path = "../slate-corpus" }
-slate-score = { path = "../slate-score" }
