@@ -1,6 +1,6 @@
+use basin_contract::scoring::{Dimension, Score, ScoreError};
 use basin_corpus::{CorpusEntry, EvidenceLabel};
 use basin_network::{Network, NetworkError};
-use basin_score::{Dimension, Score, ScoreError};
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 

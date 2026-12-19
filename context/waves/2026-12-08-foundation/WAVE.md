@@ -532,3 +532,17 @@ the parent byte for byte. Their SHA-256 values were
 dd33fb5ba4e04bdfd3895ae18e42f6775100e0547611699094a6c996035001d6 and
 644f749dda81c1bd5a8aba6a49ce8e940f613d14aca0294f260c6dce2ddbdc5d.
 Hosted workbench verification is pending.
+
+### BASIN score records at the analysis boundary
+
+Input 55764ef2. This maintenance follows BASIN WP-003/004/005, including
+IF-003 and the existing rules on provisional scores and scale. The score
+record, dimensions, rubric and range error now live in the BASIN contract.
+Scoring retains its existing imports through re-exports and still owns
+corpus-based scoring. Tier and gap use the contract directly.
+
+BICK at CHARTER 62d6a1d3 reports five BASIN dependency findings, down from
+seven. NETWORK discovery reports 66 findings over 16 workspaces. Locked
+offline BASIN workspace tests and strict native and WASM Clippy passed.
+The regional gap fixture and browser-reset outputs matched the parent
+revision. The Pages source comparison admits the exact changed BASIN paths.

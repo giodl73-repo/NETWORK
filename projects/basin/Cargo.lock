@@ -71,6 +71,7 @@ name = "basin-contract"
 version = "0.1.0"
 dependencies = [
  "serde",
+ "thiserror",
 ]
 
 [[package]]
@@ -86,8 +87,8 @@ dependencies = [
 name = "basin-gap"
 version = "0.1.0"
 dependencies = [
+ "basin-contract",
  "basin-corpus",
- "basin-score",
  "basin-tier",
  "serde",
  "thiserror",
@@ -107,18 +108,17 @@ dependencies = [
 name = "basin-score"
 version = "0.1.0"
 dependencies = [
+ "basin-contract",
  "basin-corpus",
- "serde",
- "thiserror",
 ]
 
 [[package]]
 name = "basin-tier"
 version = "0.1.0"
 dependencies = [
+ "basin-contract",
  "basin-corpus",
  "basin-network",
- "basin-score",
  "serde",
  "thiserror",
 ]

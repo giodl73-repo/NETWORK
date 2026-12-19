@@ -27,6 +27,9 @@ if [[ "$tree" != "$original_tree" ]]; then
         tarmac) expected=$'M\t.roles/stakeholders/airline.md\nM\t.roles/stakeholders/airport-authority.md\nM\t.roles/stakeholders/cargo-shipper.md\nM\t.roles/stakeholders/regional-traveler.md\nM\t.roles/stakeholders/small-community-resident.md\nM\tCargo.lock\nM\tcrates/tarmac-cli/Cargo.toml\nM\tcrates/tarmac-corpus/Cargo.toml\nM\tcrates/tarmac-gap/Cargo.toml\nM\tcrates/tarmac-score/Cargo.toml\nM\tcrates/tarmac-web/Cargo.toml' ;;
     esac
     expected+=$'\nM\tdocs/vtrace/TRACE.md\nM\tdocs/vtrace/WORK_PACKAGES.md'
+    if [[ "$name" == basin ]]; then
+        expected+=$'\nA\tcrates/basin-contract/src/scoring.rs\nM\tcrates/basin-gap/Cargo.toml\nM\tcrates/basin-gap/src/lib.rs\nM\tcrates/basin-score/Cargo.toml\nM\tcrates/basin-score/src/lib.rs\nM\tcrates/basin-tier/Cargo.toml\nM\tcrates/basin-tier/src/lib.rs'
+    fi
     if [[ "$name" == basin || "$name" == tarmac || "$name" == drain || "$name" == harbor || "$name" == slate || "$name" == shield ]]; then
         expected+=$'\nA\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js\nM\tweb/index.html'
     fi
