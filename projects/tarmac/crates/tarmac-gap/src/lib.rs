@@ -1,6 +1,6 @@
 //! Gap analysis for the TARMAC project.
 //!
-//! This crate identifies dimensions of a market [`Scale`](tarmac_corpus::Scale)
+//! This crate identifies dimensions of a market [`Scale`](tarmac_contract::corpus::Scale)
 //! whose provisional scores fall below an adequacy threshold, producing a
 //! [`GapAnalysis`] describing the weak regions and under-served tails together
 //! with any tier SLA gaps that apply to the analysed entries.
@@ -11,9 +11,11 @@
 //! considered.
 
 use serde::{Deserialize, Serialize};
-use tarmac_corpus::{CorpusEntry, EvidenceLabel, Scale};
-use tarmac_score::{Dimension, DimensionScorer, ProvisionalScorer, Rubric};
-use tarmac_tier::TierSlaGap;
+use tarmac_contract::{
+    corpus::{CorpusEntry, EvidenceLabel, Scale},
+    scoring::{stored_provisional_score, Dimension, Rubric},
+    tier::TierSlaGap,
+};
 
 /// Threshold below which a dimension's mean score is considered a gap.
 const ADEQUACY_THRESHOLD: f64 = 5.0;
@@ -66,7 +68,7 @@ pub struct GapAnalysis {
 /// `cross_scale = true`.
 ///
 /// Each selected entry is scored on every [`Dimension`] using
-/// [`ProvisionalScorer::default`]. For each dimension whose mean score across
+/// [`stored_provisional_score`]. For each dimension whose mean score across
 /// the selected entries is strictly below `5.0`, a [`GapRegion`] is emitted. The
 /// subset of `tier_gaps` whose `entry_id` is among the selected entry ids is
 /// collected into [`GapAnalysis::tier_sla_gaps`]. The result is marked
@@ -90,7 +92,6 @@ pub fn find_gaps(
 
     let selected_ids: Vec<String> = selected.iter().map(|entry| entry.id.clone()).collect();
 
-    let scorer = ProvisionalScorer::default();
     let mut regions = Vec::new();
     let mut tail_regions = Vec::new();
 
@@ -99,7 +100,12 @@ pub fn find_gaps(
         for dimension in Dimension::all() {
             let mut scored: Vec<(&str, f64)> = selected
                 .iter()
-                .map(|entry| (entry.id.as_str(), scorer.score(entry, dimension).value()))
+                .map(|entry| {
+                    (
+                        entry.id.as_str(),
+                        stored_provisional_score(entry, dimension).value(),
+                    )
+                })
                 .collect();
             let mean = scored.iter().map(|(_, value)| value).sum::<f64>() / count;
 
@@ -167,7 +173,7 @@ mod tests {
 
     fn entry_with(id: &str, scale: Scale, value: f64) -> CorpusEntry {
         let mut scores = std::collections::BTreeMap::new();
-        for dim in tarmac_score::Dimension::all() {
+        for dim in tarmac_contract::scoring::Dimension::all() {
             scores.insert(String::from(dim.code()), value);
         }
         CorpusEntry {

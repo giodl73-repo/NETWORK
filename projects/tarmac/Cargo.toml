@@ -1,6 +1,7 @@
 [workspace]
 resolver = "2"
 members = [
+    "crates/tarmac-contract",
     "crates/tarmac-network",
     "crates/tarmac-corpus",
     "crates/tarmac-score",
