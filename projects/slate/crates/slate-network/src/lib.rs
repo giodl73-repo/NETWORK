@@ -48,6 +48,12 @@ pub struct Network {
     index: HashMap<String, NodeIndex>,
 }
 
+impl slate_contract::SchoolDegree for Network {
+    fn degree(&self, id: &str) -> Option<usize> {
+        Network::degree(self, id)
+    }
+}
+
 impl Network {
     pub fn new() -> Self {
         Network {
