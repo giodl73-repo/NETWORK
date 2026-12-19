@@ -27,6 +27,9 @@ if [[ "$tree" != "$original_tree" ]]; then
         packet) expected=$'M\t.roles/stakeholders/anchor-institution.md\nM\t.roles/stakeholders/content-cloud-provider.md\nM\t.roles/stakeholders/rural-household.md\nM\t.roles/stakeholders/small-business.md\nM\t.roles/stakeholders/underserved-urban-household.md\nM\tCargo.lock\nM\tcrates/packet-cli/Cargo.toml\nM\tcrates/packet-corpus/Cargo.toml\nM\tcrates/packet-gap/Cargo.toml\nM\tcrates/packet-score/Cargo.toml\nM\tdocs/vtrace/TRACE.md\nM\tdocs/vtrace/WORK_PACKAGES.md\nA\ttests/browser/launcher-readiness.spec.js\nM\tweb/adapter/Cargo.lock\nM\tweb/adapter/Cargo.toml\nM\tweb/app.js' ;;
         *) echo "Unexpected source changes for $name" >&2; exit 1 ;;
     esac
+    if [[ "$name" == pylon ]]; then
+        expected+=$'\nM\tCargo.lock\nM\tCargo.toml\nM\tcrates/pylon-cli/src/main.rs\nA\tcrates/pylon-contract/Cargo.toml\nA\tcrates/pylon-contract/src/capacity.rs\nA\tcrates/pylon-contract/src/corpus.rs\nA\tcrates/pylon-contract/src/lib.rs\nA\tcrates/pylon-contract/src/scoring.rs\nA\tcrates/pylon-contract/src/tier.rs\nM\tcrates/pylon-corpus/Cargo.toml\nM\tcrates/pylon-corpus/src/lib.rs\nM\tcrates/pylon-gap/Cargo.toml\nM\tcrates/pylon-gap/src/lib.rs\nM\tcrates/pylon-network/Cargo.toml\nM\tcrates/pylon-network/src/lib.rs\nM\tcrates/pylon-score/Cargo.toml\nM\tcrates/pylon-score/src/lib.rs\nM\tcrates/pylon-tier/Cargo.toml\nM\tcrates/pylon-tier/src/lib.rs'
+    fi
     case "$name" in
         route|gauge|pylon|packet)
             expected="$(printf '%s\n%s\n' "$expected" $'A\tbick-roles.json' |

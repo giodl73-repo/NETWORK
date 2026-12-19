@@ -3,8 +3,10 @@ use std::collections::{HashMap, HashSet};
 use petgraph::Undirected;
 use petgraph::graph::{Graph, NodeIndex};
 use petgraph::visit::EdgeRef;
+use pylon_contract::capacity::NMinusOneHeadroom;
 use serde::{Deserialize, Serialize};
-use thiserror::Error;
+
+pub use pylon_contract::capacity::GridError;
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Bus {
@@ -19,23 +21,17 @@ pub struct Line {
     pub capacity_mw: f64,
 }
 
-#[derive(Debug, Error, PartialEq)]
-pub enum GridError {
-    #[error("bus id already exists: {0}")]
-    DuplicateBus(String),
-    #[error("line id already exists: {0}")]
-    DuplicateLine(String),
-    #[error("unknown bus id: {0}")]
-    UnknownBus(String),
-    #[error("line capacity must be positive for {line_id}: {capacity_mw}")]
-    NonPositiveCapacity { line_id: String, capacity_mw: f64 },
-}
-
 #[derive(Debug, Default)]
 pub struct Grid {
     graph: Graph<Bus, Line, Undirected>,
     buses_by_id: HashMap<String, NodeIndex>,
     line_ids: HashSet<String>,
+}
+
+impl NMinusOneHeadroom for Grid {
+    fn n_minus_1_headroom_mw(&self, bus_id: &str) -> Result<f64, GridError> {
+        Grid::n_minus_1_headroom_mw(self, bus_id)
+    }
 }
 
 impl Grid {

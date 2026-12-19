@@ -5,8 +5,8 @@ edition.workspace = true
 license.workspace = true
 
 [dependencies]
-pylon-corpus = { path = "../pylon-corpus" }
-pylon-network = { path = "../pylon-network" }
-pylon-score = { path = "../pylon-score" }
+pylon-contract = { path = "../pylon-contract" }
 serde = { version = "1", features = ["derive"] }
-thiserror = "1"
+
+[dev-dependencies]
+pylon-network = { path = "../pylon-network" }

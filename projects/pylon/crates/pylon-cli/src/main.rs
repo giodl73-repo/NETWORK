@@ -4,7 +4,7 @@ use std::{
 };
 
 use clap::{Parser, Subcommand};
-use pylon_corpus::{CorpusEntry, ValidationSeverity};
+use pylon_contract::corpus::{CorpusEntry, ValidationSeverity};
 use pylon_gap::{GapRegion, NullResult, find_gaps, null_result};
 use pylon_score::{Dimension, DimensionScorer, Rubric, StoredScoreScorer};
 use pylon_tier::{Gap as TierGap, Tier, classify, tier_sla_gap};
@@ -263,7 +263,7 @@ enum CliError {
     #[error(transparent)]
     Json(#[from] serde_json::Error),
     #[error(transparent)]
-    Corpus(#[from] pylon_corpus::CorpusError),
+    Corpus(#[from] pylon_contract::corpus::CorpusError),
     #[error(transparent)]
     Score(#[from] pylon_score::ScoreError),
     #[error(transparent)]

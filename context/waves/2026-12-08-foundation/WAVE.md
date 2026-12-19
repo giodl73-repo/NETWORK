@@ -623,3 +623,18 @@ outputs matched the parent. DRAIN passes BICK enforcement. NETWORK
 discovery reports 50 findings across seven of 16 workspaces, with no
 discovery errors. The Pages source comparison includes the moved records
 and CLI import change.
+
+### PYLON contract boundaries
+
+Input b9a89034. This maintenance follows PYLON WP-001 through WP-006
+and IF-001/003/004/005. Corpus and scoring records, stored tier-gap
+evidence, and the N-1 headroom interface now belong to pylon-contract.
+The network owns the graph calculation, and the tier implementation
+uses the existing MW and headroom basis. Original corpus, score, grid
+error, and tier imports remain available.
+
+All 37 locked PYLON tests, strict all-feature native and WASM Clippy,
+and the Pages source comparison passed. Seed-corpus gap JSON matched
+the parent byte for byte. PYLON passes BICK enforcement. NETWORK
+discovery reports 43 findings across six of 16 workspaces with no
+discovery errors.
