@@ -7,6 +7,8 @@ license.workspace = true
 [dependencies]
 basin-contract = { path = "../basin-contract" }
 basin-corpus = { path = "../basin-corpus" }
-basin-network = { path = "../basin-network" }
 serde = { version = "1", features = ["derive"] }
 thiserror = "1"
+
+[dev-dependencies]
+basin-network = { path = "../basin-network" }

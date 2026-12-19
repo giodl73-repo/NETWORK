@@ -1,6 +1,6 @@
+use basin_contract::capacity::{NetworkError, RedundantCapacity};
 use basin_contract::scoring::{Dimension, Score, ScoreError};
 use basin_corpus::{CorpusEntry, EvidenceLabel};
-use basin_network::{Network, NetworkError};
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
@@ -100,7 +100,10 @@ pub fn default_sla(tier: Tier) -> Sla {
     }
 }
 
-pub fn conformance(entry: &CorpusEntry, network: &Network) -> Result<Score, TierError> {
+pub fn conformance(
+    entry: &CorpusEntry,
+    network: &(impl RedundantCapacity + ?Sized),
+) -> Result<Score, TierError> {
     classify(entry)?;
     let required_af = required_capacity_af(entry).ok_or(TierError::MissingCapacityAf)?;
     let mut observed = 0_usize;
@@ -138,7 +141,7 @@ pub fn tier_sla_gap(entry: &CorpusEntry) -> Result<Option<Gap>, TierError> {
 
 pub fn tier_sla_gap_with_network(
     entry: &CorpusEntry,
-    network: &Network,
+    network: &(impl RedundantCapacity + ?Sized),
 ) -> Result<Option<Gap>, TierError> {
     let tier = classify(entry)?;
     gap_from_score(entry, tier, conformance(entry, network)?)
@@ -189,7 +192,7 @@ pub enum TierError {
 mod tests {
     use super::*;
     use basin_corpus::Quantity;
-    use basin_network::{Conveyance, HydroBasis, Node};
+    use basin_network::{Conveyance, HydroBasis, Network, Node};
 
     fn node(id: &str) -> Node {
         Node {
@@ -259,6 +262,14 @@ mod tests {
         let score = conformance(&entry, &redundant_system()).expect("entry conforms");
 
         assert_eq!(score.value(), 10.0);
+
+        entry.termini[0] = "missing".to_string();
+        assert_eq!(
+            conformance(&entry, &redundant_system()),
+            Err(TierError::Network(NetworkError::UnknownNode(
+                "missing".to_string()
+            )))
+        );
     }
 
     #[test]
