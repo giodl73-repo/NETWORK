@@ -11,4 +11,3 @@ role = "implementation"
 basin-contract = { path = "../basin-contract" }
 petgraph = "0.6"
 serde = { version = "1", features = ["derive"] }
-thiserror = "1"

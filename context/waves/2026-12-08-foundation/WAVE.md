@@ -546,3 +546,18 @@ seven. NETWORK discovery reports 66 findings over 16 workspaces. Locked
 offline BASIN workspace tests and strict native and WASM Clippy passed.
 The regional gap fixture and browser-reset outputs matched the parent
 revision. The Pages source comparison admits the exact changed BASIN paths.
+
+### BASIN tier capacity contract
+
+Input 8702dd2f. This maintenance covers BASIN WP-001 and WP-004 and
+the redundant-capacity input to tier conformance. The shared contract
+defines the capacity query and network error. The graph retains its
+existing capacity calculation and public error import. Tier code uses
+the query and keeps the concrete graph only as a test dependency.
+
+All 47 locked BASIN tests passed, including tier conformance and the
+original unknown-node error. Strict native and WASM Clippy and the
+browser-reset smoke test passed. The locked normal dependency tree
+excludes basin-network from basin-tier. BICK reports four BASIN findings
+and 65 across 16 NETWORK workspaces. The Pages source comparison includes
+the added capacity contract file.

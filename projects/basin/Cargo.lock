@@ -101,7 +101,6 @@ dependencies = [
  "basin-contract",
  "petgraph",
  "serde",
- "thiserror",
 ]
 
 [[package]]

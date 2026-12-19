@@ -1,12 +1,12 @@
 use std::collections::{HashMap, HashSet};
 
+use basin_contract::capacity::RedundantCapacity;
 use petgraph::graph::{Graph, NodeIndex};
 use petgraph::visit::EdgeRef;
 use petgraph::Undirected;
 use serde::{Deserialize, Serialize};
-use thiserror::Error;
 
-pub use basin_contract::HydroBasis;
+pub use basin_contract::{capacity::NetworkError, HydroBasis};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Node {
@@ -22,26 +22,17 @@ pub struct Conveyance {
     pub basis: HydroBasis,
 }
 
-#[derive(Debug, Error, PartialEq)]
-pub enum NetworkError {
-    #[error("node id already exists: {0}")]
-    DuplicateNode(String),
-    #[error("conveyance id already exists: {0}")]
-    DuplicateConveyance(String),
-    #[error("unknown node id: {0}")]
-    UnknownNode(String),
-    #[error("conveyance capacity_af must be positive for {conveyance_id}: {capacity_af}")]
-    NonPositiveCapacity {
-        conveyance_id: String,
-        capacity_af: f64,
-    },
-}
-
 #[derive(Debug, Default)]
 pub struct Network {
     graph: Graph<Node, Conveyance, Undirected>,
     nodes_by_id: HashMap<String, NodeIndex>,
     conveyance_ids: HashSet<String>,
+}
+
+impl RedundantCapacity for Network {
+    fn redundant_capacity_af(&self, node_id: &str) -> Result<f64, NetworkError> {
+        Network::redundant_capacity_af(self, node_id)
+    }
 }
 
 impl Network {
