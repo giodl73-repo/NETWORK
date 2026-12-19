@@ -1,8 +1,8 @@
 use std::collections::BTreeSet;
 
-use harbor_corpus::{CorpusEntry, EvidenceLabel, Scale};
-use harbor_score::{Dimension, Rubric, Score, ScoreError};
-use harbor_tier::{tier_sla_gap, TierError};
+use harbor_contract::corpus::{CorpusEntry, EvidenceLabel, Scale};
+use harbor_contract::scoring::{Dimension, Rubric, Score, ScoreError};
+use harbor_contract::tier::{tier_sla_gap, TierError};
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
@@ -256,7 +256,7 @@ pub enum GapError {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use harbor_corpus::{DemandBasis, Quantity};
+    use harbor_contract::{corpus::Quantity, DemandBasis};
 
     fn fully_scored_entry(id: &str, scale: Scale, score: f64) -> CorpusEntry {
         let mut entry = CorpusEntry {

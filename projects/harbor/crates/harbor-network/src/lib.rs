@@ -1,12 +1,12 @@
 use std::collections::{HashMap, HashSet};
 
+use harbor_contract::capacity::IncidentCapacity;
 use petgraph::graph::{Graph, NodeIndex};
 use petgraph::visit::EdgeRef;
 use petgraph::Undirected;
 use serde::{Deserialize, Serialize};
-use thiserror::Error;
 
-pub use harbor_contract::DemandBasis;
+pub use harbor_contract::{capacity::NetworkError, DemandBasis};
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Port {
@@ -22,23 +22,17 @@ pub struct Lane {
     pub basis: DemandBasis,
 }
 
-#[derive(Debug, Error, PartialEq)]
-pub enum NetworkError {
-    #[error("port id already exists: {0}")]
-    DuplicatePort(String),
-    #[error("lane id already exists: {0}")]
-    DuplicateLane(String),
-    #[error("unknown port id: {0}")]
-    UnknownPort(String),
-    #[error("lane capacity_teu must be positive for {lane_id}: {capacity_teu}")]
-    NonPositiveCapacity { lane_id: String, capacity_teu: f64 },
-}
-
 #[derive(Debug, Default)]
 pub struct Network {
     graph: Graph<Port, Lane, Undirected>,
     ports_by_id: HashMap<String, NodeIndex>,
     lane_ids: HashSet<String>,
+}
+
+impl IncidentCapacity for Network {
+    fn incident_capacity_teu(&self, port_id: &str) -> Result<f64, NetworkError> {
+        Network::incident_capacity_teu(self, port_id)
+    }
 }
 
 impl Network {

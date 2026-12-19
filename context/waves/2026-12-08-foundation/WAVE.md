@@ -590,3 +590,19 @@ locked basin-gap dependency tree excludes basin-tier. BICK enforcement
 passes for BASIN. NETWORK discovery reports 61 blocking findings across
 nine of 16 workspaces and no discovery errors. The Pages source comparison
 includes the tier evidence module.
+
+### HARBOR contract boundaries
+
+Input 15e3e50c. This maintenance covers HARBOR WP-001 through WP-006
+and IF-001/003/004/005. The contract owns corpus records and text
+decoding, scoring records, stored tier-gap evidence, and the incident
+lane-capacity query. Live conformance still evaluates incident TEU and
+uses the existing demand basis. Existing corpus, score, network error,
+and tier imports are preserved. The CLI and workbench use the shared
+records directly.
+
+The 47 locked HARBOR tests, strict native and WASM Clippy, and Pages
+source comparison passed. The national gap JSON and browser-reset JSON
+matched the parent revision byte for byte. HARBOR passes BICK enforcement.
+NETWORK discovery reports 54 findings across eight of 16 workspaces and
+no discovery errors.

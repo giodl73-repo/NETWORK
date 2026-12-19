@@ -1,39 +1,13 @@
-use harbor_corpus::{CorpusEntry, DemandBasis, EvidenceLabel};
-use harbor_network::{Network, NetworkError};
-use harbor_score::{Dimension, Score, ScoreError};
+use harbor_contract::{
+    capacity::IncidentCapacity,
+    corpus::{CorpusEntry, EvidenceLabel},
+    scoring::Score,
+    tier::demand_basis,
+    DemandBasis,
+};
 use serde::{Deserialize, Serialize};
-use thiserror::Error;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
-pub enum Tier {
-    T1,
-    T2,
-    T3,
-    T4,
-}
-
-impl Tier {
-    pub const ALL: [Self; 4] = [Self::T1, Self::T2, Self::T3, Self::T4];
-
-    pub fn key(self) -> &'static str {
-        match self {
-            Self::T1 => "T1",
-            Self::T2 => "T2",
-            Self::T3 => "T3",
-            Self::T4 => "T4",
-        }
-    }
-
-    pub fn parse(value: &str) -> Result<Self, TierError> {
-        match value.trim().to_ascii_uppercase().as_str() {
-            "T1" => Ok(Self::T1),
-            "T2" => Ok(Self::T2),
-            "T3" => Ok(Self::T3),
-            "T4" => Ok(Self::T4),
-            other => Err(TierError::UnknownTier(other.to_string())),
-        }
-    }
-}
+pub use harbor_contract::tier::{classify, tier_sla_gap, Gap, Tier, TierError};
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Sla {
@@ -52,21 +26,6 @@ pub struct Dim13Conformance {
     pub score: Score,
     pub demand_basis: DemandBasis,
     pub basis: String,
-}
-
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-pub struct Gap {
-    pub entry_id: String,
-    pub tier: Tier,
-    pub dimension: Dimension,
-    pub score: Score,
-    pub reason: String,
-    pub basis: String,
-}
-
-pub fn classify(entry: &CorpusEntry) -> Result<Tier, TierError> {
-    let tier = entry.tier.as_deref().ok_or(TierError::MissingTier)?;
-    Tier::parse(tier)
 }
 
 pub fn default_sla(tier: Tier) -> Sla {
@@ -113,7 +72,10 @@ pub fn default_sla(tier: Tier) -> Sla {
     }
 }
 
-pub fn conformance(entry: &CorpusEntry, network: &Network) -> Result<Dim13Conformance, TierError> {
+pub fn conformance(
+    entry: &CorpusEntry,
+    network: &(impl IncidentCapacity + ?Sized),
+) -> Result<Dim13Conformance, TierError> {
     classify(entry)?;
     let required_teu = required_capacity_teu(entry).ok_or(TierError::MissingCapacityTeu)?;
     let demand_basis = demand_basis(entry).ok_or(TierError::MissingDemandBasis)?;
@@ -146,46 +108,18 @@ pub fn conformance(entry: &CorpusEntry, network: &Network) -> Result<Dim13Confor
     })
 }
 
-pub fn tier_sla_gap(entry: &CorpusEntry) -> Result<Option<Gap>, TierError> {
-    let tier = classify(entry)?;
-    let Some(raw_score) = entry.scores.get(Dimension::Dim13.key()).copied() else {
-        return Ok(None);
-    };
-    gap_from_score(entry, tier, Score::new(raw_score)?, demand_basis(entry))
-}
-
 pub fn tier_sla_gap_with_network(
     entry: &CorpusEntry,
-    network: &Network,
+    network: &(impl IncidentCapacity + ?Sized),
 ) -> Result<Option<Gap>, TierError> {
     let tier = classify(entry)?;
     let conformance = conformance(entry, network)?;
-    gap_from_score(
+    Gap::from_score(
         entry,
         tier,
         conformance.score,
         Some(conformance.demand_basis),
     )
-}
-
-fn gap_from_score(
-    entry: &CorpusEntry,
-    tier: Tier,
-    score: Score,
-    demand_basis: Option<DemandBasis>,
-) -> Result<Option<Gap>, TierError> {
-    if score.value() >= 10.0 {
-        return Ok(None);
-    }
-    let demand_basis = demand_basis.ok_or(TierError::MissingDemandBasis)?;
-    Ok(Some(Gap {
-        entry_id: entry.id.clone().ok_or(TierError::MissingEntryIdForGap)?,
-        tier,
-        dimension: Dimension::Dim13,
-        score,
-        reason: "DIM-13 score below full tier-SLA conformance".to_string(),
-        basis: format!("tier SLA shortfall evaluated on {demand_basis} demand basis"),
-    }))
 }
 
 fn required_capacity_teu(entry: &CorpusEntry) -> Option<f64> {
@@ -196,45 +130,14 @@ fn required_capacity_teu(entry: &CorpusEntry) -> Option<f64> {
         .map(|quantity| quantity.value)
 }
 
-fn demand_basis(entry: &CorpusEntry) -> Option<DemandBasis> {
-    entry
-        .quantities
-        .iter()
-        .find(|quantity| quantity.unit.eq_ignore_ascii_case("TEU"))
-        .and_then(|quantity| quantity.demand_basis)
-        .or_else(|| {
-            entry
-                .quantities
-                .iter()
-                .find_map(|quantity| quantity.demand_basis)
-        })
-}
-
-#[derive(Debug, Error, PartialEq)]
-pub enum TierError {
-    #[error("missing tier")]
-    MissingTier,
-    #[error("unknown tier: {0}")]
-    UnknownTier(String),
-    #[error("missing TEU capacity quantity")]
-    MissingCapacityTeu,
-    #[error("missing demand basis for DIM-13 conformance")]
-    MissingDemandBasis,
-    #[error("missing terminus for tier-SLA conformance")]
-    MissingTerminus,
-    #[error("missing entry id for tier-SLA gap")]
-    MissingEntryIdForGap,
-    #[error(transparent)]
-    Network(#[from] NetworkError),
-    #[error(transparent)]
-    Score(#[from] ScoreError),
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-    use harbor_corpus::{Quantity, Scale};
-    use harbor_network::{Lane, Port};
+    use harbor_contract::{
+        corpus::{Quantity, Scale},
+        scoring::Dimension,
+    };
+    use harbor_network::{Lane, Network, Port};
 
     fn port(id: &str) -> Port {
         Port {
