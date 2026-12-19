@@ -4,7 +4,7 @@ use std::{
 };
 
 use clap::{Parser, Subcommand};
-use harbor_corpus::{CorpusEntry, Scale, ValidationSeverity};
+use harbor_contract::corpus::{CorpusEntry, Scale, ValidationSeverity};
 use harbor_gap::{find_gaps, null_result, GapRegion, NullResult};
 use harbor_score::{Dimension, DimensionScorer, Rubric, StoredScoreScorer};
 use harbor_tier::{classify, tier_sla_gap, Gap as TierGap, Tier};
@@ -297,7 +297,7 @@ enum CliError {
     #[error(transparent)]
     Json(#[from] serde_json::Error),
     #[error(transparent)]
-    Corpus(#[from] harbor_corpus::CorpusError),
+    Corpus(#[from] harbor_contract::corpus::CorpusError),
     #[error(transparent)]
     Score(#[from] harbor_score::ScoreError),
     #[error(transparent)]

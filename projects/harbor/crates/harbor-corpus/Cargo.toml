@@ -9,5 +9,3 @@ role = "implementation"
 
 [dependencies]
 harbor-contract = { path = "../harbor-contract" }
-serde = { version = "1", features = ["derive"] }
-thiserror = "1"

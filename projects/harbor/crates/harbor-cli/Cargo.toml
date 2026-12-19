@@ -9,8 +9,8 @@ name = "harbor"
 path = "src/main.rs"
 
 [dependencies]
+harbor-contract = { path = "../harbor-contract" }
 clap = { version = "4", features = ["derive"] }
-harbor-corpus = { path = "../harbor-corpus" }
 harbor-gap = { path = "../harbor-gap" }
 harbor-score = { path = "../harbor-score" }
 harbor-tier = { path = "../harbor-tier" }

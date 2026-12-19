@@ -30,6 +30,9 @@ if [[ "$tree" != "$original_tree" ]]; then
     if [[ "$name" == basin ]]; then
         expected+=$'\nM\tcrates/basin-cli/src/main.rs\nA\tcrates/basin-contract/src/corpus.rs\nA\tcrates/basin-contract/src/capacity.rs\nA\tcrates/basin-contract/src/scoring.rs\nA\tcrates/basin-contract/src/tier.rs\nM\tcrates/basin-gap/Cargo.toml\nM\tcrates/basin-gap/src/lib.rs\nM\tcrates/basin-score/Cargo.toml\nM\tcrates/basin-score/src/lib.rs\nM\tcrates/basin-tier/Cargo.toml\nM\tcrates/basin-tier/src/lib.rs'
     fi
+    if [[ "$name" == harbor ]]; then
+        expected+=$'\nM\tcrates/harbor-cli/src/main.rs\nA\tcrates/harbor-contract/src/capacity.rs\nA\tcrates/harbor-contract/src/corpus.rs\nA\tcrates/harbor-contract/src/scoring.rs\nA\tcrates/harbor-contract/src/tier.rs\nM\tcrates/harbor-gap/Cargo.toml\nM\tcrates/harbor-gap/src/lib.rs\nM\tcrates/harbor-score/Cargo.toml\nM\tcrates/harbor-score/src/lib.rs\nM\tcrates/harbor-tier/Cargo.toml\nM\tcrates/harbor-tier/src/lib.rs\nM\tcrates/harbor-web/src/lib.rs'
+    fi
     if [[ "$name" == basin || "$name" == tarmac || "$name" == drain || "$name" == harbor || "$name" == slate || "$name" == shield ]]; then
         expected+=$'\nA\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js\nM\tweb/index.html'
     fi

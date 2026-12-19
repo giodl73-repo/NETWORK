@@ -115,7 +115,7 @@ name = "harbor-cli"
 version = "0.1.0"
 dependencies = [
  "clap",
- "harbor-corpus",
+ "harbor-contract",
  "harbor-gap",
  "harbor-score",
  "harbor-tier",
@@ -129,6 +129,7 @@ name = "harbor-contract"
 version = "0.1.0"
 dependencies = [
  "serde",
+ "thiserror",
 ]
 
 [[package]]
@@ -136,17 +137,13 @@ name = "harbor-corpus"
 version = "0.1.0"
 dependencies = [
  "harbor-contract",
- "serde",
- "thiserror",
 ]
 
 [[package]]
 name = "harbor-gap"
 version = "0.1.0"
 dependencies = [
- "harbor-corpus",
- "harbor-score",
- "harbor-tier",
+ "harbor-contract",
  "serde",
  "thiserror",
 ]
@@ -158,36 +155,30 @@ dependencies = [
  "harbor-contract",
  "petgraph",
  "serde",
- "thiserror",
 ]
 
 [[package]]
 name = "harbor-score"
 version = "0.1.0"
 dependencies = [
- "harbor-corpus",
- "serde",
- "thiserror",
+ "harbor-contract",
 ]
 
 [[package]]
 name = "harbor-tier"
 version = "0.1.0"
 dependencies = [
- "harbor-corpus",
+ "harbor-contract",
  "harbor-network",
- "harbor-score",
  "serde",
- "thiserror",
 ]
 
 [[package]]
 name = "harbor-web"
 version = "0.1.0"
 dependencies = [
- "harbor-corpus",
+ "harbor-contract",
  "harbor-gap",
- "harbor-score",
  "serde",
  "serde_json",
 ]
