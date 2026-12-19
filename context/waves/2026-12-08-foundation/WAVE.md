@@ -575,3 +575,18 @@ passed. The locked CLI dependency tree excludes basin-corpus. BICK
 reports one BASIN dependency finding and 62 findings across 16 NETWORK
 workspaces. The Pages source comparison includes the contract module
 and CLI import change.
+
+### BASIN stored tier-gap evidence
+
+Input 775fcb1d. Under BASIN WP-004/005 and IF-004, the tier label, gap
+record, errors, and projection of stored DIM-13 evidence are part of the
+contract. The tier crate still calculates capacity-based conformance and
+provides provisional SLA defaults. Its previous public tier and gap imports
+still work. Gap analysis reads the shared evidence without a tier library
+dependency.
+
+All 47 locked BASIN tests and strict native and WASM Clippy passed. The
+locked basin-gap dependency tree excludes basin-tier. BICK enforcement
+passes for BASIN. NETWORK discovery reports 61 blocking findings across
+nine of 16 workspaces and no discovery errors. The Pages source comparison
+includes the tier evidence module.
