@@ -13,8 +13,7 @@ path = "src/main.rs"
 [features]
 wasm = ["dep:wasm-bindgen"]
 [dependencies]
-packet-corpus = { path = "../../crates/packet-corpus" }
-packet-score = { path = "../../crates/packet-score" }
+packet-contract = { path = "../../crates/packet-contract" }
 packet-tier = { path = "../../crates/packet-tier" }
 packet-gap = { path = "../../crates/packet-gap" }
 serde = { version = "1", features = ["derive"] }
