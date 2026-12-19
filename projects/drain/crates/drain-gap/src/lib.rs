@@ -1,7 +1,7 @@
 //! Gap analysis for the DRAIN project.
 //!
 //! This crate locates "gaps" in a corpus of evidence by scoring each selected
-//! entry across every [`drain_score::Dimension`] and flagging dimensions whose
+//! entry across every [`Dimension`] and flagging dimensions whose
 //! mean score falls below the adequacy threshold of `5.0`.
 //!
 //! Scope is controlled by the `scale` and `cross_scale` arguments of
@@ -11,9 +11,11 @@
 
 use serde::{Deserialize, Serialize};
 
-use drain_contract::{EvidenceLabel, TierSlaGap};
-use drain_corpus::{CorpusEntry, Scale};
-use drain_score::{Dimension, DimensionScorer, ProvisionalScorer, Rubric};
+use drain_contract::{
+    corpus::{CorpusEntry, Scale},
+    scoring::{stored_provisional_score, Dimension, Rubric},
+    EvidenceLabel, TierSlaGap,
+};
 
 /// A region of the corpus that is deficient on a single scoring dimension.
 #[derive(Clone, Debug, Serialize, Deserialize)]
@@ -65,8 +67,8 @@ const SYSTEMIC_SHARE: f64 = 0.5;
 /// is selected regardless of its scale. **Cross-scale analysis requires
 /// `cross_scale` to be `true`.**
 ///
-/// Each selected entry is scored on every [`Dimension`] using
-/// [`ProvisionalScorer`]. For every dimension the mean [`drain_score::Score`]
+/// Each selected entry provides a stored provisional score for every [`Dimension`].
+/// For every dimension the mean [`drain_contract::Score`]
 /// value across the selected entries is computed, and when it is below `5.0` a
 /// [`GapRegion`] is emitted for that dimension and scale. The subset of
 /// `tier_gaps` whose `entry_id` is among the selected entry ids is collected.
@@ -92,7 +94,6 @@ pub fn find_gaps(
 
     let selected_ids: Vec<String> = selected.iter().map(|entry| entry.id.clone()).collect();
 
-    let scorer = ProvisionalScorer::default();
     let mut regions = Vec::new();
     let mut tail_regions = Vec::new();
 
@@ -101,7 +102,12 @@ pub fn find_gaps(
         for dimension in Dimension::all() {
             let mut scored: Vec<(&str, f64)> = selected
                 .iter()
-                .map(|entry| (entry.id.as_str(), scorer.score(entry, dimension).value()))
+                .map(|entry| {
+                    (
+                        entry.id.as_str(),
+                        stored_provisional_score(entry, dimension).value(),
+                    )
+                })
                 .collect();
             let mean = scored.iter().map(|(_, value)| value).sum::<f64>() / count;
             if mean < ADEQUATE_THRESHOLD {
@@ -176,6 +182,31 @@ mod tests {
             scores,
             ..Default::default()
         }
+    }
+
+    #[test]
+    fn gap_uses_zero_for_missing_scores_and_clamps_stored_scores() {
+        let mut first = make_entry("first", 8.0, Some(Scale::National));
+        first.scores.remove(Dimension::Dim01.code());
+        first.scores.insert(Dimension::Dim02.code().into(), 99.0);
+        let mut second = make_entry("second", 8.0, Some(Scale::National));
+        second.scores.insert(Dimension::Dim01.code().into(), 0.0);
+        second.scores.insert(Dimension::Dim02.code().into(), 0.0);
+        let mut third = second.clone();
+        third.id = "third".into();
+
+        let analysis = find_gaps(
+            &[first, second, third],
+            &Rubric::v0(),
+            Scale::National,
+            &[],
+            false,
+        );
+        assert_eq!(analysis.regions.len(), 2);
+        assert_eq!(analysis.regions[0].dimension, Dimension::Dim01);
+        assert_eq!(analysis.regions[0].mean_score, 0.0);
+        assert_eq!(analysis.regions[1].dimension, Dimension::Dim02);
+        assert_eq!(analysis.regions[1].mean_score, 10.0 / 3.0);
     }
 
     #[test]

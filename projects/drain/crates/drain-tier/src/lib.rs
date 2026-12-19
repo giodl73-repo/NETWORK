@@ -38,7 +38,7 @@ pub fn provisional_sla(tier: Tier) -> Sla {
     }
 }
 
-pub fn classify(entry: &drain_corpus::CorpusEntry) -> Tier {
+pub fn classify(entry: &drain_contract::corpus::CorpusEntry) -> Tier {
     match entry.tier.as_deref() {
         Some("T1") => Tier::T1,
         Some("T2") => Tier::T2,
@@ -51,11 +51,11 @@ pub fn classify(entry: &drain_corpus::CorpusEntry) -> Tier {
 #[derive(Clone, Copy, Debug)]
 pub struct Dim13 {
     pub score: drain_contract::Score,
-    pub basis: drain_corpus::DemandBasis,
+    pub basis: drain_contract::corpus::DemandBasis,
     pub redundancy: bool,
 }
 
-fn observed_mgd(entry: &drain_corpus::CorpusEntry) -> f64 {
+fn observed_mgd(entry: &drain_contract::corpus::CorpusEntry) -> f64 {
     entry
         .quantities
         .iter()
@@ -65,7 +65,7 @@ fn observed_mgd(entry: &drain_corpus::CorpusEntry) -> f64 {
 }
 
 pub fn conformance(
-    entry: &drain_corpus::CorpusEntry,
+    entry: &drain_contract::corpus::CorpusEntry,
     network: &(impl drain_contract::NodeDegree + ?Sized),
 ) -> Dim13 {
     let required = provisional_sla(classify(entry));
@@ -78,12 +78,12 @@ pub fn conformance(
     let score = drain_contract::Score::clamped(result);
     Dim13 {
         score,
-        basis: drain_corpus::DemandBasis::WetWeather,
+        basis: drain_contract::corpus::DemandBasis::WetWeather,
         redundancy,
     }
 }
 
-pub fn tier_sla_gap(entry: &drain_corpus::CorpusEntry) -> Option<TierSlaGap> {
+pub fn tier_sla_gap(entry: &drain_contract::corpus::CorpusEntry) -> Option<TierSlaGap> {
     let tier = classify(entry);
     let required = provisional_sla(tier);
     let observed = observed_mgd(entry);
@@ -157,14 +157,14 @@ mod tests {
         net
     }
 
-    fn conforming_entry() -> drain_corpus::CorpusEntry {
-        drain_corpus::CorpusEntry {
+    fn conforming_entry() -> drain_contract::corpus::CorpusEntry {
+        drain_contract::corpus::CorpusEntry {
             id: String::from("A"),
             tier: Some(String::from("T1")),
-            quantities: vec![drain_corpus::Quantity {
+            quantities: vec![drain_contract::corpus::Quantity {
                 value: 500.0,
                 unit: String::from("mgd"),
-                label: drain_corpus::EvidenceLabel::Cited,
+                label: drain_contract::EvidenceLabel::Cited,
                 source_id: Some(String::from("s1")),
             }],
             ..Default::default()
@@ -173,7 +173,7 @@ mod tests {
 
     #[test]
     fn classify_maps_tiers_and_defaults() {
-        let mk = |t: Option<&str>| drain_corpus::CorpusEntry {
+        let mk = |t: Option<&str>| drain_contract::corpus::CorpusEntry {
             tier: t.map(String::from),
             ..Default::default()
         };
@@ -195,13 +195,13 @@ mod tests {
 
     #[test]
     fn shortfall_yields_provisional_gap() {
-        let entry = drain_corpus::CorpusEntry {
+        let entry = drain_contract::corpus::CorpusEntry {
             id: String::from("A"),
             tier: Some(String::from("T1")),
-            quantities: vec![drain_corpus::Quantity {
+            quantities: vec![drain_contract::corpus::Quantity {
                 value: 5.0,
                 unit: String::from("mgd"),
-                label: drain_corpus::EvidenceLabel::Cited,
+                label: drain_contract::EvidenceLabel::Cited,
                 source_id: Some(String::from("s1")),
             }],
             ..Default::default()
@@ -209,7 +209,7 @@ mod tests {
         let gap = tier_sla_gap(&entry).unwrap();
         assert!(matches!(
             gap.label,
-            drain_corpus::EvidenceLabel::Provisional
+            drain_contract::EvidenceLabel::Provisional
         ));
     }
 
@@ -217,13 +217,13 @@ mod tests {
     fn diverse_path_scores_higher_than_low_degree() {
         let net = network();
         let high_entry = conforming_entry();
-        let low_entry = drain_corpus::CorpusEntry {
+        let low_entry = drain_contract::corpus::CorpusEntry {
             id: String::from("X"),
             tier: Some(String::from("T1")),
-            quantities: vec![drain_corpus::Quantity {
+            quantities: vec![drain_contract::corpus::Quantity {
                 value: 500.0,
                 unit: String::from("mgd"),
-                label: drain_corpus::EvidenceLabel::Cited,
+                label: drain_contract::EvidenceLabel::Cited,
                 source_id: Some(String::from("s1")),
             }],
             ..Default::default()

@@ -103,7 +103,7 @@ name = "drain-cli"
 version = "0.1.0"
 dependencies = [
  "clap",
- "drain-corpus",
+ "drain-contract",
  "drain-gap",
  "drain-network",
  "drain-score",
@@ -116,6 +116,7 @@ name = "drain-contract"
 version = "0.1.0"
 dependencies = [
  "serde",
+ "thiserror",
 ]
 
 [[package]]
@@ -123,8 +124,6 @@ name = "drain-corpus"
 version = "0.1.0"
 dependencies = [
  "drain-contract",
- "serde",
- "thiserror",
 ]
 
 [[package]]
@@ -132,8 +131,6 @@ name = "drain-gap"
 version = "0.1.0"
 dependencies = [
  "drain-contract",
- "drain-corpus",
- "drain-score",
  "serde",
  "thiserror",
 ]
@@ -153,9 +150,6 @@ name = "drain-score"
 version = "0.1.0"
 dependencies = [
  "drain-contract",
- "drain-corpus",
- "serde",
- "thiserror",
 ]
 
 [[package]]
@@ -163,7 +157,6 @@ name = "drain-tier"
 version = "0.1.0"
 dependencies = [
  "drain-contract",
- "drain-corpus",
  "drain-network",
  "serde",
  "thiserror",
