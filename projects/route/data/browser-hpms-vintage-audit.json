@@ -70,6 +70,7 @@
     },
     {
       "path": "crates/route-network/src/build.rs",
+      "frozen_copy": "data/source-evidence/hpms-vintage/network-build-before-contract.rs.txt",
       "baseline_commit": "05776cd594aa5a6d45be38d85453060693b65408",
       "blob_sha256": "a505dfc5e46bed77c2a10a2fa90a9c96d38a4eff77926cd0255d2be72ef09347",
       "start_line": 23,
@@ -79,6 +80,7 @@
     },
     {
       "path": "crates/route-network/src/build.rs",
+      "frozen_copy": "data/source-evidence/hpms-vintage/network-build-before-contract.rs.txt",
       "baseline_commit": "05776cd594aa5a6d45be38d85453060693b65408",
       "blob_sha256": "a505dfc5e46bed77c2a10a2fa90a9c96d38a4eff77926cd0255d2be72ef09347",
       "start_line": 161,
@@ -88,6 +90,7 @@
     },
     {
       "path": "crates/route-data/src/hpms.rs",
+      "frozen_copy": "data/source-evidence/hpms-vintage/data-hpms-before-contract.rs.txt",
       "baseline_commit": "05776cd594aa5a6d45be38d85453060693b65408",
       "blob_sha256": "b1bba0801f823c06be1aaab671628937ef99c54a020542e2b7fe1e04216cbc41",
       "start_line": 7,
