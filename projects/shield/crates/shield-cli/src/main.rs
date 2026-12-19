@@ -1,5 +1,5 @@
 use clap::{Parser, Subcommand};
-use shield_score::DimensionScorer;
+use shield_contract::scoring::DimensionScorer;
 
 #[derive(Parser)]
 #[command(name = "shield")]
@@ -78,13 +78,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         Commands::Corpus { path } => {
             let text = std::fs::read_to_string(&path)?;
-            let entry = shield_corpus::CorpusEntry::from_markdown(&text)?;
+            let entry = shield_contract::corpus::CorpusEntry::from_markdown(&text)?;
             println!("id: {}", entry.id);
             println!("validate: {:?}", entry.validate());
         }
         Commands::Score { path } => {
             let text = std::fs::read_to_string(&path)?;
-            let entry = shield_corpus::CorpusEntry::from_markdown(&text)?;
+            let entry = shield_contract::corpus::CorpusEntry::from_markdown(&text)?;
             let scorer = shield_score::ProvisionalScorer::default();
             for dim in shield_score::Dimension::all() {
                 let score = scorer.score(&entry, dim);
@@ -93,7 +93,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         Commands::TierSla { path } => {
             let text = std::fs::read_to_string(&path)?;
-            let entry = shield_corpus::CorpusEntry::from_markdown(&text)?;
+            let entry = shield_contract::corpus::CorpusEntry::from_markdown(&text)?;
             println!("tier: {:?}", shield_tier::classify(&entry));
             println!(
                 "tier_sla_gap: {}",
@@ -101,7 +101,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             );
         }
         Commands::Gap { scale } => {
-            let scale_value = shield_corpus::Scale::parse(&scale)
+            let scale_value = shield_contract::corpus::Scale::parse(&scale)
                 .ok_or_else(|| format!("invalid scale: {}", scale))?;
             let rubric = shield_score::Rubric::v0();
             let result = shield_gap::find_gaps(&[], &rubric, scale_value, &[], false);

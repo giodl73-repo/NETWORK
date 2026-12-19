@@ -234,7 +234,7 @@ dependencies = [
  "clap",
  "serde",
  "shield-cms-access",
- "shield-corpus",
+ "shield-contract",
  "shield-gap",
  "shield-network",
  "shield-score",
@@ -251,7 +251,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "shield-corpus"
+name = "shield-contract"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -259,13 +259,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "shield-corpus"
+version = "0.1.0"
+dependencies = [
+ "shield-contract",
+]
+
+[[package]]
 name = "shield-gap"
 version = "0.1.0"
 dependencies = [
  "serde",
- "shield-corpus",
- "shield-score",
- "shield-tier",
+ "shield-contract",
  "thiserror",
 ]
 
@@ -275,6 +280,7 @@ version = "0.1.0"
 dependencies = [
  "petgraph",
  "serde",
+ "shield-contract",
  "thiserror",
 ]
 
@@ -282,9 +288,7 @@ dependencies = [
 name = "shield-score"
 version = "0.1.0"
 dependencies = [
- "serde",
- "shield-corpus",
- "thiserror",
+ "shield-contract",
 ]
 
 [[package]]
@@ -292,10 +296,8 @@ name = "shield-tier"
 version = "0.1.0"
 dependencies = [
  "serde",
- "shield-corpus",
+ "shield-contract",
  "shield-network",
- "shield-score",
- "thiserror",
 ]
 
 [[package]]

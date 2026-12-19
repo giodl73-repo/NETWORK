@@ -36,6 +36,9 @@ if [[ "$tree" != "$original_tree" ]]; then
     if [[ "$name" == slate ]]; then
         expected+=$'\nM\tCargo.toml\nM\tcrates/slate-cli/src/main.rs\nA\tcrates/slate-contract/Cargo.toml\nA\tcrates/slate-contract/src/corpus.rs\nA\tcrates/slate-contract/src/lib.rs\nA\tcrates/slate-contract/src/scoring.rs\nA\tcrates/slate-contract/src/tier.rs\nM\tcrates/slate-corpus/src/lib.rs\nM\tcrates/slate-gap/src/lib.rs\nM\tcrates/slate-network/src/lib.rs\nM\tcrates/slate-score/src/lib.rs\nM\tcrates/slate-tier/src/lib.rs\nM\tcrates/slate-network/Cargo.toml\nM\tcrates/slate-tier/Cargo.toml'
     fi
+    if [[ "$name" == shield ]]; then
+        expected+=$'\nM\tCargo.toml\nM\tcrates/shield-cli/src/main.rs\nA\tcrates/shield-contract/Cargo.toml\nA\tcrates/shield-contract/src/corpus.rs\nA\tcrates/shield-contract/src/lib.rs\nA\tcrates/shield-contract/src/scoring.rs\nA\tcrates/shield-contract/src/tier.rs\nM\tcrates/shield-corpus/src/lib.rs\nM\tcrates/shield-gap/src/lib.rs\nM\tcrates/shield-network/src/lib.rs\nM\tcrates/shield-score/src/lib.rs\nM\tcrates/shield-tier/src/lib.rs\nM\tcrates/shield-network/Cargo.toml\nM\tcrates/shield-tier/Cargo.toml'
+    fi
     if [[ "$name" == basin || "$name" == tarmac || "$name" == drain || "$name" == harbor || "$name" == slate || "$name" == shield ]]; then
         expected+=$'\nA\ttests/browser/launcher-readiness.spec.js\nM\tweb/app.js\nM\tweb/index.html'
     fi
