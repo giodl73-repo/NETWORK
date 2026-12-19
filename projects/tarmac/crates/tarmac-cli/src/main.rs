@@ -1,5 +1,5 @@
 use clap::{Parser, Subcommand};
-use tarmac_score::DimensionScorer;
+use tarmac_contract::scoring::DimensionScorer;
 
 #[derive(Parser)]
 #[command(name = "tarmac")]
@@ -30,12 +30,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     match cli.command {
         Commands::Corpus { path } => {
             let content = std::fs::read_to_string(path)?;
-            let entry = tarmac_corpus::CorpusEntry::from_markdown(&content)?;
+            let entry = tarmac_contract::corpus::CorpusEntry::from_markdown(&content)?;
             println!("{:?} {:?}", entry.id, entry.validate());
         }
         Commands::Score { path } => {
             let content = std::fs::read_to_string(path)?;
-            let entry = tarmac_corpus::CorpusEntry::from_markdown(&content)?;
+            let entry = tarmac_contract::corpus::CorpusEntry::from_markdown(&content)?;
             let scorer = tarmac_score::ProvisionalScorer::default();
             for dimension in tarmac_score::Dimension::all() {
                 let score = scorer.score(&entry, dimension);
@@ -44,7 +44,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }
         Commands::TierSla { path } => {
             let content = std::fs::read_to_string(path)?;
-            let entry = tarmac_corpus::CorpusEntry::from_markdown(&content)?;
+            let entry = tarmac_contract::corpus::CorpusEntry::from_markdown(&content)?;
             println!(
                 "{:?} {}",
                 tarmac_tier::classify(&entry),
@@ -52,7 +52,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             );
         }
         Commands::Gap { scale } => {
-            let scale = tarmac_corpus::Scale::parse(&scale).ok_or("invalid scale")?;
+            let scale = tarmac_contract::corpus::Scale::parse(&scale).ok_or("invalid scale")?;
             let result = tarmac_gap::find_gaps(&[], &tarmac_score::Rubric::v0(), scale, &[], false);
             println!("{} {}", result.null_result, result.regions.len());
         }

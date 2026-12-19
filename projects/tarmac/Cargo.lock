@@ -261,7 +261,7 @@ version = "0.1.0"
 dependencies = [
  "clap",
  "serde",
- "tarmac-corpus",
+ "tarmac-contract",
  "tarmac-gap",
  "tarmac-network",
  "tarmac-score",
@@ -269,7 +269,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "tarmac-corpus"
+name = "tarmac-contract"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -277,13 +277,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "tarmac-corpus"
+version = "0.1.0"
+dependencies = [
+ "tarmac-contract",
+]
+
+[[package]]
 name = "tarmac-gap"
 version = "0.1.0"
 dependencies = [
  "serde",
- "tarmac-corpus",
- "tarmac-score",
- "tarmac-tier",
+ "tarmac-contract",
  "thiserror",
 ]
 
@@ -293,6 +298,7 @@ version = "0.1.0"
 dependencies = [
  "petgraph",
  "serde",
+ "tarmac-contract",
  "thiserror",
 ]
 
@@ -300,9 +306,7 @@ dependencies = [
 name = "tarmac-score"
 version = "0.1.0"
 dependencies = [
- "serde",
- "tarmac-corpus",
- "thiserror",
+ "tarmac-contract",
 ]
 
 [[package]]
@@ -310,10 +314,8 @@ name = "tarmac-tier"
 version = "0.1.0"
 dependencies = [
  "serde",
- "tarmac-corpus",
+ "tarmac-contract",
  "tarmac-network",
- "tarmac-score",
- "thiserror",
 ]
 
 [[package]]

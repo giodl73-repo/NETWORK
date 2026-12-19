@@ -685,3 +685,17 @@ comparison passed. National browser, geography, capacity, and gap CLI
 outputs matched the parent byte for byte. SHIELD passes BICK enforcement.
 NETWORK reports 22 blockers across three of 16 workspaces with no
 discovery errors.
+
+### TARMAC analysis contracts
+
+Input 989eb454. This maintenance preserves TARMAC analysis behavior under
+IF-001/003/004/005. The shared contract owns corpus records and decoding,
+provisional scoring, recorded operations shortfalls, and the airport-degree
+query. The network owns the graph. Tier still computes live conformance on
+the existing peak-demand basis and owns provisional operations thresholds.
+
+All 42 locked tests, strict native and WASM Clippy, and the Pages source
+comparison passed. Browser reset, route outage, historical BTS, and gap
+CLI outputs matched the parent revision byte for byte. TARMAC passes BICK
+enforcement. NETWORK discovery reports seven blockers in GAUGE and eight
+in ROUTE across 16 audited workspaces, with no discovery errors.

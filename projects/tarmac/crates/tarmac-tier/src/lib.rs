@@ -1,23 +1,7 @@
 use serde::{Deserialize, Serialize};
+use tarmac_contract::AirportDegree;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub enum Tier {
-    T1,
-    T2,
-    T3,
-    T4,
-}
-
-impl Tier {
-    pub fn label(&self) -> &'static str {
-        match self {
-            Tier::T1 => "T1",
-            Tier::T2 => "T2",
-            Tier::T3 => "T3",
-            Tier::T4 => "T4",
-        }
-    }
-}
+pub use tarmac_contract::tier::{Tier, TierSlaGap};
 
 #[derive(Clone, Copy, Debug, Serialize, Deserialize)]
 pub struct Sla {
@@ -56,7 +40,7 @@ pub fn provisional_sla(tier: Tier) -> Sla {
     }
 }
 
-pub fn classify(entry: &tarmac_corpus::CorpusEntry) -> Tier {
+pub fn classify(entry: &tarmac_contract::corpus::CorpusEntry) -> Tier {
     match entry.tier.as_deref() {
         Some("T1") => Tier::T1,
         Some("T2") => Tier::T2,
@@ -68,12 +52,15 @@ pub fn classify(entry: &tarmac_corpus::CorpusEntry) -> Tier {
 
 #[derive(Clone, Copy, Debug)]
 pub struct Dim13 {
-    pub score: tarmac_score::Score,
-    pub basis: tarmac_corpus::DemandBasis,
+    pub score: tarmac_contract::scoring::Score,
+    pub basis: tarmac_contract::corpus::DemandBasis,
     pub redundancy: bool,
 }
 
-pub fn conformance(entry: &tarmac_corpus::CorpusEntry, network: &tarmac_network::Network) -> Dim13 {
+pub fn conformance(
+    entry: &tarmac_contract::corpus::CorpusEntry,
+    network: &(impl AirportDegree + ?Sized),
+) -> Dim13 {
     let required = provisional_sla(classify(entry));
 
     let observed_ops = entry
@@ -94,22 +81,13 @@ pub fn conformance(entry: &tarmac_corpus::CorpusEntry, network: &tarmac_network:
     }
 
     Dim13 {
-        score: tarmac_score::Score::clamped(result),
-        basis: tarmac_corpus::DemandBasis::Peak,
+        score: tarmac_contract::scoring::Score::clamped(result),
+        basis: tarmac_contract::corpus::DemandBasis::Peak,
         redundancy,
     }
 }
 
-#[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct TierSlaGap {
-    pub entry_id: String,
-    pub tier: Tier,
-    pub required_ops: f64,
-    pub observed_ops: f64,
-    pub label: tarmac_corpus::EvidenceLabel,
-}
-
-pub fn tier_sla_gap(entry: &tarmac_corpus::CorpusEntry) -> Option<TierSlaGap> {
+pub fn tier_sla_gap(entry: &tarmac_contract::corpus::CorpusEntry) -> Option<TierSlaGap> {
     let tier = classify(entry);
     let required = provisional_sla(tier);
 
@@ -126,7 +104,7 @@ pub fn tier_sla_gap(entry: &tarmac_corpus::CorpusEntry) -> Option<TierSlaGap> {
             tier,
             required_ops: required.ops_capacity,
             observed_ops,
-            label: tarmac_corpus::EvidenceLabel::Provisional,
+            label: tarmac_contract::corpus::EvidenceLabel::Provisional,
         })
     } else {
         None
@@ -190,14 +168,14 @@ mod tests {
         net
     }
 
-    fn conforming_entry() -> tarmac_corpus::CorpusEntry {
-        tarmac_corpus::CorpusEntry {
+    fn conforming_entry() -> tarmac_contract::corpus::CorpusEntry {
+        tarmac_contract::corpus::CorpusEntry {
             id: String::from("A"),
             tier: Some(String::from("T1")),
-            quantities: vec![tarmac_corpus::Quantity {
+            quantities: vec![tarmac_contract::corpus::Quantity {
                 value: 500.0,
                 unit: String::from("ops"),
-                label: tarmac_corpus::EvidenceLabel::Cited,
+                label: tarmac_contract::corpus::EvidenceLabel::Cited,
                 source_id: Some(String::from("s1")),
             }],
             ..Default::default()
@@ -206,7 +184,7 @@ mod tests {
 
     #[test]
     fn classify_maps_tier_strings_and_defaults() {
-        let mut e = tarmac_corpus::CorpusEntry {
+        let mut e = tarmac_contract::corpus::CorpusEntry {
             tier: Some(String::from("T1")),
             ..Default::default()
         };
@@ -239,20 +217,23 @@ mod tests {
 
     #[test]
     fn shortfall_yields_provisional_gap() {
-        let entry = tarmac_corpus::CorpusEntry {
+        let entry = tarmac_contract::corpus::CorpusEntry {
             id: String::from("A"),
             tier: Some(String::from("T1")),
-            quantities: vec![tarmac_corpus::Quantity {
+            quantities: vec![tarmac_contract::corpus::Quantity {
                 value: 100.0,
                 unit: String::from("ops"),
-                label: tarmac_corpus::EvidenceLabel::Cited,
+                label: tarmac_contract::corpus::EvidenceLabel::Cited,
                 source_id: Some(String::from("s1")),
             }],
             ..Default::default()
         };
 
         let gap = tier_sla_gap(&entry).unwrap();
-        assert_eq!(gap.label, tarmac_corpus::EvidenceLabel::Provisional);
+        assert_eq!(
+            gap.label,
+            tarmac_contract::corpus::EvidenceLabel::Provisional
+        );
         assert_eq!(gap.tier, Tier::T1);
         assert!(gap.observed_ops < gap.required_ops);
     }
@@ -263,13 +244,13 @@ mod tests {
 
         let diverse = conforming_entry();
 
-        let isolated = tarmac_corpus::CorpusEntry {
+        let isolated = tarmac_contract::corpus::CorpusEntry {
             id: String::from("Z"),
             tier: Some(String::from("T1")),
-            quantities: vec![tarmac_corpus::Quantity {
+            quantities: vec![tarmac_contract::corpus::Quantity {
                 value: 500.0,
                 unit: String::from("ops"),
-                label: tarmac_corpus::EvidenceLabel::Cited,
+                label: tarmac_contract::corpus::EvidenceLabel::Cited,
                 source_id: Some(String::from("s1")),
             }],
             ..Default::default()
