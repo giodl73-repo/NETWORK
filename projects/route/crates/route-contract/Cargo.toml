@@ -1,0 +1,15 @@
+[package]
+name = "route-contract"
+description = "Shared source, corridor, bundle, and scoring records for ROUTE"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+geo-types = { workspace = true }
+petgraph = { workspace = true }
+serde = { workspace = true }
+
+[package.metadata.bick]
+role = "contract"

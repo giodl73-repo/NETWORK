@@ -4,7 +4,7 @@
 /// The same metrics are used for baseline, post-incident, and post-intervention.
 use crate::assignment::{bpr_travel_time, edge_capacity_vph, free_flow_time_hours, FlowState};
 use petgraph::graph::EdgeIndex;
-use route_network::HighwayGraph;
+use route_contract::graph::HighwayGraph;
 use std::collections::HashMap;
 
 /// Full set of simulation output metrics for a corridor or network.

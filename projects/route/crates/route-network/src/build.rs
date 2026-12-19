@@ -1,7 +1,7 @@
 use crate::graph::{HighwayEdge, HighwayGraph, HighwayNode, JoinReport};
 use geo_types::Coord;
 use petgraph::graph::NodeIndex;
-use route_data::{HpmsFpmRecord, HpmsRecord, NhsSegment};
+use route_contract::source::{HpmsFpmRecord, HpmsRecord, NhsSegment};
 use std::collections::HashMap;
 
 const NODE_SNAP_DEG: f64 = 0.0005; // ~50m at mid-latitudes — snap tolerance for node deduplication
@@ -159,9 +159,11 @@ pub struct FpmAgg {
 
 /// Aggregate HPMS records by route_id across all states.
 /// Uses median AADT (robust to outlier states), mean pct_truck, modal lane_count.
-pub fn aggregate_hpms_by_route(hpms: &[route_data::HpmsRecord]) -> HashMap<String, HpmsAgg> {
+pub fn aggregate_hpms_by_route(
+    hpms: &[route_contract::source::HpmsRecord],
+) -> HashMap<String, HpmsAgg> {
     // Group records by normalised route_id
-    let mut groups: HashMap<String, Vec<&route_data::HpmsRecord>> = HashMap::new();
+    let mut groups: HashMap<String, Vec<&route_contract::source::HpmsRecord>> = HashMap::new();
     for r in hpms {
         let id = normalise_route_id(&r.route_id);
         groups.entry(id).or_default().push(r);
@@ -190,8 +192,10 @@ pub fn aggregate_hpms_by_route(hpms: &[route_data::HpmsRecord]) -> HashMap<Strin
 
 /// Aggregate FPM records by route_id across all states or reporting slices.
 /// Uses mean TTI and median PTI to keep route-level reliability robust to outliers.
-pub fn aggregate_fpm_by_route(fpm: &[route_data::HpmsFpmRecord]) -> HashMap<String, FpmAgg> {
-    let mut groups: HashMap<String, Vec<&route_data::HpmsFpmRecord>> = HashMap::new();
+pub fn aggregate_fpm_by_route(
+    fpm: &[route_contract::source::HpmsFpmRecord],
+) -> HashMap<String, FpmAgg> {
+    let mut groups: HashMap<String, Vec<&route_contract::source::HpmsFpmRecord>> = HashMap::new();
     for r in fpm {
         let id = normalise_route_id(&r.route_id);
         groups.entry(id).or_default().push(r);
@@ -254,7 +258,7 @@ fn mode_u8(v: &[u8]) -> Option<u8> {
 mod tests {
     use super::*;
     use geo_types::{Coord, LineString};
-    use route_data::{HpmsFpmRecord, HpmsRecord, NhsSegment, RoadClass};
+    use route_contract::source::{HpmsFpmRecord, HpmsRecord, NhsSegment, RoadClass};
 
     fn seg(route_id: &str, x0: f64, x1: f64) -> NhsSegment {
         NhsSegment {

@@ -699,3 +699,16 @@ comparison passed. Browser reset, route outage, historical BTS, and gap
 CLI outputs matched the parent revision byte for byte. TARMAC passes BICK
 enforcement. NETWORK discovery reports seven blockers in GAUGE and eight
 in ROUTE across 16 audited workspaces, with no discovery errors.
+
+### ROUTE analysis contracts
+
+Input 3f936f14. The shared contract owns feed records, corridor and
+bundle records, the highway topology and its queries, score records, and
+route-tier and stop classifications. Feed readers retain file access and
+ingestion. Graph construction and live network analysis stay in
+route-network, with the CLI assembling the implementation crates. The
+original import paths remain available through re-exports.
+
+ROUTE passes BICK enforcement and the Pages source comparison. NETWORK
+discovery reports seven blockers, all in GAUGE, across 16 audited
+workspaces with no discovery errors.

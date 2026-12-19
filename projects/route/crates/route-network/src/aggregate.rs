@@ -15,7 +15,7 @@ pub fn aggregate_corridor(g: &HighwayGraph, route_id: &str) -> Option<Corridor> 
     let edge_count = edges.len();
     let is_upgrade = edges
         .first()
-        .map(|&ei| g.graph[ei].road_class != route_data::RoadClass::Interstate)
+        .map(|&ei| g.graph[ei].road_class != route_contract::source::RoadClass::Interstate)
         .unwrap_or(false);
 
     // States — collect from edges (may be empty for TIGER source)
@@ -209,7 +209,8 @@ fn find_termini(g: &HighwayGraph, edges: &[EdgeIndex]) -> [String; 2] {
 fn corridor_total_miles(g: &HighwayGraph, edges: &[EdgeIndex]) -> f64 {
     let raw_total: f64 = edges.iter().map(|&ei| g.graph[ei].length_miles).sum();
     let tiger_interstate = edges.iter().all(|&ei| {
-        g.graph[ei].state.is_empty() && g.graph[ei].road_class == route_data::RoadClass::Interstate
+        g.graph[ei].state.is_empty()
+            && g.graph[ei].road_class == route_contract::source::RoadClass::Interstate
     });
 
     if tiger_interstate {
@@ -483,7 +484,7 @@ mod tests {
             edge(
                 "I80",
                 "",
-                route_data::RoadClass::Interstate,
+                route_contract::source::RoadClass::Interstate,
                 100.0,
                 -122.0,
                 -121.0,
@@ -495,7 +496,7 @@ mod tests {
             edge(
                 "I80",
                 "",
-                route_data::RoadClass::Interstate,
+                route_contract::source::RoadClass::Interstate,
                 100.0,
                 -122.0,
                 -121.0,
@@ -520,7 +521,7 @@ mod tests {
             edge(
                 "I80",
                 "IL",
-                route_data::RoadClass::Interstate,
+                route_contract::source::RoadClass::Interstate,
                 100.0,
                 -90.0,
                 -89.0,
@@ -546,7 +547,7 @@ mod tests {
             edge(
                 "I80",
                 "",
-                route_data::RoadClass::Interstate,
+                route_contract::source::RoadClass::Interstate,
                 100.0,
                 -122.0,
                 -118.0,
@@ -558,7 +559,7 @@ mod tests {
             edge_at(
                 "I80",
                 "",
-                route_data::RoadClass::Interstate,
+                route_contract::source::RoadClass::Interstate,
                 100.0,
                 (-118.0, 39.0),
                 (-74.1, 40.8),
@@ -585,7 +586,7 @@ mod tests {
         let edge = edge_at(
             "US287",
             "",
-            route_data::RoadClass::UsHighway,
+            route_contract::source::RoadClass::UsHighway,
             20.0,
             (-97.4, 32.7),
             (-97.2, 32.9),
@@ -596,7 +597,7 @@ mod tests {
         let sourced_edge = edge_at(
             "US287",
             "OK",
-            route_data::RoadClass::UsHighway,
+            route_contract::source::RoadClass::UsHighway,
             20.0,
             (-97.4, 32.7),
             (-97.2, 32.9),
@@ -616,7 +617,7 @@ mod tests {
     fn edge(
         route_id: &str,
         state: &str,
-        road_class: route_data::RoadClass,
+        road_class: route_contract::source::RoadClass,
         length_miles: f64,
         lon0: f64,
         lon1: f64,
@@ -634,7 +635,7 @@ mod tests {
     fn edge_at(
         route_id: &str,
         state: &str,
-        road_class: route_data::RoadClass,
+        road_class: route_contract::source::RoadClass,
         length_miles: f64,
         start: (f64, f64),
         end: (f64, f64),

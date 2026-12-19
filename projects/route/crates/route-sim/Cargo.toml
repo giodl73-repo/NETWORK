@@ -7,9 +7,8 @@ authors.workspace = true
 license.workspace = true
 
 [dependencies]
+route-contract = { path = "../route-contract" }
 route-kernel = { path = "../route-kernel" }
-route-network = { path = "../route-network" }
-route-data    = { path = "../route-data" }
 petgraph      = { workspace = true }
 serde         = { workspace = true }
 serde_json    = { workspace = true }

@@ -12,7 +12,7 @@
 /// "Which corridor? Where do I change? How many hubs?"
 use std::collections::{HashMap, HashSet};
 
-use route_network::{RouteTier, StopNodeClass};
+use route_contract::tier::{RouteTier, StopNodeClass};
 
 const W: f64 = 2400.0;
 const H: f64 = 1350.0;
@@ -4288,7 +4288,7 @@ mod tests {
         build_beck_t2_svg, is_primary_terminal, stop_by_id, stop_class, t1_badges,
         t1_line_segments, t1_route_stop_ids, t2_line_segments, LineSegment,
     };
-    use route_network::{minimum_system_contacts_for_tier, RouteTier};
+    use route_contract::tier::{minimum_system_contacts_for_tier, RouteTier};
 
     fn path_contains_point(line: &LineSegment, point: (f64, f64)) -> bool {
         line.waypoints.windows(2).any(|segment| {

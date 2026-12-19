@@ -46,7 +46,7 @@ pub struct CountyGap {
 /// Compute population-weighted coverage using county centroids.
 pub fn compute_pop_coverage(
     g: &HighwayGraph,
-    counties: &[route_data::CountyCentroid],
+    counties: &[route_contract::source::CountyCentroid],
     tier_filter: Option<&[&str]>,
     threshold_miles: f64,
 ) -> PopCoverageResult {
@@ -134,7 +134,7 @@ pub fn compute_pop_coverage(
 }
 
 fn classify_county_gap(
-    county: &route_data::CountyCentroid,
+    county: &route_contract::source::CountyCentroid,
     nearest_miles: f64,
 ) -> (String, String) {
     if !is_conus_state(&county.state) {
@@ -347,7 +347,7 @@ fn find_nearest_miles(coords: &[(f64, f64)], lat: f64, lon: f64) -> f64 {
 pub fn corridor_pop_within_50mi(
     g: &HighwayGraph,
     route_id: &str,
-    counties: &[route_data::CountyCentroid],
+    counties: &[route_contract::source::CountyCentroid],
 ) -> (u64, u64) {
     let access_coords = route_access_coords(g, route_id);
 
@@ -381,8 +381,8 @@ pub fn corridor_pop_within_50mi(
 pub fn counties_within_50mi<'a>(
     g: &HighwayGraph,
     route_id: &str,
-    counties: &'a [route_data::CountyCentroid],
-) -> Vec<&'a route_data::CountyCentroid> {
+    counties: &'a [route_contract::source::CountyCentroid],
+) -> Vec<&'a route_contract::source::CountyCentroid> {
     let access_coords = route_access_coords(g, route_id);
 
     if access_coords.is_empty() {
@@ -437,7 +437,12 @@ mod tests {
     use geo_types::{coord, LineString};
     use std::collections::HashMap;
 
-    fn county(geoid: &str, lat: f64, lon: f64, population: u64) -> route_data::CountyCentroid {
+    fn county(
+        geoid: &str,
+        lat: f64,
+        lon: f64,
+        population: u64,
+    ) -> route_contract::source::CountyCentroid {
         county_with_state_area(geoid, "TS", 100.0, lat, lon, population)
     }
 
@@ -448,8 +453,8 @@ mod tests {
         lat: f64,
         lon: f64,
         population: u64,
-    ) -> route_data::CountyCentroid {
-        route_data::CountyCentroid {
+    ) -> route_contract::source::CountyCentroid {
+        route_contract::source::CountyCentroid {
             geoid: geoid.to_string(),
             name: "Test County".to_string(),
             state: state.to_string(),
@@ -482,7 +487,7 @@ mod tests {
                 id: 10,
                 route_id: "I1".to_string(),
                 state: "TS".to_string(),
-                road_class: route_data::RoadClass::Interstate,
+                road_class: route_contract::source::RoadClass::Interstate,
                 geometry: LineString::from(vec![
                     coord! { x: 0.0, y: 0.0 },
                     coord! { x: 0.1, y: 0.0 },

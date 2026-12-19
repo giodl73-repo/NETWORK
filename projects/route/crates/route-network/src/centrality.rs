@@ -145,7 +145,7 @@ mod tests {
                 id,
                 route_id: format!("I{id}"),
                 state: "TS".to_string(),
-                road_class: route_data::RoadClass::Interstate,
+                road_class: route_contract::source::RoadClass::Interstate,
                 geometry: LineString::from(vec![
                     coord! { x: g.graph[from].coord.x, y: 0.0 },
                     coord! { x: g.graph[to].coord.x, y: 0.0 },

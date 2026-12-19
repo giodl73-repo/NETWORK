@@ -11,7 +11,7 @@ use crate::metrics::compute_metrics;
 use petgraph::graph::EdgeIndex;
 use rand::rngs::StdRng;
 use rand::{Rng, SeedableRng};
-use route_network::{HighwayGraph, T1_BACKBONE_ROUTES};
+use route_contract::{graph::HighwayGraph, tier::T1_BACKBONE_ROUTES};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 

@@ -1693,6 +1693,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "route-contract"
+version = "0.1.0"
+dependencies = [
+ "geo-types",
+ "petgraph",
+ "serde",
+]
+
+[[package]]
 name = "route-data"
 version = "0.1.0"
 dependencies = [
@@ -1702,6 +1711,7 @@ dependencies = [
  "geo-types",
  "rayon",
  "reqwest",
+ "route-contract",
  "serde",
  "serde_json",
  "shapefile",
@@ -1725,8 +1735,8 @@ dependencies = [
  "csv",
  "geo-types",
  "resvg",
+ "route-contract",
  "route-data",
- "route-network",
  "route-score",
  "serde",
  "thiserror",
@@ -1746,7 +1756,7 @@ dependencies = [
  "ordered-float",
  "petgraph",
  "rayon",
- "route-data",
+ "route-contract",
  "rstar",
  "serde",
  "thiserror",
@@ -1758,7 +1768,7 @@ version = "0.1.0"
 dependencies = [
  "anyhow",
  "csv",
- "route-network",
+ "route-contract",
  "route-score",
  "serde",
  "serde_json",
@@ -1771,7 +1781,7 @@ name = "route-score"
 version = "0.1.0"
 dependencies = [
  "anyhow",
- "route-network",
+ "route-contract",
  "serde",
  "thiserror",
  "toml",
@@ -1787,9 +1797,8 @@ dependencies = [
  "petgraph",
  "rand",
  "rayon",
- "route-data",
+ "route-contract",
  "route-kernel",
- "route-network",
  "serde",
  "serde_json",
  "thiserror",

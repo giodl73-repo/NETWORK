@@ -70,7 +70,7 @@ pub fn compute_all_stats(all_scores: &[DimensionScores]) -> Vec<DimensionStats> 
 mod tests {
     use super::*;
     use crate::score::{score_corridor, DimensionScores};
-    use route_network::CorridorAttributes;
+    use route_contract::corridor::CorridorAttributes;
 
     #[test]
     fn compute_stats_ignores_non_finite_values() {
