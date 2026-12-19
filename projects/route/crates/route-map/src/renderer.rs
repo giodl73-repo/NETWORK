@@ -1,7 +1,9 @@
 use crate::projection::{AlbersUS, ViewTransform};
 use anyhow::{Context, Result};
-use route_network::{Corridor, HighwayGraph, SegmentBundle, T1_BACKBONE_ROUTES};
-use route_score::DimensionScores;
+use route_contract::scoring::DimensionScores;
+use route_contract::{
+    bundle::SegmentBundle, corridor::Corridor, graph::HighwayGraph, tier::T1_BACKBONE_ROUTES,
+};
 use std::path::Path;
 
 const VIEWBOX_W: f64 = 1600.0;
@@ -207,7 +209,11 @@ pub fn build_bundle_svg(
 mod tests {
     use super::*;
     use geo_types::{Coord, LineString};
-    use route_network::{Corridor, CorridorAttributes, HighwayEdge, HighwayGraph, HighwayNode};
+    use route_contract::{
+        bundle::BundleStatus,
+        corridor::{Corridor, CorridorAttributes},
+        graph::{HighwayEdge, HighwayGraph, HighwayNode},
+    };
     use std::collections::HashMap;
 
     fn tiny_graph() -> (HighwayGraph, Corridor) {
@@ -291,7 +297,7 @@ mod tests {
             source_artifacts: vec!["fixture".to_string()],
             registry_actions: vec!["eligible-for-geometry-layout".to_string()],
             validation_statuses: vec!["pass".to_string()],
-            bundle_status: route_network::BundleStatus::BundleReady,
+            bundle_status: BundleStatus::BundleReady,
         };
 
         let svg = build_bundle_svg(&bundle, &corridor, &g, None, None).expect("bundle svg");
@@ -309,7 +315,7 @@ fn score_heat(score: f64) -> String {
 }
 
 fn proj_edge(
-    edge: &route_network::HighwayEdge,
+    edge: &route_contract::graph::HighwayEdge,
     proj: &AlbersUS,
     view: &ViewTransform,
 ) -> Vec<(f64, f64)> {

@@ -1,7 +1,7 @@
 /// Spatial join helpers — snap NBI bridges and population data onto corridor edges.
 use crate::graph::HighwayGraph;
 use petgraph::graph::EdgeIndex;
-use route_data::NbiRecord;
+use route_contract::source::NbiRecord;
 use rstar::{RTree, RTreeObject, AABB};
 use std::collections::HashMap;
 

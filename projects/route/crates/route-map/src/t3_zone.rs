@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 
 use anyhow::{anyhow, Result};
-use route_network::{HighwayGraph, RouteTier};
+use route_contract::{graph::HighwayGraph, tier::RouteTier};
 
 const W: f64 = 1800.0;
 const H: f64 = 1000.0;
@@ -1036,7 +1036,7 @@ fn draw_legend(s: &mut String) {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use route_network::HighwayGraph;
+    use route_contract::graph::HighwayGraph;
     use std::collections::HashMap;
 
     fn segment_is_octilinear(a: (f64, f64), b: (f64, f64)) -> bool {

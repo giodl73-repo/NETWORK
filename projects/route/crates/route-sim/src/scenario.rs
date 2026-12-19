@@ -15,7 +15,7 @@ use crate::demand::DemandMatrix;
 use crate::incident::{apply_incident, IncidentSpec};
 use crate::metrics::{compute_metrics, corridor_pti, freight_cost_delta, SimMetrics};
 use petgraph::graph::EdgeIndex;
-use route_network::HighwayGraph;
+use route_contract::graph::HighwayGraph;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
@@ -262,7 +262,7 @@ mod tests {
     use crate::demand::OdDemand;
     use crate::incident::{IncidentSpec, IncidentType};
     use geo_types::{coord, LineString};
-    use route_network::{HighwayEdge, HighwayGraph, HighwayNode};
+    use route_contract::graph::{HighwayEdge, HighwayGraph, HighwayNode};
 
     fn node(id: u64, x: f64) -> HighwayNode {
         HighwayNode {
@@ -277,7 +277,7 @@ mod tests {
             id,
             route_id: route_id.to_string(),
             state: "TS".to_string(),
-            road_class: route_data::RoadClass::Interstate,
+            road_class: route_contract::source::RoadClass::Interstate,
             geometry: LineString::from(vec![
                 coord! { x: 0.0, y: 0.0 },
                 coord! { x: miles, y: 0.0 },

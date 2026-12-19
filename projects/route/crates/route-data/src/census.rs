@@ -2,28 +2,7 @@ use anyhow::{Context, Result};
 /// Census Bureau data: county centroids (Gazetteer) + population (ACS).
 use std::path::Path;
 
-/// A US county with its internal point centroid and basic attributes.
-#[derive(Debug, Clone)]
-pub struct CountyCentroid {
-    /// 2-letter state abbreviation
-    pub state: String,
-    /// 5-digit FIPS code (SS + CCC)
-    pub geoid: String,
-    /// County name
-    pub name: String,
-    /// Land area in square miles
-    pub aland_sqmi: f64,
-    /// Internal point latitude (Census-computed, guaranteed to be on land)
-    pub lat: f64,
-    /// Internal point longitude
-    pub lon: f64,
-    /// ACS population (joined separately; 0 if not yet joined)
-    pub population: u64,
-    /// ACS median household income (B19013_001E, joined separately; 0 if not joined)
-    pub median_hhi: u64,
-    /// USDA rural-urban continuum code (1–9; ≥4 = rural; 0 = not assigned)
-    pub rucc: u8,
-}
+pub use route_contract::source::CountyCentroid;
 
 /// Parse the Census 2023 Gazetteer county file (tab-separated, extracted from zip).
 /// Expected columns: USPS, GEOID, ANSICODE, NAME, ALAND, AWATER, ALAND_SQMI, AWATER_SQMI, INTPTLAT, INTPTLONG

@@ -7,8 +7,7 @@ authors.workspace = true
 license.workspace = true
 
 [dependencies]
-route-network = { path = "../route-network" }
-route-score   = { path = "../route-score" }
+route-contract = { path = "../route-contract" }
 geo-types     = { workspace = true }
 resvg         = { workspace = true }
 tiny-skia     = { workspace = true }
@@ -19,4 +18,5 @@ toml          = { workspace = true }
 serde         = { workspace = true }
 
 [dev-dependencies]
+route-score = { path = "../route-score" }
 route-data = { path = "../route-data" }

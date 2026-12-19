@@ -1,5 +1,6 @@
 [workspace]
 members = [
+    "crates/route-contract",
     "crates/route-data",
     "crates/route-network",
     "crates/route-score",

@@ -1,6 +1,9 @@
 use anyhow::{Context, Result};
-use route_network::{Corridor, SegmentBundle};
-use route_score::{BundleScores, DimensionScores};
+use route_contract::{
+    bundle::SegmentBundle,
+    corridor::Corridor,
+    scoring::{confidence_label, BundleScores, DimensionScores},
+};
 use serde::Deserialize;
 use std::path::Path;
 
@@ -192,11 +195,11 @@ fn format_corpus_entry_with_annotations(
     ));
     md.push_str(&format!(
         "confidence_label: \"{}\"\n",
-        route_score::confidence_label(scores.mean_confidence())
+        confidence_label(scores.mean_confidence())
     ));
     md.push_str(&format!(
         "score_confidence_label: \"{}\"\n",
-        route_score::confidence_label(scores.score_weighted_confidence())
+        confidence_label(scores.score_weighted_confidence())
     ));
     md.push_str("author: route-score\n");
     md.push_str(&format!("created: {today}\n"));
@@ -245,12 +248,12 @@ fn format_corpus_entry_with_annotations(
     md.push_str(&format!(
         "| Confidence | {:.2} ({}) |\n",
         scores.mean_confidence(),
-        route_score::confidence_label(scores.mean_confidence())
+        confidence_label(scores.mean_confidence())
     ));
     md.push_str(&format!(
         "| Score confidence | {:.2} ({}) |\n\n",
         scores.score_weighted_confidence(),
-        route_score::confidence_label(scores.score_weighted_confidence())
+        confidence_label(scores.score_weighted_confidence())
     ));
 
     md.push_str("## Overview\n\n");
@@ -358,9 +361,9 @@ fn format_corpus_entry_with_annotations(
     md.push_str(&format!(
         "**Confidence**: mean {:.2} ({}) · score-weighted {:.2} ({})\n\n",
         scores.mean_confidence(),
-        route_score::confidence_label(scores.mean_confidence()),
+        confidence_label(scores.mean_confidence()),
         scores.score_weighted_confidence(),
-        route_score::confidence_label(scores.score_weighted_confidence())
+        confidence_label(scores.score_weighted_confidence())
     ));
     let unavailable = all
         .iter()
@@ -479,7 +482,7 @@ fn chrono_today() -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use route_network::CorridorAttributes;
+    use route_contract::corridor::CorridorAttributes;
     use route_score::score_corridor;
 
     fn corridor() -> Corridor {
@@ -616,7 +619,7 @@ mod tests {
             source_artifacts: vec!["fixture".to_string()],
             registry_actions: vec!["eligible-for-geometry-layout".to_string()],
             validation_statuses: vec!["pass".to_string()],
-            bundle_status: route_network::BundleStatus::BundleReady,
+            bundle_status: route_contract::bundle::BundleStatus::BundleReady,
         };
         let scores = route_score::score_bundle(
             &bundle,

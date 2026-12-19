@@ -224,7 +224,7 @@ mod tests {
             id,
             route_id: route_id.to_string(),
             state: "TS".to_string(),
-            road_class: route_data::RoadClass::Interstate,
+            road_class: route_contract::source::RoadClass::Interstate,
             geometry: LineString::from(vec![coord! { x: 0.0, y: 0.0 }, coord! { x: 1.0, y: 0.0 }]),
             length_miles: 1.0,
             lane_count,

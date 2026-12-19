@@ -1,7 +1,10 @@
 use crate::projection::{AlbersUS, ViewTransform};
 /// Mega-map: all interstate tiers with metro-style color registry, hub markers, and labels.
 use anyhow::Result;
-use route_network::{HighwayGraph, RouteTier, T1_BACKBONE_ROUTES};
+use route_contract::{
+    graph::HighwayGraph,
+    tier::{RouteTier, T1_BACKBONE_ROUTES},
+};
 use serde::Deserialize;
 use std::collections::HashMap;
 

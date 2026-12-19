@@ -9,7 +9,7 @@
 ///   - Weather: capacity drops based on weather type (snow → -30%, rain → -10%)
 ///   - Bridge failure: structural closure of specific bridge segments
 use petgraph::graph::EdgeIndex;
-use route_network::SegmentBundle;
+use route_contract::bundle::SegmentBundle;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
@@ -227,7 +227,7 @@ mod tests {
         let edge = EdgeIndex::new(0);
         let capacities = HashMap::from([(edge, 4_000.0)]);
         let edge_ids = HashMap::from([(77, edge)]);
-        let bundle = route_network::SegmentBundle {
+        let bundle = route_contract::bundle::SegmentBundle {
             segment_bundle_id: "US.HWYBUNDLE.I80".to_string(),
             bundle_role: "single-segment".to_string(),
             member_segment_ids: vec!["US.HWYSEG.I80".to_string()],
@@ -242,7 +242,7 @@ mod tests {
             source_artifacts: vec!["fixture".to_string()],
             registry_actions: vec!["eligible-for-geometry-layout".to_string()],
             validation_statuses: vec!["pass".to_string()],
-            bundle_status: route_network::BundleStatus::BundleReady,
+            bundle_status: route_contract::bundle::BundleStatus::BundleReady,
         };
         let incident = BundleIncidentSpec::new(
             &bundle,

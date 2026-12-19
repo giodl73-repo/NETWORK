@@ -11,63 +11,7 @@ pub enum NhsError {
     UnsupportedGeometry(usize),
 }
 
-/// Road classification — drives corpus entry type and scoring interpretation.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub enum RoadClass {
-    /// Existing interstate — score as-is
-    Interstate,
-    /// US numbered highway — score as upgrade candidate
-    UsHighway,
-    /// State highway — score as upgrade candidate (lower priority)
-    StateHighway,
-    /// Other
-    Other,
-}
-
-impl RoadClass {
-    pub fn from_rttyp(rttyp: &str) -> Self {
-        match rttyp {
-            "I" => RoadClass::Interstate,
-            "U" => RoadClass::UsHighway,
-            "S" => RoadClass::StateHighway,
-            _ => RoadClass::Other,
-        }
-    }
-
-    pub fn corpus_type(&self) -> &'static str {
-        match self {
-            RoadClass::Interstate => "existing-corridor",
-            RoadClass::UsHighway | RoadClass::StateHighway => "upgrade-candidate",
-            RoadClass::Other => "upgrade-candidate",
-        }
-    }
-
-    pub fn prefix(&self) -> &'static str {
-        match self {
-            RoadClass::Interstate => "I",
-            RoadClass::UsHighway => "US",
-            RoadClass::StateHighway => "SR",
-            RoadClass::Other => "",
-        }
-    }
-}
-
-/// A single segment record from a road shapefile (FHWA NHS or TIGER Primary Roads).
-#[derive(Debug, Clone)]
-pub struct NhsSegment {
-    /// Normalised route identifier, e.g. "I80", "US30", "SR97"
-    pub route_id: String,
-    /// Two-letter state code (empty for TIGER national file)
-    pub state: String,
-    /// Road classification
-    pub road_class: RoadClass,
-    /// Segment length in miles
-    pub length_miles: f64,
-    /// Geometry in EPSG:4269 (NAD83 geographic)
-    pub geometry: LineString<f64>,
-    // nhs_type kept for FHWA NHS format compatibility
-    pub nhs_type: u8,
-}
+pub use route_contract::source::{NhsSegment, RoadClass};
 
 /// Read road segments from a .shp file.
 /// Handles two formats:

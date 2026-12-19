@@ -19,7 +19,7 @@ use crate::demand::{DemandMatrix, OdDemand};
 use petgraph::algo::dijkstra;
 use petgraph::graph::{EdgeIndex, NodeIndex};
 use petgraph::visit::EdgeRef; // needed for .id(), .source(), .target() on EdgeReference
-use route_network::HighwayGraph;
+use route_contract::graph::HighwayGraph;
 use std::collections::HashMap;
 
 pub use route_kernel::{bpr_travel_time, BprParams};

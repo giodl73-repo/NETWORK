@@ -101,11 +101,10 @@ surface and name the next artifact that will attach identity.
 
 ## Crate Direction
 
-Bundle construction is now a shared `route-network` responsibility. New code
-should use `route_network::SegmentBundleMember`,
-`route_network::SegmentBundle`, `route_network::BundleStatus`,
+Use `route_contract::bundle::{SegmentBundle, BundleStatus}` across
+implementations. Use `route_network::SegmentBundleMember`,
 `route_network::build_segment_bundles`, and `route_network::bundle_action`
-instead of rebuilding bundle rollups inside downstream crates.
+to construct and classify bundles from ordered members.
 Efficient lookup semantics are owned by `docs/bundle-registry-spec.md` and
 implemented through `route_network::BundleRegistry`.
 `route bundle-architecture --gate` emits `data/bundle-architecture.csv` as the
@@ -117,7 +116,8 @@ That is acceptable as an implementation slice, but the architecture target is:
 | Crate | Identity responsibility |
 | --- | --- |
 | `route-data` | Parse raw source records only; downstream code converts source rows into bundle members after identity is known. |
-| `route-network` | Own `SegmentBundleMember`, `SegmentBundle`, `BundleStatus`, bundle rollups, segment ids, geometry state scope, and graph-to-segment mapping. |
+| `route-contract` | Own shared feed records, highway topology and queries, route tiers, corridor records, `SegmentBundle`, `BundleStatus`, and scoring records. |
+| `route-network` | Own `SegmentBundleMember`, bundle construction and rollups, segment ids, geometry state scope, and graph-to-segment mapping. |
 | `route-score` | Score bundles through `score_bundle`; keep `score_corridor` as the member/corridor compatibility layer. |
 | `route-map` | Render bundle-aware products through `build_bundle_svg`; never infer topology from route labels. |
 | `route-sim` | Attach incidents, detours, and SLA outcomes through `BundleIncidentSpec` or bundle ids. |
