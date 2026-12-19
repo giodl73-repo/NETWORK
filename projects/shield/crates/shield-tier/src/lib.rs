@@ -1,26 +1,8 @@
 use serde::{Deserialize, Serialize};
+use shield_contract::FacilityDegree;
 
-/// Service tier classification, T1 most demanding through T4 baseline.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
-pub enum Tier {
-    T1,
-    T2,
-    T3,
-    T4,
-}
+pub use shield_contract::tier::{Tier, TierSlaGap};
 
-impl Tier {
-    pub fn label(&self) -> &'static str {
-        match self {
-            Tier::T1 => "T1",
-            Tier::T2 => "T2",
-            Tier::T3 => "T3",
-            Tier::T4 => "T4",
-        }
-    }
-}
-
-/// Provisional service-level agreement targets for a tier.
 #[derive(Clone, Copy, Debug, Serialize, Deserialize)]
 pub struct Sla {
     pub access_time: f64,
@@ -60,7 +42,7 @@ pub fn provisional_sla(tier: Tier) -> Sla {
 }
 
 /// Classify an entry by its declared tier string, defaulting to T4.
-pub fn classify(entry: &shield_corpus::CorpusEntry) -> Tier {
+pub fn classify(entry: &shield_contract::corpus::CorpusEntry) -> Tier {
     match entry.tier.as_deref() {
         Some("T1") => Tier::T1,
         Some("T2") => Tier::T2,
@@ -73,12 +55,12 @@ pub fn classify(entry: &shield_corpus::CorpusEntry) -> Tier {
 /// Dimension 13: tier/SLA conformance assessment for a corpus entry.
 #[derive(Clone, Copy, Debug)]
 pub struct Dim13 {
-    pub score: shield_score::Score,
-    pub basis: shield_corpus::DemandBasis,
+    pub score: shield_contract::scoring::Score,
+    pub basis: shield_contract::corpus::DemandBasis,
     pub redundancy: bool,
 }
 
-fn observed_beds(entry: &shield_corpus::CorpusEntry) -> f64 {
+fn observed_beds(entry: &shield_contract::corpus::CorpusEntry) -> f64 {
     entry
         .quantities
         .iter()
@@ -87,7 +69,10 @@ fn observed_beds(entry: &shield_corpus::CorpusEntry) -> f64 {
 }
 
 /// Compute the tier/SLA conformance dimension for an entry within a network.
-pub fn conformance(entry: &shield_corpus::CorpusEntry, network: &shield_network::Network) -> Dim13 {
+pub fn conformance(
+    entry: &shield_contract::corpus::CorpusEntry,
+    network: &(impl FacilityDegree + ?Sized),
+) -> Dim13 {
     let required = provisional_sla(classify(entry));
     let observed = observed_beds(entry);
     let redundancy = matches!(network.degree(&entry.id), Some(d) if d >= 2);
@@ -98,24 +83,14 @@ pub fn conformance(entry: &shield_corpus::CorpusEntry, network: &shield_network:
     }
 
     Dim13 {
-        score: shield_score::Score::clamped(result),
-        basis: shield_corpus::DemandBasis::Surge,
+        score: shield_contract::scoring::Score::clamped(result),
+        basis: shield_contract::corpus::DemandBasis::Surge,
         redundancy,
     }
 }
 
-/// Reported gap between a tier's required bed capacity and observed beds.
-#[derive(Clone, Debug, Serialize, Deserialize)]
-pub struct TierSlaGap {
-    pub entry_id: String,
-    pub tier: Tier,
-    pub required_beds: f64,
-    pub observed_beds: f64,
-    pub label: shield_corpus::EvidenceLabel,
-}
-
 /// Report a provisional tier/SLA gap when observed beds fall short of the target.
-pub fn tier_sla_gap(entry: &shield_corpus::CorpusEntry) -> Option<TierSlaGap> {
+pub fn tier_sla_gap(entry: &shield_contract::corpus::CorpusEntry) -> Option<TierSlaGap> {
     let tier = classify(entry);
     let required = provisional_sla(tier);
     let observed = observed_beds(entry);
@@ -126,7 +101,7 @@ pub fn tier_sla_gap(entry: &shield_corpus::CorpusEntry) -> Option<TierSlaGap> {
             tier,
             required_beds: required.capacity_beds,
             observed_beds: observed,
-            label: shield_corpus::EvidenceLabel::Provisional,
+            label: shield_contract::corpus::EvidenceLabel::Provisional,
         })
     } else {
         None
@@ -137,7 +112,7 @@ pub fn tier_sla_gap(entry: &shield_corpus::CorpusEntry) -> Option<TierSlaGap> {
 mod tests {
     use super::*;
 
-    fn score_value(score: &shield_score::Score) -> f64 {
+    fn score_value(score: &shield_contract::scoring::Score) -> f64 {
         let rendered = format!("{:?}", score);
         let start = rendered.find('(').map_or(0, |i| i + 1);
         let end = rendered.rfind(')').unwrap_or(rendered.len());
@@ -197,14 +172,14 @@ mod tests {
         net
     }
 
-    fn entry_with(id: &str, tier: Option<&str>, beds: f64) -> shield_corpus::CorpusEntry {
-        shield_corpus::CorpusEntry {
+    fn entry_with(id: &str, tier: Option<&str>, beds: f64) -> shield_contract::corpus::CorpusEntry {
+        shield_contract::corpus::CorpusEntry {
             id: String::from(id),
             tier: tier.map(String::from),
-            quantities: vec![shield_corpus::Quantity {
+            quantities: vec![shield_contract::corpus::Quantity {
                 value: beds,
                 unit: String::from("beds"),
-                label: shield_corpus::EvidenceLabel::Cited,
+                label: shield_contract::corpus::EvidenceLabel::Cited,
                 source_id: Some(String::from("s1")),
             }],
             ..Default::default()
@@ -213,7 +188,7 @@ mod tests {
 
     #[test]
     fn classify_maps_tiers_and_defaults_to_t4() {
-        let mk = |t: Option<&str>| shield_corpus::CorpusEntry {
+        let mk = |t: Option<&str>| shield_contract::corpus::CorpusEntry {
             tier: t.map(String::from),
             ..Default::default()
         };
@@ -227,13 +202,13 @@ mod tests {
     #[test]
     fn conforming_element_has_no_gap_and_high_score() {
         let net = build_network();
-        let entry = shield_corpus::CorpusEntry {
+        let entry = shield_contract::corpus::CorpusEntry {
             id: String::from("A"),
             tier: Some(String::from("T1")),
-            quantities: vec![shield_corpus::Quantity {
+            quantities: vec![shield_contract::corpus::Quantity {
                 value: 500.0,
                 unit: String::from("beds"),
-                label: shield_corpus::EvidenceLabel::Cited,
+                label: shield_contract::corpus::EvidenceLabel::Cited,
                 source_id: Some(String::from("s1")),
             }],
             ..Default::default()
@@ -254,7 +229,7 @@ mod tests {
         assert_eq!(gap.entry_id, "A");
         assert!(matches!(
             gap.label,
-            shield_corpus::EvidenceLabel::Provisional
+            shield_contract::corpus::EvidenceLabel::Provisional
         ));
     }
 

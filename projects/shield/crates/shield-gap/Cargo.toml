@@ -4,8 +4,6 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
+shield-contract = { path = "../shield-contract" }
 serde = { version = "1", features = ["derive"] }
 thiserror = "1"
-shield-corpus = { path = "../shield-corpus" }
-shield-score = { path = "../shield-score" }
-shield-tier = { path = "../shield-tier" }

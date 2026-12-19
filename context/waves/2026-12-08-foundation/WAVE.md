@@ -670,3 +670,18 @@ source comparison passed. The school-network browser fixture, frozen
 NCES national query, and national gap CLI output matched the parent byte
 for byte. SLATE passes BICK enforcement. NETWORK discovery reports 29
 blocking findings across four of 16 workspaces and no discovery errors.
+
+### SHIELD analysis contracts
+
+Input 27146538. This maintenance preserves the existing SHIELD
+analysis boundaries under IF-001/003/004/005. The contract owns corpus
+records and decoding, scoring records and stored score interpretation,
+recorded bed shortfalls, and the facility-degree query. Live graph and
+tier calculations retain their existing owners. The CMS and HRSA
+source fixtures and authority boundaries retain their existing behavior.
+
+All 67 locked tests, strict native and WASM Clippy, and the Pages source
+comparison passed. National browser, geography, capacity, and gap CLI
+outputs matched the parent byte for byte. SHIELD passes BICK enforcement.
+NETWORK reports 22 blockers across three of 16 workspaces with no
+discovery errors.

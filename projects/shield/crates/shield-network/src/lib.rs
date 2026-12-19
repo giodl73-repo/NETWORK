@@ -46,6 +46,12 @@ pub struct Network {
     index: HashMap<String, NodeIndex>,
 }
 
+impl shield_contract::FacilityDegree for Network {
+    fn degree(&self, id: &str) -> Option<usize> {
+        Network::degree(self, id)
+    }
+}
+
 impl Network {
     pub fn new() -> Self {
         Network {
