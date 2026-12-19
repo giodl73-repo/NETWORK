@@ -1,8 +1,8 @@
 use std::collections::BTreeSet;
 
-use pylon_corpus::{CorpusEntry, EvidenceLabel};
-use pylon_score::{Dimension, Rubric, Score, ScoreError};
-use pylon_tier::{TierError, tier_sla_gap};
+use pylon_contract::corpus::{CorpusEntry, EvidenceLabel};
+use pylon_contract::scoring::{Dimension, Rubric, Score, ScoreError};
+use pylon_contract::tier::{TierError, tier_sla_gap};
 use serde::{Deserialize, Serialize};
 use thiserror::Error;
 

@@ -1,39 +1,11 @@
-use pylon_corpus::{CorpusEntry, EvidenceLabel};
-use pylon_network::{Grid, GridError};
-use pylon_score::{Dimension, Score, ScoreError};
+use pylon_contract::{
+    capacity::NMinusOneHeadroom,
+    corpus::{CorpusEntry, EvidenceLabel},
+    scoring::Score,
+};
 use serde::{Deserialize, Serialize};
-use thiserror::Error;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
-pub enum Tier {
-    T1,
-    T2,
-    T3,
-    T4,
-}
-
-impl Tier {
-    pub const ALL: [Self; 4] = [Self::T1, Self::T2, Self::T3, Self::T4];
-
-    pub fn key(self) -> &'static str {
-        match self {
-            Self::T1 => "T1",
-            Self::T2 => "T2",
-            Self::T3 => "T3",
-            Self::T4 => "T4",
-        }
-    }
-
-    pub fn parse(value: &str) -> Result<Self, TierError> {
-        match value.trim().to_ascii_uppercase().as_str() {
-            "T1" => Ok(Self::T1),
-            "T2" => Ok(Self::T2),
-            "T3" => Ok(Self::T3),
-            "T4" => Ok(Self::T4),
-            other => Err(TierError::UnknownTier(other.to_string())),
-        }
-    }
-}
+pub use pylon_contract::tier::{Gap, Tier, TierError, classify, tier_sla_gap};
 
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Sla {
@@ -44,21 +16,6 @@ pub struct Sla {
     pub restoration: String,
     pub evidence_label: EvidenceLabel,
     pub rationale: String,
-}
-
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-pub struct Gap {
-    pub entry_id: String,
-    pub tier: Tier,
-    pub dimension: Dimension,
-    pub score: Score,
-    pub reason: String,
-    pub basis: String,
-}
-
-pub fn classify(entry: &CorpusEntry) -> Result<Tier, TierError> {
-    let tier = entry.tier.as_deref().ok_or(TierError::MissingTier)?;
-    Tier::parse(tier)
 }
 
 pub fn default_sla(tier: Tier) -> Sla {
@@ -90,7 +47,10 @@ pub fn default_sla(tier: Tier) -> Sla {
     }
 }
 
-pub fn conformance(entry: &CorpusEntry, grid: &Grid) -> Result<Score, TierError> {
+pub fn conformance(
+    entry: &CorpusEntry,
+    grid: &(impl NMinusOneHeadroom + ?Sized),
+) -> Result<Score, TierError> {
     classify(entry)?;
     let required_mw = required_capacity_mw(entry).ok_or(TierError::MissingCapacityMw)?;
     let mut observed = 0_usize;
@@ -118,32 +78,12 @@ pub fn conformance(entry: &CorpusEntry, grid: &Grid) -> Result<Score, TierError>
     Score::new(worst_score).map_err(TierError::Score)
 }
 
-pub fn tier_sla_gap(entry: &CorpusEntry) -> Result<Option<Gap>, TierError> {
+pub fn tier_sla_gap_with_grid(
+    entry: &CorpusEntry,
+    grid: &(impl NMinusOneHeadroom + ?Sized),
+) -> Result<Option<Gap>, TierError> {
     let tier = classify(entry)?;
-    let Some(raw_score) = entry.scores.get(Dimension::Dim13.key()).copied() else {
-        return Ok(None);
-    };
-    gap_from_score(entry, tier, Score::new(raw_score)?)
-}
-
-pub fn tier_sla_gap_with_grid(entry: &CorpusEntry, grid: &Grid) -> Result<Option<Gap>, TierError> {
-    let tier = classify(entry)?;
-    gap_from_score(entry, tier, conformance(entry, grid)?)
-}
-
-fn gap_from_score(entry: &CorpusEntry, tier: Tier, score: Score) -> Result<Option<Gap>, TierError> {
-    if score.value() >= 10.0 {
-        return Ok(None);
-    }
-
-    Ok(Some(Gap {
-        entry_id: entry.id.clone().ok_or(TierError::MissingEntryIdForGap)?,
-        tier,
-        dimension: Dimension::Dim13,
-        score,
-        reason: "DIM-13 score below full tier-SLA conformance".to_string(),
-        basis: "tier SLA evaluated against N-1 headroom basis".to_string(),
-    }))
+    Gap::from_score(entry, tier, conformance(entry, grid)?)
 }
 
 fn required_capacity_mw(entry: &CorpusEntry) -> Option<f64> {
@@ -154,29 +94,11 @@ fn required_capacity_mw(entry: &CorpusEntry) -> Option<f64> {
         .map(|quantity| quantity.value)
 }
 
-#[derive(Debug, Error, PartialEq)]
-pub enum TierError {
-    #[error("missing tier")]
-    MissingTier,
-    #[error("unknown tier: {0}")]
-    UnknownTier(String),
-    #[error("missing MW capacity quantity")]
-    MissingCapacityMw,
-    #[error("missing terminus for tier-SLA conformance")]
-    MissingTerminus,
-    #[error("missing entry id for tier-SLA gap")]
-    MissingEntryIdForGap,
-    #[error(transparent)]
-    Grid(#[from] GridError),
-    #[error(transparent)]
-    Score(#[from] ScoreError),
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-    use pylon_corpus::Quantity;
-    use pylon_network::{Bus, Line};
+    use pylon_contract::{corpus::Quantity, scoring::Dimension};
+    use pylon_network::{Bus, Grid, Line};
 
     fn bus(id: &str) -> Bus {
         Bus {

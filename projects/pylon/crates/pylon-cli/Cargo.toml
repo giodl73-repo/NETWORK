@@ -9,8 +9,8 @@ name = "pylon"
 path = "src/main.rs"
 
 [dependencies]
+pylon-contract = { path = "../pylon-contract" }
 clap = { version = "4", features = ["derive"] }
-pylon-corpus = { path = "../pylon-corpus" }
 pylon-gap = { path = "../pylon-gap" }
 pylon-score = { path = "../pylon-score" }
 pylon-tier = { path = "../pylon-tier" }

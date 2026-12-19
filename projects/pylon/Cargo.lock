@@ -198,7 +198,7 @@ name = "pylon-cli"
 version = "0.1.0"
 dependencies = [
  "clap",
- "pylon-corpus",
+ "pylon-contract",
  "pylon-gap",
  "pylon-score",
  "pylon-tier",
@@ -208,7 +208,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "pylon-corpus"
+name = "pylon-contract"
 version = "0.1.0"
 dependencies = [
  "serde",
@@ -216,12 +216,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "pylon-corpus"
+version = "0.1.0"
+dependencies = [
+ "pylon-contract",
+]
+
+[[package]]
 name = "pylon-gap"
 version = "0.1.0"
 dependencies = [
- "pylon-corpus",
- "pylon-score",
- "pylon-tier",
+ "pylon-contract",
  "serde",
  "thiserror",
 ]
@@ -231,28 +236,24 @@ name = "pylon-network"
 version = "0.1.0"
 dependencies = [
  "petgraph",
+ "pylon-contract",
  "serde",
- "thiserror",
 ]
 
 [[package]]
 name = "pylon-score"
 version = "0.1.0"
 dependencies = [
- "pylon-corpus",
- "serde",
- "thiserror",
+ "pylon-contract",
 ]
 
 [[package]]
 name = "pylon-tier"
 version = "0.1.0"
 dependencies = [
- "pylon-corpus",
+ "pylon-contract",
  "pylon-network",
- "pylon-score",
  "serde",
- "thiserror",
 ]
 
 [[package]]
