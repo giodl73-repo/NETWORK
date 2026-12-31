@@ -722,3 +722,13 @@ The hosted Pages build exposed two vintage-audit inputs that pointed to
 live paths changed by this refactor. The audited HPMS reader and graph
 builder now resolve to frozen copies of their original Git blobs. The
 offline verifier passes against all nine original hashes and excerpts.
+
+## Lexicon launcher handoff
+
+Workspace and validation review (AI), 2026-12-31. Retain the existing
+CHARTER launcher share key for Lexicon and point its source, inspector,
+build guide, and receipt to the standalone public LEXICON repository.
+All four destinations returned HTTP 200. At 390 CSS pixels, Chromium
+loaded the declared-query example by keyboard and the Rust inspector
+produced validated exports. The launcher keeps the existing share key so
+bookmarks can open the same task after the handoff.

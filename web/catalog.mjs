@@ -441,11 +441,11 @@ export const portfolios = {
     {
       "id": "LEXICON",
       "label": "Structured reference and factor tables",
-      "path": "projects/lexicon",
-      "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/lexicon",
-      "receipt": "https://giodl73-repo.github.io/CHARTER/lexicon/inspector/provenance.json",
-      "workbench": "https://giodl73-repo.github.io/CHARTER/lexicon/inspector/",
-      "build": "https://github.com/giodl73-repo/CHARTER/blob/main/projects/lexicon/browser/inspector/BUILD.md"
+      "path": null,
+      "source": "https://github.com/giodl73-repo/LEXICON",
+      "receipt": "https://giodl73-repo.github.io/LEXICON/inspector/provenance.json",
+      "workbench": "https://giodl73-repo.github.io/LEXICON/inspector/",
+      "build": "https://github.com/giodl73-repo/LEXICON/blob/main/browser/inspector/BUILD.md"
     },
     {
       "id": "SIGNALS",
