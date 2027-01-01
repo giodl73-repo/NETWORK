@@ -1,4 +1,6 @@
 export const quickstarts = {
+  USAGE: ["examples/study.json", "In projects/usage run cargo run --locked -- examples/study.json and compare the seeded baseline with the retest.", "The synthetic mobile-1 assignment recovers with no regressions. The scores describe the fixture.", "../../LICENSE.md"],
+  SEARCH: ["examples/plan.json", "In projects/search run cargo run --locked -- examples/plan.json examples/results.json and inspect each expected result.", "The three ranked queries place their target first. The separate label and empty-result checks pass.", "../../LICENSE.md"],
   GUIDE: ["README.md", "Choose a task and use the linked template to write its first walkthrough.", "The walkthrough names the input, the expected result, and a recovery step.", "../../LICENSE.md"],
   FRAMES: ["README.md", "Run the coordination example from the CHARTER root.", "Four-way stop ranks first and the example prints its evidence boundary."],
   TICKET: ["README.md", "Run the synthetic support-ticket example from the LATTICE root.", "Three references meet the threshold and two unique IDs appear in the final pack."],

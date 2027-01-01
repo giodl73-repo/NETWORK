@@ -754,3 +754,22 @@ retained its original source-only controls and LEXICON its inspector URL.
 missing CHARTER entries for USAGE and SEARCH. Check those catalog entries
 separately. `charter-repo check . --json` reported zero findings and
 `git diff --check` passed. Verify the launcher route again after deployment.
+
+### Catalog check for the course handoff
+
+On NETWORK `4c2a3a4d9516e59727542e3f70fd63ad3d7c6b2f`, check the
+two missing source entries against CHARTER
+`fde6a330c0ea7bb57b070b1046087ed0fa24ed22`. This AI-assisted check
+used the existing examples. In `projects/usage` run
+`cargo run --locked -- examples/study.json`. The seed-42 fixture recovered
+mobile-1 with no regressions. In `projects/search` run
+`cargo run --locked -- examples/plan.json examples/results.json`. All three
+ranked targets came first. The distinct and empty cases also passed.
+These examples exercise the checkers and describe synthetic data.
+
+Add the two source quickstarts. `node tools/check-launcher-catalog.mjs`
+passed all 11 host catalogs, 90 quickstart targets, 28 build guides and 47
+release receipts. The new TENSOR standalone URL passed its HTTPS check.
+`charter-repo check . --json` returned zero findings. The RADIX host
+comparison covered all six projects. `git diff --check` passed. Hosted
+launcher readback remains open until the new catalog is deployed.
