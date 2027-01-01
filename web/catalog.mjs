@@ -553,6 +553,14 @@ export const portfolios = {
       "path": "projects/contour",
       "source": "https://github.com/giodl73-repo/RADIX/tree/main/projects/contour",
       "workbench": null
+    },
+    {
+      "id": "TENSOR",
+      "label": "Algebra, arithmetic geometry, and tensors",
+      "path": "projects/tensor",
+      "source": "https://github.com/giodl73-repo/RADIX/tree/main/projects/tensor",
+      "workbench": null,
+      "standalone": "https://giodl73-repo.github.io/TENSOR/"
     }
   ],
   "lattice": [

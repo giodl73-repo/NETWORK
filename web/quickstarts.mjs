@@ -24,6 +24,7 @@ export const quickstarts = {
   SQUAREBIT: ["README.md", "Run the locked test suite and inspect the documented selector fixtures.", "Compare reconstruction evidence across the sparse, medium, and dense examples."],
   OXIGEN: ["tools/check-foundation.ps1", "Run the foundation check documented in the README.", "The checker reports whether the expected foundation files are present and consistent."],
   MISER: ["examples/buffer_census.rs", "Inspect the example, then follow the README's benchmark and report-validation commands.", "The benchmark emits a report the validator can load."],
+  TENSOR: ["count_points.py", "Open standalone for all 1,000 lessons. To repeat the first example in the original RADIX edition, run python projects/tensor/count_points.py 5 7 from the RADIX root.", "Eight points over each field. Subtract from p + 1 to find the two traces, −2 and 0.", "../../LICENSE.md"],
   CONTOUR: ["README.md", "Follow the first domain examples and the repository validation command.", "Inspect how each example declares its assumptions and evidence."],
   PORTO: ["regions/ash-vale/README.md", "Open Ash Vale and run the provisional custody validator.", "The 12-record package passes. The invalid-routes fixture reports findings."],
 };
