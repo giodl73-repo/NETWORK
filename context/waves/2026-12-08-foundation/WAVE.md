@@ -732,3 +732,44 @@ All four destinations returned HTTP 200. At 390 CSS pixels, Chromium
 loaded the declared-query example by keyboard and the Rust inspector
 produced validated exports. The launcher keeps the existing share key so
 bookmarks can open the same task after the handoff.
+
+## TENSOR course handoff
+
+AI-assisted workspace and browser review, 2027-01-01 UTC. Input NETWORK
+`97054aadc0b1b1dd2f67b15220800e908cc3efaa` lacked a TENSOR row for the
+RADIX catalog at `0e819cb4e4022169713de5ce76a2aba179b97bd1`.
+Keep the earlier source and point the standalone link to the
+[active course](https://giodl73-repo.github.io/TENSOR/) at TENSOR
+`b2c097866cfc60cdfaceaca308399d35eed4dbd4`. The course owns its
+browser files and download. No model or workbench was imported.
+
+Use the local launcher with JavaScript MIME types for both .js and .mjs.
+The first Windows preview served modules as plain text. With the MIME type
+corrected, Edge at 390 and 1,250 px selected TENSOR using End from the RADIX
+ROOT entry. Enter on Open standalone reached the course. Changing the prime
+to 7 produced eight points. Guides led to the journey and back. SQUAREBIT
+retained its original source-only controls and LEXICON its inspector URL.
+
+`node tools/check-launcher-catalog.mjs` recognized TENSOR. It still reported
+missing CHARTER entries for USAGE and SEARCH. Check those catalog entries
+separately. `charter-repo check . --json` reported zero findings and
+`git diff --check` passed. Verify the launcher route again after deployment.
+
+### Catalog check for the course handoff
+
+On NETWORK `4c2a3a4d9516e59727542e3f70fd63ad3d7c6b2f`, check the
+two missing source entries against CHARTER
+`fde6a330c0ea7bb57b070b1046087ed0fa24ed22`. This AI-assisted check
+used the existing examples. In `projects/usage` run
+`cargo run --locked -- examples/study.json`. The seed-42 fixture recovered
+mobile-1 with no regressions. In `projects/search` run
+`cargo run --locked -- examples/plan.json examples/results.json`. All three
+ranked targets came first. The distinct and empty cases also passed.
+These examples exercise the checkers and describe synthetic data.
+
+Add the two source quickstarts. `node tools/check-launcher-catalog.mjs`
+passed all 11 host catalogs, 90 quickstart targets, 28 build guides and 47
+release receipts. The new TENSOR standalone URL passed its HTTPS check.
+`charter-repo check . --json` returned zero findings. The RADIX host
+comparison covered all six projects. `git diff --check` passed. Hosted
+launcher readback remains open until the new catalog is deployed.

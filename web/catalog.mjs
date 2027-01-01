@@ -474,6 +474,20 @@ export const portfolios = {
       "path": "projects/frames",
       "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/frames",
       "workbench": null
+    },
+    {
+      "id": "USAGE",
+      "label": "Public questions and synthetic usability studies",
+      "path": "projects/usage",
+      "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/usage",
+      "workbench": null
+    },
+    {
+      "id": "SEARCH",
+      "label": "Search behavior and ranked-result validation",
+      "path": "projects/search",
+      "source": "https://github.com/giodl73-repo/CHARTER/tree/main/projects/search",
+      "workbench": null
     }
   ],
   "annals": [
@@ -553,6 +567,14 @@ export const portfolios = {
       "path": "projects/contour",
       "source": "https://github.com/giodl73-repo/RADIX/tree/main/projects/contour",
       "workbench": null
+    },
+    {
+      "id": "TENSOR",
+      "label": "Algebra, arithmetic geometry, and tensors",
+      "path": "projects/tensor",
+      "source": "https://github.com/giodl73-repo/RADIX/tree/main/projects/tensor",
+      "workbench": null,
+      "standalone": "https://giodl73-repo.github.io/TENSOR/"
     }
   ],
   "lattice": [

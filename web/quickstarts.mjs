@@ -1,4 +1,6 @@
 export const quickstarts = {
+  USAGE: ["examples/study.json", "In projects/usage run cargo run --locked -- examples/study.json and compare the seeded baseline with the retest.", "The synthetic mobile-1 assignment recovers with no regressions. The scores describe the fixture.", "../../LICENSE.md"],
+  SEARCH: ["examples/plan.json", "In projects/search run cargo run --locked -- examples/plan.json examples/results.json and inspect each expected result.", "The three ranked queries place their target first. The separate label and empty-result checks pass.", "../../LICENSE.md"],
   GUIDE: ["README.md", "Choose a task and use the linked template to write its first walkthrough.", "The walkthrough names the input, the expected result, and a recovery step.", "../../LICENSE.md"],
   FRAMES: ["README.md", "Run the coordination example from the CHARTER root.", "Four-way stop ranks first and the example prints its evidence boundary."],
   TICKET: ["README.md", "Run the synthetic support-ticket example from the LATTICE root.", "Three references meet the threshold and two unique IDs appear in the final pack."],
@@ -24,6 +26,7 @@ export const quickstarts = {
   SQUAREBIT: ["README.md", "Run the locked test suite and inspect the documented selector fixtures.", "Compare reconstruction evidence across the sparse, medium, and dense examples."],
   OXIGEN: ["tools/check-foundation.ps1", "Run the foundation check documented in the README.", "The checker reports whether the expected foundation files are present and consistent."],
   MISER: ["examples/buffer_census.rs", "Inspect the example, then follow the README's benchmark and report-validation commands.", "The benchmark emits a report the validator can load."],
+  TENSOR: ["count_points.py", "Open standalone for all 1,000 lessons. To repeat the first example in the original RADIX edition, run python projects/tensor/count_points.py 5 7 from the RADIX root.", "Eight points over each field. Subtract from p + 1 to find the two traces, −2 and 0.", "../../LICENSE.md"],
   CONTOUR: ["README.md", "Follow the first domain examples and the repository validation command.", "Inspect how each example declares its assumptions and evidence."],
   PORTO: ["regions/ash-vale/README.md", "Open Ash Vale and run the provisional custody validator.", "The 12-record package passes. The invalid-routes fixture reports findings."],
 };

@@ -92,6 +92,17 @@ for (const [portfolio, entries] of Object.entries(portfolios)) {
     }
   }
 }
+// Some preserved source entries refer to a separately hosted successor.
+for (const entry of Object.values(portfolios).flat().filter(item => item.standalone)) {
+  try {
+    const url = new URL(entry.standalone);
+    if (url.protocol !== "https:") throw new Error("expected an HTTPS URL");
+    const response = await fetch(url, { method: "HEAD", signal: AbortSignal.timeout(20_000) });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  } catch (error) {
+    issues.push(`${entry.id}: standalone target ${entry.standalone}: ${error.message}`);
+  }
+}
 const quickstartChecks = Object.values(portfolios).flat().flatMap((entry) => {
   if (entry.workbench) return [];
   const guide = quickstarts[entry.id];

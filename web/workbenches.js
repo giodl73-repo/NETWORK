@@ -51,7 +51,11 @@ function render() {
   }
   guides.hidden = false;
   journey.hidden = false;
-  standalone.hidden = !project.workbench;
+  // An archived source can link to its successor without embedding it as a workbench.
+  const destination = project.workbench ?? project.standalone;
+  standalone.hidden = !destination;
+  if (destination) standalone.href = destination;
+  else standalone.removeAttribute("href");
   if (!project.workbench) {
     const guide = quickstarts[project.id];
     if (guide) {
@@ -69,7 +73,6 @@ function render() {
     }
     return;
   }
-  standalone.href = project.workbench;
   application.title = project.id + " · " + project.label;
   status.textContent = "Opening " + project.id + "…";
   loadingTimeout = setTimeout(() => {
